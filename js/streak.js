@@ -84,7 +84,7 @@
       var yes = a.test(x), progress = Math.min(100, Math.round(a.value(x) / a.goal * 100));
       return '<article class="ach-card' + (yes ? ' earned' : '') + '"><span class="ach-icon" aria-hidden="true">' + (yes ? '★' : '◇') + '</span><div class="ach-copy"><b>' + esc(a.title) + '</b><p>' + esc(a.detail) + '</p><small>' + (yes ? 'Unlocked' : Math.min(a.value(x), a.goal) + ' / ' + a.goal) + '</small><div class="ach-track"><i style="width:' + progress + '%"></i></div>' + (yes ? '<button type="button" class="btn ghost small ach-share-one" data-ach-card="' + esc(a.id) + '">Share achievement</button>' : '') + '</div></article>';
     }).join("");
-    return '<section class="achievements" id="dx-achievements"><div class="ach-head"><div><p class="eyebrow">Your milestones</p><h2>Achievements</h2><p class="hint">' + unlocked + ' of ' + ACHIEVEMENTS.length + ' unlocked · ' + x.correct.toLocaleString() + ' correct · ' + x.topics + ' topics explored' + (x.attempted ? ' · ' + x.accuracy + '% accuracy' : '') + '</p></div><button type="button" class="btn small primary" data-ach-share="1">Share progress card</button></div><div class="ach-grid">' + cards + '</div><p class="ach-foot">' + esc(x.source) + '. No name, email, class or account identifier is included in the share card. Sign in and allow synced progress to load for account-wide totals; otherwise this uses this device’s saved practice history.</p></section>';
+    return '<details class="achievements" id="dx-achievements"><summary class="ach-summary"><span><span class="eyebrow">Your milestones</span><strong>Achievements</strong><small>' + unlocked + ' of ' + ACHIEVEMENTS.length + ' unlocked · ' + x.correct.toLocaleString() + ' correct · ' + x.topics + ' topics explored' + (x.attempted ? ' · ' + x.accuracy + '% accuracy' : '') + '</small></span><span class="ach-expand">View achievements <b aria-hidden="true">⌄</b></span></summary><div class="ach-body"><div class="ach-head"><p class="hint">Celebrate your progress and share the milestones you have earned.</p><button type="button" class="btn small primary" data-ach-share="1">Share progress card</button></div><div class="ach-grid">' + cards + '</div><p class="ach-foot">' + esc(x.source) + '. No name, email, class or account identifier is included in the share card. Sign in and allow synced progress to load for account-wide totals; otherwise this uses this device’s saved practice history.</p></div></details>';
   }
   function shareAchievement(kind) {
     kind = kind || "progress";
@@ -120,13 +120,33 @@
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1080, 1350);
     ctx.fillStyle = "#174653"; ctx.beginPath(); ctx.arc(920, 240, 250, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#123b45"; ctx.beginPath(); ctx.arc(120, 1120, 300, 0, Math.PI * 2); ctx.fill();
+    /* Celebration confetti and a custom flame badge add energy without external images. */
+    var confetti = ["#ffcc4d", "#ff795e", "#54d1c2", "#f6f0d8", "#b78cff"];
+    for (var ci = 0; ci < 46; ci++) {
+      var cx = 70 + ((ci * 173) % 940), cy = 285 + ((ci * 97) % 790);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate((ci % 7) * 0.38);
+      ctx.fillStyle = confetti[ci % confetti.length]; ctx.globalAlpha = 0.72;
+      if (ci % 3 === 0) { ctx.beginPath(); ctx.arc(0, 0, 5 + ci % 4, 0, Math.PI * 2); ctx.fill(); }
+      else ctx.fillRect(-4, -12, 8, 24);
+      ctx.restore();
+    }
+    ctx.save(); ctx.translate(540, 350); ctx.shadowColor = "#ff9b38"; ctx.shadowBlur = 38;
+    var flame = ctx.createLinearGradient(0, -95, 0, 100);
+    flame.addColorStop(0, "#fff18a"); flame.addColorStop(0.48, "#ffb52e"); flame.addColorStop(1, "#ff633f");
+    ctx.fillStyle = flame; ctx.beginPath(); ctx.moveTo(0, 92);
+    ctx.bezierCurveTo(-100, 78, -102, 5, -53, -46); ctx.bezierCurveTo(-58, -4, -25, 0, -18, -90);
+    ctx.bezierCurveTo(38, -38, 44, -10, 36, 18); ctx.bezierCurveTo(92, -5, 105, 62, 0, 92); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = "#fff4c4"; ctx.beginPath(); ctx.moveTo(0, 68);
+    ctx.bezierCurveTo(-38, 42, -17, 10, 2, -15); ctx.bezierCurveTo(8, 12, 42, 25, 0, 68); ctx.fill(); ctx.restore();
     ctx.fillStyle = "#54d1c2"; ctx.fillRect(84, 104, 912, 10);
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff"; ctx.font = "700 66px Arial"; ctx.fillText("DxDrill", 540, 220);
-    ctx.fillStyle = "#b9d6d9"; ctx.font = "700 27px Arial"; ctx.fillText(eyebrow, 540, 430);
+    ctx.fillStyle = "#ffcf5a"; ctx.font = "700 30px Arial"; ctx.fillText("✦  MILESTONE UNLOCKED  ✦", 540, 475);
+    ctx.fillStyle = "#b9d6d9"; ctx.font = "700 27px Arial"; ctx.fillText(eyebrow, 540, 525);
     var metricSize = metric.length > 7 ? 130 : metric.length > 4 ? 175 : 230;
-    ctx.fillStyle = "#f7d978"; ctx.font = "700 " + metricSize + "px Arial";
-    ctx.fillText(metric, 540, 700, 900);
+    ctx.save(); ctx.shadowColor = "rgba(247,217,120,.55)"; ctx.shadowBlur = 28;
+    ctx.fillStyle = "#fff0a6"; ctx.font = "700 " + metricSize + "px Arial";
+    ctx.fillText(metric, 540, 735, 900); ctx.restore();
     ctx.fillStyle = "#ffffff"; ctx.font = "700 42px Arial"; ctx.fillText(detail, 540, 790, 900);
     if (kind === "progress") {
       ctx.fillStyle = "#d2e4e5"; ctx.font = "30px Arial";
