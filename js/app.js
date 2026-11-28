@@ -89,14 +89,14 @@
       ["live", "Live quiz", "Everyone plays together, right now. Type the code from the host and answer on your phone. Faster right answers score more.", "#live", "Join a live quiz", false],
       ["debates", "Debates", "Take a side on a claim, say why, and react to what your classmates think. Suggest topics too.", "#debates", "Join a debate", false],
       ["studygroups", "Study groups", "Create a small group, invite classmates and work towards a shared weekly study goal.", "#studygroups", "Open study groups", false]
-    ].filter(function (c) { return c[0] === "spotter" || c[0] === "truefalse" || F.on(c[0]) || (c[0] === "live" && F.on("friends")); });
+    ].filter(function (c) { return c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || F.on(c[0]) || (c[0] === "live" && F.on("friends")); });
     el.innerHTML = '<div class="wrap wide stack"><header><p class="eyebrow">Play</p><h1>Ways to play</h1><p class="lede">Study alone, race the whole school over a few days, or join a live quiz with a code.</p></header>' +
       '<section class="cards">' + cards.map(function (c, i) {
-        return '<article class="card"><h2>' + c[1] + '</h2>' +  (c[0] === "spotter" || c[0] === "truefalse" || F.visibleToStudents(c[0]) || (c[0] === "live" && F.visibleToStudents("friends")) ? "" : '<p><b>Hidden from students</b></p>') + '<p>' + c[2] + '</p><a class="btn' + (i === 0 ? " primary" : "") + '" href="' + c[3] + '" style="text-decoration:none">' + c[4] + '</a></article>';
+        return '<article class="card"><h2>' + c[1] + '</h2>' +  (c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || F.visibleToStudents(c[0]) || (c[0] === "live" && F.visibleToStudents("friends")) ? "" : '<p><b>Hidden from students</b></p>') + '<p>' + c[2] + '</p><a class="btn' + (i === 0 ? " primary" : "") + '" href="' + c[3] + '" style="text-decoration:none">' + c[4] + '</a></article>';
       }).join("") + '</section>' + (DX.cloud && DX.cloud.profile && DX.cloud.profile.is_admin ? '<p><a href="#features">Features and visitors: choose what students see, and check who is using DxDrill</a></p>' : "") + '</div>';
   }
   var GATE = { cards: "cards", competitions: "competitions", live: "live", debates: "debates", polls: "polls" };
-  var DATA_PAGES = { practice: 1, exam: 1, hall: 1, cards: 1, spotter: 1, truefalse: 1 };
+  var DATA_PAGES = { practice: 1, exam: 1, hall: 1, cards: 1, spotter: 1, truefalse: 1, studygroups: 1 };
   function navVisibility() {
     var F = DX.features, polls = document.querySelector('[data-nav="polls"]'), play = document.querySelector('[data-nav="play"]');
     if (polls) polls.hidden = !F.on("polls");
