@@ -106,7 +106,7 @@ The account page shows combined personal MCQ and True/False progress, strongest 
 - **Live quiz rooms:** players sign in and join with a 5-character code. Team rooms are supported. The host can open a read-only **big screen** (`#screen?c=CODE`, no sign-in needed) for a projector.
 - **Debates, polls, challenges (competitions), leaderboards, classes and accounts.**
 - **Home page extras:** real counts of students and answers (shown only above a minimum size, never padded), a sign-in card and a feedback toast.
-- **Admin only (you):** a features panel that turns features on or off for students, and visit counts (devices per day, not individual answers). Visitors who do not sign in appear in visit counts, but their answers stay on their own device.
+- **Admin only (you):** a features and analytics workspace with learner activity, MCQ and True/False participation, topic coverage, most-missed questions, question-quality flags, visitor trends and page usage. Activity and visitor reports can be exported as CSV. Admin account shortcuts lead to member management, reported questions and student feedback. Visitors who do not sign in appear in visit counts, but their answers stay on their own device.
 - **First-time tips** for each feature, and a short splash screen on every load.
 
 ## Releasing an update
@@ -131,6 +131,9 @@ Signed-in students can create live peer challenges from the Live quiz page when 
 
 Ideas for later: histology picture questions, viva and clerking practice, a custom domain.
 
+
+## Admin analytics workspace
+The admin workspace groups feature visibility, learning activity, question-quality checks and visitor reporting in one place. Activity exports include the loaded summary, learner participation, topic coverage and most-missed question IDs; visitor exports include daily and page-level totals. Exports are generated in the browser from the data already loaded for the admin. No new database migration is required for the admin workspace improvements.
 
 ## Reliability and admin audit
 
