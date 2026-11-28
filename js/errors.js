@@ -140,7 +140,7 @@
   };
   document.addEventListener("click", function (e) {
     var c = e.target.closest && e.target.closest("[data-dx-copy]"); if (c) { copyCode(c.getAttribute("data-dx-copy")); return; }
-    var r = e.target.closest && e.target.closest("[data-dx-report]"); if (r) openReport(queue().slice(-1)[0]);
+    var r = e.target.closest && e.target.closest("[data-dx-report]"); if (r) { var code = r.getAttribute("data-dx-report"); var matches = queue().filter(function (x) { return x.code === code; }); openReport(matches.length ? matches[matches.length - 1] : { code: code }); }
   });
   setTimeout(installButton, 0);
 })();
