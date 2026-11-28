@@ -7,9 +7,9 @@
     ["cards", "Flashcards", "Recall mode inside Play."],
     ["polls", "Polls", "The Polls page in the menu."],
     ["competitions", "Challenges", "Ranked quizzes that stay open for a few days."],
-    ["live", "Live quiz", "Live rooms with a join code."],
+    ["live", "Quizmaster-led Live Rooms", "A host runs a shared quiz for students joining with a room code. Separate from student-led peer challenges."],
     ["debates", "Debates", "Claims with sides, reasons and reactions."],
-    ["friends", "Practice with friends", "Students can start their own small live rooms. Needs Live quiz to be open too if you want the Live page visible."]
+    ["friends", "Peer challenges", "Students create their own topic-based live challenges and invite friends. Uses the Live Rooms page but has its own student-hosted flow."]
   ];
   var SETTINGS = [["friend_max_players", "Players per friend room", 150], ["friend_active_rooms", "Friend rooms in play at once", 500], ["friend_rooms_per_day", "Rooms one student can make per day", 500]];
   var F = { settings: null, saved: "", map: DX.store.get("dx.features", null) || FALLBACK, loaded: false, err: "", busy: false, reviewId: null };
