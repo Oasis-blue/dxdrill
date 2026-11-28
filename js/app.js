@@ -181,7 +181,7 @@
         if (current && current.leave) current.leave();
         current = null;
         document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-        app.innerHTML = '<div class="wrap stack"><h1>This page did not load</h1><p class="lede">One of the site files is missing or out of date. Reload the page. If you still see this, the file js/' + h + '.js is missing from the site.</p></div>';
+        app.innerHTML = DX.errors ? DX.errors.showPageUnavailable(h) : '<div class="wrap stack"><h1>This page could not be opened.</h1><p class="lede">Reload DxDrill and try again.</p></div>';
         return;
       }
       h = "home";
