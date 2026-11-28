@@ -36,10 +36,11 @@ alter table public.study_group_goals enable row level security;
 
 -- A SECURITY DEFINER membership check avoids recursive RLS policies on the membership table.
 create or replace function public.is_study_group_member(p_group_id uuid)
-returns boolean language sql security definer stable set search_path = public as $1  select auth.uid() is not null and exists (
+returns boolean language sql security definer stable set search_path = public as $$
+  select auth.uid() is not null and exists (
     select 1 from public.study_group_members m where m.group_id=p_group_id and m.user_id=auth.uid()
   )
-$;
+$$;
 revoke all on function public.is_study_group_member(uuid) from public,anon;
 grant execute on function public.is_study_group_member(uuid) to authenticated;
 
@@ -86,7 +87,8 @@ end $$;
 
 drop function if exists public.set_study_group_goal(uuid,integer);
 create or replace function public.set_study_group_goal(p_group_id uuid, p_topic_id text, p_question_ids text[], p_target integer)
-returns void language plpgsql security definer set search_path = public as $1begin
+returns void language plpgsql security definer set search_path = public as $$
+begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   if p_target not between 1 and 10000 then raise exception 'goal must be between 1 and 10000'; end if;
   if coalesce(char_length(p_topic_id),0) not between 1 and 160 or coalesce(cardinality(p_question_ids),0) not between 1 and 2000 then
@@ -99,7 +101,7 @@ returns void language plpgsql security definer set search_path = public as $1beg
     values(p_group_id,p_topic_id,p_question_ids,p_target,auth.uid())
   on conflict (group_id) do update set topic_id=excluded.topic_id,question_ids=excluded.question_ids,
     target_correct=excluded.target_correct,updated_by=excluded.updated_by,updated_at=now();
-end $;
+end $$;
 
 create or replace function public.study_group_dashboard()
 returns jsonb language plpgsql security definer stable set search_path = public as $$
