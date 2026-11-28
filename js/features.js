@@ -36,7 +36,7 @@
     app = a;
     if (!isAdmin()) { a.innerHTML = '<div class="wrap stack"><h1>Not available</h1><p class="lede">This page is for the admin.</p></div>'; return; }
     a.innerHTML = '<div class="wrap stack admin-workspace"><header><p class="eyebrow">Admin workspace</p><h1>Features, analytics and quality</h1><p class="lede">Manage what students can see, understand how DxDrill is being used, and spot content that needs review.</p></header>' +
-      '<nav class="admin-jump" aria-label="Admin sections"><a href="#admin-activity">Activity</a><a href="#admin-quality">Question quality</a><a href="#admin-visitors">Visitors</a><a href="#account">Members and reports</a><a href="#feedback">Feedback</a></nav>' +
+      '<nav class="admin-jump" aria-label="Admin sections"><button type="button" data-act="scroll-section" data-target="admin-activity">Activity</button><button type="button" data-act="scroll-section" data-target="admin-quality">Question quality</button><button type="button" data-act="scroll-section" data-target="admin-visitors">Visitors</button><a href="#account">Members and reports</a><a href="#feedback">Feedback</a></nav>' +
       (F.err ? '<p class="note bad" role="alert">' + esc(F.err) + '</p>' : "") +
       '<section class="stack">' + LIST.map(function (x) {
         var on = F.map[x[0]] === true || (F.map[x[0]] === undefined && !!FALLBACK[x[0]]);
@@ -247,6 +247,12 @@
     var exv = e.target.closest ? e.target.closest("[data-act='export-visits']") : null;
     if (exv) { exportVisits(); return; }
     if (e.target.closest && e.target.closest("[data-act='refall']")) { F.act = undefined; F.visits = undefined; repaint(); return; }
+    var jump = e.target.closest ? e.target.closest("[data-act='scroll-section']") : null;
+    if (jump) {
+      var section = document.getElementById(jump.getAttribute("data-target"));
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var sv = e.target.closest ? e.target.closest("[data-act='savesettings']") : null;
     if (sv) {
       F.busy = true; F.saved = ""; F.err = ""; repaint();
