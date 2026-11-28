@@ -1,0 +1,145 @@
+/* DxDrill diagnostics: student-safe messages, copyable codes, local capture and optional server reports. */
+(function () {
+  "use strict";
+  var DX = window.DX = window.DX || {};
+  var KEY = "dx.error.queue.v1", DEVICE = "dx.error.device";
+  var registry = {
+    "APP-ROUTE-001": ["A page could not be opened.", "high", "Application"],
+    "APP-START-001": ["DxDrill could not finish starting.", "critical", "Application"],
+    "APP-SCRIPT-001": ["A part of DxDrill could not load.", "critical", "Application"],
+    "APP-JS-001": ["A page encountered an unexpected problem.", "high", "Application"],
+    "DATA-LOAD-001": ["Some learning content could not be loaded.", "high", "Question bank"],
+    "EXAM-LOAD-001": ["Your examination could not be prepared.", "high", "Examination"],
+    "EXAM-SUBMIT-001": ["Your examination could not be submitted yet.", "critical", "Examination"],
+    "NET-REQUEST-001": ["DxDrill could not complete an online request.", "medium", "Network"],
+    "CACHE-UPDATE-001": ["DxDrill could not finish an application update.", "high", "Offline support"],
+    "STORAGE-001": ["This device could not save some local information.", "high", "Storage"],
+    "USER-REPORT-001": ["A problem was reported by a student.", "low", "User report"]
+  };
+  function read(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; } }
+  function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } }
+  function device() {
+    var id = ""; try { id = localStorage.getItem(DEVICE) || ""; } catch (_) {}
+    if (!id) { id = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); try { localStorage.setItem(DEVICE, id); } catch (_) {} }
+    return id;
+  }
+  function version() { var m = ""; try { m = (document.cookie.match(/(?:^|;\s*)dxv=([^;]+)/) || [])[1] || ""; } catch (_) {} return m || (window.DX_VERSION || "unknown"); }
+  function codeFor(code) { return registry[code] ? code : "APP-JS-001"; }
+  function safeMessage(e) {
+    var m = String(e && (e.message || e.reason) || e || "Unexpected error");
+    return m.replace(/https?:\/\/\S+/g, "[url]").replace(/(?:token|password|authorization)\s*[:=]\s*\S+/ig, "$1=[redacted]").slice(0, 240);
+  }
+  function context(extra) {
+    return {
+      page: String((location.hash || "#home").slice(1, 32)),
+      version: version(),
+      browser: String(navigator.userAgent || "").slice(0, 180),
+      language: String(navigator.language || "").slice(0, 16),
+      online: navigator.onLine !== false,
+      device: device(),
+      detail: extra || ""
+    };
+  }
+  function queue() { var q = read(KEY, []); return Array.isArray(q) ? q : []; }
+  function store(record) {
+    var q = queue(); q.push(record); if (q.length > 30) q = q.slice(-30); write(KEY, q);
+  }
+  function show(record) {
+    var msg = record.userMessage + " Reference: " + record.code;
+    if (DX.toast) DX.toast(msg, "error");
+    else {
+      var region = document.getElementById("toast-region");
+      if (region) { var p = document.createElement("p"); p.className = "note bad"; p.textContent = msg; region.appendChild(p); }
+    }
+  }
+  function capture(code, error, extra, notify) {
+    code = codeFor(code);
+    var def = registry[code], rec = {
+      code: code, module: def[2], severity: def[1], userMessage: def[0],
+      technical: safeMessage(error), context: context(extra), at: new Date().toISOString()
+    };
+    store(rec);
+    if (notify) show(rec);
+    return rec;
+  }
+  function trySync() {
+    if (!navigator.onLine) return;
+    var cloud = DX.cloud, q = queue();
+    if (!cloud || !cloud.ok || !cloud.sb || !q.length || trySync.busy) return;
+    trySync.busy = true;
+    var batch = q.slice(0, 8), sent = [];
+    Promise.all(batch.map(function (r) {
+      return cloud.sb.rpc("submit_error_report", {
+        p_code: r.code, p_module: r.module, p_severity: r.severity,
+        p_message: r.userMessage, p_description: r.description || "",
+        p_context: r.context, p_device: device()
+      }).then(function (x) { if (!x.error) sent.push(r.at); });
+    })).then(function () {
+      if (sent.length) write(KEY, queue().filter(function (r) { return sent.indexOf(r.at) < 0; }));
+    }).catch(function () {}).then(function () { trySync.busy = false; });
+  }
+  function report(code, description) {
+    var rec = capture(code || "USER-REPORT-001", "Student submitted a problem report", "Student-submitted report", false);
+    rec.description = String(description || "").trim().slice(0, 800);
+    var q = queue(); q[q.length - 1] = rec; write(KEY, q);
+    trySync();
+    return rec;
+  }
+  function copyCode(code) {
+    var value = String(code || "");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { if (DX.toast) DX.toast("Error code copied."); }).catch(function () {});
+    else { var t = document.createElement("textarea"); t.value = value; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
+  }
+  function openReport(prefill) {
+    var old = document.getElementById("dx-error-dialog"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "dx-error-dialog"; d.className = "dx-error-backdrop";
+    var last = prefill || queue().slice(-1)[0] || null;
+    var code = last ? last.code : "USER-REPORT-001";
+    d.innerHTML = '<section class="dx-error-dialog" role="dialog" aria-modal="true" aria-labelledby="dx-error-title"><button type="button" class="dx-error-close" aria-label="Close">×</button><p class="eyebrow">DxDrill support</p><h2 id="dx-error-title">Report a problem</h2><p class="lede">Tell us what happened. You do not need to wait for an administrator to come online.</p><p class="dx-error-code"><span>Reference code</span><b id="dx-err-code"></b><button type="button" class="btn small" data-copy>Copy code</button></p><label class="label" for="dx-err-desc">What were you trying to do?</label><textarea id="dx-err-desc" maxlength="800" rows="4" placeholder="Describe what happened (optional)"></textarea><p class="hint">We attach the page, app version, browser and a short technical diagnostic. We do not attach passwords or exam answers.</p><div class="row tight"><button type="button" class="btn primary" data-send>Send report</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div><p class="hint" data-result role="status"></p></section>';
+    d.querySelector("#dx-err-code").textContent = code;
+    d.addEventListener("click", function (e) {
+      if (e.target === d || e.target.closest(".dx-error-close") || e.target.closest("[data-cancel]")) { d.remove(); return; }
+      if (e.target.closest("[data-copy]")) { copyCode(code); return; }
+      if (e.target.closest("[data-send]")) {
+        var b = d.querySelector("[data-send]"), result = d.querySelector("[data-result]");
+        b.disabled = true; b.textContent = "Sending…";
+        var rec = report(code, d.querySelector("#dx-err-desc").value);
+        result.textContent = "Report saved on this device. " + (navigator.onLine ? "It will sync when the reporting service is available." : "It will be sent when you are back online.") + " Keep reference " + rec.code + ".";
+        b.textContent = "Report saved"; b.disabled = true;
+      }
+    });
+    document.body.appendChild(d);
+    d.querySelector("textarea").focus();
+  }
+  function installButton() {
+    if (document.getElementById("dx-report-trigger")) return;
+    var b = document.createElement("button"); b.id = "dx-report-trigger"; b.type = "button"; b.textContent = "Report a problem";
+    b.setAttribute("aria-label", "Report a problem to DxDrill support");
+    b.addEventListener("click", function () { openReport(); });
+    document.body.appendChild(b);
+  }
+  window.addEventListener("error", function (e) {
+    if (e && e.target && (e.target.src || e.target.href)) {
+      var url = String(e.target.src || e.target.href);
+      if (/\.js(?:[?#]|$)/i.test(url)) capture("APP-SCRIPT-001", "Script resource failed to load", url.split("/").slice(-2).join("/"), true);
+      return;
+    }
+    capture("APP-JS-001", e && (e.error || e.message), (e && e.filename ? e.filename.split("/").slice(-1)[0] + ":" + e.lineno : ""), true);
+  }, true);
+  window.addEventListener("unhandledrejection", function (e) { capture("NET-REQUEST-001", e && e.reason, "Unhandled asynchronous operation", false); });
+  window.addEventListener("online", trySync);
+  window.addEventListener("load", function () { installButton(); setTimeout(trySync, 1800); });
+  window.addEventListener("hashchange", function () { installButton(); });
+  DX.errors = {
+    registry: registry, capture: capture, report: report, openReport: openReport,
+    copyCode: copyCode, sync: trySync, showPageUnavailable: function (page) {
+      var rec = capture("APP-ROUTE-001", "No registered module for route " + page, page, false);
+      return '<div class="wrap stack dx-error-page"><p class="eyebrow">Something went wrong</p><h1>We couldn’t open this page.</h1><p class="lede">Try reloading DxDrill. If the problem continues, send us the reference code below.</p><p class="dx-error-code"><b>' + rec.code + '</b><button class="btn small" type="button" data-dx-copy="' + rec.code + '">Copy code</button><button class="btn small primary" type="button" data-dx-report="' + rec.code + '">Report problem</button></p></div>';
+    }
+  };
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("[data-dx-copy]"); if (c) { copyCode(c.getAttribute("data-dx-copy")); return; }
+    var r = e.target.closest && e.target.closest("[data-dx-report]"); if (r) openReport(queue().slice(-1)[0]);
+  });
+  setTimeout(installButton, 0);
+})();
