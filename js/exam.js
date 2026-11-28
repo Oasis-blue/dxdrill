@@ -201,7 +201,7 @@
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination hall</p><h1>Timed examination</h1><p class="lede">Build a paper from the MDCN curriculum. Choose subjects, narrow it to specific topics, set the paper length and time allowance, then begin.</p></header>' +
       (saved ? '<section class="exam-resume"><b>Unfinished examination found</b><p class="muted">Your paper, selected subjects and topics, answers and remaining time were saved on this device.</p><div class="row"><button class="btn primary" data-exam="resume">Resume examination</button><button class="btn ghost" data-exam="discard">Discard and start again</button></div></section>' : '') +
       configView() +
-      '<section class="exam-rules"><h2>How question selection works</h2><ul><li>Balanced mode spreads questions across the selected topics as evenly as possible.</li><li>Random mode samples freely from all eligible questions.</li><li>Questions and answer options are shuffled for each attempt.</li><li>Only topics that currently contain MCQs are available to select.</li></ul></section>' +
+      '<section class="exam-rules"><h2>Candidate instructions</h2><ul><li>Your countdown starts as soon as you begin and continues if you leave the page or refresh.</li><li>There is no pause during an active paper. If time reaches zero, your answers are submitted automatically.</li><li>Select one answer per question. Use the question navigator to move around the paper.</li><li>Mark uncertain questions for review. Before final submission, you will see every unanswered and flagged item and can return to it.</li><li>After submission, answers cannot be changed. Your result and answer review are saved on this device.</li></ul></section>' +
       (hist.length ? '<section class="section"><div class="exam-config-heading"><h2>Examination history</h2><button class="exam-text-btn" data-exam="history">View all attempts (' + hist.length + ')</button></div><div class="exam-history">' + hist.slice(0,5).map(function (x) { return x.items && x.items.length ? '<button type="button" class="exam-history-row" data-exam="history-open" data-id="' + esc(x.id) + '"><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span><span class="exam-history-arrow">Review →</span></button>' : '<div class="exam-history-row"><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span><span class="exam-history-arrow">Score only</span></div>'; }).join('') + '</div></section>' : '') + '</div>';
   }
   function historyView() {
@@ -221,7 +221,19 @@
       '<h2 class="exam-question">' + esc(q.q) + '</h2>' + (q.image ? DX.qImg(q, 'exam-image') : '') + '<div class="exam-options">' + options + '</div></section>' +
       '<div class="exam-actions"><button class="btn ghost" data-exam="flag">' + (x.flagged ? '★ Flagged for review' : '☆ Mark for review') + '</button><span class="muted">' + answered + ' answered · ' + (n - answered) + ' unanswered</span></div>' +
       '<section class="exam-navpanel"><div class="exam-navhead"><b>Question navigator</b><span class="hint">Tap a number to move</span></div><div class="exam-navgrid">' + nav + '</div><div class="exam-legend"><span><i class="answered"></i> Answered</span><span><i class="flagged"></i> Flagged</span><span><i class="current"></i> Current</span></div></section>' +
-      '<div class="row exam-footer"><button class="btn" data-exam="prev"' + (r.index === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-exam="next"' + (r.index === n - 1 ? ' disabled' : '') + '>Next question</button><button class="btn danger" data-exam="submit">Submit paper</button></div></div>';
+      '<p class="exam-shortcuts hint">Keyboard: A–F select an answer · ← / → move between questions</p>' +
+      '<div class="row exam-footer"><button class="btn" data-exam="prev"' + (r.index === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-exam="next"' + (r.index === n - 1 ? ' disabled' : '') + '>Next question</button><button class="btn danger" data-exam="submit">Review &amp; submit</button></div></div>';
+  }
+  function submitReviewView() {
+    var r = E.run, s = summary();
+    var rows = r.items.map(function (x, i) {
+      var status = x.pick === null ? "Unanswered" : "Answered";
+      return '<div class="exam-submit-row"><span class="exam-submit-number">Q' + (i + 1) + '</span><span class="exam-submit-status ' + (x.pick === null ? 'missing' : 'done') + '">' + status + (x.flagged ? ' · Flagged' : '') + '</span><button type="button" class="exam-text-btn" data-exam="goto" data-index="' + i + '">Review question</button></div>';
+    }).join('');
+    return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Final check</p><h1>Review before submission</h1><p class="lede">Check your unanswered and flagged questions. You can still return to any question and change your answers.</p></header>' +
+      '<section class="exam-submit-summary"><div><b>' + s.answered + '/' + s.total + '</b><span>answered</span></div><div><b>' + (s.total - s.answered) + '</b><span>unanswered</span></div><div><b>' + s.flagged + '</b><span>flagged</span></div></section>' +
+      '<section class="exam-submit-list"><h2>Paper checklist</h2>' + rows + '</section>' +
+      '<div class="row"><button class="btn" data-exam="review-back">Return to paper</button><button class="btn danger" data-exam="submit-final">Submit examination</button></div></div>';
   }
   function resultView() {
     var r = E.run, s = r.summary;
@@ -253,7 +265,8 @@
   function render(el) {
     if (el) app = el; if (!app) return;
     if (!E.config) E.config = readConfig();
-    if (E.run && !E.run.done) { if (!E.timer) startTimer(); app.innerHTML = runView(); E.run.resumed = false; save(); tick(); }
+    if (E.run && !E.run.done && E.run.reviewSubmit) { if (!E.timer) startTimer(); app.innerHTML = submitReviewView(); tick(); }
+    else if (E.run && !E.run.done) { if (!E.timer) startTimer(); app.innerHTML = runView(); E.run.resumed = false; save(); tick(); }
     else if (E.run && E.run.done) app.innerHTML = resultView();
     else if (E.historyMode) app.innerHTML = historyView();
     else app.innerHTML = startView();
@@ -272,10 +285,12 @@
     else if (a === 'discard') { clearTimer(); E.run = null; DX.store.set(KEY, null); render(); }
     else if (a === 'answer' && r && !r.done) { r.items[r.index].pick = parseInt(b.getAttribute('data-option'), 10); save(); render(); }
     else if (a === 'flag' && r && !r.done) { r.items[r.index].flagged = !r.items[r.index].flagged; save(); render(); }
-    else if (a === 'goto' && r && !r.done) { r.index = Math.max(0, Math.min(r.items.length - 1, parseInt(b.getAttribute('data-index'), 10))); save(); render(); }
+    else if (a === 'goto' && r && !r.done) { r.index = Math.max(0, Math.min(r.items.length - 1, parseInt(b.getAttribute('data-index'), 10))); r.reviewSubmit = false; save(); render(); }
     else if (a === 'prev' && r && !r.done) { r.index = Math.max(0, r.index - 1); save(); render(); }
     else if (a === 'next' && r && !r.done) { r.index = Math.min(r.items.length - 1, r.index + 1); save(); render(); }
-    else if (a === 'submit' && r && !r.done) {
+    else if (a === 'submit' && r && !r.done) { r.reviewSubmit = true; render(); }
+    else if (a === 'review-back' && r && !r.done) { r.reviewSubmit = false; render(); }
+    else if (a === 'submit-final' && r && !r.done) {
       var s = summary(), unanswered = s.total - s.answered;
       if (window.confirm('Submit this paper? You have answered ' + s.answered + ' of ' + s.total + ' questions' + (unanswered ? ' and left ' + unanswered + ' unanswered' : '') + '. You cannot change answers after submission.')) finish(false);
     } else if (a === 'review' && r && r.done) { r.showReview = !r.showReview; render(); }
@@ -305,10 +320,12 @@
   function onKey(e) {
     var r = E.run; if (!r || r.done) return;
     var k = e.key.toUpperCase(), pos = 'ABCDEF'.indexOf(k);
+    if (r.reviewSubmit) return;
     if (pos > -1 && pos < r.items[r.index].order.length) {
+      e.preventDefault();
       var oi = r.items[r.index].order[pos]; r.items[r.index].pick = oi; save(); render();
-    } else if (e.key === 'ArrowRight') { r.index = Math.min(r.items.length - 1, r.index + 1); save(); render(); }
-    else if (e.key === 'ArrowLeft') { r.index = Math.max(0, r.index - 1); save(); render(); }
+    } else if (e.key === 'ArrowRight') { e.preventDefault(); r.index = Math.min(r.items.length - 1, r.index + 1); save(); render(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); r.index = Math.max(0, r.index - 1); save(); render(); }
   }
   function leave() { save(); clearTimer(); }
   function reset() { if (E.run && !E.run.done) return; E.run = null; clearTimer(); }
