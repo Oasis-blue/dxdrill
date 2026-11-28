@@ -161,7 +161,19 @@
     }
     capture("APP-JS-001", e && (e.error || e.message), (e && e.filename ? e.filename.split("/").slice(-1)[0] + ":" + e.lineno : ""), true);
   }, true);
-  window.addEventListener("unhandledrejection", function (e) { capture("NET-REQUEST-001", e && e.reason, "Unhandled asynchronous operation", true); });
+  function classifyUnhandled(reason) {
+    var m = safeMessage(reason).toLowerCase(), code = String(reason && reason.code || ""), status = Number(reason && reason.status) || 0;
+    if (/failed to fetch|fetch failed|networkerror|network request|\bnetwork\b|timeout|load failed|connection/i.test(m) || reason && reason.name === "AuthRetryableFetchError" || status === 0 || [502, 503, 504, 540].indexOf(status) > -1) return "NET-REQUEST-001";
+    if (/pgrst202|42883|schema cache|function .* does not exist/i.test(code + " " + m)) return "DB-RPC-001";
+    if (code === "42501" || /permission denied|row.level security/i.test(m)) return "DB-PERMISSION-001";
+    if (status === 401 || status === 403 || /jwt|token.*expired|invalid.*token/i.test(m)) return "AUTH-SESSION-001";
+    return "APP-JS-001";
+  }
+  window.addEventListener("unhandledrejection", function (e) {
+    var reason = e && e.reason, code = classifyUnhandled(reason);
+    /* Do not label every rejected promise as a network failure; preserve the real category. */
+    capture(code, reason, "Unhandled promise rejection · " + (reason && reason.name ? reason.name : "unknown type"), code === "APP-JS-001");
+  });
   window.addEventListener("online", trySync);
   if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
     navigator.serviceWorker.addEventListener("message", function (e) {
