@@ -110,10 +110,37 @@
     });
     return map;
   }
-  C.loadLearningProgress = function () { loadMyTFStats(); loadMyAnalytics(); };
-  function loadMyTFStats() {
+  C.loadLearningProgress = function (force) { loadMyTFStats(!!force); loadMyAnalytics(!!force); };
+  function learningProgressFailure(error) {
+    var code = String(error && error.code || ""), message = String(error && error.message || error || "");
+    if (/PGRST202|42883|my_learning_progress|schema cache|function .* does not exist/i.test(code + " " + message)) {
+      return { code: "DB-RPC-001", message: "The learning-progress database function is missing or outdated. Check that supabase/update-21.sql has been applied." };
+    }
+    if (code === "42501" || /permission denied|not authorized|row.level security/i.test(message)) {
+      return { code: "DB-PERMISSION-001", message: "The database denied access to your learning progress. Your records have not been changed; please try again later." };
+    }
+    if ((error && (error.status === 401 || error.status === 403)) || /jwt|token.*expired|invalid.*token/i.test(message)) {
+      return { code: "AUTH-SESSION-001", message: "Your sign-in session may have expired. Sign out and sign in again, then retry." };
+    }
+    if (C.isDown(error) || /failed to fetch|fetch failed|network|timeout|load failed|connection/i.test(message)) {
+      return { code: "NET-REQUEST-001", message: "DxDrill could not contact the server. Check your connection and retry. Your local learning data has not been deleted." };
+    }
+    return { code: "LEARN-PROGRESS-001", message: "DxDrill could not retrieve your synced learning progress. Please retry. Your local learning data has not been deleted." };
+  }
+  function showLearningProgressFailure(S, error, stage) {
+    var failure = learningProgressFailure(error);
+    S.error = failure.message;
+    var incident = DX.errors ? DX.errors.capture(failure.code, error, "Learning progress: " + stage, false) : null;
+    S.errorCode = incident ? incident.code : failure.code;
+  }
+  function refreshLearningProgressPanels() {
+    repaint();
+    if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
+    if (DX.refreshStreakPanel) DX.refreshStreakPanel();
+  }
+  function loadMyTFStats(force) {
     var S = C.tfStats;
-    if (!C.ok || !C.user || S.loading || S.loaded) return;
+    if (!C.ok || !C.user || S.loading || (S.loaded && !force)) return;
     /* The account page can open while question files are still loading. Wait for
        the complete bank so the topic map includes every question before querying. */
     if (DX.loadingQuestions || !DX.questionsReady) {
@@ -131,20 +158,22 @@
       }
       return;
     }
-    S.loading = true;
+    S.loading = true; S.error = ""; S.errorCode = "";
     C.sb.rpc("my_learning_progress", { p_map: learningTopicMap() }).then(function (r) {
       S.loading = false; S.loaded = true;
-      if (r.error) { S.error = "Could not load your synced learning progress. Check that supabase/update-21.sql has been run."; }
-      else { S.data = r.data || null; }
-      repaint();
-      if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
-      if (DX.refreshStreakPanel) DX.refreshStreakPanel();
-    }).catch(function () { S.loading = false; S.loaded = true; S.error = "Could not reach the server."; repaint(); if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); if (DX.refreshStreakPanel) DX.refreshStreakPanel(); });
+      if (r.error) showLearningProgressFailure(S, r.error, "my_learning_progress RPC");
+      else { S.data = r.data || null; S.error = ""; S.errorCode = ""; }
+      refreshLearningProgressPanels();
+    }).catch(function (error) {
+      S.loading = false; S.loaded = true;
+      showLearningProgressFailure(S, error, "my_learning_progress network/request");
+      refreshLearningProgressPanels();
+    });
   }
   C.analytics = { loading: false, loaded: false, data: null, error: "" };
-  function loadMyAnalytics() {
+  function loadMyAnalytics(force) {
     var A = C.analytics;
-    if (!C.ok || !C.user || A.loading || A.loaded) return;
+    if (!C.ok || !C.user || A.loading || (A.loaded && !force)) return;
     if (DX.loadingQuestions || !DX.questionsReady) return;
     A.loading = true;
     C.sb.rpc("my_learning_analytics", { p_map: learningTopicMap() }).then(function (r) {
@@ -185,7 +214,9 @@
   function progressHtml() {
     var S = C.tfStats, d = S.data || {}, topics = d.topics || [], recent = d.recent || [];
     if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2><p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
-    if (S.error) return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">' + esc(S.error) + '</p></section>';
+    if (S.error) return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">' + esc(S.error) + '</p>' +
+      (S.errorCode ? '<p class="hint">Reference: <b>' + esc(S.errorCode) + '</b></p>' : '') +
+      '<button class="btn small" data-act="progress-retry"' + (S.loading ? ' disabled' : '') + '>Retry learning progress</button></section>';
     var pct = function (v) { return v == null ? "—" : Number(v) + "%"; };
     var topicActivity = function (t) { return Number(t.mcq_attempts || 0) + Number(t.tf_statements || 0); };
     function topicAccuracy(t) {
@@ -579,6 +610,9 @@
     if (a === "admin-jump") {
       var target = document.getElementById(b.getAttribute("data-target"));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (a === "progress-retry") {
+      C.loadLearningProgress(true);
+      return;
     } else if (a === "remsave") {
       if (!DX.reminders) return;
       DX.reminders.save().then(function () { if (DX.toast) DX.toast("Reminder schedule saved."); }).catch(function (e) { if (DX.toast) DX.toast(e.message || "Could not save reminder settings."); }); return;
