@@ -1,6 +1,6 @@
 /* DxDrill service worker: lets the site open and run with no connection.
    Bump VERSION whenever you change files in js/, css/ or index.html so phones pick up the new code. */
-var VERSION = "dxdrill-v14.59";
+var VERSION = "dxdrill-v14.60";
 var IMG = "dxdrill-img";   /* pictures live in their own cache that is kept when VERSION changes, so a bad connection after an update does not lose them */
 var SHELL = [
   "./", "index.html", "help.html", "checker.html", "tf-checker.html", "manifest.webmanifest", "css/style.css",
@@ -13,7 +13,14 @@ var NETWORK_WAIT = 1500; /* on a slow connection, use the saved copy after 4 sec
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (cache) {
-    var shell = Promise.all(SHELL.map(function (u) { return cache.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
+    /* Do not activate a new app shell if one of its scripts failed to cache. Otherwise the
+       router can load without a page module (for example js/exam.js) and show a false
+       "file missing" error. Non-critical assets may still fail without blocking install. */
+    var shell = Promise.all(SHELL.map(function (u) {
+      return cache.add(new Request(u, { cache: "reload" })).catch(function (err) {
+        if (/\\.js$/i.test(u) || u === "index.html" || u === "css/style.css") throw err;
+      });
+    }));
     /* Every question and term file listed in data/manifest.json is saved too, so new topics need no change here. */
     var data = fetch("data/manifest.json", { cache: "reload" }).then(function (r) { return r.json(); }).then(function (m) {
       var urls = (m.questions || []).map(function (f) { return "data/questions/" + f + ".json"; })
