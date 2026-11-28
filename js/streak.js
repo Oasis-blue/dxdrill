@@ -53,8 +53,8 @@
     { id: "explorer5", title: "Curious Explorer", detail: "Practise questions in 5 topics", test: function (x) { return x.topics >= 5; }, goal: 5, value: function (x) { return x.topics; } },
     { id: "explorer10", title: "Wide-Ranging Learner", detail: "Practise questions in 10 topics", test: function (x) { return x.topics >= 10; }, goal: 10, value: function (x) { return x.topics; } },
     { id: "explorer20", title: "Medical Generalist", detail: "Practise questions in 20 topics", test: function (x) { return x.topics >= 20; }, goal: 20, value: function (x) { return x.topics; } },
-    { id: "accuracy80", title: "Accuracy in Action", detail: "Reach 80% accuracy across at least 50 responses", test: function (x) { return x.attempted >= 50 && x.accuracy >= 80; }, goal: 80, value: function (x) { return x.attempted >= 50 ? x.accuracy : Math.min(79, x.attempted); } },
-    { id: "accuracy90", title: "Precision Performer", detail: "Reach 90% accuracy across at least 100 responses", test: function (x) { return x.attempted >= 100 && x.accuracy >= 90; }, goal: 90, value: function (x) { return x.attempted >= 100 ? x.accuracy : Math.min(89, Math.round(x.attempted / 100 * 90)); } }
+    { id: "accuracy80", title: "Accuracy in Action", detail: "Reach 80% accuracy across at least 50 responses", test: function (x) { return x.attempted >= 50 && x.accuracy >= 80; }, goal: 50, value: function (x) { return Math.min(50, x.attempted); } },
+    { id: "accuracy90", title: "Precision Performer", detail: "Reach 90% accuracy across at least 100 responses", test: function (x) { return x.attempted >= 100 && x.accuracy >= 90; }, goal: 100, value: function (x) { return Math.min(100, x.attempted); } }
   ];
   function achievementStats() {
     var si = DX.streakInfo(), cloud = DX.cloud, remote = cloud && cloud.ok && cloud.user && cloud.tfStats && cloud.tfStats.loaded && cloud.tfStats.data && !cloud.tfStats.error ? cloud.tfStats.data : null;
@@ -208,7 +208,7 @@
       '<div class="sk-month"><button type="button" class="btn ghost small" data-sk-month="-1" aria-label="Previous month">‹</button><b>' + monthLabel(y, m) + '</b><button type="button" class="btn ghost small" data-sk-month="1" aria-label="Next month"' + (y === new Date(Date.now() + 3600000).getUTCFullYear() && m === new Date(Date.now() + 3600000).getUTCMonth() ? ' disabled' : '') + '>›</button></div>' +
       '<div class="sk-weekdays" aria-hidden="true">' + ["S","M","T","W","T","F","S"].map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</div>' +
       '<div class="sk-days">' + cells + '</div><p class="sk-legend"><i></i> Qualifying study day</p>' +
-      '<div class="sk-next"><div class="sk-next-line"><b>' + (next ? next + '-day milestone' : 'All milestones reached') + '</b><span>' + (next ? Math.max(0, next - Math.max(info.count, info.best)) + ' to go' : '100+ days') + '</span></div><div class="sk-progress"><i style="width:' + progress + '%"></i></div></div>' +
+      '<div class="sk-next"><div class="sk-next-line"><b>' + (next ? next + '-day milestone' : 'All milestones reached') + '</b><span>' + (next ? Math.max(0, next - Math.max(info.count, info.best)) + ' to go' : '365+ days') + '</span></div><div class="sk-progress"><i style="width:' + progress + '%"></i></div></div>' +
       '<div class="sk-milestones">' + milestones + '</div><div class="sk-share-row"><button type="button" class="btn small primary" data-ach-card="streak">Share streak card</button></div>' + achievementHtml();
   }
   DX.mountStreakPanel = function () {
@@ -244,7 +244,7 @@
       streakJustCompleted = true;
       if (s.c > (s.best || 0)) s.best = s.c;
       msg = s.c === 1 ? "Streak started. Come back tomorrow to keep it going." :
-        ([3, 7, 14, 30, 60, 100].indexOf(s.c) > -1 ? s.c + " days in a row. Well done." : s.c + "-day streak. See you tomorrow.");
+        ([3, 7, 14, 30, 60, 100, 180, 250, 365].indexOf(s.c) > -1 ? s.c + " days in a row. Well done." : s.c + "-day streak. See you tomorrow.");
     }
     if (streakJustCompleted && s.days.indexOf(t) < 0) s.days.push(t);
     S.set(KEY, s);
@@ -310,6 +310,7 @@
       /* Topics already finished before this batch are remembered silently the first time, so nobody gets old news as a toast. */
       var seen = S.get(TDONE, null), first = !seen;
       if (first) seen = finishedTopics();
+      var beforeAchievementStats = achievementStats();
       orig(items); saved = true;
 
       var s = load(), t = today(), streakJustCompleted = false;
@@ -319,7 +320,7 @@
         s.c = (s.last === yesterday()) ? (s.c || 0) + 1 : 1;
         s.last = t; streakJustCompleted = true; if (s.c > (s.best || 0)) s.best = s.c;
         if (s.c === 1) msgs.push("Streak started. Come back tomorrow to keep it going.");
-        else if ([3, 7, 14, 30, 60, 100].indexOf(s.c) > -1) msgs.push(s.c + " days in a row. Well done.");
+        else if ([3, 7, 14, 30, 60, 100, 180, 250, 365].indexOf(s.c) > -1) msgs.push(s.c + " days in a row. Well done.");
         else msgs.push(s.c + "-day streak. See you tomorrow.");
       }
       if (streakJustCompleted && s.days.indexOf(t) < 0) s.days.push(t);
@@ -333,6 +334,9 @@
       var now = finishedTopics(), names = [];
       for (var k in now) if (now.hasOwnProperty(k) && !seen[k]) { seen[k] = 1; var tp = DX.topicById[k]; if (tp && !first) names.push(tp.name); }
       S.set(TDONE, seen);
+      var afterAchievementStats = achievementStats();
+      var newlyUnlocked = ACHIEVEMENTS.filter(function (a) { return !a.test(beforeAchievementStats) && a.test(afterAchievementStats); });
+      if (newlyUnlocked.length) msgs.push("Achievement unlocked: " + newlyUnlocked[0].title + (newlyUnlocked.length > 1 ? " (+" + (newlyUnlocked.length - 1) + " more)" : "") + ". Share your card from Achievements.");
       if (names.length) msgs.push("Topic finished: " + names[0] + (names.length > 1 ? " (and " + (names.length - 1) + " more)" : ""));
     } catch (e) { /* cheering must never get in the way of saving answers */ }
     if (!saved) orig(items);
