@@ -36,8 +36,7 @@ alter table public.study_group_goals enable row level security;
 
 -- A SECURITY DEFINER membership check avoids recursive RLS policies on the membership table.
 create or replace function public.is_study_group_member(p_group_id uuid)
-returns boolean language sql security definer stable set search_path = public as $
-  select auth.uid() is not null and exists (
+returns boolean language sql security definer stable set search_path = public as $1  select auth.uid() is not null and exists (
     select 1 from public.study_group_members m where m.group_id=p_group_id and m.user_id=auth.uid()
   )
 $;
@@ -87,8 +86,7 @@ end $$;
 
 drop function if exists public.set_study_group_goal(uuid,integer);
 create or replace function public.set_study_group_goal(p_group_id uuid, p_topic_id text, p_question_ids text[], p_target integer)
-returns void language plpgsql security definer set search_path = public as $
-begin
+returns void language plpgsql security definer set search_path = public as $1begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   if p_target not between 1 and 10000 then raise exception 'goal must be between 1 and 10000'; end if;
   if coalesce(char_length(p_topic_id),0) not between 1 and 160 or coalesce(cardinality(p_question_ids),0) not between 1 and 2000 then
