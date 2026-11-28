@@ -802,3 +802,5 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-tf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .exam-tf-actions .exam-option{justify-content:center;min-height:44px}
 .exam-tf-actions .exam-option.chosen{border-color:var(--accent);background:var(--accent-soft,rgba(20,120,140,.12))}
+
+.exam-options:has(.exam-tf-statement){display:block}
