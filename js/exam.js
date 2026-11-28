@@ -89,14 +89,25 @@
     Object.keys(groups).forEach(function (id) { groups[id] = DX.shuffle(groups[id]); });
     return groups;
   }
-  function makePaper(pool, count, distribution) {
+  function makePaper(pool, count, distribution, questionType) {
     var n = count === "all" ? pool.length : Math.min(pool.length, Number(count) || 20);
-    if (distribution !== "balanced") return DX.shuffle(pool).slice(0, n);
-    var groups = groupedPool(pool), keys = DX.shuffle(Object.keys(groups)), result = [];
-    while (result.length < n) {
-      var added = false;
-      keys.forEach(function (key) { if (result.length < n && groups[key].length) { result.push(groups[key].pop()); added = true; } });
-      if (!added) break;
+    var result;
+    if (distribution !== "balanced") result = DX.shuffle(pool).slice(0, n);
+    else {
+      var groups = groupedPool(pool), keys = DX.shuffle(Object.keys(groups)); result = [];
+      while (result.length < n) {
+        var added = false;
+        keys.forEach(function (key) { if (result.length < n && groups[key].length) { result.push(groups[key].pop()); added = true; } });
+        if (!added) break;
+      }
+    }
+    /* A mixed paper should contain both formats whenever both are available and the paper has room. */
+    if (questionType === "mixed" && n >= 2) {
+      var hasMCQ = result.some(function (q) { return !isTF(q); }), hasTF = result.some(isTF);
+      if (!hasMCQ || !hasTF) {
+        var missing = DX.shuffle(pool.filter(function (q) { return hasMCQ ? isTF(q) : !isTF(q); }));
+        if (missing.length) result[result.length - 1] = missing[0];
+      }
     }
     return result;
   }
@@ -110,7 +121,7 @@
   function start() {
     var cfg = E.config, pool = selectedPool(cfg);
     if (!pool.length) return;
-    var qs = makePaper(pool, cfg.count, cfg.distribution);
+    var qs = makePaper(pool, cfg.count, cfg.distribution, cfg.questionType);
     if (!qs.length) return;
     var duration = qs.reduce(function (sum, q) { return sum + (isTF(q) ? q.items.length : 1) * cfg.seconds * 1000; }, 0);
     E.run = { items: qs.map(function (q) { return { q: q, order: isTF(q) ? q.items.map(function (_, i) { return i; }) : DX.optOrder(q.options), pick: isTF(q) ? {} : null, flagged: false }; }),
@@ -237,15 +248,15 @@
   }
   function runView() {
     var r = E.run, x = r.items[r.index], q = x.q, n = r.items.length;
-    var answered = r.items.filter(function (it) { return isTF(it.q) ? Object.keys(it.pick || {}).length > 0 : it.pick !== null; }).length;
+    var progressStats = summary(), answered = progressStats.answered;
     var options = isTF(q) ? q.items.map(function (st, i) { var pick = x.pick && x.pick[i] || ""; return '<div class="exam-tf-statement"><p><b>' + (i + 1) + '.</b> ' + esc(st.text) + '</p><div class="exam-tf-actions"><button type="button" class="exam-option' + (pick === "t" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="t" aria-pressed="' + (pick === "t") + '">True</button><button type="button" class="exam-option' + (pick === "f" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="f" aria-pressed="' + (pick === "f") + '">False</button></div></div>'; }).join('') : x.order.map(function (oi, i) { return '<button type="button" class="exam-option' + (x.pick === oi ? ' chosen' : '') + '" data-exam="answer" data-option="' + oi + '" aria-pressed="' + (x.pick === oi) + '"><span class="exam-letter">' + "ABCDEF"[i] + '</span><span>' + esc(q.options[oi]) + '</span></button>'; }).join('');
     var nav = r.items.map(function (it, i) { var done = isTF(it.q) ? Object.keys(it.pick || {}).length > 0 : it.pick !== null; return '<button type="button" class="exam-nav' + (i === r.index ? ' current' : '') + (done ? ' answered' : '') + (it.flagged ? ' flagged' : '') + '" data-exam="goto" data-index="' + i + '" aria-label="Question ' + (i + 1) + (done ? ', answered' : ', unanswered') + (it.flagged ? ', flagged' : '') + '">' + (i + 1) + '</button>'; }).join('');
     return '<div class="wrap stack exam-wrap"><div class="exam-top"><div><p class="eyebrow">Examination in progress</p><b>' + esc(r.config.label) + ' · Question ' + (r.index + 1) + ' of ' + n + '</b></div><div class="exam-clock" id="exam-clock" role="timer" aria-live="off">--:--</div></div>' +
-      '<div class="exam-progress"><i style="width:' + Math.round(answered / n * 100) + '%"></i></div>' +
+      '<div class="exam-progress"><i style="width:' + Math.round(answered / progressStats.total * 100) + '%"></i></div>' +
       (r.resumed ? '<p class="note" role="status">Your examination has been restored.</p>' : '') +
       '<section class="exam-paper"><p class="exam-meta">' + (isTF(q) ? 'TRUE / FALSE STEM' : 'MULTIPLE-CHOICE QUESTION') + ' · ' + esc((DX.subjectById[q.subject] && DX.subjectById[q.subject].name) || 'Medical sciences') + ' · ' + esc((DX.topicById[q.topic] && DX.topicById[q.topic].name) || q.topic) + '</p>' +
       '<h2 class="exam-question">' + esc(q.q) + '</h2>' + (q.image && !isTF(q) ? DX.qImg(q, 'exam-image') : '') + '<div class="exam-options">' + options + '</div></section>' +
-      '<div class="exam-actions"><button class="btn ghost" data-exam="flag">' + (x.flagged ? '★ Flagged for review' : '☆ Mark for review') + '</button><span class="muted">' + answered + ' answered · ' + (n - answered) + ' unanswered</span></div>' +
+      '<div class="exam-actions"><button class="btn ghost" data-exam="flag">' + (x.flagged ? '★ Flagged for review' : '☆ Mark for review') + '</button><span class="muted">' + answered + ' answered · ' + (progressStats.total - answered) + ' unanswered statements / questions</span></div>' +
       '<section class="exam-navpanel"><div class="exam-navhead"><b>Question navigator</b><span class="hint">Tap a number to move</span></div><div class="exam-navgrid">' + nav + '</div><div class="exam-legend"><span><i class="answered"></i> Answered</span><span><i class="flagged"></i> Flagged</span><span><i class="current"></i> Current</span></div></section>' +
       '<p class="exam-shortcuts hint">Keyboard: A–F select an answer · ← / → move between questions</p>' +
       '<div class="row exam-footer"><button class="btn" data-exam="prev"' + (r.index === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-exam="next"' + (r.index === n - 1 ? ' disabled' : '') + '>Next question</button><button class="btn danger" data-exam="submit">Review &amp; submit</button></div></div>';
