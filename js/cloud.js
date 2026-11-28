@@ -428,6 +428,42 @@
 
   /* ---------- question reports ---------- */
   C.errorReports = { loaded: false, rows: [], error: "", status: "open", search: "", codeSearch: "" };
+  C.errorAnalytics = { loaded: false, data: null, error: "", days: 30, loading: false };
+  function loadErrorAnalytics() {
+    var A = C.errorAnalytics;
+    if (A.loading) return;
+    A.loading = true; A.error = "";
+    C.sb.rpc("admin_error_analytics", { p_days: A.days }).then(function (r) {
+      A.loading = false; A.loaded = true;
+      if (r.error) {
+        A.error = /admin_error_analytics|schema cache/i.test(r.error.message || "") ?
+          "Run supabase/update-31.sql in Supabase to enable incident analytics." : "Could not load incident analytics.";
+        A.data = null;
+      } else { A.data = r.data || null; A.error = ""; }
+      repaint();
+    }).catch(function () { A.loading = false; A.loaded = true; A.data = null; A.error = "Could not reach the incident analytics service."; repaint(); });
+  }
+  function errorAnalyticsHtml() {
+    var A = C.errorAnalytics, D = A.data || {}, T = D.totals || {};
+    var periods = [[7,"7 days"],[30,"30 days"],[90,"90 days"]].map(function (p) {
+      return '<button class="btn small' + (A.days === p[0] ? ' primary' : '') + '" data-act="err-analytics-days" data-v="' + p[0] + '">' + p[1] + '</button>';
+    }).join("");
+    var html = '<section class="section stack" id="admin-error-analytics"><h2>Incident analytics</h2><p class="hint">Aggregated diagnostics · No individual device identifiers are exposed here.</p><div class="row tight">' + periods + '<button class="btn ghost small" data-act="err-analytics-refresh">Refresh</button></div>';
+    if (A.loading && !A.loaded) return html + '<p class="muted">Loading incident analytics…</p></section>';
+    if (A.error) return html + '<p class="note bad">' + esc(A.error) + '</p><p class="hint">The existing error directory and incident reports remain available.</p></section>';
+    if (!A.loaded || !A.data) return html + '<p class="muted">Incident analytics are not available yet.</p></section>';
+    var codes = Array.isArray(D.codes) ? D.codes : [], modules = Array.isArray(D.modules) ? D.modules : [], trend = Array.isArray(D.trend) ? D.trend : [];
+    var maxTrend = Math.max(1, ...trend.map(function (x) { return Number(x.incidents) || 0; }));
+    var maxCode = Math.max(1, ...codes.map(function (x) { return Number(x.incidents) || 0; }));
+    html += '<div class="teamrow"><div class="rep-item"><span class="label">Incidents</span><p class="q">' + Number(T.incidents || 0) + '</p></div><div class="rep-item"><span class="label">Open / investigating</span><p class="q">' + Number(T.open_incidents || 0) + '</p></div><div class="rep-item"><span class="label">Critical</span><p class="q">' + Number(T.critical_incidents || 0) + '</p></div></div>' +
+      '<div class="teamrow"><div class="rep-item"><span class="label">Affected signed-in users</span><p class="q">' + Number(T.affected_users || 0) + '</p></div><div class="rep-item"><span class="label">Affected devices</span><p class="q">' + Number(T.affected_devices || 0) + '</p></div></div>' +
+      '<h3>Daily incident trend</h3><p class="hint">Each bar represents recorded incidents on that day.</p><div class="stack">' +
+      trend.map(function (x) { var n = Number(x.incidents) || 0; return '<div><div class="row tight"><span class="hint">' + esc(String(x.day || "").slice(5)) + '</span><span class="hint">' + n + '</span></div><div style="height:8px;background:var(--line,#d8dee4);border-radius:8px;overflow:hidden"><div style="height:8px;width:' + Math.max(0,Math.min(100,n/maxTrend*100)) + '%;background:var(--accent,#147d8b);border-radius:8px"></div></div></div>'; }).join("") + '</div>';
+    html += '<h3>Most frequent error codes</h3>';
+    html += codes.length ? codes.slice(0,10).map(function (x) { var n = Number(x.incidents) || 0; return '<div class="rep-item"><div class="row tight"><b>' + esc(x.code) + '</b><span class="label">' + n + ' incidents</span></div><p class="hint">' + Number(x.affected_users || 0) + ' signed-in users · ' + Number(x.affected_devices || 0) + ' devices</p><div style="height:8px;background:var(--line,#d8dee4);border-radius:8px;overflow:hidden"><div style="height:8px;width:' + Math.max(0,Math.min(100,n/maxCode*100)) + '%;background:var(--accent,#147d8b);border-radius:8px"></div></div></div>'; }).join("") : '<p class="muted">No incidents recorded in this period.</p>';
+    html += '<h3>Incidents by module</h3>' + (modules.length ? '<p class="hint">' + modules.map(function (x) { return esc(x.module) + ' · ' + Number(x.incidents); }).join(' | ') + '</p>' : '<p class="muted">No module data yet.</p>');
+    return html + '<p class="hint">A signed-in user is counted once per selected period. Device counts use anonymous device keys; no device key or email is displayed. Counts cover the selected period, not lifetime totals.</p></section>';
+  }
   function loadErrorReports() {
     var R = C.errorReports; R.error = ""; R.loaded = false;
     C.sb.rpc("admin_error_reports", { p_status: R.status, p_limit: 150 }).then(function (r) {
@@ -458,7 +494,7 @@
     var R = C.errorReports;
     var criticalCount = R.rows.filter(function (x) { return x.severity === "critical"; }).length;
     var highCount = R.rows.filter(function (x) { return x.severity === "high"; }).length;
-    var head = errorCodeDirectoryHtml() + '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">' + R.rows.length + ' reports loaded · ' + criticalCount + ' critical · ' + highCount + ' high</p><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
+    var head = errorAnalyticsHtml() + errorCodeDirectoryHtml() + '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">' + R.rows.length + ' reports loaded · ' + criticalCount + ' critical · ' + highCount + ' high</p><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
     if (!R.loaded) return head + '<p class="muted">Loading error reports…</p></section>';
     if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
     var visible = R.rows.filter(function (x) { var q = R.search.toLowerCase(); return !q || [x.reference_code,x.module,x.user_message,x.description].join(" ").toLowerCase().indexOf(q) >= 0; });
@@ -592,7 +628,7 @@
     var p = C.profile || { display_name: "", class_id: "", is_admin: false };
     var admin = "";
     if (p.is_admin) {
-      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-error-codes">Error code directory</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
+      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-error-analytics">Incident analytics</button><button type="button" data-act="admin-jump" data-target="admin-error-codes">Error code directory</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
         return '<div class="teamrow"><div class="field"><label class="label" for="cn-' + c.id + '">' + esc(c.label) + ' name</label><input type="text" id="cn-' + c.id + '" value="' + esc(c.name) + '" maxlength="30" placeholder="Not set yet"></div>' +
           '<div class="field"><label class="label" for="cl-' + c.id + '">Level</label><input type="text" id="cl-' + c.id + '" value="' + esc(c.level) + '" maxlength="8" placeholder="300L"></div>' +
           '<button class="btn small" data-act="clsave" data-id="' + c.id + '">Save</button></div>';
@@ -666,6 +702,11 @@
       run(C.sb.from("profiles").update({ display_name: val("ac-name"), class_id: val("ac-class") || null }).eq("id", C.user.id), function () {
         C.profile.display_name = val("ac-name"); C.profile.class_id = val("ac-class") || null; C.msg = "Saved."; F = {};
       });
+    } else if (a === "err-analytics-days") {
+      var analyticsDays = Number(b.getAttribute("data-v"));
+      if ([7,30,90].indexOf(analyticsDays) >= 0) { C.errorAnalytics.days = analyticsDays; C.errorAnalytics.loaded = false; C.errorAnalytics.loading = false; repaint(); loadErrorAnalytics(); }
+    } else if (a === "err-analytics-refresh") {
+      C.errorAnalytics.loaded = false; C.errorAnalytics.loading = false; repaint(); loadErrorAnalytics();
     } else if (a === "err-filter") {
       C.errorReports.status = b.getAttribute("data-v"); loadErrorReports();
     } else if (a === "err-code-search") {
@@ -733,7 +774,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
