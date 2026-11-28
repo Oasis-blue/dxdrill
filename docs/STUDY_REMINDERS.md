@@ -16,7 +16,7 @@ The streak uses the Lagos calendar day and requires five completed practice/Spot
 ## Supabase setup (dashboard only; no terminal)
 
 1. Run `supabase/update-24.sql` in Supabase → SQL Editor.
-2. In Supabase → Edge Functions, create/deploy the function with the exact deployed name **`swift-action`**. Paste the contents of `supabase/functions/study-reminders/index.ts` into its editor. The GitHub folder/file name (`study-reminders/index.ts`) is only where the source is stored; Supabase routes requests using the deployed function name. DxDrill calls `/functions/v1/swift-action`, so if your deployed Dashboard function has a different name, either rename/redeploy it as `swift-action` or change the app endpoint to that exact name.
+2. In Supabase → Edge Functions, the function is currently displayed as **`study-reminders`**. It was originally deployed as **`swift-action`** and then renamed in the Dashboard; the invocation URL/slug shown by Supabase remains `/functions/v1/swift-action`. This is intentional: DxDrill must continue calling `https://dkullruinrnwjmhlxlpl.supabase.co/functions/v1/swift-action`. Do not change the URL to `/study-reminders` just because that is now the displayed function name. Paste/update the function code from `supabase/functions/study-reminders/index.ts` in the existing function.
 3. In that function's settings, turn **Verify JWT** off. The function performs its own checks: student requests must contain a valid Supabase user token; scheduled requests must contain the private `REMINDER_CRON_SECRET`. Do not remove those checks.
 4. Open the deployed DxDrill site at `/tools/vapid-keygen.html` and generate one VAPID key pair. In Supabase → Edge Functions → Secrets, add:
    - `VAPID_PUBLIC_KEY` — public key from the generator
