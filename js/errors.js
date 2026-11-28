@@ -60,6 +60,7 @@
     };
     store(rec);
     if (notify) show(rec);
+    setTimeout(trySync, 0);
     return rec;
   }
   function trySync() {
