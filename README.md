@@ -115,6 +115,10 @@ The account page shows combined personal MCQ and True/False progress, strongest 
 2. Upload the changed files to the same folders on GitHub (**Add file → Upload files**).
 3. Each release must change `VERSION` in `sw.js`, which tells browsers to fetch the new files. If an installed copy looks old, refresh once or twice.
 
+## Social learning hub
+
+The **Play** page groups solo revision, timed competitions and class activities in one place. **Live rooms** includes two distinct formats: quizmaster-led rooms for hosted class sessions, and student-led peer challenges for friends to compete on a chosen topic. Study Groups, Debates and Polls are also linked from the same hub. Feature visibility remains controlled by the admin settings; the hub does not replace or merge the underlying activity systems.
+
 ## Peer challenges
 Signed-in students can create live peer challenges from the Live quiz page when the `friends` feature is enabled. Challenges can target an individual curriculum topic or a whole subject, use MCQ or term-clue rounds, and be shared by room code or WhatsApp invite. Finished results show the live leaderboard and can be shared as a friendly score challenge; the shared text contains the score/rank and a link back to Live, not private account identifiers. No additional database migration is required for the sharing improvements.
 
