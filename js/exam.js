@@ -183,8 +183,8 @@
     if (max > 0 && cfg.count !== "all" && Number(cfg.count) > max) countOptions = '<option value="' + Number(cfg.count) + '" selected>' + Number(cfg.count) + ' requested · uses all ' + max + ' available</option>' + countOptions;
     countOptions += '<option value="all"' + (cfg.count === "all" ? ' selected' : '') + '>All available · ' + max + '</option>';
     var subjectHtml = subjects.map(function (s) {
-      var n = DX.subjectCount(s.id) || 0;
-      if (cfg.questionType !== "tf") n += s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0);
+      var n = cfg.questionType === "tf" ? s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0) : (DX.subjectCount(s.id) || 0);
+      if (cfg.questionType === "mixed") n += s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0);
       var chosen = cfg.subjects.indexOf(s.id) > -1;
       var topicButtons = s.areas.map(function (a) {
         var available = a.topics.filter(function (t) { return t.count > 0 || (t.tfCount || 0) > 0; });
@@ -253,7 +253,8 @@
   function submitReviewView() {
     var r = E.run, s = summary();
     var rows = r.items.map(function (x, i) {
-      var status = x.pick === null ? "Unanswered" : "Answered";
+      var hasAnswer = isTF(x.q) ? Object.keys(x.pick || {}).length > 0 : x.pick !== null;
+      var status = hasAnswer ? "Answered" : "Unanswered";
       return '<div class="exam-submit-row"><span class="exam-submit-number">Q' + (i + 1) + '</span><span class="exam-submit-status ' + (x.pick === null ? 'missing' : 'done') + '">' + status + (x.flagged ? ' · Flagged' : '') + '</span><button type="button" class="exam-text-btn" data-exam="goto" data-index="' + i + '">Review question</button></div>';
     }).join('');
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Final check</p><h1>Review before submission</h1><p class="lede">Check your unanswered and flagged questions. You can still return to any question and change your answers.</p></header>' +
@@ -264,15 +265,21 @@
   function resultView() {
     var r = E.run, s = r.summary;
     var reviews = r.items.map(function (x, i) {
+      if (isTF(x.q)) {
+        var right = 0, wrong = 0;
+        var statements = x.q.items.map(function (st, si) { var p = x.pick && x.pick[si] || "", ok = p && ((p === "t") === st.answer); if (ok) right++; else if (p) wrong++; return '<li><p>' + esc(st.text) + '</p><p><b>Your answer:</b> ' + (p ? (p === "t" ? "True" : "False") : "Skipped") + ' · <b>Correct:</b> ' + (st.answer ? "True" : "False") + '</p>' + (st.explain ? '<p class="why">' + esc(st.explain) + '</p>' : '') + '</li>'; }).join('');
+        return '<article class="exam-review ' + (wrong ? 'incorrect' : 'correct') + '"><p class="exam-meta">Question ' + (i + 1) + ' · True / False · ' + right + ' correct · ' + wrong + ' wrong</p><h3>' + esc(x.q.q) + '</h3><ol>' + statements + '</ol></article>';
+      }
       var ok = x.pick === x.q.answer;
       return '<article class="exam-review ' + (ok ? 'correct' : 'incorrect') + '"><p class="exam-meta">Question ' + (i + 1) + ' · ' + (ok ? 'Correct' : (x.pick === null ? 'Unanswered' : 'Incorrect')) + '</p><h3>' + esc(x.q.q) + '</h3><p><b>Your answer:</b> ' + esc(x.pick === null ? 'Not answered' : x.q.options[x.pick]) + '</p><p><b>Correct answer:</b> ' + esc(x.q.options[x.q.answer]) + '</p>' + (x.q.explain ? '<p class="why">' + esc(x.q.explain) + '</p>' : '') + '</article>';
     }).join('');
     var groups = {}, topicGroups = {};
     r.items.forEach(function (x) {
       var sid = x.q.subject || "other", tid = x.q.topic || "other";
-      (groups[sid] || (groups[sid] = { total: 0, correct: 0 })).total++;
-      (topicGroups[tid] || (topicGroups[tid] = { total: 0, correct: 0 })).total++;
-      if (x.pick === x.q.answer) { groups[sid].correct++; topicGroups[tid].correct++; }
+      var total = isTF(x.q) ? x.q.items.length : 1, correct = isTF(x.q) ? x.q.items.filter(function (st, i) { return x.pick && x.pick[i] && ((x.pick[i] === "t") === st.answer); }).length : (x.pick === x.q.answer ? 1 : 0);
+      (groups[sid] || (groups[sid] = { total: 0, correct: 0 })).total += total;
+      (topicGroups[tid] || (topicGroups[tid] = { total: 0, correct: 0 })).total += total;
+      groups[sid].correct += correct; topicGroups[tid].correct += correct;
     });
     var subjectRows = Object.keys(groups).map(function (id) {
       var g = groups[id], name = DX.subjectById[id] && DX.subjectById[id].name || id;
@@ -282,7 +289,7 @@
       var g = topicGroups[id], name = DX.topicById[id] && DX.topicById[id].name || id;
       return '<div class="exam-breakdown-row"><span>' + esc(name) + '</span><b>' + g.correct + '/' + g.total + '</b><i><em style="width:' + Math.round(g.correct / g.total * 100) + '%"></em></i><small>' + Math.round(g.correct / g.total * 100) + '%</small></div>';
     }).join('');
-    return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination result' + (r.autoSubmitted ? ' · Time expired' : '') + '</p><h1>Your result</h1><div class="exam-score"><b>' + s.percent + '%</b><span>' + s.right + ' of ' + s.total + ' correct</span></div><p class="lede">' + s.answered + ' answered · ' + (s.total - s.answered) + ' unanswered · ' + s.flagged + ' flagged</p><p class="hint">' + esc(r.config.label) + ' · ' + (r.config.distribution === 'balanced' ? 'Balanced by topic' : 'Fully random') + '</p></header>' +
+    return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination result' + (r.autoSubmitted ? ' · Time expired' : '') + '</p><h1>Your result</h1><div class="exam-score"><b>' + s.percent + '%</b><span>' + s.right + ' of ' + s.total + ' statements / questions correct</span></div><p class="lede">' + s.answered + ' answered · ' + (s.total - s.answered) + ' unanswered · ' + s.flagged + ' flagged · Net marks: ' + s.net + '</p><p class="hint">' + esc(r.config.label) + ' · ' + (r.config.distribution === 'balanced' ? 'Balanced by topic' : 'Fully random') + '</p></header>' +
       (r.autoSubmitted ? '<p class="note">Time ran out, so your paper was submitted automatically.</p>' : '') +
       '<section class="row"><button class="btn primary" data-exam="review">Review answers</button><button class="btn" data-exam="' + (r.archived ? 'history' : 'new') + '">' + (r.archived ? 'Back to history' : 'Build another exam') + '</button><a class="btn ghost" href="#practice">Go to Practice</a></section>' +
       '<section class="exam-breakdown"><h2>Performance by subject</h2><div class="exam-breakdown-list">' + (subjectRows || '<p class="hint">No subject data available.</p>') + '</div><h2>Performance by topic</h2><div class="exam-breakdown-list">' + (topicRows || '<p class="hint">No topic data available.</p>') + '</div></section>' +
@@ -328,7 +335,7 @@
       var record = history().filter(function (h) { return h.id === b.getAttribute('data-id'); })[0];
       if (record && Array.isArray(record.items) && record.items.length) {
         E.historyMode = false;
-        E.run = { items: record.items.map(function (it) { return { q: it.q, order: it.q.options.map(function (_, i) { return i; }), pick: it.pick == null ? null : it.pick, flagged: !!it.flagged }; }),
+        E.run = { items: record.items.map(function (it) { return { q: it.q, order: isTF(it.q) ? it.q.items.map(function (_, i) { return i; }) : it.q.options.map(function (_, i) { return i; }), pick: it.pick == null ? (isTF(it.q) ? {} : null) : it.pick, flagged: !!it.flagged }; }),
           index: 0, startedAt: record.date, deadline: record.date + record.seconds * 1000, config: { label: record.scope || 'Past examination', distribution: record.distribution || 'balanced' },
           done: true, archived: true, autoSubmitted: !!record.auto, summary: { right: record.correct, answered: record.answered, flagged: record.items.filter(function (it) { return it.flagged; }).length, total: record.total, percent: record.percent }, showReview: true };
         render();
@@ -349,7 +356,7 @@
     var r = E.run; if (!r || r.done) return;
     var k = e.key.toUpperCase(), pos = 'ABCDEF'.indexOf(k);
     if (r.reviewSubmit) return;
-    if (pos > -1 && pos < r.items[r.index].order.length) {
+    if (!isTF(r.items[r.index].q) && pos > -1 && pos < r.items[r.index].order.length) {
       e.preventDefault();
       var oi = r.items[r.index].order[pos]; r.items[r.index].pick = oi; save(); render();
     } else if (e.key === 'ArrowRight') { e.preventDefault(); r.index = Math.min(r.items.length - 1, r.index + 1); save(); render(); }
