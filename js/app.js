@@ -204,7 +204,12 @@
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    current.render(app);
+    try { current.render(app); }
+    catch (err) {
+      var incident = DX.errors ? DX.errors.capture(h === "exam" ? "EXAM-LOAD-001" : "APP-JS-001", err, "Module render: " + h, false) : null;
+      app.innerHTML = '<div class="wrap stack dx-error-page"><p class="eyebrow">Something went wrong</p><h1>We couldn’t open this page.</h1><p class="lede">Your other DxDrill pages should remain available. Try again, or report this problem.</p>' +
+        (incident ? '<p class="dx-error-code"><b>' + incident.code + '</b><button class="btn small" data-dx-copy="' + incident.code + '">Copy code</button><button class="btn small primary" data-dx-report="' + incident.code + '">Report problem</button></p>' : '') + '</div>';
+    }
     window.scrollTo(0, 0);
     if (DX.tips) DX.tips.page(h);
   }
