@@ -208,7 +208,7 @@
   }
   function csvCell(value) {
     var v = value == null ? "" : String(value);
-    if (/^[\\s]*[=+\\-@\\t]/.test(v)) v = "'" + v;
+    if (/^\s*[-=+@\t]/.test(v)) v = "'" + v;
     return '"' + v.replace(/"/g, '""') + '"';
   }
   function downloadCsv(filename, rows) {
