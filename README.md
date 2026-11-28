@@ -68,6 +68,10 @@ Terms live in files like `data/terms-muscle.json`. Each one has a `topic`, a `te
 
 The class list (U20 to U26) is in `data/curriculum.json` under `classes`. U25 has no name yet. In hall mode setup, open **Class names** to rename any class. That change is saved in the browser on that device only. Edit `curriculum.json` to change it for everyone until accounts are added.
 
+## Study groups
+
+Signed-in students can create a study group from **Play → Study groups** and invite classmates with its 8-character code. Group members can see the group roster and each member’s correct MCQ responses over the rolling last 7 days. The group creator can set a shared weekly target. Group details and contribution totals are visible only to members. Apply `supabase/update-29.sql` once in the Supabase SQL Editor to enable this feature.
+
 ## Hall mode answer format
 
 Rapid fire, Question board and Everyone answers each have an **Answer format** setting: always show options, no options (open answers) or mixed.
