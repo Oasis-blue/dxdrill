@@ -35,7 +35,8 @@
   function render(a) {
     app = a;
     if (!isAdmin()) { a.innerHTML = '<div class="wrap stack"><h1>Not available</h1><p class="lede">This page is for the admin.</p></div>'; return; }
-    a.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Admin</p><h1>Features and visitors</h1><p class="lede">Choose what students can see. You always see everything, so you can test a hidden feature on the real site. Changes show up for students the next time they open or reload DxDrill.</p></header>' +
+    a.innerHTML = '<div class="wrap stack admin-workspace"><header><p class="eyebrow">Admin workspace</p><h1>Features, analytics and quality</h1><p class="lede">Manage what students can see, understand how DxDrill is being used, and spot content that needs review.</p></header>' +
+      '<nav class="admin-jump" aria-label="Admin sections"><button type="button" data-act="scroll-section" data-target="admin-activity">Activity</button><button type="button" data-act="scroll-section" data-target="admin-quality">Question quality</button><button type="button" data-act="scroll-section" data-target="admin-visitors">Visitors</button><a href="#account">Members and reports</a><a href="#feedback">Feedback</a></nav>' +
       (F.err ? '<p class="note bad" role="alert">' + esc(F.err) + '</p>' : "") +
       '<section class="stack">' + LIST.map(function (x) {
         var on = F.map[x[0]] === true || (F.map[x[0]] === undefined && !!FALLBACK[x[0]]);
@@ -87,8 +88,9 @@
       return '<h3>Most-missed questions, last 30 days</h3><p class="hint">Questions with at least 5 answers, lowest percentage right first. A very low number can mean the question is hard, or that it is wrong or unclear. Read it before you add more on that topic.</p>' +
         (rows ? '<div style="overflow-x:auto"><table class="lvt"><thead><tr><th class="n">Right</th><th class="n">Answers</th><th class="n">People</th><th>Topic</th><th>Question</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">No question has 5 answers yet.</p>');
     }
-    return '<section class="section stack"><h2>Activity</h2><p class="hint">Signed-in activity only; offline practice without an account remains on the device. Admin accounts are excluded.</p>' +
-      '<p><b>' + (s.answers_today || 0) + '</b> total learning responses today by <b>' + (s.people_today || 0) + '</b> people · <b>' + (s.answers_7d || 0) + '</b> in 7 days by <b>' + (s.people_7d || 0) + '</b> people</p>' +
+    return '<section class="section stack" id="admin-activity"><div class="admin-section-head"><div><h2>Activity and learning analytics</h2><p class="hint">Signed-in activity only; offline practice without an account remains on the device. Admin accounts are excluded.</p></div><div class="row tight"><button class="btn ghost small" data-act="refall">Refresh dashboard</button><button class="btn small" data-act="export-activity">Export activity CSV</button></div></div><p class="hint">Exports include learner names and class details. Keep downloaded files private and share them only with authorised reviewers.</p>' +
+      '<div class="statrow admin-kpis"><div class="stat"><b>' + (s.answers_today || 0).toLocaleString() + '</b><span>Responses today</span></div><div class="stat"><b>' + (s.people_today || 0).toLocaleString() + '</b><span>Active learners today</span></div><div class="stat"><b>' + (s.answers_7d || 0).toLocaleString() + '</b><span>Responses · 7 days</span></div><div class="stat"><b>' + (s.people_7d || 0).toLocaleString() + '</b><span>Active learners · 7 days</span></div></div>' +
+      '<p class="hint">MCQ and True/False totals are combined in the response cards. Detailed breakdowns follow below.</p>' +
       '<p class="hint">MCQ answers today: <b>' + (s.mcq_answers_today || 0) + '</b> · T/F statements today: <b>' + (s.tf_statements_today || 0) + '</b> across <b>' + (s.tf_stems_today || 0) + '</b> stem attempts. In 7 days: <b>' + (s.tf_statements_7d || 0) + '</b> T/F statements across <b>' + (s.tf_stems_7d || 0) + '</b> stem attempts; accuracy <b>' + (s.tf_accuracy_7d == null ? "-" : s.tf_accuracy_7d + "%") + '</b>.</p>' +
       '<h3>Most active in MCQ practice, last 7 days</h3><p class="hint">Repeat % is the share of a person\u2019s answers that were questions they had already answered. A high number means they are running out of fresh questions.</p>' +
       (ppl ? '<div style="overflow-x:auto"><table class="lvt"><thead><tr><th>Name</th><th>Class</th><th class="n">Answers</th><th class="n">Different questions</th><th class="n">Repeat</th></tr></thead><tbody>' + ppl + '</tbody></table></div>' : '<p class="muted">No answers yet.</p>') +
@@ -164,7 +166,7 @@
         (rq.open && rq.open.q ? '<details><summary>Related open-ended prompt</summary><p>' + esc(rq.open.q) + '</p>' + (rq.open.accept && rq.open.accept.length ? '<p><b>Accepted answers:</b> ' + esc(rq.open.accept.join("; ")) + '</p>' : '') + '</details>' : '') +
         '<div class="row tight"><button type="button" class="btn primary" data-act="close-review">Done</button></div></section></div>';
     }
-    return '<section class="section stack"><h2>Question quality check</h2>' +
+    return '<section class="section stack" id="admin-quality"><div class="admin-section-head"><div><h2>Question quality check</h2><p class="hint">Automated flags are review prompts, not proof of medical inaccuracy.</p></div><span class="chip">' + Q.flagged.length + ' flagged</span></div>' +
       '<p class="hint">Checks every loaded multiple-choice question for patterns that can make an answer easy to guess. It runs in this browser; nothing is sent anywhere. Treat flags as review prompts, not proof that a question is wrong.</p>' +
       '<p>The correct option is the <b>longest</b> in <b>' + pct + '%</b> of ' + Q.tot + ' eligible questions. With four evenly written options that would be about 25%; a higher rate may indicate a pattern worth reviewing.</p>' +
       (fileRows ? '<h3>Files where the correct option is most often the longest</h3><div style="overflow-x:auto"><table class="lvt"><thead><tr><th>File</th><th class="n">Questions</th><th class="n">Longest is correct</th></tr></thead><tbody>' + fileRows + '</tbody></table></div>' : "") +
@@ -191,11 +193,11 @@
     if (!v) return '<section class="section stack"><h2>Visitors</h2><p class="muted">Loading…</p></section>';
     if (v.err) return '<section class="section stack"><h2>Visitors</h2><p class="note bad">Run supabase/update-13.sql in Supabase first.</p></section>';
     var t = v.tot, rows = v.days.map(function (d) { return '<tr><td>' + esc(d.day) + '</td><td class="n">' + d.visitors + '</td><td class="n">' + d.signed_in + '</td><td class="n">' + d.hits + '</td></tr>'; }).join("");
-    return '<section class="section stack"><h2>Visitors</h2><p class="hint">Each phone or browser counts once per day, signed in or not. The same person on two devices counts twice, and your own visits are left out. Counts start from the day you run update 13.</p>' +
+    return '<section class="section stack" id="admin-visitors"><div class="admin-section-head"><div><h2>Visitors and page usage</h2><p class="hint">Each phone or browser counts once per day, signed in or not. The same person on two devices counts twice, and your own visits are left out. Counts start from the day you run update 13.</p></div><div class="row tight"><button class="btn ghost small" data-act="refvisits">Refresh</button><button class="btn small" data-act="export-visits">Export visitors CSV</button></div></div>' +
       '<p><b>' + (t.today || 0) + '</b> today · <b>' + (t.week || 0) + '</b> in 7 days · <b>' + (t.month || 0) + '</b> in 30 days (<b>' + (t.signed_month || 0) + '</b> of them signed in at some point)</p>' +
       (rows ? '<div style="overflow-x:auto"><table class="lvt"><thead><tr><th>Day</th><th class="n">Visitors</th><th class="n">Signed in</th><th class="n">Page loads</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">No visits recorded yet.</p>') +
       pagesHtml(v.pages) +
-      '<div class="row tight"><button class="btn ghost small" data-act="refvisits">Refresh</button></div></section>';
+      '</section>';
   }
   function settingsHtml() {
     if (F.settings === null) { F.settings = {}; C().sb.rpc("admin_site_settings").then(function (r) { if (!r.error && r.data) { r.data.forEach(function (x) { F.settings[x.key] = x.val; }); F.settings.__ok = true; repaint(); } }); }
@@ -204,7 +206,53 @@
       SETTINGS.map(function (s) { return '<div class="field"><label class="label" for="st-' + s[0] + '">' + esc(s[1]) + '</label><input type="number" id="st-' + s[0] + '" min="1" max="' + s[2] + '" value="' + esc(F.settings[s[0]]) + '"></div>'; }).join("") +
       '<div class="row tight"><button class="btn primary" data-act="savesettings"' + (F.busy ? " disabled" : "") + '>Save limits</button></div>' + (F.saved ? '<p class="note" role="status">' + esc(F.saved) + '</p>' : "") + '</section>';
   }
+  function csvCell(value) {
+    var v = value == null ? "" : String(value);
+    if (/^\s*[-=+@\t]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  function downloadCsv(filename, rows) {
+    if (!rows || !rows.length) { F.err = "There is no loaded data to export yet."; repaint(); return; }
+    var csv = "\uFEFF" + rows.map(function (row) { return row.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function exportActivity() {
+    var a = F.act; if (!a || a.err) return;
+    var rows = [["Dataset","Name or topic","Class","Responses or answers","Distinct questions or people","Additional detail","Accuracy / right %"]];
+    rows.push(["Summary","Today","",""+(a.sum.answers_today||0),""+(a.sum.people_today||0),"Active learners today",""]);
+    rows.push(["Summary","Last 7 days","",""+(a.sum.answers_7d||0),""+(a.sum.people_7d||0),"Active learners in 7 days",""]);
+    a.people.forEach(function(x){rows.push(["MCQ learner",x.display_name,x.class_id,x.answers,x.distinct_questions,"Repeat "+x.repeat_pct+"%",""]);});
+    a.tfpeople.forEach(function(x){rows.push(["True/False learner",x.display_name,x.class_id,x.statements,x.stems_attempted,"Fully completed stems "+x.stems_completed,x.accuracy]);});
+    a.topics.forEach(function(x){var t=DX.topicById&&DX.topicById[x.topic];rows.push(["MCQ topic",t?t.name:x.topic,"",x.answers,x.people,"Finished "+x.finished+" / "+x.questions+" questions",x.accuracy]);});
+    a.tftopics.forEach(function(x){var t=DX.topicById&&DX.topicById[x.topic];rows.push(["True/False topic",t?t.name:x.topic,"",x.statements,x.people,"Stems attempted "+x.stems_attempted,x.accuracy]);});
+    (a.missed||[]).forEach(function(x){rows.push(["Most-missed question",x.question_id,"",x.answers,x.people,"Right answers",x.right_pct]);});
+    downloadCsv("dxdrill-activity-"+new Date().toISOString().slice(0,10)+".csv",rows);
+  }
+  function exportVisits() {
+    var v=F.visits;if(!v||v.err)return;
+    var rows=[["Dataset","Date or page","Visitors","Signed in","Page loads"]];
+    rows.push(["Summary","Today",v.tot.today||0,"",""]);
+    rows.push(["Summary","Last 7 days",v.tot.week||0,"",""]);
+    rows.push(["Summary","Last 30 days",v.tot.month||0,v.tot.signed_month||0,""]);
+    (v.days||[]).forEach(function(x){rows.push(["Daily",x.day,x.visitors,x.signed_in,x.hits]);});
+    (v.pages||[]).forEach(function(x){rows.push(["Page",x.page,x.visitors,"",x.loads]);});
+    downloadCsv("dxdrill-visitors-"+new Date().toISOString().slice(0,10)+".csv",rows);
+  }
   function onClick(e) {
+    var exa = e.target.closest ? e.target.closest("[data-act='export-activity']") : null;
+    if (exa) { exportActivity(); return; }
+    var exv = e.target.closest ? e.target.closest("[data-act='export-visits']") : null;
+    if (exv) { exportVisits(); return; }
+    if (e.target.closest && e.target.closest("[data-act='refall']")) { F.act = undefined; F.visits = undefined; repaint(); return; }
+    var jump = e.target.closest ? e.target.closest("[data-act='scroll-section']") : null;
+    if (jump) {
+      var section = document.getElementById(jump.getAttribute("data-target"));
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var sv = e.target.closest ? e.target.closest("[data-act='savesettings']") : null;
     if (sv) {
       F.busy = true; F.saved = ""; F.err = ""; repaint();
