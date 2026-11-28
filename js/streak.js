@@ -40,11 +40,21 @@
     { id: "ten", title: "Building Momentum", detail: "Get 10 questions correct", test: function (x) { return x.correct >= 10; }, goal: 10, value: function (x) { return x.correct; } },
     { id: "fifty", title: "Committed Learner", detail: "Get 50 questions correct", test: function (x) { return x.correct >= 50; }, goal: 50, value: function (x) { return x.correct; } },
     { id: "hundred", title: "Century Club", detail: "Get 100 questions correct", test: function (x) { return x.correct >= 100; }, goal: 100, value: function (x) { return x.correct; } },
+    { id: "fivehundred", title: "500 Club", detail: "Get 500 questions correct", test: function (x) { return x.correct >= 500; }, goal: 500, value: function (x) { return x.correct; } },
+    { id: "thousand", title: "Four-Digit Scholar", detail: "Get 1,000 questions correct", test: function (x) { return x.correct >= 1000; }, goal: 1000, value: function (x) { return x.correct; } },
     { id: "streak3", title: "Three-Day Streak", detail: "Build a 3-day study streak", test: function (x) { return x.best >= 3; }, goal: 3, value: function (x) { return x.best; } },
     { id: "streak7", title: "Week of Consistency", detail: "Build a 7-day study streak", test: function (x) { return x.best >= 7; }, goal: 7, value: function (x) { return x.best; } },
     { id: "streak30", title: "Month of Momentum", detail: "Build a 30-day study streak", test: function (x) { return x.best >= 30; }, goal: 30, value: function (x) { return x.best; } },
+    { id: "streak60", title: "Two Months Strong", detail: "Build a 60-day study streak", test: function (x) { return x.best >= 60; }, goal: 60, value: function (x) { return x.best; } },
+    { id: "streak100", title: "Century of Consistency", detail: "Build a 100-day study streak", test: function (x) { return x.best >= 100; }, goal: 100, value: function (x) { return x.best; } },
+    { id: "streak180", title: "Half-Year Habit", detail: "Build a 180-day study streak", test: function (x) { return x.best >= 180; }, goal: 180, value: function (x) { return x.best; } },
+    { id: "streak250", title: "Unstoppable", detail: "Build a 250-day study streak", test: function (x) { return x.best >= 250; }, goal: 250, value: function (x) { return x.best; } },
+    { id: "streak365", title: "Year of Excellence", detail: "Build a 365-day study streak", test: function (x) { return x.best >= 365; }, goal: 365, value: function (x) { return x.best; } },
     { id: "explorer5", title: "Curious Explorer", detail: "Practise questions in 5 topics", test: function (x) { return x.topics >= 5; }, goal: 5, value: function (x) { return x.topics; } },
-    { id: "explorer10", title: "Wide-Ranging Learner", detail: "Practise questions in 10 topics", test: function (x) { return x.topics >= 10; }, goal: 10, value: function (x) { return x.topics; } }
+    { id: "explorer10", title: "Wide-Ranging Learner", detail: "Practise questions in 10 topics", test: function (x) { return x.topics >= 10; }, goal: 10, value: function (x) { return x.topics; } },
+    { id: "explorer20", title: "Medical Generalist", detail: "Practise questions in 20 topics", test: function (x) { return x.topics >= 20; }, goal: 20, value: function (x) { return x.topics; } },
+    { id: "accuracy80", title: "Accuracy in Action", detail: "Reach 80% accuracy across at least 50 responses", test: function (x) { return x.attempted >= 50 && x.accuracy >= 80; }, goal: 80, value: function (x) { return x.attempted >= 50 ? x.accuracy : Math.min(79, x.attempted); } },
+    { id: "accuracy90", title: "Precision Performer", detail: "Reach 90% accuracy across at least 100 responses", test: function (x) { return x.attempted >= 100 && x.accuracy >= 90; }, goal: 90, value: function (x) { return x.attempted >= 100 ? x.accuracy : Math.min(89, Math.round(x.attempted / 100 * 90)); } }
   ];
   function achievementStats() {
     var si = DX.streakInfo(), cloud = DX.cloud, remote = cloud && cloud.ok && cloud.user && cloud.tfStats && cloud.tfStats.loaded && cloud.tfStats.data && !cloud.tfStats.error ? cloud.tfStats.data : null;
@@ -71,7 +81,7 @@
     var x = achievementStats(), unlocked = ACHIEVEMENTS.filter(function (a) { return a.test(x); }).length;
     var cards = ACHIEVEMENTS.map(function (a) {
       var yes = a.test(x), progress = Math.min(100, Math.round(a.value(x) / a.goal * 100));
-      return '<article class="ach-card' + (yes ? ' earned' : '') + '"><span class="ach-icon" aria-hidden="true">' + (yes ? '★' : '◇') + '</span><div><b>' + esc(a.title) + '</b><p>' + esc(a.detail) + '</p><small>' + (yes ? 'Unlocked' : Math.min(a.value(x), a.goal) + ' / ' + a.goal) + '</small><div class="ach-track"><i style="width:' + progress + '%"></i></div></div></article>';
+      return '<article class="ach-card' + (yes ? ' earned' : '') + '"><span class="ach-icon" aria-hidden="true">' + (yes ? '★' : '◇') + '</span><div class="ach-copy"><b>' + esc(a.title) + '</b><p>' + esc(a.detail) + '</p><small>' + (yes ? 'Unlocked' : Math.min(a.value(x), a.goal) + ' / ' + a.goal) + '</small><div class="ach-track"><i style="width:' + progress + '%"></i></div>' + (yes ? '<button type="button" class="btn ghost small ach-share-one" data-ach-card="' + esc(a.id) + '">Share achievement</button>' : '') + '</div></article>';
     }).join("");
     return '<section class="achievements" id="dx-achievements"><div class="ach-head"><div><p class="eyebrow">Your milestones</p><h2>Achievements</h2><p class="hint">' + unlocked + ' of ' + ACHIEVEMENTS.length + ' unlocked · ' + x.correct.toLocaleString() + ' correct · ' + x.topics + ' topics explored' + (x.attempted ? ' · ' + x.accuracy + '% accuracy' : '') + '</p></div><button type="button" class="btn small primary" data-ach-share="1">Share progress card</button></div><div class="ach-grid">' + cards + '</div><p class="ach-foot">' + esc(x.source) + '. No name, email, class or account identifier is included in the share card. Sign in and allow synced progress to load for account-wide totals; otherwise this uses this device’s saved practice history.</p></section>';
   }
@@ -169,7 +179,7 @@
   /* Home streak experience: a browsable Lagos-calendar month and lifetime milestones. */
   var streakMonth = new Date(Date.now() + 3600000);
   streakMonth = new Date(Date.UTC(streakMonth.getUTCFullYear(), streakMonth.getUTCMonth(), 1));
-  var STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
+  var STREAK_MILESTONES = [3, 7, 14, 30, 60, 100, 180, 250, 365];
   function dateKey(y, m, d) { return new Date(Date.UTC(y, m, d, 12)).toISOString().slice(0, 10); }
   function monthLabel(y, m) { return new Date(Date.UTC(y, m, 1, 12)).toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" }); }
   function renderStreakCalendar() {
@@ -199,7 +209,7 @@
       '<div class="sk-weekdays" aria-hidden="true">' + ["S","M","T","W","T","F","S"].map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</div>' +
       '<div class="sk-days">' + cells + '</div><p class="sk-legend"><i></i> Qualifying study day</p>' +
       '<div class="sk-next"><div class="sk-next-line"><b>' + (next ? next + '-day milestone' : 'All milestones reached') + '</b><span>' + (next ? Math.max(0, next - Math.max(info.count, info.best)) + ' to go' : '100+ days') + '</span></div><div class="sk-progress"><i style="width:' + progress + '%"></i></div></div>' +
-      '<div class="sk-milestones">' + milestones + '</div>' + achievementHtml();
+      '<div class="sk-milestones">' + milestones + '</div><div class="sk-share-row"><button type="button" class="btn small primary" data-ach-card="streak">Share streak card</button></div>' + achievementHtml();
   }
   DX.mountStreakPanel = function () {
     renderStreakCalendar();
@@ -210,7 +220,9 @@
     root.setAttribute("data-bound", "1");
     root.addEventListener("click", function (e) {
       var share = e.target.closest("[data-ach-share]");
-      if (share) { shareAchievement(); return; }
+      if (share) { shareAchievement("progress"); return; }
+      var card = e.target.closest("[data-ach-card]");
+      if (card) { shareAchievement(card.getAttribute("data-ach-card")); return; }
       var btn = e.target.closest("[data-sk-month]");
       if (!btn || btn.disabled) return;
       streakMonth.setUTCMonth(streakMonth.getUTCMonth() + Number(btn.getAttribute("data-sk-month")));
