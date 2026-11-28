@@ -3,7 +3,7 @@
 
 create table if not exists public.error_reports (
   id bigint generated always as identity primary key,
-  reference_code text not null check (reference_code ~ '^[A-Z]+-[A-Z]+-[0-9]{3}$'),
+  reference_code text not null check (reference_code ~ '^[A-Z]+(-[A-Z]+)?-[0-9]{3}$'),
   module text not null check (char_length(module) between 1 and 40),
   severity text not null check (severity in ('low','medium','high','critical')),
   user_message text not null check (char_length(user_message) between 1 and 240),
@@ -32,7 +32,7 @@ declare
   v_count integer;
   v_id bigint;
 begin
-  if p_code !~ '^[A-Z]+-[A-Z]+-[0-9]{3}$' or p_severity not in ('low','medium','high','critical')
+  if p_code !~ '^[A-Z]+(-[A-Z]+)?-[0-9]{3}$' or p_severity not in ('low','medium','high','critical')
      or char_length(coalesce(p_message,'')) not between 1 and 240
      or char_length(coalesce(p_description,'')) > 800
      or v_device = '' then raise exception 'invalid error report'; end if;
