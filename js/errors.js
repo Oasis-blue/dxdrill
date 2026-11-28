@@ -23,7 +23,7 @@
     if (!id) { id = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); try { localStorage.setItem(DEVICE, id); } catch (_) {} }
     return id;
   }
-  function version() { var m = ""; try { m = (document.cookie.match(/(?:^|;\s*)dxv=([^;]+)/) || [])[1] || ""; } catch (_) {} return m || (window.DX_VERSION || "unknown"); }
+  function version() { var m = ""; try { m = (document.cookie.match(/(?:^|;\\s*)dxv=([^;]+)/) || [])[1] || ""; var meta = document.querySelector('meta[name="dx-version"]'); if (!m && meta) m = meta.getAttribute("content") || ""; } catch (_) {} return m || (window.DX_VERSION || "unknown"); }
   function codeFor(code) { return registry[code] ? code : "APP-JS-001"; }
   function safeMessage(e) {
     var m = String(e && (e.message || e.reason) || e || "Unexpected error");
