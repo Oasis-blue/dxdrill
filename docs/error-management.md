@@ -48,3 +48,11 @@ The browser does not receive direct read access to the table. The migration stor
 
 ## Important operational note
 Before the SQL migration is applied, the browser still shows/copies error codes and stores reports locally, but reports cannot reach the central admin dashboard. After applying the migration, pending reports sync on the next online/cloud initialisation.
+
+## Incident analytics (update-31)
+- Admin Account → Incident analytics displays aggregate incident counts for 7, 30 or 90 days.
+- Metrics include total incidents, open/investigating incidents, critical incidents, distinct signed-in users, distinct device keys, daily trend, most frequent codes and module totals.
+- User and device counts are aggregated server-side. The RPC never returns email addresses, user IDs or device keys.
+- Apply `supabase/update-31.sql` once in the Supabase SQL Editor. It adds an admin-only aggregate RPC and a date/code index. It does not modify existing incident rows or change the existing submission/report/status RPCs.
+- If the migration is not installed, the analytics panel displays a setup message; the error code directory and incident list continue to work.
+- Metrics are limited to the selected date window. Anonymous reports contribute to device counts but not signed-in-user counts.
