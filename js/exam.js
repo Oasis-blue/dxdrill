@@ -21,7 +21,7 @@
     d.preset = c.preset || "custom";
     return d;
   }
-  var E = { run: null, timer: null, lastSecond: -1, config: null, openSubjects: [] };
+  var E = { run: null, timer: null, lastSecond: -1, config: null, openSubjects: [], historyMode: false };
   function fmt(seconds) {
     seconds = Math.max(0, Math.floor(seconds));
     var h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
@@ -128,8 +128,11 @@
     DX.record(r.items.filter(function (x) { return x.pick !== null; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; }));
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
       correct: s.right, percent: s.percent, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
-      distribution: r.config.distribution });
-    DX.store.set(HISTORY, rows.slice(0, 30)); DX.store.set(KEY, null); render();
+      distribution: r.config.distribution, items: r.items.map(function (x) {
+        return { q: { id: x.q.id, q: x.q.q, options: x.q.options.slice(), answer: x.q.answer, explain: x.q.explain || "",
+          subject: x.q.subject || "", topic: x.q.topic || "", image: x.q.image || "" }, pick: x.pick, flagged: !!x.flagged };
+      }) });
+    DX.store.set(HISTORY, rows.slice(0, 15)); DX.store.set(KEY, null); render();
   }
   function setPreset(id) {
     var p = PRESETS[id]; if (!p) return;
@@ -199,7 +202,13 @@
       (saved ? '<section class="exam-resume"><b>Unfinished examination found</b><p class="muted">Your paper, selected subjects and topics, answers and remaining time were saved on this device.</p><div class="row"><button class="btn primary" data-exam="resume">Resume examination</button><button class="btn ghost" data-exam="discard">Discard and start again</button></div></section>' : '') +
       configView() +
       '<section class="exam-rules"><h2>How question selection works</h2><ul><li>Balanced mode spreads questions across the selected topics as evenly as possible.</li><li>Random mode samples freely from all eligible questions.</li><li>Questions and answer options are shuffled for each attempt.</li><li>Only topics that currently contain MCQs are available to select.</li></ul></section>' +
-      (hist.length ? '<section class="section"><h2>Recent examinations</h2><div class="exam-history">' + hist.slice(0,5).map(function (x) { return '<div><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span></div>'; }).join('') + '</div></section>' : '') + '</div>';
+      (hist.length ? '<section class="section"><div class="exam-config-heading"><h2>Examination history</h2><button class="exam-text-btn" data-exam="history">View all attempts (' + hist.length + ')</button></div><div class="exam-history">' + hist.slice(0,5).map(function (x) { return '<button type="button" class="exam-history-row" data-exam="history-open" data-id="' + esc(x.id) + '"><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span><span class="exam-history-arrow">Review →</span></button>'; }).join('') + '</div></section>' : '') + '</div>';
+  }
+  function historyView() {
+    var hist = history();
+    return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Your records</p><h1>Examination history</h1><p class="lede">Review previous papers and compare your results over time. Records are saved on this device.</p></header>' +
+      '<button class="btn" data-exam="history-back">Back to examination setup</button>' +
+      (hist.length ? '<div class="exam-history-list">' + hist.map(function (x) { return '<button type="button" class="exam-history-card" data-exam="history-open" data-id="' + esc(x.id) + '"><span class="exam-history-score">' + x.percent + '%</span><span class="exam-history-detail"><b>' + esc(x.scope || 'Full curriculum') + '</b><small>' + new Date(x.date).toLocaleString() + ' · ' + x.correct + '/' + x.total + ' correct · ' + x.answered + ' answered</small></span><span class="exam-history-arrow">Open review →</span></button>'; }).join('') + '</div>' : '<p class="note">No completed examinations yet.</p>') + '</div>';
   }
   function runView() {
     var r = E.run, x = r.items[r.index], q = x.q, n = r.items.length, answered = r.items.filter(function (it) { return it.pick !== null; }).length;
@@ -220,9 +229,25 @@
       var ok = x.pick === x.q.answer;
       return '<article class="exam-review ' + (ok ? 'correct' : 'incorrect') + '"><p class="exam-meta">Question ' + (i + 1) + ' · ' + (ok ? 'Correct' : (x.pick === null ? 'Unanswered' : 'Incorrect')) + '</p><h3>' + esc(x.q.q) + '</h3><p><b>Your answer:</b> ' + esc(x.pick === null ? 'Not answered' : x.q.options[x.pick]) + '</p><p><b>Correct answer:</b> ' + esc(x.q.options[x.q.answer]) + '</p>' + (x.q.explain ? '<p class="why">' + esc(x.q.explain) + '</p>' : '') + '</article>';
     }).join('');
+    var groups = {}, topicGroups = {};
+    r.items.forEach(function (x) {
+      var sid = x.q.subject || "other", tid = x.q.topic || "other";
+      (groups[sid] || (groups[sid] = { total: 0, correct: 0 })).total++;
+      (topicGroups[tid] || (topicGroups[tid] = { total: 0, correct: 0 })).total++;
+      if (x.pick === x.q.answer) { groups[sid].correct++; topicGroups[tid].correct++; }
+    });
+    var subjectRows = Object.keys(groups).map(function (id) {
+      var g = groups[id], name = DX.subjectById[id] && DX.subjectById[id].name || id;
+      return '<div class="exam-breakdown-row"><span>' + esc(name) + '</span><b>' + g.correct + '/' + g.total + '</b><i><em style="width:' + Math.round(g.correct / g.total * 100) + '%"></em></i><small>' + Math.round(g.correct / g.total * 100) + '%</small></div>';
+    }).join('');
+    var topicRows = Object.keys(topicGroups).map(function (id) {
+      var g = topicGroups[id], name = DX.topicById[id] && DX.topicById[id].name || id;
+      return '<div class="exam-breakdown-row"><span>' + esc(name) + '</span><b>' + g.correct + '/' + g.total + '</b><i><em style="width:' + Math.round(g.correct / g.total * 100) + '%'></em></i><small>' + Math.round(g.correct / g.total * 100) + '%</small></div>';
+    }).join('');
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination result' + (r.autoSubmitted ? ' · Time expired' : '') + '</p><h1>Your result</h1><div class="exam-score"><b>' + s.percent + '%</b><span>' + s.right + ' of ' + s.total + ' correct</span></div><p class="lede">' + s.answered + ' answered · ' + (s.total - s.answered) + ' unanswered · ' + s.flagged + ' flagged</p><p class="hint">' + esc(r.config.label) + ' · ' + (r.config.distribution === 'balanced' ? 'Balanced by topic' : 'Fully random') + '</p></header>' +
       (r.autoSubmitted ? '<p class="note">Time ran out, so your paper was submitted automatically.</p>' : '') +
-      '<section class="row"><button class="btn primary" data-exam="review">Review answers</button><button class="btn" data-exam="new">Build another exam</button><a class="btn ghost" href="#practice">Go to Practice</a></section>' +
+      '<section class="row"><button class="btn primary" data-exam="review">Review answers</button><button class="btn" data-exam="' + (r.archived ? 'history' : 'new') + '">' + (r.archived ? 'Back to history' : 'Build another exam') + '</button><a class="btn ghost" href="#practice">Go to Practice</a></section>' +
+      '<section class="exam-breakdown"><h2>Performance by subject</h2><div class="exam-breakdown-list">' + (subjectRows || '<p class="hint">No subject data available.</p>') + '</div><h2>Performance by topic</h2><div class="exam-breakdown-list">' + (topicRows || '<p class="hint">No topic data available.</p>') + '</div></section>' +
       (r.showReview ? '<section class="section"><h2>Answer review</h2><div class="exam-reviews">' + reviews + '</div></section>' : '') + '</div>';
   }
   function render(el) {
@@ -230,6 +255,7 @@
     if (!E.config) E.config = readConfig();
     if (E.run && !E.run.done) { if (!E.timer) startTimer(); app.innerHTML = runView(); E.run.resumed = false; save(); tick(); }
     else if (E.run && E.run.done) app.innerHTML = resultView();
+    else if (E.historyMode) app.innerHTML = historyView();
     else app.innerHTML = startView();
   }
   function onClick(e) {
@@ -253,7 +279,19 @@
       var s = summary(), unanswered = s.total - s.answered;
       if (window.confirm('Submit this paper? You have answered ' + s.answered + ' of ' + s.total + ' questions' + (unanswered ? ' and left ' + unanswered + ' unanswered' : '') + '. You cannot change answers after submission.')) finish(false);
     } else if (a === 'review' && r && r.done) { r.showReview = !r.showReview; render(); }
-    else if (a === 'new') { E.run = null; render(); }
+    else if (a === 'history') { E.historyMode = true; E.run = null; render(); }
+    else if (a === 'history-back') { E.historyMode = false; E.run = null; render(); }
+    else if (a === 'history-open') {
+      var record = history().filter(function (h) { return h.id === b.getAttribute('data-id'); })[0];
+      if (record && Array.isArray(record.items) && record.items.length) {
+        E.historyMode = false;
+        E.run = { items: record.items.map(function (it) { return { q: it.q, order: it.q.options.map(function (_, i) { return i; }), pick: it.pick == null ? null : it.pick, flagged: !!it.flagged }; }),
+          index: 0, startedAt: record.date, deadline: record.date + record.seconds * 1000, config: { label: record.scope || 'Past examination', distribution: record.distribution || 'balanced' },
+          done: true, archived: true, autoSubmitted: !!record.auto, summary: { right: record.correct, answered: record.answered, flagged: record.items.filter(function (it) { return it.flagged; }).length, total: record.total, percent: record.percent }, showReview: true };
+        render();
+      }
+    }
+    else if (a === 'new') { E.run = null; E.historyMode = false; render(); }
   }
   function onInput(e) {
     if (!e.target) return;
