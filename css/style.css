@@ -713,3 +713,19 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-submit-row .exam-text-btn{white-space:nowrap}
 .exam-submit-summary+ .exam-submit-list{margin-top:2px}
 @media(max-width:520px){.exam-submit-row{gap:8px}.exam-submit-row .exam-text-btn{font-size:12px}.exam-submit-summary>div{padding:12px 6px}.exam-footer{display:grid;grid-template-columns:1fr 1fr}.exam-footer [data-exam="submit"]{grid-column:1/-1}}
+
+
+/* Phase 8 Run 3 · collaborative study groups */
+.sg-list{display:grid;gap:9px}
+.sg-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-align:left;cursor:pointer}
+.sg-card-main{display:grid;gap:5px;min-width:0}.sg-card-main small,.sg-member small{color:var(--muted);font-size:12px}
+.sg-arrow,.sg-owner{color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
+.sg-detail{display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sg-detail h2,.sg-detail h3{margin:0}.sg-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px dashed var(--line);border-radius:11px;background:var(--surface2)}
+.sg-invite>div{display:grid;gap:4px}.sg-invite b{font:700 22px/1.2 var(--font-display);letter-spacing:.12em}
+.sg-goal{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.sg-progress{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.sg-progress b{font:700 22px/1 var(--font-display)}.sg-progress span{color:var(--muted);font-size:12px}
+.sg-track{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}.sg-track i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.sg-setgoal{align-items:end}.sg-setgoal .field{max-width:180px}
+.sg-members{display:grid;gap:0}.sg-member{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sg-member:last-child{border-bottom:0}.sg-member>span{display:grid;gap:3px}.sg-member>strong{font-variant-numeric:tabular-nums}
+@media(max-width:520px){.sg-detail{padding:12px}.sg-invite{align-items:flex-start;flex-direction:column}.sg-setgoal{align-items:stretch}.sg-setgoal .field{max-width:none}}
