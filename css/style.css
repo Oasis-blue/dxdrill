@@ -729,3 +729,19 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .sg-setgoal{align-items:end}.sg-setgoal .field{max-width:180px}
 .sg-members{display:grid;gap:0}.sg-member{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sg-member:last-child{border-bottom:0}.sg-member>span{display:grid;gap:3px}.sg-member>strong{font-variant-numeric:tabular-nums}
 @media(max-width:520px){.sg-detail{padding:12px}.sg-invite{align-items:flex-start;flex-direction:column}.sg-setgoal{align-items:stretch}.sg-setgoal .field{max-width:none}}
+
+
+/* Phase 8 Run 4 · joined-up Play and social learning hub */
+.play-hub{gap:28px}
+.play-section{gap:13px}
+.play-section>div:first-child{display:grid;gap:5px}
+.play-section>div:first-child p{max-width:66ch}
+.play-card{justify-content:space-between}
+.play-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.play-card-top h3{font-size:18px}
+.play-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.play-hidden{font-size:12px;color:var(--warn);font-weight:600}
+.play-community{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.play-community>div{display:grid;gap:5px}
+.play-community .btn{flex:0 0 auto}
+@media(max-width:520px){.play-community{align-items:stretch}.play-community .btn{width:100%}}
