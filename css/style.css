@@ -794,3 +794,11 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .ach-body .ach-head{margin:0 0 12px}
 .ach-body .ach-head .hint{margin:0}
 @media(max-width:460px){.ach-summary{padding:14px}.ach-body{padding:0 14px 14px}.ach-summary strong{font-size:18px}.ach-summary small{max-width:235px}}
+
+
+/* Unified examination: True / False statement controls */
+.exam-tf-statement{padding:14px 0;border-bottom:1px solid var(--line,rgba(120,140,150,.2))}
+.exam-tf-statement>p{margin:0 0 10px;line-height:1.55}
+.exam-tf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exam-tf-actions .exam-option{justify-content:center;min-height:44px}
+.exam-tf-actions .exam-option.chosen{border-color:var(--accent);background:var(--accent-soft,rgba(20,120,140,.12))}
