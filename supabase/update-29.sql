@@ -32,15 +32,25 @@ alter table public.study_groups enable row level security;
 alter table public.study_group_members enable row level security;
 alter table public.study_group_goals enable row level security;
 
+-- A SECURITY DEFINER membership check avoids recursive RLS policies on the membership table.
+create or replace function public.is_study_group_member(p_group_id uuid)
+returns boolean language sql security definer stable set search_path = public as $
+  select auth.uid() is not null and exists (
+    select 1 from public.study_group_members m where m.group_id=p_group_id and m.user_id=auth.uid()
+  )
+$;
+revoke all on function public.is_study_group_member(uuid) from public,anon;
+grant execute on function public.is_study_group_member(uuid) to authenticated;
+
 drop policy if exists study_groups_member_read on public.study_groups;
 create policy study_groups_member_read on public.study_groups for select to authenticated
-  using (exists (select 1 from public.study_group_members m where m.group_id = id and m.user_id = auth.uid()));
+  using (public.is_study_group_member(id));
 drop policy if exists study_group_members_peer_read on public.study_group_members;
 create policy study_group_members_peer_read on public.study_group_members for select to authenticated
-  using (exists (select 1 from public.study_group_members mine where mine.group_id = group_id and mine.user_id = auth.uid()));
+  using (public.is_study_group_member(study_group_members.group_id));
 drop policy if exists study_group_goals_member_read on public.study_group_goals;
 create policy study_group_goals_member_read on public.study_group_goals for select to authenticated
-  using (exists (select 1 from public.study_group_members m where m.group_id = group_id and m.user_id = auth.uid()));
+  using (public.is_study_group_member(study_group_goals.group_id));
 
 revoke all on public.study_groups, public.study_group_members, public.study_group_goals from anon, authenticated;
 grant select on public.study_groups, public.study_group_members, public.study_group_goals to authenticated;
