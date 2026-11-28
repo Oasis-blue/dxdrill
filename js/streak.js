@@ -44,6 +44,7 @@
     { id: "thousand", title: "Four-Digit Scholar", detail: "Get 1,000 questions correct", test: function (x) { return x.correct >= 1000; }, goal: 1000, value: function (x) { return x.correct; } },
     { id: "streak3", title: "Three-Day Streak", detail: "Build a 3-day study streak", test: function (x) { return x.best >= 3; }, goal: 3, value: function (x) { return x.best; } },
     { id: "streak7", title: "Week of Consistency", detail: "Build a 7-day study streak", test: function (x) { return x.best >= 7; }, goal: 7, value: function (x) { return x.best; } },
+    { id: "streak14", title: "Two Weeks of Focus", detail: "Build a 14-day study streak", test: function (x) { return x.best >= 14; }, goal: 14, value: function (x) { return x.best; } },
     { id: "streak30", title: "Month of Momentum", detail: "Build a 30-day study streak", test: function (x) { return x.best >= 30; }, goal: 30, value: function (x) { return x.best; } },
     { id: "streak60", title: "Two Months Strong", detail: "Build a 60-day study streak", test: function (x) { return x.best >= 60; }, goal: 60, value: function (x) { return x.best; } },
     { id: "streak100", title: "Century of Consistency", detail: "Build a 100-day study streak", test: function (x) { return x.best >= 100; }, goal: 100, value: function (x) { return x.best; } },
