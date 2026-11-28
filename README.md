@@ -106,7 +106,7 @@ The account page shows combined personal MCQ and True/False progress, strongest 
 - **Live quiz rooms:** players sign in and join with a 5-character code. Team rooms are supported. The host can open a read-only **big screen** (`#screen?c=CODE`, no sign-in needed) for a projector.
 - **Debates, polls, challenges (competitions), leaderboards, classes and accounts.**
 - **Home page extras:** real counts of students and answers (shown only above a minimum size, never padded), a sign-in card and a feedback toast.
-- **Admin only (you):** a features and analytics workspace with learner activity, MCQ and True/False participation, topic coverage, most-missed questions, question-quality flags, visitor trends and page usage. Activity and visitor reports can be exported as CSV. Admin account shortcuts lead to member management, reported questions and student feedback. Visitors who do not sign in appear in visit counts, but their answers stay on their own device.
+- **Admin only (you):** a features and analytics workspace with learner activity, MCQ and True/False participation, topic coverage, most-missed questions, question-quality flags, visitor trends and page usage. Activity and visitor reports can be exported as CSV. Admin account shortcuts lead to member management, reported questions, student feedback and the error-reporting dashboard. Error codes and reporting behaviour are documented in `docs/error-management.md`; apply `supabase/update-30.sql` to enable central error reports. Visitors who do not sign in appear in visit counts, but their answers stay on their own device.
 - **First-time tips** for each feature, and a short splash screen on every load.
 
 ## Releasing an update
