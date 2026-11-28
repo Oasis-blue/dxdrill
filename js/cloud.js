@@ -266,7 +266,8 @@
       C.sb = window.supabase.createClient(CFG.url, CFG.key);
     } catch (e) { return Promise.resolve(); }
     C.ok = true;
-    window.addEventListener("online", function () { if (C.user && C.syncStreak) C.syncStreak(); });
+    if (DX.errors) setTimeout(DX.errors.sync, 0);
+    window.addEventListener("online", function () { if (C.user && C.syncStreak) C.syncStreak(); if (DX.errors) DX.errors.sync(); });
     checkClock();
     if (DX.features) DX.features.load();
     C.sb.auth.onAuthStateChange(function (ev, session) {
@@ -395,7 +396,7 @@
   window.addEventListener("online", function () { mcqRetryBlocked = false; tfRetryBlocked = false; flush(); if (C.user && C.loadCardReviews) C.loadCardReviews(true); });
 
   /* ---------- question reports ---------- */
-  C.errorReports = { loaded: false, rows: [], error: "", status: "open" };
+  C.errorReports = { loaded: false, rows: [], error: "", status: "open", search: "" };
   function loadErrorReports() {
     var R = C.errorReports; R.error = ""; R.loaded = false;
     C.sb.rpc("admin_error_reports", { p_status: R.status, p_limit: 150 }).then(function (r) {
@@ -406,11 +407,12 @@
   }
   function errorReportsAdminHtml() {
     var R = C.errorReports;
-    var head = '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div>';
+    var head = '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
     if (!R.loaded) return head + '<p class="muted">Loading error reports…</p></section>';
     if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
-    if (!R.rows.length) return head + '<p class="muted">No reports in this view.</p></section>';
-    return head + R.rows.map(function (x) {
+    var visible = R.rows.filter(function (x) { var q = R.search.toLowerCase(); return !q || [x.reference_code,x.module,x.user_message,x.description].join(" ").toLowerCase().indexOf(q) >= 0; });
+    if (!visible.length) return head + '<p class="muted">No matching reports in this view.</p></section>';
+    return head + visible.map(function (x) {
       var ctx = x.context || {};
       return '<article class="rep-item"><div class="row tight"><span class="label">' + esc(x.reference_code) + '</span><span class="label">' + esc(String(x.severity).toUpperCase()) + '</span><span class="label">' + esc(x.status) + '</span></div><p class="q">' + esc(x.user_message) + '</p><p class="why">' + esc(x.module) + ' · ' + esc(ctx.page || "unknown page") + ' · ' + esc(ctx.version || "unknown version") + '</p>' +
         (x.description ? '<p>' + esc(x.description) + '</p>' : '') +
@@ -612,6 +614,8 @@
       });
     } else if (a === "err-filter") {
       C.errorReports.status = b.getAttribute("data-v"); loadErrorReports();
+    } else if (a === "err-search") {
+      C.errorReports.search = val("err-search"); repaint();
     } else if (a === "err-refresh") {
       loadErrorReports();
     } else if (a === "err-status") {
