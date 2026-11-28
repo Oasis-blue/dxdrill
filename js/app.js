@@ -78,22 +78,48 @@
     }, function () { });
   }
 
-  /* Play: one place for flashcards, challenges and live quizzes. */
-  var PLAY = { truefalse: "play", competitions: "play", live: "play", cards: "play", debates: "play" };
+  /* Play: one joined-up home for solo practice, competitions and social learning. */
+  var PLAY = { truefalse: "play", competitions: "play", live: "play", cards: "play", debates: "play", studygroups: "play" };
   function playHub(el) {
-    var F = DX.features, cards = [
-      ["cards", "Flashcards", "Recall the answer before you look. Cards you miss come back soon, and cards you know come back later. Just for you, any time.", "#cards", "Open flashcards", true],
-      ["truefalse", "True / False", "Exam-style stems with four or five statements. Mark each True or False, then review the answers and explanations.", "#truefalse", "Start true/false", false],
-      ["spotter", "Spotter", "A steeplechase of slide pictures. Each station gives you a picture and a question for a fixed time, then moves on by itself. Just for you, any time.", "#spotter", "Start a spotter run", false],
-      ["competitions", "Challenges", "A timed, ranked quiz that stays open for a few days. Play whenever suits you, one attempt. Results and class rankings appear when it closes.", "#competitions", "See challenges", false],
-      ["live", "Live quiz", "Everyone plays together, right now. Type the code from the host and answer on your phone. Faster right answers score more.", "#live", "Join a live quiz", false],
-      ["debates", "Debates", "Take a side on a claim, say why, and react to what your classmates think. Suggest topics too.", "#debates", "Join a debate", false],
-      ["studygroups", "Study groups", "Create a small group, invite classmates and work towards a shared weekly study goal.", "#studygroups", "Open study groups", false]
-    ].filter(function (c) { return c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || F.on(c[0]) || (c[0] === "live" && F.on("friends")); });
-    el.innerHTML = '<div class="wrap wide stack"><header><p class="eyebrow">Play</p><h1>Ways to play</h1><p class="lede">Study alone, race the whole school over a few days, or join a live quiz with a code.</p></header>' +
-      '<section class="cards">' + cards.map(function (c, i) {
-        return '<article class="card"><h2>' + c[1] + '</h2>' +  (c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || F.visibleToStudents(c[0]) || (c[0] === "live" && F.visibleToStudents("friends")) ? "" : '<p><b>Hidden from students</b></p>') + '<p>' + c[2] + '</p><a class="btn' + (i === 0 ? " primary" : "") + '" href="' + c[3] + '" style="text-decoration:none">' + c[4] + '</a></article>';
-      }).join("") + '</section>' + (DX.cloud && DX.cloud.profile && DX.cloud.profile.is_admin ? '<p><a href="#features">Features and visitors: choose what students see, and check who is using DxDrill</a></p>' : "") + '</div>';
+    var F = DX.features;
+    function card(c, primary) {
+      var visible = c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" ||
+        F.visibleToStudents(c[0]) || (c[0] === "live" && (F.visibleToStudents("live") || F.visibleToStudents("friends")));
+      return '<article class="card play-card"><div class="play-card-top"><h3>' + c[1] + '</h3>' +
+        (c[5] ? '<span class="play-tag">Solo</span>' : '') + '</div>' +
+        (!visible ? '<p class="play-hidden">Hidden from students · admin preview</p>' : '') +
+        '<p>' + c[2] + '</p><a class="btn' + (primary ? ' primary' : '') + '" href="' + c[3] + '" style="text-decoration:none">' + c[4] + '</a></article>';
+    }
+    var solo = [
+      ["cards", "Flashcards", "Spaced-repetition cards that bring missed facts back sooner and familiar ones back later.", "#cards", "Open flashcards", true],
+      ["truefalse", "True / False", "Work through exam-style statements and review an explanation for every answer.", "#truefalse", "Start True / False", true],
+      ["spotter", "Spotter", "Identify structures from images in timed stations, then move automatically to the next station.", "#spotter", "Start a spotter run", true]
+    ];
+    var compete = [
+      ["competitions", "Timed competitions", "Take a ranked quiz during its open period. Your result and class ranking are revealed when it closes.", "#competitions", "See competitions", false]
+    ];
+    var social = [
+      ["live", "Live rooms & peer challenges", "Two ways to play together: join a quizmaster-led Live Room with its room code, or create a student-led peer challenge, choose a topic and invite friends to compete on their own phones.", "#live", "Open Live Rooms", false],
+      ["studygroups", "Study groups", "Create a private group, invite classmates and work towards a shared weekly goal for a curriculum topic.", "#studygroups", "Open study groups", false],
+      ["debates", "Debates", "Take a side on a claim, explain your reasoning and react to classmates’ contributions.", "#debates", "Join a debate", false],
+      ["polls", "Class polls", "Vote in class polls and see how the class is split on light, just-for-fun questions.", "#polls", "View polls", false]
+    ];
+    function available(c) {
+      return c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" ||
+        F.on(c[0]) || (c[0] === "live" && (F.on("live") || F.on("friends")));
+    }
+    function section(title, intro, items) {
+      var shown = items.filter(available);
+      if (!shown.length) return "";
+      return '<section class="section play-section"><div><h2>' + title + '</h2><p class="muted">' + intro + '</p></div><div class="cards">' +
+        shown.map(function (c, i) { return card(c, i === 0 && title === "Study on your own"); }).join("") + '</div></section>';
+    }
+    el.innerHTML = '<div class="wrap wide stack play-hub"><header><p class="eyebrow">Play</p><h1>Study, compete and learn together</h1><p class="lede">Your home for solo revision, school-wide competitions and activities with classmates. Choose a way to play below.</p></header>' +
+      section("Study on your own", "Build knowledge at your own pace.", solo) +
+      section("Compete", "Take part in organised, ranked quizzes.", compete) +
+      section("Study with classmates", "Join live activities or keep learning together between sessions.", social) +
+      '<section class="play-community"><div><h2>Keep track of the class</h2><p class="muted">See how students and classes are progressing across DxDrill.</p></div><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></section>' +
+      (DX.cloud && DX.cloud.profile && DX.cloud.profile.is_admin ? '<p><a href="#features">Admin: manage feature visibility and review participation</a></p>' : '') + '</div>';
   }
   var GATE = { cards: "cards", competitions: "competitions", live: "live", debates: "debates", polls: "polls" };
   var DATA_PAGES = { practice: 1, exam: 1, hall: 1, cards: 1, spotter: 1, truefalse: 1, studygroups: 1 };
@@ -127,7 +153,7 @@
   };
 
   /* A small "back" link above pages that sit one level down. It lives outside #app, so live pages that repaint do not remove it. */
-  var BACK = { exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#home", "Home"], board: ["#home", "Home"], account: ["#home", "Home"] };
+  var BACK = { exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#play", "Play"], board: ["#home", "Home"], account: ["#home", "Home"] };
   function backBar(h) {
     var bar = document.getElementById("backbar"), a = document.getElementById("backlink"), b = BACK[h];
     if (!bar || !a) return;
