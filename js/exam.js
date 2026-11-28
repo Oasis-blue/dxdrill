@@ -254,7 +254,7 @@
     }).join('');
     var topicRows = Object.keys(topicGroups).map(function (id) {
       var g = topicGroups[id], name = DX.topicById[id] && DX.topicById[id].name || id;
-      return '<div class="exam-breakdown-row"><span>' + esc(name) + '</span><b>' + g.correct + '/' + g.total + '</b><i><em style="width:' + Math.round(g.correct / g.total * 100) + '%'></em></i><small>' + Math.round(g.correct / g.total * 100) + '%</small></div>';
+      return '<div class="exam-breakdown-row"><span>' + esc(name) + '</span><b>' + g.correct + '/' + g.total + '</b><i><em style="width:' + Math.round(g.correct / g.total * 100) + '%"></em></i><small>' + Math.round(g.correct / g.total * 100) + '%</small></div>';
     }).join('');
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination result' + (r.autoSubmitted ? ' · Time expired' : '') + '</p><h1>Your result</h1><div class="exam-score"><b>' + s.percent + '%</b><span>' + s.right + ' of ' + s.total + ' correct</span></div><p class="lede">' + s.answered + ' answered · ' + (s.total - s.answered) + ' unanswered · ' + s.flagged + ' flagged</p><p class="hint">' + esc(r.config.label) + ' · ' + (r.config.distribution === 'balanced' ? 'Balanced by topic' : 'Fully random') + '</p></header>' +
       (r.autoSubmitted ? '<p class="note">Time ran out, so your paper was submitted automatically.</p>' : '') +
