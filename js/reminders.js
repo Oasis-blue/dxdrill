@@ -130,7 +130,8 @@
       return data;
     }).catch(function (e) {
       R.busy = false;
-      var incident = DX.errors ? DX.errors.capture(e.code || "REMINDER-TEST-001", e, "Study reminder test push", false) : null;
+      var failureCode = e.code || (/session has expired|sign in again/i.test(e.message || "") ? "AUTH-SESSION-001" : "REMINDER-TEST-001");
+      var incident = DX.errors ? DX.errors.capture(failureCode, e, "Study reminder test push", false) : null;
       R.error = (e.message || "Could not send a test reminder.") + (incident ? " Reference: " + incident.code : "");
       repaint(); throw e;
     });
