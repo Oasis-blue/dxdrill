@@ -33,7 +33,13 @@ self.addEventListener("install", function (e) {
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
     ].map(function (u) { return fetch(u).then(function (r) { if (r.ok) return cache.put(u, r); }).catch(function () {}); }));
     return Promise.all([shell, data, cdn]);
-  }).then(function () { return self.skipWaiting(); }));
+  }).then(function () { return self.skipWaiting(); }).catch(function (err) {
+    return self.clients.matchAll({ includeUncontrolled: true }).then(function (clients) {
+      clients.forEach(function (client) {
+        client.postMessage({ type: "DX_ERROR", code: "CACHE-UPDATE-001", detail: err && err.message ? String(err.message).slice(0, 180) : "App shell installation failed" });
+      });
+    }).then(function () { throw err; });
+  }));
 });
 
 self.addEventListener("activate", function (e) {
