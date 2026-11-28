@@ -27,7 +27,7 @@
   function codeFor(code) { return registry[code] ? code : "APP-JS-001"; }
   function safeMessage(e) {
     var m = String(e && (e.message || e.reason) || e || "Unexpected error");
-    return m.replace(/https?:\/\/\S+/g, "[url]").replace(/(?:token|password|authorization)\s*[:=]\s*\S+/ig, "$1=[redacted]").slice(0, 240);
+    return m.replace(/https?:\/\/\S+/g, "[url]").replace(/(token|password|authorization)\s*[:=]\s*\S+/ig, "$1=[redacted]").slice(0, 240);
   }
   function context(extra) {
     return {
