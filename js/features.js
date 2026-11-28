@@ -88,10 +88,9 @@
       return '<h3>Most-missed questions, last 30 days</h3><p class="hint">Questions with at least 5 answers, lowest percentage right first. A very low number can mean the question is hard, or that it is wrong or unclear. Read it before you add more on that topic.</p>' +
         (rows ? '<div style="overflow-x:auto"><table class="lvt"><thead><tr><th class="n">Right</th><th class="n">Answers</th><th class="n">People</th><th>Topic</th><th>Question</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">No question has 5 answers yet.</p>');
     }
-    return '<section class="section stack" id="admin-activity"><div class="admin-section-head"><div><h2>Activity and learning analytics</h2><p class="hint">Signed-in activity only; offline practice without an account remains on the device. Admin accounts are excluded.</p></div><div class="row tight"><button class="btn ghost small" data-act="refall">Refresh dashboard</button><button class="btn small" data-act="export-activity">Export activity CSV</button></div></div>' +
+    return '<section class="section stack" id="admin-activity"><div class="admin-section-head"><div><h2>Activity and learning analytics</h2><p class="hint">Signed-in activity only; offline practice without an account remains on the device. Admin accounts are excluded.</p></div><div class="row tight"><button class="btn ghost small" data-act="refall">Refresh dashboard</button><button class="btn small" data-act="export-activity">Export activity CSV</button></div></div><p class="hint">Exports include learner names and class details. Keep downloaded files private and share them only with authorised reviewers.</p>' +
       '<div class="statrow admin-kpis"><div class="stat"><b>' + (s.answers_today || 0).toLocaleString() + '</b><span>Responses today</span></div><div class="stat"><b>' + (s.people_today || 0).toLocaleString() + '</b><span>Active learners today</span></div><div class="stat"><b>' + (s.answers_7d || 0).toLocaleString() + '</b><span>Responses · 7 days</span></div><div class="stat"><b>' + (s.people_7d || 0).toLocaleString() + '</b><span>Active learners · 7 days</span></div></div>' +
       '<p class="hint">MCQ and True/False totals are combined in the response cards. Detailed breakdowns follow below.</p>' +
-      '<p><b>' + (s.answers_today || 0) + '</b> total learning responses today by <b>' + (s.people_today || 0) + '</b> people · <b>' + (s.answers_7d || 0) + '</b> in 7 days by <b>' + (s.people_7d || 0) + '</b> people</p>' +
       '<p class="hint">MCQ answers today: <b>' + (s.mcq_answers_today || 0) + '</b> · T/F statements today: <b>' + (s.tf_statements_today || 0) + '</b> across <b>' + (s.tf_stems_today || 0) + '</b> stem attempts. In 7 days: <b>' + (s.tf_statements_7d || 0) + '</b> T/F statements across <b>' + (s.tf_stems_7d || 0) + '</b> stem attempts; accuracy <b>' + (s.tf_accuracy_7d == null ? "-" : s.tf_accuracy_7d + "%") + '</b>.</p>' +
       '<h3>Most active in MCQ practice, last 7 days</h3><p class="hint">Repeat % is the share of a person\u2019s answers that were questions they had already answered. A high number means they are running out of fresh questions.</p>' +
       (ppl ? '<div style="overflow-x:auto"><table class="lvt"><thead><tr><th>Name</th><th>Class</th><th class="n">Answers</th><th class="n">Different questions</th><th class="n">Repeat</th></tr></thead><tbody>' + ppl + '</tbody></table></div>' : '<p class="muted">No answers yet.</p>') +
@@ -209,6 +208,7 @@
   }
   function csvCell(value) {
     var v = value == null ? "" : String(value);
+    if (/^[\\s]*[=+\\-@\\t]/.test(v)) v = "'" + v;
     return '"' + v.replace(/"/g, '""') + '"';
   }
   function downloadCsv(filename, rows) {
