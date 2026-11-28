@@ -175,7 +175,7 @@
     var A = C.analytics;
     if (!C.ok || !C.user || A.loading || (A.loaded && !force)) return;
     if (DX.loadingQuestions || !DX.questionsReady) return;
-    A.loading = true;
+    A.loading = true; A.error = "";
     C.sb.rpc("my_learning_analytics", { p_map: learningTopicMap() }).then(function (r) {
       A.loading = false; A.loaded = true;
       if (r.error) A.error = "Could not load learning analytics. Run supabase/update-23.sql in Supabase.";
