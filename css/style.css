@@ -769,3 +769,11 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .dx-error-context{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;padding:10px;border-radius:9px;background:var(--surface2);font-size:12px}
 #admin-errors details{margin:8px 0}#admin-errors summary{cursor:pointer;color:var(--accent);font-weight:600}
 @media(max-width:520px){#dx-report-trigger{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;padding:9px 12px}.dx-error-dialog{padding:18px}}
+
+
+/* DxDrill portrait achievement cards and individual share actions */
+.ach-copy{min-width:0;display:grid;gap:4px}
+.ach-share-one{justify-self:start;margin-top:5px;min-height:32px;padding:5px 10px;font-size:11px}
+.sk-share-row{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.ach-card .ach-copy>p{margin:3px 0 2px}
+@media(max-width:520px){.sk-share-row .btn{width:100%}.ach-share-one{width:auto!important}}
