@@ -13,6 +13,11 @@
     "EXAM-LOAD-001": ["Your examination could not be prepared.", "high", "Examination"],
     "EXAM-SUBMIT-001": ["Your examination could not be submitted yet.", "critical", "Examination"],
     "NET-REQUEST-001": ["DxDrill could not complete an online request.", "medium", "Network"],
+    "LEARN-PROGRESS-001": ["Your synced learning progress could not be loaded.", "high", "Learning progress"],
+    "DB-RPC-001": ["A learning service is not available in the database yet.", "high", "Database"],
+    "DB-PERMISSION-001": ["The database did not allow a learning-progress request.", "high", "Database"],
+    "AUTH-SESSION-001": ["Your sign-in session needs refreshing.", "medium", "Authentication"],
+    "REMINDER-TEST-001": ["The test notification could not be sent.", "medium", "Study reminders"],
     "CACHE-UPDATE-001": ["DxDrill could not finish an application update.", "high", "Offline support"],
     "STORAGE-001": ["This device could not save some local information.", "high", "Storage"],
     "USER-REPORT-001": ["A problem was reported by a student.", "low", "User report"]
