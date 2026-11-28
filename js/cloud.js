@@ -138,7 +138,8 @@
       else { S.data = r.data || null; }
       repaint();
       if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
-    }).catch(function () { S.loading = false; S.loaded = true; S.error = "Could not reach the server."; repaint(); if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); });
+      if (DX.refreshStreakPanel) DX.refreshStreakPanel();
+    }).catch(function () { S.loading = false; S.loaded = true; S.error = "Could not reach the server."; repaint(); if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); if (DX.refreshStreakPanel) DX.refreshStreakPanel(); });
   }
   C.analytics = { loading: false, loaded: false, data: null, error: "" };
   function loadMyAnalytics() {
