@@ -3,6 +3,7 @@
   "use strict";
   var DX = window.DX = window.DX || {};
   var KEY = "dx.error.queue.v1", DEVICE = "dx.error.device";
+  var recent = Object.create(null);
   var registry = {
     "APP-ROUTE-001": ["A page could not be opened.", "high", "Application"],
     "APP-START-001": ["DxDrill could not finish starting.", "critical", "Application"],
@@ -54,11 +55,14 @@
   }
   function capture(code, error, extra, notify) {
     code = codeFor(code);
-    var def = registry[code], rec = {
+    var def = registry[code], technical = safeMessage(error), fingerprint = code + "|" + technical;
+    if (code !== "USER-REPORT-001" && recent[fingerprint] && Date.now() - recent[fingerprint].at < 60000) return recent[fingerprint].record;
+    var rec = {
       code: code, module: def[2], severity: def[1], userMessage: def[0],
-      technical: safeMessage(error), context: context(extra), at: new Date().toISOString()
+      technical: technical, context: context(extra), at: new Date().toISOString()
     };
     store(rec);
+    if (code !== "USER-REPORT-001") recent[fingerprint] = { at: Date.now(), record: rec };
     if (notify) show(rec);
     setTimeout(trySync, 0);
     return rec;
