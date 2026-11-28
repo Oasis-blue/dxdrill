@@ -72,7 +72,7 @@
       return cloud.sb.rpc("submit_error_report", {
         p_code: r.code, p_module: r.module, p_severity: r.severity,
         p_message: r.userMessage, p_description: r.description || "",
-        p_context: r.context, p_device: device()
+        p_context: Object.assign({}, r.context, { detail: r.technical }), p_device: device()
       }).then(function (x) { if (!x.error) sent.push(r.at); });
     })).then(function () {
       if (sent.length) write(KEY, queue().filter(function (r) { return sent.indexOf(r.at) < 0; }));
