@@ -3,8 +3,9 @@
   var DX = window.DX;
   var R = { loaded: false, loading: false, prefs: null, subscription: null, error: "", busy: false };
   DX.reminders = R;
-  /* The URL suffix must match the deployed Supabase Edge Function name.
-     The source file lives under study-reminders/, but is deployed as swift-action. */
+  /* Supabase function was originally deployed as "swift-action" and later
+     renamed in the Dashboard to "study-reminders". Its invocation URL/slug
+     remains /functions/v1/swift-action, which is the endpoint used here. */
   var FN = "https://dkullruinrnwjmhlxlpl.supabase.co/functions/v1/swift-action";
   function client() { return DX.cloud && DX.cloud.sb && DX.cloud.user ? DX.cloud.sb : null; }
   function repaint() {
