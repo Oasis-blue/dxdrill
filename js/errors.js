@@ -92,8 +92,13 @@
   }
   function copyCode(code) {
     var value = String(code || "");
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { if (DX.toast) DX.toast("Error code copied."); }).catch(function () {});
-    else { var t = document.createElement("textarea"); t.value = value; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = value; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove();
+      if (DX.toast) DX.toast("If copying did not work, you can select the code manually.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { if (DX.toast) DX.toast("Error code copied."); }).catch(fallback);
+    else fallback();
   }
   function openReport(prefill) {
     var old = document.getElementById("dx-error-dialog"); if (old) old.remove();
