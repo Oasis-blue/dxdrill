@@ -427,7 +427,7 @@
   window.addEventListener("online", function () { mcqRetryBlocked = false; tfRetryBlocked = false; flush(); if (C.user && C.loadCardReviews) C.loadCardReviews(true); });
 
   /* ---------- question reports ---------- */
-  C.errorReports = { loaded: false, rows: [], error: "", status: "open", search: "" };
+  C.errorReports = { loaded: false, rows: [], error: "", status: "open", search: "", codeSearch: "" };
   function loadErrorReports() {
     var R = C.errorReports; R.error = ""; R.loaded = false;
     C.sb.rpc("admin_error_reports", { p_status: R.status, p_limit: 150 }).then(function (r) {
@@ -436,11 +436,29 @@
       R.loaded = true; repaint();
     }).catch(function () { R.error = "Could not reach the error-reporting service."; R.loaded = true; repaint(); });
   }
+  function errorCodeDirectoryHtml() {
+    var registry = DX.errors && DX.errors.registry || {};
+    var guidance = DX.errors && DX.errors.adminGuidance || {};
+    var R = C.errorReports;
+    var keys = Object.keys(registry).sort();
+    var q = String(R.codeSearch || "").toLowerCase();
+    var matching = keys.filter(function (code) {
+      var def = registry[code] || [], help = guidance[code] || ["Technical meaning not documented yet.", "Review the incident details and add administrator guidance."];
+      return !q || [code, def[0], def[1], def[2], help[0], help[1]].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var html = '<section class="section stack" id="admin-error-codes"><h2>Admin: error code directory</h2><p class="hint">Canonical registry · ' + keys.length + ' registered codes · Counts below reflect the reports currently loaded in the incident list, not lifetime totals.</p><div class="field"><label class="label" for="err-code-search">Search code, meaning or troubleshooting guidance</label><input id="err-code-search" type="search" maxlength="100" value="' + esc(R.codeSearch || "") + '" placeholder="e.g. database, exam, network"></div><button class="btn small" data-act="err-code-search">Search directory</button>';
+    if (!matching.length) return html + '<p class="muted">No matching error codes.</p></section>';
+    return html + matching.map(function (code) {
+      var def = registry[code] || [], help = guidance[code] || ["Technical meaning not documented yet.", "Review the incident details and add administrator guidance."];
+      var count = R.rows.filter(function (x) { return x.reference_code === code; }).length;
+      return '<details class="rep-item"><summary><span class="label">' + esc(code) + '</span> <span class="label">' + esc(String(def[1] || "unknown").toUpperCase()) + '</span> · ' + esc(def[2] || "Uncategorised") + ' · ' + count + ' loaded reports</summary><p><b>Student-facing message</b><br>' + esc(def[0] || "No student message registered.") + '</p><p><b>Technical meaning</b><br>' + esc(help[0]) + '</p><p><b>Administrator action</b><br>' + esc(help[1]) + '</p></details>';
+    }).join("") + '</section>';
+  }
   function errorReportsAdminHtml() {
     var R = C.errorReports;
     var criticalCount = R.rows.filter(function (x) { return x.severity === "critical"; }).length;
     var highCount = R.rows.filter(function (x) { return x.severity === "high"; }).length;
-    var head = '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">' + R.rows.length + ' reports loaded · ' + criticalCount + ' critical · ' + highCount + ' high</p><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
+    var head = errorCodeDirectoryHtml() + '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">' + R.rows.length + ' reports loaded · ' + criticalCount + ' critical · ' + highCount + ' high</p><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
     if (!R.loaded) return head + '<p class="muted">Loading error reports…</p></section>';
     if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
     var visible = R.rows.filter(function (x) { var q = R.search.toLowerCase(); return !q || [x.reference_code,x.module,x.user_message,x.description].join(" ").toLowerCase().indexOf(q) >= 0; });
@@ -650,6 +668,8 @@
       });
     } else if (a === "err-filter") {
       C.errorReports.status = b.getAttribute("data-v"); loadErrorReports();
+    } else if (a === "err-code-search") {
+      C.errorReports.codeSearch = val("err-code-search"); repaint();
     } else if (a === "err-search") {
       C.errorReports.search = val("err-search"); repaint();
     } else if (a === "err-refresh") {
