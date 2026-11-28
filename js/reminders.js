@@ -100,6 +100,27 @@
       });
     }).catch(function (e) { R.busy = false; var message = e && e.message ? e.message : "Could not enable reminders."; if (message === "Failed to fetch" || (e && e.name === "TypeError" && /fetch/i.test(message))) message = "Can’t reach the reminder service. Check the Supabase function deployment and logs."; R.error = message; repaint(); throw new Error(message); });
   };
+  R.localTest = function () {
+    if (!("serviceWorker" in navigator) || !("Notification" in window)) return Promise.reject(new Error("This browser does not support device notifications."));
+    if (Notification.permission !== "granted") return Promise.reject(new Error("Allow notifications for Chrome before running this device-only test."));
+    R.busy = true; R.error = "";
+    return navigator.serviceWorker.getRegistration("./").then(function (reg) {
+      return reg || navigator.serviceWorker.register("./sw.js");
+    }).then(function (reg) {
+      return reg.showNotification("DxDrill device test", {
+        body: "This notification was created directly on your phone, without the remote push service.",
+        icon: "./icons/icon-192.png",
+        badge: "./icons/icon-192.png",
+        tag: "dxdrill-local-notification-test",
+        data: { url: new URL("./#account", reg.scope).href }
+      });
+    }).then(function () {
+      R.busy = false; R.error = ""; repaint();
+      if (DX.toast) DX.toast("The browser created a local notification. Check whether it appears on your phone.");
+    }).catch(function (e) {
+      R.busy = false; R.error = "Device notification test failed: " + (e.message || "unknown error"); repaint(); throw e;
+    });
+  };
   R.test = function () {
     var sb = client();
     if (!sb) return Promise.reject(new Error("Sign in to test reminders."));
@@ -174,7 +195,7 @@
       '<div class="field"><label class="label" for="rem-zone">Time zone (IANA)</label><input id="rem-zone" type="text" maxlength="80" value="' + DX.esc(p.timezone) + '" placeholder="Africa/Lagos"></div>' +
       '<div class="field"><span class="label">Days</span><div class="rem-days">' + checks + '</div></div>' +
       '<div class="row tight"><button class="btn small" data-act="remsave"' + (R.busy ? " disabled" : "") + '>Save schedule</button>' +
-      (R.subscription ? '<button class="btn small ghost" data-act="remoff"' + (R.busy ? " disabled" : "") + '>Turn off reminders</button><button class="btn small" data-act="remtest"' + (R.busy ? " disabled" : "") + '>Send test notification</button>' : '<button class="btn small primary" data-act="remon"' + (R.busy ? " disabled" : "") + '>Enable notifications on this device</button>') + '</div>' +
+      (R.subscription ? '<button class="btn small ghost" data-act="remoff"' + (R.busy ? " disabled" : "") + '>Turn off reminders</button><button class="btn small" data-act="remtest"' + (R.busy ? " disabled" : "") + '>Send test notification</button><button class="btn small" data-act="remlocaltest"' + (R.busy ? " disabled" : "") + '>Test notification on this phone only</button>' : '<button class="btn small primary" data-act="remon"' + (R.busy ? " disabled" : "") + '>Enable notifications on this device</button>') + '</div>' +
       '<p class="hint">Your browser will ask permission only when you press Enable. On iPhone/iPad, add DxDrill to your Home Screen first. Push delivery also depends on your browser and device notification settings.</p></section>';
   };
 })();
