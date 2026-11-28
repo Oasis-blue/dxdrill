@@ -581,7 +581,10 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .ach-track{height:5px;margin-top:6px;border-radius:8px;background:var(--surface2);overflow:hidden}
 .ach-track i{display:block;height:100%;border-radius:8px;background:var(--accent)}
 .ach-card.earned .ach-track i{background:var(--good)}
-.ach-foot{margin:14px 0 0;color:var(--muted);font-size:12px}
+.ach-foot{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.ach-head .hint{max-width:620px}
+.ach-card{transition:border-color .15s ease,background .15s ease}
+.ach-card:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:760px){.ach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.achievements{padding:14px}.ach-grid{grid-template-columns:1fr}.ach-head .btn{width:100%}}
 
