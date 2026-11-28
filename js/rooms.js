@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var R = { id: 0, code: "", st: null, board: null, cls: null, err: "", busy: false, form: {}, join: "", confirm: false,
-            poll: null, tick: null, deadline: 0, startAt: 0, inLead: false, lastN: 0, lastTick: -1, shownScore: 0, fxIdx: -2, sig: "", asked: false, fetching: false, bankPools: null };
+            poll: null, tick: null, deadline: 0, startAt: 0, inLead: false, lastN: 0, lastTick: -1, shownScore: 0, fxIdx: -2, sig: "", asked: false, fetching: false, bankPools: null, shareNote: "" };
   DX.rooms = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave };
 
   var css = document.createElement("style");
@@ -273,7 +273,7 @@
         (s.explain ? '<p>' + esc(s.explain) + '</p>' : "") + '<p class="tag">Your score <b id="lv-score" data-to="' + s.my_score + '">' + R.shownScore + '</b> · rank ' + s.my_rank + ' of ' + s.players + '</p>' + (s.n_teams ? teamBoardHtml(R.teamBoard) : "") + '<h3>Top 5</h3>' + boardHtml(R.board, 5) +
         '<p class="tag">' + (s.pace === "auto" ? "Next question starting…" : "Waiting for the host…") + '</p></section>';
     } else out = '<section class="lv"><h3>Finished</h3><p>You scored <b id="lv-score" data-to="' + s.my_score + '">' + R.shownScore + '</b> and ranked <b>' + s.my_rank + '</b> of ' + s.players + '.</p>' + (s.n_teams ? teamBoardHtml(R.teamBoard) : "") + boardHtml(R.board, 10) + classHtml(R.cls) +
-      '<div class="row tight"><button class="btn small" data-act="leaveroom">Done</button></div></section>';
+      '<div class="row tight"><button class="btn primary small" data-act="share-result">Challenge someone to beat your score</button><button class="btn small" data-act="leaveroom">Done</button></div>' + (R.shareNote ? '<p class="hint" role="status">' + esc(R.shareNote) + '</p>' : '') + '</section>';
     return out;
   }
   function toolsHtml() {
@@ -306,22 +306,22 @@
   }
   function friendFormHtml() {
     var kind = fv("ff-kind", "q"), pace = fv("ff-pace", "host");
-    return '<section class="section stack lvf"><h2>Practice with friends</h2><p class="hint">Start a room, share the code, and play together on your phones. You play too. Needs at least 2 players.</p>' +
+    return '<section class="section stack lvf"><h2>Challenge friends</h2><p class="hint">Set a subject or individual topic, choose the round length and pace, then share your invite. Play head-to-head or bring a study group; everyone answers on their own phone and the live leaderboard tracks the scores.</p>' +
       '<div class="field"><label class="label" for="ff-name">Name</label><input type="text" id="ff-name" maxlength="60" value="' + esc(fv("ff-name", "")) + '" placeholder="Study round"></div>' +
       '<div class="field"><label class="label" for="ff-kind">Round type</label><select id="ff-kind"><option value="q"' + (kind === "q" ? " selected" : "") + '>Questions</option><option value="t"' + (kind === "t" ? " selected" : "") + '>Guess the term from clues</option></select></div>' +
       '<div class="field"><label class="label" for="ff-scope">Topic</label><select id="ff-scope">' + scopeOptions() + '</select></div>' +
       '<div class="field"><label class="label" for="ff-pace">Pace</label><select id="ff-pace"><option value="host"' + (pace === "host" ? " selected" : "") + '>I tap Next</option><option value="auto"' + (pace === "auto" ? " selected" : "") + '>Timers move on by themselves</option></select></div>' +
       '<div class="teamrow"><div class="field"><label class="label" for="ff-n">Rounds (3 to 20)</label><input type="number" id="ff-n" min="3" max="20" value="' + esc(fv("ff-n", "8")) + '"></div>' +
       '<div class="field"><label class="label" for="ff-sec">Seconds each (10 to 60)</label><input type="number" id="ff-sec" min="10" max="60" value="' + esc(fv("ff-sec", "20")) + '"></div></div>' +
-      '<div class="row tight"><button class="btn primary" data-act="fcreate"' + (R.busy ? " disabled" : "") + '>Create room</button></div></section>';
+      '<div class="row tight"><button class="btn primary" data-act="fcreate"' + (R.busy ? " disabled" : "") + '>Create challenge</button></div></section>';
   }
   function inviteUrl() { return location.origin + location.pathname + "?room=" + R.code + "#live"; }
   function friendHostHtml(s) {
     var b = R.busy ? " disabled" : "", ctl = "";
     if (s.status === "lobby") {
-      return '<section class="lv"><p class="tag">Share this code or the invite link with your friends</p><div class="lvcode" aria-label="Room code">' + esc(R.code) + '</div>' +
+      return '<section class="lv"><p class="tag">Challenge is ready — share the code or invite link</p><div class="lvcode" aria-label="Room code">' + esc(R.code) + '</div>' +
         '<p class="tag">' + esc(s.name) + ' · ' + s.players + ' of ' + s.max_players + ' joined' + (s.players < 2 ? " · waiting for a friend" : "") + '</p>' +
-        '<div class="row tight"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Join my DxDrill study round. Code " + R.code + " " + inviteUrl()) + '">Send on WhatsApp</a><button class="btn ghost" data-act="copyinv">Copy invite link</button></div>' +
+        '<div class="row tight"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent("Join my DxDrill peer challenge. Code " + R.code + " " + inviteUrl()) + '">Send on WhatsApp</a><button class="btn ghost" data-act="copyinv">Copy invite link</button></div>' +
         '<div class="row tight"><button class="btn primary" data-act="start"' + (s.players < 2 || R.busy ? " disabled" : "") + '>Start (' + s.players + ' joined)</button><button class="btn ghost small" data-act="del">Close room</button></div></section>' +
         (R.confirm ? '<p class="note bad">Close this room? Everyone loses it.</p><div class="row tight"><button class="btn small primary" data-act="delyes">Yes, close it</button><button class="btn ghost small" data-act="delno">Keep</button></div>' : "");
     }
@@ -435,6 +435,15 @@
       return;
     }
     if (a === "join") join();
+    else if (a === "share-result") {
+      var st = R.st, title = st && st.name ? st.name : "DxDrill live challenge";
+      if (!st || st.status !== "finished") return;
+      var url = location.origin + location.pathname + "#live";
+      var msg = "I scored " + st.my_score + " points and ranked " + st.my_rank + " of " + st.players + " in “" + title + "” on DxDrill. Think you can beat my score? Start a peer challenge: " + url;
+      if (navigator.share) navigator.share({ title: "Beat my DxDrill score", text: msg, url: url }).then(function () { R.shareNote = "Challenge shared."; repaint(); }).catch(function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { R.shareNote = "Challenge text copied."; repaint(); }, function () { R.shareNote = msg; repaint(); }); else { R.shareNote = msg; repaint(); } });
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { R.shareNote = "Challenge text copied."; repaint(); }, function () { R.shareNote = msg; repaint(); });
+      else { R.shareNote = msg; repaint(); }
+    }
     else if (a === "fcreate") friendCreate();
     else if (a === "team") act("room_set_team", { p_room: R.id, p_team: parseInt(t.getAttribute("data-t"), 10) }, fetchState);
     else if (a === "descdone") { R.descDone = R.st.cur_idx; act("room_describe_done", { p_room: R.id, p_idx: R.st.cur_idx }, fetchState); }
