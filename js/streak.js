@@ -47,15 +47,25 @@
     { id: "explorer10", title: "Wide-Ranging Learner", detail: "Practise questions in 10 topics", test: function (x) { return x.topics >= 10; }, goal: 10, value: function (x) { return x.topics; } }
   ];
   function achievementStats() {
-    var st = DX.stats(), correct = 0, attempted = 0, topics = {}, topicByQuestion = {};
+    var si = DX.streakInfo(), cloud = DX.cloud, remote = cloud && cloud.ok && cloud.user && cloud.tfStats && cloud.tfStats.loaded && cloud.tfStats.data && !cloud.tfStats.error ? cloud.tfStats.data : null;
+    if (remote) {
+      var activeTopics = (remote.topics || []).filter(function (t) {
+        return Number(t.mcq_attempts || 0) + Number(t.tf_statements || 0) > 0;
+      }).length;
+      var attempts = Math.max(0, Number(remote.overall_attempts) || 0);
+      var correct = Math.max(0, Number(remote.overall_correct) || 0);
+      return { correct: correct, attempted: attempts, accuracy: attempts ? Math.round(correct / attempts * 100) : 0,
+        topics: activeTopics, best: si.best || 0, current: si.count || 0, source: "Synced account progress" };
+    }
+    var st = DX.stats(), localCorrect = 0, localAttempts = 0, topics = {}, topicByQuestion = {};
     (DX.questions || []).forEach(function (q) { topicByQuestion[String(q.id)] = q.topic; });
     Object.keys(st || {}).forEach(function (id) {
       var row = st[id] || {}, n = Math.max(0, Number(row.n) || 0), c = Math.max(0, Number(row.c) || 0);
-      attempted += n; correct += c;
+      localAttempts += n; localCorrect += c;
       if (n && topicByQuestion[id]) topics[topicByQuestion[id]] = 1;
     });
-    var si = DX.streakInfo();
-    return { correct: correct, attempted: attempted, topics: Object.keys(topics).length, best: si.best || 0, current: si.count || 0 };
+    return { correct: localCorrect, attempted: localAttempts, accuracy: localAttempts ? Math.round(localCorrect / localAttempts * 100) : 0,
+      topics: Object.keys(topics).length, best: si.best || 0, current: si.count || 0, source: "Practice history saved on this device" };
   }
   function achievementHtml() {
     var x = achievementStats(), unlocked = ACHIEVEMENTS.filter(function (a) { return a.test(x); }).length;
@@ -67,7 +77,7 @@
   }
   function shareAchievement() {
     var x = achievementStats(), unlocked = ACHIEVEMENTS.filter(function (a) { return a.test(x); });
-    var text = 'My DxDrill progress: ' + x.correct + ' correct answers across ' + x.topics + ' topics, with a ' + x.best + '-day personal-best study streak. ' + unlocked.length + '/' + ACHIEVEMENTS.length + ' achievements unlocked. Keep learning with DxDrill!';
+    var text = 'My DxDrill progress: ' + x.correct + ' correct answers from ' + x.attempted + ' responses (' + x.accuracy + '% accuracy) across ' + x.topics + ' topics, with a ' + x.best + '-day personal-best study streak. ' + unlocked.length + '/' + ACHIEVEMENTS.length + ' achievements unlocked. Stats: ' + x.source + '. Keep learning with DxDrill!';
     var canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630;
     var ctx = canvas.getContext("2d");
     if (!ctx) { shareText(text); return; }
@@ -75,12 +85,13 @@
     ctx.fillStyle = "#4cc3e0"; ctx.fillRect(72, 72, 12, 486);
     ctx.fillStyle = "#ffffff"; ctx.font = "bold 38px Arial"; ctx.fillText("DxDrill", 120, 125);
     ctx.fillStyle = "#a9c0ca"; ctx.font = "24px Arial"; ctx.fillText("MY LEARNING MILESTONES", 120, 190);
-    ctx.fillStyle = "#ffffff"; ctx.font = "bold 72px Arial"; ctx.fillText(x.correct.toLocaleString() + " correct answers", 120, 300);
-    ctx.font = "34px Arial"; ctx.fillStyle = "#dce9ee";
-    ctx.fillText(x.topics + " topics explored", 120, 385);
-    ctx.fillText(x.best + "-day personal-best streak", 120, 445);
-    ctx.fillStyle = "#4cc3e0"; ctx.font = "bold 26px Arial"; ctx.fillText(unlocked.length + " / " + ACHIEVEMENTS.length + " achievements unlocked", 120, 525);
-    ctx.fillStyle = "#a9c0ca"; ctx.font = "20px Arial"; ctx.fillText("Keep learning. Keep improving.", 120, 575);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 68px Arial"; ctx.fillText(x.correct.toLocaleString() + " correct answers", 120, 292);
+    ctx.font = "31px Arial"; ctx.fillStyle = "#dce9ee";
+    ctx.fillText(x.topics + " topics explored", 120, 365);
+    ctx.fillText(x.best + "-day personal-best streak", 120, 420);
+    ctx.fillText(x.attempted.toLocaleString() + " responses · " + x.accuracy + "% accuracy", 120, 475);
+    ctx.fillStyle = "#4cc3e0"; ctx.font = "bold 25px Arial"; ctx.fillText(unlocked.length + " / " + ACHIEVEMENTS.length + " achievements unlocked", 120, 535);
+    ctx.fillStyle = "#a9c0ca"; ctx.font = "18px Arial"; ctx.fillText(x.source + " · Keep learning. Keep improving.", 120, 580);
     canvas.toBlob(function (blob) {
       if (!blob) { shareText(text); return; }
       var file;
@@ -136,7 +147,9 @@
   DX.mountStreakPanel = function () {
     renderStreakCalendar();
     var root = document.getElementById("streak-calendar");
-    if (!root || root.getAttribute("data-bound")) return;
+    if (!root) return;
+    if (DX.cloud && DX.cloud.ok && DX.cloud.user && DX.cloud.loadLearningProgress && !(DX.cloud.tfStats && (DX.cloud.tfStats.loaded || DX.cloud.tfStats.loading))) DX.cloud.loadLearningProgress();
+    if (root.getAttribute("data-bound")) return;
     root.setAttribute("data-bound", "1");
     root.addEventListener("click", function (e) {
       var share = e.target.closest("[data-ach-share]");
