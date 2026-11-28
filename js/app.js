@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc;
   var app = document.getElementById("app");
-  var current = null;
+  var current = null, activeRoute = "home";
 
   function home() {
     var subs = DX.curriculum.subjects;
@@ -200,7 +200,7 @@
       return;
     }
     navVisibility();
-    current = routes[h]; backBar(h); pagePing(h);
+    current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -216,7 +216,16 @@
   }
 
   DX.refreshHome = route;
-  app.addEventListener("click", function (e) { if (current && current.onClick) current.onClick(e); });
+  function invokePageHandler(kind, e) {
+    if (!current || !current[kind]) return;
+    try { current[kind](e); }
+    catch (err) {
+      var submit = activeRoute === "exam" && e && e.target && e.target.closest && e.target.closest('[data-exam="submit"]');
+      var code = submit ? "EXAM-SUBMIT-001" : activeRoute === "exam" ? "EXAM-LOAD-001" : "APP-JS-001";
+      if (DX.errors) DX.errors.capture(code, err, "Page action: " + activeRoute + " / " + kind, true);
+    }
+  }
+  app.addEventListener("click", function (e) { invokePageHandler("onClick", e); });
   /* Clicking the link of the page you are already on returns that page to its start (practice only). */
   document.querySelector(".nav").addEventListener("click", function (e) {
     var a = e.target.closest("[data-nav]");
@@ -224,13 +233,13 @@
     var h = (location.hash || "#home").slice(1);
     if (a.getAttribute("data-nav") === h && current && current.reset) { current.reset(); route(); }
   });
-  app.addEventListener("input", function (e) { if (current && current.onInput) current.onInput(e); });
-  app.addEventListener("change", function (e) { if (current && current.onInput) current.onInput(e); });
+  app.addEventListener("input", function (e) { invokePageHandler("onInput", e); });
+  app.addEventListener("change", function (e) { invokePageHandler("onInput", e); });
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    if (current && current.onKey) current.onKey(e);
+    invokePageHandler("onKey", e);
   });
 
   /* theme: auto -> light -> dark */
