@@ -18,7 +18,7 @@ self.addEventListener("install", function (e) {
        "file missing" error. Non-critical assets may still fail without blocking install. */
     var shell = Promise.all(SHELL.map(function (u) {
       return cache.add(new Request(u, { cache: "reload" })).catch(function (err) {
-        if (/\\.js$/i.test(u) || u === "index.html" || u === "css/style.css") throw err;
+        if (/\.js$/i.test(u) || u === "index.html" || u === "css/style.css") throw err;
       });
     }));
     /* Every question and term file listed in data/manifest.json is saved too, so new topics need no change here. */
