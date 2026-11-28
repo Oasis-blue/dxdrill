@@ -59,7 +59,7 @@
       if (isTF(q)) {
         if (x.pick !== null && x.pick !== undefined && (typeof x.pick !== "object" || Array.isArray(x.pick))) { DX.store.set(KEY, null); return false; }
         var tfPick = x.pick && typeof x.pick === "object" ? x.pick : {};
-        Object.keys(tfPick).forEach(function (k) { if (!/^\\d+$/.test(k) || Number(k) >= q.items.length || ["t", "f"].indexOf(tfPick[k]) < 0) delete tfPick[k]; });
+        Object.keys(tfPick).forEach(function (k) { if (!/^\d+$/.test(k) || Number(k) >= q.items.length || ["t", "f"].indexOf(tfPick[k]) < 0) delete tfPick[k]; });
         items.push({ q: q, order: q.items.map(function (_, n) { return n; }), pick: tfPick, flagged: !!x.flagged });
       } else {
         if (!Array.isArray(x.order) || x.order.length !== q.options.length) { DX.store.set(KEY, null); return false; }
@@ -112,7 +112,7 @@
     if (!pool.length) return;
     var qs = makePaper(pool, cfg.count, cfg.distribution);
     if (!qs.length) return;
-    var duration = qs.length * cfg.seconds * 1000;
+    var duration = qs.reduce(function (sum, q) { return sum + (isTF(q) ? q.items.length : 1) * cfg.seconds * 1000; }, 0);
     E.run = { items: qs.map(function (q) { return { q: q, order: isTF(q) ? q.items.map(function (_, i) { return i; }) : DX.optOrder(q.options), pick: isTF(q) ? {} : null, flagged: false }; }),
       index: 0, startedAt: Date.now(), deadline: Date.now() + duration, duration: duration,
       config: { subjects: cfg.subjects.slice(), topics: cfg.topics.slice(), count: cfg.count, seconds: cfg.seconds, distribution: cfg.distribution, questionType: cfg.questionType, label: scopeLabel(cfg) },
@@ -147,7 +147,7 @@
     r.done = true; r.autoSubmitted = !!auto; r.finishedAt = Date.now(); r.summary = s;
     DX.record(r.items.filter(function (x) { return !isTF(x.q) && x.pick !== null; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; }));
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
-      correct: s.right, percent: s.percent, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
+      correct: s.right, percent: s.percent, net: s.net, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
       distribution: r.config.distribution, items: r.items.map(function (x) {
         return { q: isTF(x.q) ? { id: x.q.id, type: "tf", q: x.q.q, items: x.q.items.map(function (st) { return { text: st.text, answer: st.answer, explain: st.explain || "" }; }), subject: x.q.subject || "", topic: x.q.topic || "" } : { id: x.q.id, q: x.q.q, options: x.q.options.slice(), answer: x.q.answer, explain: x.q.explain || "", subject: x.q.subject || "", topic: x.q.topic || "", image: x.q.image || "" }, pick: x.pick, flagged: !!x.flagged };
       }) });
@@ -219,14 +219,14 @@
       '<button type="button" data-exam="distribution" data-value="random" class="' + (cfg.distribution === "random" ? 'active' : '') + '"><b>Fully random</b><small>Randomly sample from all eligible questions.</small></button></div></div>' +
       '<div class="exam-config-summary"><div><b>' + max + '</b><span>eligible questions</span></div><div><b>' + (cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) + '</b><span>in this paper</span></div><div><b>' + Math.ceil((cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) * cfg.seconds / 60) + ' min</b><span>time allowed</span></div></div>' +
       '<button type="button" class="btn primary exam-begin" data-exam="start"' + (!max ? ' disabled' : '') + '>Begin examination</button>' +
-      (!max ? '<p class="note">No eligible MCQs match this selection yet. Choose another subject or clear the topic filters.</p>' : '') + '</section>';
+      (!max ? '<p class="note">No eligible questions match this selection yet. Choose another subject or clear the topic filters.</p>' : '') + '</section>';
   }
   function startView() {
     var saved = DX.store.get(KEY, null), hist = history();
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Examination hall</p><h1>Timed examination</h1><p class="lede">Build a paper from the MDCN curriculum. Choose subjects, narrow it to specific topics, set the paper length and time allowance, then begin.</p></header>' +
       (saved ? '<section class="exam-resume"><b>Unfinished examination found</b><p class="muted">Your paper, selected subjects and topics, answers and remaining time were saved on this device.</p><div class="row"><button class="btn primary" data-exam="resume">Resume examination</button><button class="btn ghost" data-exam="discard">Discard and start again</button></div></section>' : '') +
       configView() +
-      '<section class="exam-rules"><h2>Candidate instructions</h2><ul><li>Your countdown starts as soon as you begin and continues if you leave the page or refresh.</li><li>There is no pause during an active paper. If time reaches zero, your answers are submitted automatically.</li><li>Select one answer per question. Use the question navigator to move around the paper.</li><li>Mark uncertain questions for review. Before final submission, you will see every unanswered and flagged item and can return to it.</li><li>After submission, answers cannot be changed. Your result and answer review are saved on this device.</li></ul></section>' +
+      '<section class="exam-rules"><h2>Candidate instructions</h2><ul><li>Your countdown starts as soon as you begin and continues if you leave the page or refresh.</li><li>There is no pause during an active paper. If time reaches zero, your answers are submitted automatically.</li><li>Choose one option per MCQ, or mark each statement True or False in a True / False stem. Use the question navigator to move around the paper.</li><li>Mark uncertain questions for review. Before final submission, you will see every unanswered and flagged item and can return to it.</li><li>After submission, answers cannot be changed. Your result and answer review are saved on this device.</li></ul></section>' +
       (hist.length ? '<section class="section"><div class="exam-config-heading"><h2>Examination history</h2><button class="exam-text-btn" data-exam="history">View all attempts (' + hist.length + ')</button></div><div class="exam-history">' + hist.slice(0,5).map(function (x) { return x.items && x.items.length ? '<button type="button" class="exam-history-row" data-exam="history-open" data-id="' + esc(x.id) + '"><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span><span class="exam-history-arrow">Review →</span></button>' : '<div class="exam-history-row"><b>' + x.percent + '%</b><span>' + esc(x.scope || 'Full curriculum') + ' · ' + x.correct + '/' + x.total + ' correct · ' + new Date(x.date).toLocaleDateString() + '</span><span class="exam-history-arrow">Score only</span></div>'; }).join('') + '</div></section>' : '') + '</div>';
   }
   function historyView() {
@@ -239,7 +239,7 @@
     var r = E.run, x = r.items[r.index], q = x.q, n = r.items.length;
     var answered = r.items.filter(function (it) { return isTF(it.q) ? Object.keys(it.pick || {}).length > 0 : it.pick !== null; }).length;
     var options = isTF(q) ? q.items.map(function (st, i) { var pick = x.pick && x.pick[i] || ""; return '<div class="exam-tf-statement"><p><b>' + (i + 1) + '.</b> ' + esc(st.text) + '</p><div class="exam-tf-actions"><button type="button" class="exam-option' + (pick === "t" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="t" aria-pressed="' + (pick === "t") + '">True</button><button type="button" class="exam-option' + (pick === "f" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="f" aria-pressed="' + (pick === "f") + '">False</button></div></div>'; }).join('') : x.order.map(function (oi, i) { return '<button type="button" class="exam-option' + (x.pick === oi ? ' chosen' : '') + '" data-exam="answer" data-option="' + oi + '" aria-pressed="' + (x.pick === oi) + '"><span class="exam-letter">' + "ABCDEF"[i] + '</span><span>' + esc(q.options[oi]) + '</span></button>'; }).join('');
-    var nav = r.items.map(function (it, i) { return '<button type="button" class="exam-nav' + (i === r.index ? ' current' : '') + (it.pick !== null ? ' answered' : '') + (it.flagged ? ' flagged' : '') + '" data-exam="goto" data-index="' + i + '" aria-label="Question ' + (i + 1) + (it.pick !== null ? ', answered' : ', unanswered') + (it.flagged ? ', flagged' : '') + '">' + (i + 1) + '</button>'; }).join('');
+    var nav = r.items.map(function (it, i) { var done = isTF(it.q) ? Object.keys(it.pick || {}).length > 0 : it.pick !== null; return '<button type="button" class="exam-nav' + (i === r.index ? ' current' : '') + (done ? ' answered' : '') + (it.flagged ? ' flagged' : '') + '" data-exam="goto" data-index="' + i + '" aria-label="Question ' + (i + 1) + (done ? ', answered' : ', unanswered') + (it.flagged ? ', flagged' : '') + '">' + (i + 1) + '</button>'; }).join('');
     return '<div class="wrap stack exam-wrap"><div class="exam-top"><div><p class="eyebrow">Examination in progress</p><b>' + esc(r.config.label) + ' · Question ' + (r.index + 1) + ' of ' + n + '</b></div><div class="exam-clock" id="exam-clock" role="timer" aria-live="off">--:--</div></div>' +
       '<div class="exam-progress"><i style="width:' + Math.round(answered / n * 100) + '%"></i></div>' +
       (r.resumed ? '<p class="note" role="status">Your examination has been restored.</p>' : '') +
@@ -255,7 +255,7 @@
     var rows = r.items.map(function (x, i) {
       var hasAnswer = isTF(x.q) ? Object.keys(x.pick || {}).length > 0 : x.pick !== null;
       var status = hasAnswer ? "Answered" : "Unanswered";
-      return '<div class="exam-submit-row"><span class="exam-submit-number">Q' + (i + 1) + '</span><span class="exam-submit-status ' + (x.pick === null ? 'missing' : 'done') + '">' + status + (x.flagged ? ' · Flagged' : '') + '</span><button type="button" class="exam-text-btn" data-exam="goto" data-index="' + i + '">Review question</button></div>';
+      return '<div class="exam-submit-row"><span class="exam-submit-number">Q' + (i + 1) + '</span><span class="exam-submit-status ' + (hasAnswer ? 'done' : 'missing') + '">' + status + (x.flagged ? ' · Flagged' : '') + '</span><button type="button" class="exam-text-btn" data-exam="goto" data-index="' + i + '">Review question</button></div>';
     }).join('');
     return '<div class="wrap stack exam-wrap"><header><p class="eyebrow">Final check</p><h1>Review before submission</h1><p class="lede">Check your unanswered and flagged questions. You can still return to any question and change your answers.</p></header>' +
       '<section class="exam-submit-summary"><div><b>' + s.answered + '/' + s.total + '</b><span>answered</span></div><div><b>' + (s.total - s.answered) + '</b><span>unanswered</span></div><div><b>' + s.flagged + '</b><span>flagged</span></div></section>' +
@@ -337,7 +337,7 @@
         E.historyMode = false;
         E.run = { items: record.items.map(function (it) { return { q: it.q, order: isTF(it.q) ? it.q.items.map(function (_, i) { return i; }) : it.q.options.map(function (_, i) { return i; }), pick: it.pick == null ? (isTF(it.q) ? {} : null) : it.pick, flagged: !!it.flagged }; }),
           index: 0, startedAt: record.date, deadline: record.date + record.seconds * 1000, config: { label: record.scope || 'Past examination', distribution: record.distribution || 'balanced' },
-          done: true, archived: true, autoSubmitted: !!record.auto, summary: { right: record.correct, answered: record.answered, flagged: record.items.filter(function (it) { return it.flagged; }).length, total: record.total, percent: record.percent }, showReview: true };
+          done: true, archived: true, autoSubmitted: !!record.auto, summary: { right: record.correct, answered: record.answered, flagged: record.items.filter(function (it) { return it.flagged; }).length, total: record.total, percent: record.percent, net: record.net || record.correct }, showReview: true };
         render();
       }
     }
