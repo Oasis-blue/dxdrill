@@ -22,6 +22,26 @@
     "STORAGE-001": ["This device could not save some local information.", "high", "Storage"],
     "USER-REPORT-001": ["A problem was reported by a student.", "low", "User report"]
   };
+  /* Administrator guidance is kept beside the canonical registry so the
+     directory cannot silently drift from the codes students receive. */
+  var adminGuidance = {
+    "APP-ROUTE-001": ["The requested hash route has no registered page module.", "Check route registration, navigation links and the page module export."],
+    "APP-START-001": ["The application bootstrap sequence did not complete.", "Inspect startup console errors, dependency order, configuration and required assets."],
+    "APP-SCRIPT-001": ["A JavaScript asset failed to load or returned an unusable response.", "Check the asset URL, deployment contents, case-sensitive path, cache version and service-worker precache."],
+    "APP-JS-001": ["An uncaught JavaScript exception interrupted page behaviour.", "Inspect the sanitized technical detail and reproduce on the reported page and app version."],
+    "DATA-LOAD-001": ["Question-bank data could not be retrieved, parsed or made usable.", "Check question JSON paths, response status, schema validity and content bundle deployment."],
+    "EXAM-LOAD-001": ["The examination module failed before a usable exam session was ready.", "Check exam.js and its dependencies, question availability, session setup and browser console."],
+    "EXAM-SUBMIT-001": ["The exam submission workflow did not complete successfully.", "Verify authentication, submission RPC/API response, duplicate-submit handling and whether an attempt was persisted before retrying."],
+    "NET-REQUEST-001": ["An asynchronous request failed; the code alone does not prove whether the cause is network, server or request handling.", "Inspect online status, HTTP/RPC response, timeout and server logs; identify the originating module before classifying root cause."],
+    "LEARN-PROGRESS-001": ["The learner's synced progress request failed after the app classified the failure.", "Check my_learning_progress and my_learning_analytics RPCs, migration state, RLS permissions and network/auth status."],
+    "DB-RPC-001": ["A required Postgres RPC is missing, renamed or absent from the PostgREST schema cache.", "Verify the function name/signature, migration deployment and schema-cache refresh."],
+    "DB-PERMISSION-001": ["Postgres rejected the request under grants or row-level security policies.", "Review authenticated-role grants, RLS policies and function security mode; do not disable RLS as a workaround."],
+    "AUTH-SESSION-001": ["The current authentication token/session is invalid, expired or rejected.", "Check session refresh, JWT validity and Supabase auth status; ask the learner to sign in again if needed."],
+    "REMINDER-TEST-001": ["The test-push workflow failed or the server did not confirm push-service acceptance.", "Inspect the swift-action invocation logs, HTTP response, VAPID configuration, subscription validity and delivered count."],
+    "CACHE-UPDATE-001": ["The service worker could not install or complete an application cache update.", "Inspect service-worker install/activate logs, precache URLs, asset availability and cache version consistency."],
+    "STORAGE-001": ["A local browser storage operation failed or storage was unavailable.", "Check quota, private-browsing restrictions, browser storage support and serialization errors; preserve server-side data."],
+    "USER-REPORT-001": ["A learner submitted a general report; this code is a reporting category, not a confirmed technical root cause.", "Read the learner description and attached page/version context, then classify or link the underlying incident."]
+  };
   function read(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; } }
   function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } }
   function device() {
@@ -152,7 +172,7 @@
   window.addEventListener("load", function () { installButton(); setTimeout(trySync, 1800); });
   window.addEventListener("hashchange", function () { installButton(); });
   DX.errors = {
-    registry: registry, capture: capture, report: report, openReport: openReport,
+    registry: registry, adminGuidance: adminGuidance, capture: capture, report: report, openReport: openReport,
     copyCode: copyCode, sync: trySync, showPageUnavailable: function (page) {
       var rec = capture("APP-ROUTE-001", "No registered module for route " + page, page, false);
       return '<div class="wrap stack dx-error-page"><p class="eyebrow">Something went wrong</p><h1>We couldn’t open this page.</h1><p class="lede">Try reloading DxDrill. If the problem continues, send us the reference code below.</p><p class="dx-error-code"><b>' + rec.code + '</b><button class="btn small" type="button" data-dx-copy="' + rec.code + '">Copy code</button><button class="btn small primary" type="button" data-dx-report="' + rec.code + '">Report problem</button></p></div>';
