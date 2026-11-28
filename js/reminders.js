@@ -3,6 +3,8 @@
   var DX = window.DX;
   var R = { loaded: false, loading: false, prefs: null, subscription: null, error: "", busy: false };
   DX.reminders = R;
+  /* The URL suffix must match the deployed Supabase Edge Function name.
+     The source file lives under study-reminders/, but is deployed as swift-action. */
   var FN = "https://dkullruinrnwjmhlxlpl.supabase.co/functions/v1/swift-action";
   function client() { return DX.cloud && DX.cloud.sb && DX.cloud.user ? DX.cloud.sb : null; }
   function repaint() {
@@ -105,16 +107,32 @@
     return authHeaders().then(function (headers) {
       return fetch(FN, { method: "POST", headers: headers, body: JSON.stringify({ action: "test" }) });
     }).then(function (res) {
-      return res.json().then(function (data) {
-        if (!res.ok) throw new Error(data.error || "Could not send a test reminder.");
+      return res.text().then(function (raw) {
+        var data;
+        try { data = raw ? JSON.parse(raw) : {}; } catch (_) { data = {}; }
+        if (!res.ok) {
+          var failure = new Error(data.error || ("Reminder service returned HTTP " + res.status + "."));
+          failure.status = res.status;
+          failure.code = res.status === 401 ? "AUTH-SESSION-001" : "REMINDER-TEST-001";
+          throw failure;
+        }
+        if (!data || data.ok !== true || Number(data.delivered) < 1) {
+          var rejected = new Error(data && data.error || "The server did not confirm that the push service accepted the test notification.");
+          rejected.code = "REMINDER-TEST-001";
+          throw rejected;
+        }
         return data;
       });
     }).then(function (data) {
-      R.busy = false; repaint();
-      if (DX.toast) DX.toast("Test notification sent. Check your device notifications.");
+      R.busy = false; R.error = ""; repaint();
+      var count = Number(data.delivered) || 1;
+      if (DX.toast) DX.toast("The push service accepted the test notification for " + count + " device" + (count === 1 ? "" : "s") + ". Check your notifications; actual display depends on your browser and phone settings.");
       return data;
     }).catch(function (e) {
-      R.busy = false; R.error = e.message || "Could not send a test reminder."; repaint(); throw e;
+      R.busy = false;
+      var incident = DX.errors ? DX.errors.capture(e.code || "REMINDER-TEST-001", e, "Study reminder test push", false) : null;
+      R.error = (e.message || "Could not send a test reminder.") + (incident ? " Reference: " + incident.code : "");
+      repaint(); throw e;
     });
   };
   R.disable = function () {
