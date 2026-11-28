@@ -691,3 +691,22 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-breakdown-row>i>em{display:block;height:100%;border-radius:inherit;background:var(--accent)}
 .exam-breakdown-row>small{color:var(--muted);text-align:right}
 @media(max-width:520px){.exam-history-card{gap:9px;padding:11px}.exam-history-arrow{font-size:11px}.exam-breakdown-row{grid-template-columns:minmax(80px,1fr) auto 65px 32px;gap:6px;font-size:11px}.exam-history-row{gap:8px}.exam-history-row>b{font-size:19px}}
+
+
+/* Phase 7 Run 4 · exam hall review checkpoint */
+.exam-shortcuts{margin:0;font-size:12px;text-align:center}
+.exam-submit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exam-submit-summary>div{display:grid;gap:4px;padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
+.exam-submit-summary b{font:700 23px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.exam-submit-summary span{font-size:12px;color:var(--muted)}
+.exam-submit-list{display:grid;gap:0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.exam-submit-list h2{font-size:16px;margin-bottom:9px}
+.exam-submit-row{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 0;border-bottom:1px solid var(--line)}
+.exam-submit-row:last-child{border-bottom:0}
+.exam-submit-number{font-weight:700;min-width:32px}
+.exam-submit-status{flex:1;font-size:13px}
+.exam-submit-status.missing{color:var(--danger,#c65b50)}
+.exam-submit-status.done{color:var(--muted)}
+.exam-submit-row .exam-text-btn{white-space:nowrap}
+.exam-submit-summary+ .exam-submit-list{margin-top:2px}
+@media(max-width:520px){.exam-submit-row{gap:8px}.exam-submit-row .exam-text-btn{font-size:12px}.exam-submit-summary>div{padding:12px 6px}.exam-footer{display:grid;grid-template-columns:1fr 1fr}.exam-footer [data-exam="submit"]{grid-column:1/-1}}
