@@ -77,7 +77,7 @@
     if (!e) return false;
     var m = String(e.message || e);
     if (/sending (recovery|confirmation|magic|email)|error sending/i.test(m)) return false;   /* the server answered, it just could not send the email */
-    return e.name === "AuthRetryableFetchError" || e.status === 0 || e.status === 502 || e.status === 503 || e.status === 504 || e.status === 540 || (!e.code && !e.status && /fetch|network|timeout|json|unexpected|load failed/i.test(m));
+    return e.name === "AuthRetryableFetchError" || e.status === 0 || e.status === 502 || e.status === 503 || e.status === 504 || e.status === 540 || (!e.code && !e.status && /failed to fetch|fetch failed|network|timeout|load failed|connection/i.test(m));
   };
   function niceError(e) {
     if (C.isDown(e)) return DOWN;
