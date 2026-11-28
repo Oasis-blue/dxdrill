@@ -129,6 +129,12 @@
   }, true);
   window.addEventListener("unhandledrejection", function (e) { capture("NET-REQUEST-001", e && e.reason, "Unhandled asynchronous operation", true); });
   window.addEventListener("online", trySync);
+  if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      var data = e && e.data;
+      if (data && data.type === "DX_ERROR") capture(codeFor(data.code || "CACHE-UPDATE-001"), data.detail || "Service worker update failed", "Service worker installation", true);
+    });
+  }
   window.addEventListener("load", function () { installButton(); setTimeout(trySync, 1800); });
   window.addEventListener("hashchange", function () { installButton(); });
   DX.errors = {
