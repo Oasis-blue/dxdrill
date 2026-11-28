@@ -26,6 +26,19 @@
       paint();
     }).catch(function () { state.error = "Could not reach the server."; paint(); });
   }
+  function topicChoices(selected) {
+    var out = [], subjects = DX.curriculum && DX.curriculum.subjects || [], questions = DX.questions || [];
+    subjects.forEach(function (subject) {
+      (subject.areas || []).forEach(function (area) {
+        var options = (area.topics || []).map(function (topic) {
+          var ids = questions.filter(function (q) { return q && q.topic === topic.id && q.id; }).map(function (q) { return String(q.id); });
+          return ids.length ? '<option value="' + esc(topic.id) + '"' + (selected === topic.id ? ' selected' : '') + '>' + esc(topic.name) + ' (' + ids.length + ' MCQs)</option>' : '';
+        }).join('');
+        if (options) out.push('<optgroup label="' + esc(subject.name + ' · ' + area.name) + '">' + options + '</optgroup>');
+      });
+    });
+    return out.join('');
+  }
   function groupList() {
     if (state.loading) return '<p class="muted">Loading your groups…</p>';
     if (!state.groups.length) return '<p class="muted">You have not joined a study group yet. Create one or enter an invite code from a classmate.</p>';
@@ -38,12 +51,14 @@
     var d = state.detail;
     if (!d) return '<p class="muted">Loading group…</p>';
     var target = Number(d.goal_target) || 0, progress = Number(d.weekly_correct) || 0, pct = target ? Math.min(100, Math.round(progress / target * 100)) : 0;
+    var topicName = "";
+    (DX.curriculum.subjects || []).forEach(function (s) { (s.areas || []).forEach(function (a) { (a.topics || []).forEach(function (t) { if (t.id === d.goal_topic) topicName = t.name; }); }); });
     var members = Array.isArray(d.members) ? d.members : [];
     return '<section class="sg-detail"><div class="row tight"><button class="btn ghost small" data-sg="back">← All groups</button><span class="sg-owner">' + (d.is_owner ? 'Group creator' : 'Member') + '</span></div>' +
       '<h2>' + esc(d.name) + '</h2>' + (d.description ? '<p>' + esc(d.description) + '</p>' : '') +
       '<div class="sg-invite"><div><span class="label">Invite code</span><b>' + esc(d.invite_code) + '</b></div><button class="btn small" data-sg="copy" data-code="' + esc(d.invite_code) + '">Copy invite</button></div>' +
-      '<section class="sg-goal"><h3>Shared weekly goal</h3>' + (target ? '<div class="sg-progress"><b>' + progress + ' / ' + target + '</b><span>correct MCQ responses in the last 7 days</span></div><div class="sg-track"><i style="width:' + pct + '%"></i></div>' : '<p class="muted">No goal yet. The group creator can set a shared target for correct MCQ responses over 7 days.</p>') +
-      (d.is_owner ? '<div class="row tight sg-setgoal"><label class="field"><span class="label">Weekly target</span><input id="sg-target" type="number" min="1" max="10000" step="1" value="' + (target || 100) + '"></label><button class="btn small primary" data-sg="goal">Save goal</button></div>' : '') + '</section>' +
+      '<section class="sg-goal"><h3>Shared weekly goal</h3>' + (target ? '<p class="hint">Topic: <b>' + esc(topicName || d.goal_topic) + '</b></p><div class="sg-progress"><b>' + progress + ' / ' + target + '</b><span>correct responses in this topic over the last 7 days</span></div><div class="sg-track"><i style="width:' + pct + '%"></i></div>' : '<p class="muted">No goal yet. The group creator can choose a curriculum topic and set a shared weekly target.</p>') +
+      (d.is_owner ? '<div class="sg-setgoal"><label class="field"><span class="label">Curriculum topic</span><select id="sg-topic"><option value="">Choose a topic</option>' + topicChoices(d.goal_topic) + '</select></label><div class="row tight"><label class="field"><span class="label">Weekly target</span><input id="sg-target" type="number" min="1" max="10000" step="1" value="' + (target || 100) + '"></label><button class="btn small primary" data-sg="goal">Save goal</button></div></div>' : '') + '</section>' +
       '<h3>Member contributions · last 7 days</h3><div class="sg-members">' + members.map(function (m) { return '<div class="sg-member"><span><b>' + esc(m.name) + '</b><small>' + (m.role === 'owner' ? 'Group creator' : 'Member') + '</small></span><strong>' + Number(m.weekly_correct) + '</strong></div>'; }).join('') + '</div>' +
       '<p class="hint">Progress counts correct MCQ responses from group members during the rolling last 7 days. Only group members can see this group’s details and contributions.</p></section>';
   }
@@ -87,10 +102,13 @@
         state.selected = r.data; loadGroups();
       }).catch(function () { state.error = "Could not reach the server."; paint(); });
     } else if (act === "goal") {
-      var target = Number((document.getElementById("sg-target") || {}).value);
+      var target = Number((document.getElementById("sg-target") || {}).value), topicId = (document.getElementById("sg-topic") || {}).value;
+      var questionIds = (DX.questions || []).filter(function (q) { return q && q.topic === topicId && q.id; }).map(function (q) { return String(q.id); });
+      if (!topicId || !questionIds.length) { state.error = "Choose a curriculum topic that has MCQs."; return paint(); }
+      if (questionIds.length > 2000) { state.error = "This topic has too many questions for a group goal."; return paint(); }
       if (!Number.isInteger(target) || target < 1 || target > 10000) { state.error = "Set a whole-number target from 1 to 10,000."; return paint(); }
       b.disabled = true;
-      c.sb.rpc("set_study_group_goal", { p_group_id: state.selected, p_target: target }).then(function (r) {
+      c.sb.rpc("set_study_group_goal", { p_group_id: state.selected, p_topic_id: topicId, p_question_ids: questionIds, p_target: target }).then(function (r) {
         if (r.error) return fail(r, "Could not save the goal.");
         state.message = "Shared weekly goal saved."; loadGroups();
       }).catch(function () { state.error = "Could not reach the server."; paint(); });
