@@ -206,6 +206,7 @@
     });
     try { current.render(app); }
     catch (err) {
+      current = null;
       var incident = DX.errors ? DX.errors.capture(h === "exam" ? "EXAM-LOAD-001" : "APP-JS-001", err, "Module render: " + h, false) : null;
       app.innerHTML = '<div class="wrap stack dx-error-page"><p class="eyebrow">Something went wrong</p><h1>We couldn’t open this page.</h1><p class="lede">Your other DxDrill pages should remain available. Try again, or report this problem.</p>' +
         (incident ? '<p class="dx-error-code"><b>' + incident.code + '</b><button class="btn small" data-dx-copy="' + incident.code + '">Copy code</button><button class="btn small primary" data-dx-report="' + incident.code + '">Report problem</button></p>' : '') + '</div>';
@@ -292,8 +293,8 @@
   function nuggetHtml() { return DX.nugget ? '<p class="nugget"><b>Did you know?</b> <span id="nugtext">' + esc(DX.nugget()) + '</span></p>' : ""; }
   app.innerHTML = '<div class="wrap stack"><p class="muted" role="status"><i class="spin"></i>Loading questions…</p>' + nuggetHtml() + '</div>';
   nTimer = setInterval(function () { var t = document.getElementById("nugtext"); if (loaded || !t) { clearInterval(nTimer); return; } t.textContent = DX.nugget(); }, 7000);
-  function retryBox(title, text) {
-    app.innerHTML = '<div class="wrap stack"><h1>' + esc(title) + '</h1><p class="lede">' + esc(text) + '</p><div class="row"><button class="btn primary" id="ld-retry" type="button">Try again</button><a class="btn" href="help.html" style="text-decoration:none">Check my connection</a></div>' + nuggetHtml() + '</div>';
+  function retryBox(title, text, code) {
+    app.innerHTML = '<div class="wrap stack"><h1>' + esc(title) + '</h1><p class="lede">' + esc(text) + '</p>' + (code ? '<p class="dx-error-code"><b>' + esc(code) + '</b><button class="btn small" data-dx-copy="' + esc(code) + '">Copy code</button><button class="btn small primary" data-dx-report="' + esc(code) + '">Report problem</button></p>' : '') + '<div class="row"><button class="btn primary" id="ld-retry" type="button">Try again</button><a class="btn" href="help.html" style="text-decoration:none">Check my connection</a></div>' + nuggetHtml() + '</div>';
     var b = document.getElementById("ld-retry"); if (b) b.onclick = function () { location.reload(); };
   }
   setTimeout(function () { if (!loaded) retryBox("Still loading…", "Your connection looks slow. Wait a little longer, or tap Try again. Nothing has been lost: your scores are saved on this phone."); }, 9000);
@@ -350,6 +351,7 @@
     });
   }).catch(function (e) {
     loaded = true; clearInterval(nTimer);
-    retryBox("Could not load the questions", "DxDrill could not reach its question files. Check your connection and tap Try again. Your scores are saved on this phone. (" + (e && e.message ? e.message : "network error") + ")");
+    var incident = DX.errors ? DX.errors.capture("DATA-LOAD-001", e, "Question bank initialisation", false) : null;
+    retryBox("Could not load the questions", "DxDrill could not reach its question files. Check your connection and tap Try again. Your scores are saved on this phone." + (incident ? " Reference: " + incident.code : ""), incident && incident.code);
   });
 })();
