@@ -10,7 +10,7 @@ create table if not exists public.error_reports (
   description text not null default '' check (char_length(description) <= 800),
   technical_message text not null default '' check (char_length(technical_message) <= 240),
   context jsonb not null default '{}'::jsonb,
-  device_hash text not null check (char_length(device_hash) between 1 and 80),
+  device_key text not null check (char_length(device_key) between 1 and 80),
   user_id uuid references auth.users(id) on delete set null,
   status text not null default 'open' check (status in ('open','investigating','resolved','dismissed')),
   created_at timestamptz not null default now(),
@@ -22,7 +22,6 @@ create index if not exists error_reports_code on public.error_reports(reference_
 
 alter table public.error_reports enable row level security;
 revoke all on public.error_reports from anon, authenticated;
-grant usage, select on sequence public.error_reports_id_seq to authenticated;
 
 create or replace function public.submit_error_report(
   p_code text, p_module text, p_severity text, p_message text,
@@ -38,9 +37,9 @@ begin
      or char_length(coalesce(p_description,'')) > 800
      or v_device = '' then raise exception 'invalid error report'; end if;
   select count(*) into v_count from public.error_reports
-    where device_hash=v_device and created_at > now() - interval '24 hours';
+    where device_key=v_device and created_at > now() - interval '24 hours';
   if v_count >= 12 then raise exception 'report limit reached'; end if;
-  insert into public.error_reports(reference_code,module,severity,user_message,description,technical_message,context,device_hash,user_id)
+  insert into public.error_reports(reference_code,module,severity,user_message,description,technical_message,context,device_key,user_id)
   values(p_code,left(coalesce(p_module,'Application'),40),p_severity,p_message,left(coalesce(p_description,''),800),
     left(coalesce(p_context->>'detail',''),240),
     jsonb_build_object('page',left(coalesce(p_context->>'page',''),32),
