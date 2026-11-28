@@ -113,7 +113,7 @@
     var qs = makePaper(pool, cfg.count, cfg.distribution);
     if (!qs.length) return;
     var duration = qs.length * cfg.seconds * 1000;
-    E.run = { items: qs.map(function (q) { return { q: q, order: DX.optOrder(q.options), pick: null, flagged: false }; }),
+    E.run = { items: qs.map(function (q) { return { q: q, order: isTF(q) ? q.items.map(function (_, i) { return i; }) : DX.optOrder(q.options), pick: isTF(q) ? {} : null, flagged: false }; }),
       index: 0, startedAt: Date.now(), deadline: Date.now() + duration, duration: duration,
       config: { subjects: cfg.subjects.slice(), topics: cfg.topics.slice(), count: cfg.count, seconds: cfg.seconds, distribution: cfg.distribution, questionType: cfg.questionType, label: scopeLabel(cfg) },
       done: false, resumed: false };
@@ -178,19 +178,21 @@
   function configView() {
     var cfg = E.config, subjects = DX.curriculum.subjects, pool = selectedPool(cfg), max = pool.length;
     var countOptions = [5, 10, 20, 30, 40, 60].filter(function (n) { return n <= max; }).map(function (n) {
-      return '<option value="' + n + '"' + (String(cfg.count) === String(n) ? ' selected' : '') + '>' + n + ' questions</option>';
+      return '<option value="' + n + '"' + (String(cfg.count) === String(n) ? ' selected' : '') + '>' + n + ' questions / stems</option>';
     }).join("");
     if (max > 0 && cfg.count !== "all" && Number(cfg.count) > max) countOptions = '<option value="' + Number(cfg.count) + '" selected>' + Number(cfg.count) + ' requested · uses all ' + max + ' available</option>' + countOptions;
     countOptions += '<option value="all"' + (cfg.count === "all" ? ' selected' : '') + '>All available · ' + max + '</option>';
     var subjectHtml = subjects.map(function (s) {
-      var n = DX.subjectCount(s.id) || 0, chosen = cfg.subjects.indexOf(s.id) > -1;
+      var n = DX.subjectCount(s.id) || 0;
+      if (cfg.questionType !== "tf") n += s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0);
+      var chosen = cfg.subjects.indexOf(s.id) > -1;
       var topicButtons = s.areas.map(function (a) {
-        var available = a.topics.filter(function (t) { return t.count > 0; });
+        var available = a.topics.filter(function (t) { return t.count > 0 || (t.tfCount || 0) > 0; });
         if (!available.length) return "";
         return '<div class="exam-config-area"><b>' + esc(a.name) + '</b><div class="exam-topic-grid">' + available.map(function (t) {
-          var active = cfg.topics.indexOf(t.id) > -1;
+          var active = cfg.topics.indexOf(t.id) > -1, availableCount = cfg.questionType === "tf" ? (t.tfCount || 0) : cfg.questionType === "mcq" ? t.count : t.count + (t.tfCount || 0);
           return '<button type="button" class="exam-topic' + (active ? ' selected' : '') + '" data-exam="topic" data-topic="' + esc(t.id) + '" aria-pressed="' + active + '">' +
-            '<span>' + esc(t.name) + '</span><small>' + t.count + '</small></button>';
+            '<span>' + esc(t.name) + '</span><small>' + availableCount + '</small></button>';
         }).join("") + '</div></div>';
       }).join("");
       return '<div class="exam-subject-block"><button type="button" class="exam-subject' + (chosen ? ' selected' : '') + '" data-exam="subject" data-subject="' + esc(s.id) + '" aria-pressed="' + chosen + '">' +
@@ -201,7 +203,11 @@
       return '<button type="button" class="exam-preset' + (cfg.preset === id ? ' active' : '') + '" data-exam="preset" data-preset="' + id + '">' +
         '<b>' + esc(PRESETS[id].label) + '</b><small>' + (PRESETS[id].subjects ? PRESETS[id].subjects.length + ' subjects' : 'Every curriculum subject') + '</small></button>';
     }).join("");
-    return '<section class="exam-config"><div class="exam-config-heading"><div><p class="eyebrow">Build your paper</p><h2>Choose your examination</h2></div><span class="exam-available">' + max + ' available MCQs</span></div>' +
+    return '<section class="exam-config"><div class="exam-config-heading"><div><p class="eyebrow">Build your paper</p><h2>Choose your examination</h2></div><span class="exam-available">' + max + ' available ' + (cfg.questionType === "mixed" ? 'questions / stems' : cfg.questionType === "tf" ? 'True / False stems' : 'MCQs') + '</span></div>' +
+      '<div class="exam-config-group"><h3>Question format</h3><div class="exam-distribution">' +
+      '<button type="button" data-exam="question-type" data-value="mcq" class="' + (cfg.questionType === "mcq" ? 'active' : '') + '"><b>MCQs only</b><small>Single best answer questions.</small></button>' +
+      '<button type="button" data-exam="question-type" data-value="tf" class="' + (cfg.questionType === "tf" ? 'active' : '') + '"><b>True / False only</b><small>Four or five statements per stem.</small></button>' +
+      '<button type="button" data-exam="question-type" data-value="mixed" class="' + (cfg.questionType === "mixed" ? 'active' : '') + '"><b>Mixed paper</b><small>Combine MCQs and True / False stems.</small></button></div></div>' +
       '<div class="exam-config-group"><h3>Quick presets</h3><div class="exam-preset-grid">' + presets + '</div></div>' +
       '<div class="exam-config-group"><div class="exam-config-heading"><h3>Subjects</h3><button type="button" class="exam-text-btn" data-exam="all-subjects">Select all</button></div><div class="exam-subject-grid">' + subjectHtml + '</div></div>' +
       '<div class="exam-config-group"><div class="exam-config-heading"><h3>Topic selection</h3><button type="button" class="exam-text-btn" data-exam="clear-topics">Clear topic filters</button></div>' +
@@ -230,14 +236,15 @@
       (hist.length ? '<div class="exam-history-list">' + hist.map(function (x) { return x.items && x.items.length ? '<button type="button" class="exam-history-card" data-exam="history-open" data-id="' + esc(x.id) + '"><span class="exam-history-score">' + x.percent + '%</span><span class="exam-history-detail"><b>' + esc(x.scope || 'Full curriculum') + '</b><small>' + new Date(x.date).toLocaleString() + ' · ' + x.correct + '/' + x.total + ' correct · ' + x.answered + ' answered</small></span><span class="exam-history-arrow">Open review →</span></button>' : '<div class="exam-history-card"><span class="exam-history-score">' + x.percent + '%</span><span class="exam-history-detail"><b>' + esc(x.scope || 'Full curriculum') + '</b><small>' + new Date(x.date).toLocaleString() + ' · ' + x.correct + '/' + x.total + ' correct · ' + x.answered + ' answered</small></span><span class="exam-history-arrow">Score only</span></div>'; }).join('') + '</div>' : '<p class="note">No completed examinations yet.</p>') + '</div>';
   }
   function runView() {
-    var r = E.run, x = r.items[r.index], q = x.q, n = r.items.length, answered = r.items.filter(function (it) { return it.pick !== null; }).length;
-    var options = x.order.map(function (oi, i) { return '<button type="button" class="exam-option' + (x.pick === oi ? ' chosen' : '') + '" data-exam="answer" data-option="' + oi + '" aria-pressed="' + (x.pick === oi) + '"><span class="exam-letter">' + "ABCDEF"[i] + '</span><span>' + esc(q.options[oi]) + '</span></button>'; }).join('');
+    var r = E.run, x = r.items[r.index], q = x.q, n = r.items.length;
+    var answered = r.items.filter(function (it) { return isTF(it.q) ? Object.keys(it.pick || {}).length > 0 : it.pick !== null; }).length;
+    var options = isTF(q) ? q.items.map(function (st, i) { var pick = x.pick && x.pick[i] || ""; return '<div class="exam-tf-statement"><p><b>' + (i + 1) + '.</b> ' + esc(st.text) + '</p><div class="exam-tf-actions"><button type="button" class="exam-option' + (pick === "t" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="t" aria-pressed="' + (pick === "t") + '">True</button><button type="button" class="exam-option' + (pick === "f" ? ' chosen' : '') + '" data-exam="tf-answer" data-statement="' + i + '" data-value="f" aria-pressed="' + (pick === "f") + '">False</button></div></div>'; }).join('') : x.order.map(function (oi, i) { return '<button type="button" class="exam-option' + (x.pick === oi ? ' chosen' : '') + '" data-exam="answer" data-option="' + oi + '" aria-pressed="' + (x.pick === oi) + '"><span class="exam-letter">' + "ABCDEF"[i] + '</span><span>' + esc(q.options[oi]) + '</span></button>'; }).join('');
     var nav = r.items.map(function (it, i) { return '<button type="button" class="exam-nav' + (i === r.index ? ' current' : '') + (it.pick !== null ? ' answered' : '') + (it.flagged ? ' flagged' : '') + '" data-exam="goto" data-index="' + i + '" aria-label="Question ' + (i + 1) + (it.pick !== null ? ', answered' : ', unanswered') + (it.flagged ? ', flagged' : '') + '">' + (i + 1) + '</button>'; }).join('');
     return '<div class="wrap stack exam-wrap"><div class="exam-top"><div><p class="eyebrow">Examination in progress</p><b>' + esc(r.config.label) + ' · Question ' + (r.index + 1) + ' of ' + n + '</b></div><div class="exam-clock" id="exam-clock" role="timer" aria-live="off">--:--</div></div>' +
       '<div class="exam-progress"><i style="width:' + Math.round(answered / n * 100) + '%"></i></div>' +
       (r.resumed ? '<p class="note" role="status">Your examination has been restored.</p>' : '') +
-      '<section class="exam-paper"><p class="exam-meta">' + esc((DX.subjectById[q.subject] && DX.subjectById[q.subject].name) || 'Medical sciences') + ' · ' + esc((DX.topicById[q.topic] && DX.topicById[q.topic].name) || q.topic) + '</p>' +
-      '<h2 class="exam-question">' + esc(q.q) + '</h2>' + (q.image ? DX.qImg(q, 'exam-image') : '') + '<div class="exam-options">' + options + '</div></section>' +
+      '<section class="exam-paper"><p class="exam-meta">' + (isTF(q) ? 'TRUE / FALSE STEM' : 'MULTIPLE-CHOICE QUESTION') + ' · ' + esc((DX.subjectById[q.subject] && DX.subjectById[q.subject].name) || 'Medical sciences') + ' · ' + esc((DX.topicById[q.topic] && DX.topicById[q.topic].name) || q.topic) + '</p>' +
+      '<h2 class="exam-question">' + esc(q.q) + '</h2>' + (q.image && !isTF(q) ? DX.qImg(q, 'exam-image') : '') + '<div class="exam-options">' + options + '</div></section>' +
       '<div class="exam-actions"><button class="btn ghost" data-exam="flag">' + (x.flagged ? '★ Flagged for review' : '☆ Mark for review') + '</button><span class="muted">' + answered + ' answered · ' + (n - answered) + ' unanswered</span></div>' +
       '<section class="exam-navpanel"><div class="exam-navhead"><b>Question navigator</b><span class="hint">Tap a number to move</span></div><div class="exam-navgrid">' + nav + '</div><div class="exam-legend"><span><i class="answered"></i> Answered</span><span><i class="flagged"></i> Flagged</span><span><i class="current"></i> Current</span></div></section>' +
       '<p class="exam-shortcuts hint">Keyboard: A–F select an answer · ← / → move between questions</p>' +
@@ -300,9 +307,11 @@
     else if (a === 'all-subjects' && !r) { E.config.subjects = allSubjects(); E.config.topics = []; E.config.preset = 'full'; saveConfig(); render(); }
     else if (a === 'clear-topics' && !r) { E.config.topics = []; saveConfig(); render(); }
     else if (a === 'distribution' && !r) { E.config.distribution = b.getAttribute('data-value') === 'random' ? 'random' : 'balanced'; saveConfig(); render(); }
+    else if (a === 'question-type' && !r) { E.config.questionType = ["mcq", "tf", "mixed"].indexOf(b.getAttribute('data-value')) > -1 ? b.getAttribute('data-value') : "mixed"; E.config.topics = []; saveConfig(); render(); }
     else if (a === 'resume') { if (restore()) { E.run.resumed = true; startTimer(); render(); } }
     else if (a === 'discard') { clearTimer(); E.run = null; DX.store.set(KEY, null); render(); }
-    else if (a === 'answer' && r && !r.done) { r.items[r.index].pick = parseInt(b.getAttribute('data-option'), 10); save(); render(); }
+    else if (a === 'answer' && r && !r.done && !isTF(r.items[r.index].q)) { r.items[r.index].pick = parseInt(b.getAttribute('data-option'), 10); save(); render(); }
+    else if (a === 'tf-answer' && r && !r.done && isTF(r.items[r.index].q)) { var ti = r.items[r.index], si = parseInt(b.getAttribute('data-statement'), 10), tv = b.getAttribute('data-value'); if (si >= 0 && si < ti.q.items.length && (tv === 't' || tv === 'f')) { if (ti.pick[si] === tv) delete ti.pick[si]; else ti.pick[si] = tv; save(); render(); } }
     else if (a === 'flag' && r && !r.done) { r.items[r.index].flagged = !r.items[r.index].flagged; save(); render(); }
     else if (a === 'goto' && r && !r.done) { r.index = Math.max(0, Math.min(r.items.length - 1, parseInt(b.getAttribute('data-index'), 10))); r.reviewSubmit = false; save(); render(); }
     else if (a === 'prev' && r && !r.done) { r.index = Math.max(0, r.index - 1); save(); render(); }
