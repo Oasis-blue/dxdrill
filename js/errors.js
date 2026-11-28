@@ -127,7 +127,7 @@
     }
     capture("APP-JS-001", e && (e.error || e.message), (e && e.filename ? e.filename.split("/").slice(-1)[0] + ":" + e.lineno : ""), true);
   }, true);
-  window.addEventListener("unhandledrejection", function (e) { capture("NET-REQUEST-001", e && e.reason, "Unhandled asynchronous operation", false); });
+  window.addEventListener("unhandledrejection", function (e) { capture("NET-REQUEST-001", e && e.reason, "Unhandled asynchronous operation", true); });
   window.addEventListener("online", trySync);
   window.addEventListener("load", function () { installButton(); setTimeout(trySync, 1800); });
   window.addEventListener("hashchange", function () { installButton(); });
