@@ -395,6 +395,29 @@
   window.addEventListener("online", function () { mcqRetryBlocked = false; tfRetryBlocked = false; flush(); if (C.user && C.loadCardReviews) C.loadCardReviews(true); });
 
   /* ---------- question reports ---------- */
+  C.errorReports = { loaded: false, rows: [], error: "", status: "open" };
+  function loadErrorReports() {
+    var R = C.errorReports; R.error = ""; R.loaded = false;
+    C.sb.rpc("admin_error_reports", { p_status: R.status, p_limit: 150 }).then(function (r) {
+      if (r.error) { R.error = /admin_error_reports|schema cache/i.test(r.error.message || "") ? "Run supabase/update-30.sql in Supabase to enable error reporting." : "Could not load error reports."; R.rows = []; }
+      else R.rows = r.data || [];
+      R.loaded = true; repaint();
+    }).catch(function () { R.error = "Could not reach the error-reporting service."; R.loaded = true; repaint(); });
+  }
+  function errorReportsAdminHtml() {
+    var R = C.errorReports;
+    var head = '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div>';
+    if (!R.loaded) return head + '<p class="muted">Loading error reports…</p></section>';
+    if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
+    if (!R.rows.length) return head + '<p class="muted">No reports in this view.</p></section>';
+    return head + R.rows.map(function (x) {
+      var ctx = x.context || {};
+      return '<article class="rep-item"><div class="row tight"><span class="label">' + esc(x.reference_code) + '</span><span class="label">' + esc(String(x.severity).toUpperCase()) + '</span><span class="label">' + esc(x.status) + '</span></div><p class="q">' + esc(x.user_message) + '</p><p class="why">' + esc(x.module) + ' · ' + esc(ctx.page || "unknown page") + ' · ' + esc(ctx.version || "unknown version") + '</p>' +
+        (x.description ? '<p>' + esc(x.description) + '</p>' : '') +
+        '<details><summary>Technical details</summary><p class="why">' + esc(x.technical_message || "No technical detail supplied") + '</p><pre class="dx-error-context">' + esc(JSON.stringify(ctx, null, 2)) + '</pre></details><p class="hint">' + esc(new Date(x.created_at).toLocaleString()) + '</p>' +
+        '<div class="row tight"><button class="btn small" data-act="err-status" data-id="' + x.id + '" data-v="investigating">Investigating</button><button class="btn small" data-act="err-status" data-id="' + x.id + '" data-v="resolved">Resolve</button><button class="btn ghost small" data-act="err-status" data-id="' + x.id + '" data-v="dismissed">Dismiss</button></div></article>';
+    }).join("") + '</section>';
+  }
   C.reports = { loaded: false, rows: [], error: "" };
   C.canReport = function () { return C.ok && !!C.user; };
   /* Resolves to { ok: true } or { error: "message" }. A duplicate open report counts as success. */
@@ -516,7 +539,7 @@
     var p = C.profile || { display_name: "", class_id: "", is_admin: false };
     var admin = "";
     if (p.is_admin) {
-      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
+      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
         return '<div class="teamrow"><div class="field"><label class="label" for="cn-' + c.id + '">' + esc(c.label) + ' name</label><input type="text" id="cn-' + c.id + '" value="' + esc(c.name) + '" maxlength="30" placeholder="Not set yet"></div>' +
           '<div class="field"><label class="label" for="cl-' + c.id + '">Level</label><input type="text" id="cl-' + c.id + '" value="' + esc(c.level) + '" maxlength="8" placeholder="300L"></div>' +
           '<button class="btn small" data-act="clsave" data-id="' + c.id + '">Save</button></div>';
@@ -529,7 +552,7 @@
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + admin + (p.is_admin ? membersAdminHtml() + reportsAdminHtml() : "") + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + admin + (p.is_admin ? membersAdminHtml() + reportsAdminHtml() + errorReportsAdminHtml() : "") + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -587,6 +610,14 @@
       run(C.sb.from("profiles").update({ display_name: val("ac-name"), class_id: val("ac-class") || null }).eq("id", C.user.id), function () {
         C.profile.display_name = val("ac-name"); C.profile.class_id = val("ac-class") || null; C.msg = "Saved."; F = {};
       });
+    } else if (a === "err-filter") {
+      C.errorReports.status = b.getAttribute("data-v"); loadErrorReports();
+    } else if (a === "err-refresh") {
+      loadErrorReports();
+    } else if (a === "err-status") {
+      C.sb.rpc("admin_update_error_report", { p_id: Number(b.getAttribute("data-id")), p_status: b.getAttribute("data-v") }).then(function (r) {
+        if (r.error) throw r.error; C.msg = "Error report updated."; loadErrorReports();
+      }).catch(function () { C.err = "Could not update this error report."; repaint(); });
     } else if (a === "rclose") {
       var qid = b.getAttribute("data-id"), st = b.getAttribute("data-v");
       run(C.sb.from("question_reports").update({ status: st }).eq("question_id", qid).eq("status", "open"), function () {
@@ -642,7 +673,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
