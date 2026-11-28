@@ -75,31 +75,88 @@
     }).join("");
     return '<section class="achievements" id="dx-achievements"><div class="ach-head"><div><p class="eyebrow">Your milestones</p><h2>Achievements</h2><p class="hint">' + unlocked + ' of ' + ACHIEVEMENTS.length + ' unlocked · ' + x.correct.toLocaleString() + ' correct · ' + x.topics + ' topics explored' + (x.attempted ? ' · ' + x.accuracy + '% accuracy' : '') + '</p></div><button type="button" class="btn small primary" data-ach-share="1">Share progress card</button></div><div class="ach-grid">' + cards + '</div><p class="ach-foot">' + esc(x.source) + '. No name, email, class or account identifier is included in the share card. Sign in and allow synced progress to load for account-wide totals; otherwise this uses this device’s saved practice history.</p></section>';
   }
-  function shareAchievement() {
-    var x = achievementStats(), unlocked = ACHIEVEMENTS.filter(function (a) { return a.test(x); });
-    var text = 'My DxDrill progress: ' + x.correct + ' correct answers from ' + x.attempted + ' responses (' + x.accuracy + '% accuracy) across ' + x.topics + ' topics, with a ' + x.best + '-day personal-best study streak. ' + unlocked.length + '/' + ACHIEVEMENTS.length + ' achievements unlocked. Stats: ' + x.source + '. Keep learning with DxDrill!';
-    var canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630;
+  function shareAchievement(kind) {
+    kind = kind || "progress";
+    var x = achievementStats(), info = DX.streakInfo();
+    var unlocked = ACHIEVEMENTS.filter(function (a) { return a.test(x); });
+    var selected = ACHIEVEMENTS.filter(function (a) { return a.id === kind; })[0];
+    var metric = "", eyebrow = "", detail = "", title = "My DxDrill progress";
+    if (kind === "streak") {
+      var days = info.count || info.best || 0;
+      eyebrow = info.count ? "CURRENT STUDY STREAK" : "PERSONAL-BEST STREAK";
+      metric = String(days);
+      detail = days === 1 ? "DAY OF CONSISTENCY" : "DAYS OF CONSISTENCY";
+      title = "My DxDrill " + days + "-day streak";
+    } else if (selected) {
+      eyebrow = "ACHIEVEMENT UNLOCKED";
+      metric = selected.id.indexOf("accuracy") === 0 ? x.accuracy + "%" : Number(selected.value(x) || 0).toLocaleString();
+      detail = selected.title;
+      title = "DxDrill achievement: " + selected.title;
+    } else {
+      eyebrow = "MY LEARNING MILESTONES";
+      metric = x.correct.toLocaleString();
+      detail = "CORRECT ANSWERS";
+    }
+    var text = kind === "streak" ? "My DxDrill study streak: " + metric + " " + detail.toLowerCase() + ". Personal best: " + x.best + " days. Keep learning with DxDrill!" :
+      selected ? "I unlocked " + selected.title + " on DxDrill: " + selected.detail + ". Keep learning with DxDrill!" :
+      "My DxDrill progress: " + x.correct + " correct answers from " + x.attempted + " responses (" + x.accuracy + "% accuracy) across " + x.topics + " topics, with a " + x.best + "-day personal-best study streak. " + unlocked.length + "/" + ACHIEVEMENTS.length + " achievements unlocked. Keep learning with DxDrill!";
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1350;
     var ctx = canvas.getContext("2d");
     if (!ctx) { shareText(text); return; }
-    ctx.fillStyle = "#0d202b"; ctx.fillRect(0, 0, 1200, 630);
-    ctx.fillStyle = "#4cc3e0"; ctx.fillRect(72, 72, 12, 486);
-    ctx.fillStyle = "#ffffff"; ctx.font = "bold 38px Arial"; ctx.fillText("DxDrill", 120, 125);
-    ctx.fillStyle = "#a9c0ca"; ctx.font = "24px Arial"; ctx.fillText("MY LEARNING MILESTONES", 120, 190);
-    ctx.fillStyle = "#ffffff"; ctx.font = "bold 68px Arial"; ctx.fillText(x.correct.toLocaleString() + " correct answers", 120, 292);
-    ctx.font = "31px Arial"; ctx.fillStyle = "#dce9ee";
-    ctx.fillText(x.topics + " topics explored", 120, 365);
-    ctx.fillText(x.best + "-day personal-best streak", 120, 420);
-    ctx.fillText(x.attempted.toLocaleString() + " responses · " + x.accuracy + "% accuracy", 120, 475);
-    ctx.fillStyle = "#4cc3e0"; ctx.font = "bold 25px Arial"; ctx.fillText(unlocked.length + " / " + ACHIEVEMENTS.length + " achievements unlocked", 120, 535);
-    ctx.fillStyle = "#a9c0ca"; ctx.font = "18px Arial"; ctx.fillText(x.source + " · Keep learning. Keep improving.", 120, 580);
+    var gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+    gradient.addColorStop(0, "#102d35"); gradient.addColorStop(1, "#071a24");
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = "#174653"; ctx.beginPath(); ctx.arc(920, 240, 250, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#123b45"; ctx.beginPath(); ctx.arc(120, 1120, 300, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#54d1c2"; ctx.fillRect(84, 104, 912, 10);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 66px Arial"; ctx.fillText("DxDrill", 540, 220);
+    ctx.fillStyle = "#b9d6d9"; ctx.font = "700 27px Arial"; ctx.fillText(eyebrow, 540, 430);
+    var metricSize = metric.length > 7 ? 130 : metric.length > 4 ? 175 : 230;
+    ctx.fillStyle = "#f7d978"; ctx.font = "700 " + metricSize + "px Arial";
+    ctx.fillText(metric, 540, 700, 900);
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 42px Arial"; ctx.fillText(detail, 540, 790, 900);
+    if (kind === "progress") {
+      ctx.fillStyle = "#d2e4e5"; ctx.font = "30px Arial";
+      ctx.fillText(x.topics + " topics explored  ·  " + x.accuracy + "% accuracy", 540, 900, 900);
+      ctx.fillText(x.best + "-day personal-best streak", 540, 960, 900);
+      ctx.fillStyle = "#54d1c2"; ctx.font = "700 27px Arial";
+      ctx.fillText(unlocked.length + " of " + ACHIEVEMENTS.length + " achievements unlocked", 540, 1050, 900);
+    } else if (kind === "streak") {
+      ctx.fillStyle = "#d2e4e5"; ctx.font = "30px Arial";
+      ctx.fillText("Personal best: " + x.best + " days", 540, 930, 900);
+      ctx.fillText("Five completed questions make a study day", 540, 990, 900);
+    } else {
+      ctx.fillStyle = "#d2e4e5"; ctx.font = "30px Arial";
+      ctx.fillText(selected ? selected.detail : "", 540, 930, 900);
+    }
+    ctx.fillStyle = "#b9d6d9"; ctx.font = "26px Arial";
+    ctx.fillText("CONSISTENCY  ·  CURIOSITY  ·  CLINICAL EXCELLENCE", 540, 1190, 940);
+    ctx.fillStyle = "#54d1c2"; ctx.fillRect(84, 1240, 912, 5);
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 30px Arial"; ctx.fillText("Keep learning. Keep improving.", 540, 1300);
     canvas.toBlob(function (blob) {
       if (!blob) { shareText(text); return; }
-      var file;
-      try { file = new File([blob], "dxdrill-achievement.png", { type: "image/png" }); } catch (e) { shareText(text); return; }
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "My DxDrill achievements", text: text }).catch(function () { shareText(text); });
-      } else shareText(text);
+      var filename = "dxdrill-" + (kind === "progress" ? "progress" : kind === "streak" ? "streak" : "achievement-" + kind) + ".png";
+      var file = null;
+      try { file = new File([blob], filename, { type: "image/png" }); } catch (e) { file = null; }
+      var canShareFile = false;
+      try { canShareFile = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShareFile = false; }
+      if (canShareFile) {
+        navigator.share({ files: [file], title: title, text: text }).then(function () {
+          DX.toast("Achievement card shared.", "success");
+        }).catch(function () { downloadCard(blob, filename); });
+      } else downloadCard(blob, filename);
     }, "image/png");
+  }
+  function downloadCard(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob), link = document.createElement("a");
+      link.href = url; link.download = filename; link.style.display = "none";
+      document.body.appendChild(link); link.click(); link.parentNode.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      DX.toast("Your DxDrill card is downloading.", "success");
+    } catch (e) { DX.toast("Could not create the image. Please try sharing the text summary."); }
   }
   function shareText(text) {
     if (navigator.share) navigator.share({ title: "My DxDrill progress", text: text }).catch(function () { copyText(text); });
