@@ -9,7 +9,7 @@
     full: { label: "Full curriculum", subjects: null }
   };
   var allSubjects = function () { return (DX.curriculum && DX.curriculum.subjects || []).map(function (s) { return s.id; }); };
-  function defaultConfig() { return { subjects: allSubjects(), topics: [], count: 20, seconds: 90, distribution: "balanced", preset: "full" }; }
+  function defaultConfig() { return { subjects: allSubjects(), topics: [], count: 20, seconds: 90, distribution: "balanced", preset: "full", questionType: "mixed" }; }
   function readConfig() {
     var c = DX.store.get(CONFIG, null), d = defaultConfig();
     if (!c || typeof c !== "object") return d;
@@ -18,6 +18,7 @@
     d.count = c.count === "all" ? "all" : Math.max(5, Math.min(200, Number(c.count) || 20));
     d.seconds = [60, 75, 90, 120].indexOf(Number(c.seconds)) > -1 ? Number(c.seconds) : 90;
     d.distribution = c.distribution === "random" ? "random" : "balanced";
+    d.questionType = ["mcq", "tf", "mixed"].indexOf(c.questionType) > -1 ? c.questionType : "mixed";
     d.preset = c.preset || "custom";
     return d;
   }
@@ -30,17 +31,22 @@
   function byId() {
     var map = {};
     (DX.questions || []).forEach(function (q) {
-      if (q && q.id && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length) map[q.id] = q;
+      if (q && q.id && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length) map["mcq:" + q.id] = q;
+    });
+    (DX.tfStems || []).forEach(function (q) {
+      if (q && q.id && Array.isArray(q.items) && q.items.length >= 4 && q.items.length <= 5 && q.items.every(function (x) { return x && typeof x.answer === "boolean"; })) map["tf:" + q.id] = q;
     });
     return map;
   }
+  function itemKey(q) { return (q.type === "tf" ? "tf:" : "mcq:") + q.id; }
+  function isTF(q) { return !!(q && (q.type === "tf" || Array.isArray(q.items))); }
   function history() { var h = DX.store.get(HISTORY, []); return Array.isArray(h) ? h : []; }
   function clearTimer() { if (E.timer) clearInterval(E.timer); E.timer = null; }
   function saveConfig() { DX.store.set(CONFIG, E.config); }
   function save() {
     if (!E.run || E.run.done) { DX.store.set(KEY, null); return; }
     DX.store.set(KEY, { startedAt: E.run.startedAt, deadline: E.run.deadline, index: E.run.index, config: E.run.config,
-      items: E.run.items.map(function (x) { return { id: x.q.id, order: x.order, pick: x.pick, flagged: x.flagged }; }) });
+      items: E.run.items.map(function (x) { return { id: x.q.id, key: itemKey(x.q), order: x.order, pick: x.pick, flagged: x.flagged }; }) });
   }
   function restore() {
     if (E.run) return true;
@@ -48,12 +54,20 @@
     if (!saved || !Array.isArray(saved.items) || !saved.items.length) return false;
     var map = byId(), items = [];
     for (var i = 0; i < saved.items.length; i++) {
-      var x = saved.items[i], q = map[x.id];
-      if (!q || !Array.isArray(x.order) || x.order.length !== q.options.length) { DX.store.set(KEY, null); return false; }
-      var seen = {};
-      for (var j = 0; j < x.order.length; j++) { var n = x.order[j]; if (!Number.isInteger(n) || n < 0 || n >= q.options.length || seen[n]) { DX.store.set(KEY, null); return false; } seen[n] = true; }
-      if (x.pick !== null && x.pick !== undefined && (!Number.isInteger(x.pick) || x.pick < 0 || x.pick >= q.options.length)) { DX.store.set(KEY, null); return false; }
-      items.push({ q: q, order: x.order.slice(), pick: x.pick == null ? null : x.pick, flagged: !!x.flagged });
+      var x = saved.items[i], q = map[x.key || ("mcq:" + x.id)];
+      if (!q) { DX.store.set(KEY, null); return false; }
+      if (isTF(q)) {
+        if (x.pick !== null && x.pick !== undefined && (typeof x.pick !== "object" || Array.isArray(x.pick))) { DX.store.set(KEY, null); return false; }
+        var tfPick = x.pick && typeof x.pick === "object" ? x.pick : {};
+        Object.keys(tfPick).forEach(function (k) { if (!/^\\d+$/.test(k) || Number(k) >= q.items.length || ["t", "f"].indexOf(tfPick[k]) < 0) delete tfPick[k]; });
+        items.push({ q: q, order: q.items.map(function (_, n) { return n; }), pick: tfPick, flagged: !!x.flagged });
+      } else {
+        if (!Array.isArray(x.order) || x.order.length !== q.options.length) { DX.store.set(KEY, null); return false; }
+        var seen = {};
+        for (var j = 0; j < x.order.length; j++) { var n = x.order[j]; if (!Number.isInteger(n) || n < 0 || n >= q.options.length || seen[n]) { DX.store.set(KEY, null); return false; } seen[n] = true; }
+        if (x.pick !== null && x.pick !== undefined && (!Number.isInteger(x.pick) || x.pick < 0 || x.pick >= q.options.length)) { DX.store.set(KEY, null); return false; }
+        items.push({ q: q, order: x.order.slice(), pick: x.pick == null ? null : x.pick, flagged: !!x.flagged });
+      }
     }
     var cfg = saved.config || defaultConfig();
     if (!cfg.label) cfg.label = scopeLabel(cfg);
@@ -65,7 +79,8 @@
   function selectedPool(cfg) {
     var subjects = cfg.subjects || [], topics = cfg.topics || [], map = byId();
     return Object.keys(map).map(function (id) { return map[id]; }).filter(function (q) {
-      return subjects.indexOf(q.subject) > -1 && (!topics.length || topics.indexOf(q.topic) > -1);
+      return subjects.indexOf(q.subject) > -1 && (!topics.length || topics.indexOf(q.topic) > -1) &&
+        (cfg.questionType === "mcq" ? !isTF(q) : cfg.questionType === "tf" ? isTF(q) : true);
     });
   }
   function groupedPool(pool) {
@@ -100,7 +115,7 @@
     var duration = qs.length * cfg.seconds * 1000;
     E.run = { items: qs.map(function (q) { return { q: q, order: DX.optOrder(q.options), pick: null, flagged: false }; }),
       index: 0, startedAt: Date.now(), deadline: Date.now() + duration, duration: duration,
-      config: { subjects: cfg.subjects.slice(), topics: cfg.topics.slice(), count: cfg.count, seconds: cfg.seconds, distribution: cfg.distribution, label: scopeLabel(cfg) },
+      config: { subjects: cfg.subjects.slice(), topics: cfg.topics.slice(), count: cfg.count, seconds: cfg.seconds, distribution: cfg.distribution, questionType: cfg.questionType, label: scopeLabel(cfg) },
       done: false, resumed: false };
     save(); startTimer(); render();
   }
@@ -117,20 +132,24 @@
     if (left <= 0) finish(true);
   }
   function summary() {
-    var r = E.run, right = 0, answered = 0, flagged = 0;
-    r.items.forEach(function (x) { if (x.pick !== null) { answered++; if (x.pick === x.q.answer) right++; } if (x.flagged) flagged++; });
-    return { right: right, answered: answered, flagged: flagged, total: r.items.length, percent: Math.round(100 * right / r.items.length) };
+    var r = E.run, right = 0, answered = 0, flagged = 0, total = 0, net = 0, mcq = 0, tfStatements = 0;
+    r.items.forEach(function (x) {
+      if (isTF(x.q)) {
+        x.q.items.forEach(function (st, i) { total++; tfStatements++; var p = x.pick && x.pick[i]; if (p) { answered++; if ((p === "t") === st.answer) { right++; net++; } else net--; } });
+      } else { total++; mcq++; if (x.pick !== null) { answered++; if (x.pick === x.q.answer) { right++; net++; } } }
+      if (x.flagged) flagged++;
+    });
+    return { right: right, answered: answered, flagged: flagged, total: total, percent: total ? Math.max(0, Math.round(100 * right / total)) : 0, net: net, mcq: mcq, tfStatements: tfStatements, paperItems: r.items.length };
   }
   function finish(auto) {
     if (!E.run || E.run.done) return;
     clearTimer(); var r = E.run, s = summary(), duration = Math.max(0, Math.min(r.duration || (r.deadline - r.startedAt), Math.floor((Date.now() - r.startedAt) / 1000) * 1000));
     r.done = true; r.autoSubmitted = !!auto; r.finishedAt = Date.now(); r.summary = s;
-    DX.record(r.items.filter(function (x) { return x.pick !== null; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; }));
+    DX.record(r.items.filter(function (x) { return !isTF(x.q) && x.pick !== null; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; }));
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
       correct: s.right, percent: s.percent, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
       distribution: r.config.distribution, items: r.items.map(function (x) {
-        return { q: { id: x.q.id, q: x.q.q, options: x.q.options.slice(), answer: x.q.answer, explain: x.q.explain || "",
-          subject: x.q.subject || "", topic: x.q.topic || "", image: x.q.image || "" }, pick: x.pick, flagged: !!x.flagged };
+        return { q: isTF(x.q) ? { id: x.q.id, type: "tf", q: x.q.q, items: x.q.items.map(function (st) { return { text: st.text, answer: st.answer, explain: st.explain || "" }; }), subject: x.q.subject || "", topic: x.q.topic || "" } : { id: x.q.id, q: x.q.q, options: x.q.options.slice(), answer: x.q.answer, explain: x.q.explain || "", subject: x.q.subject || "", topic: x.q.topic || "", image: x.q.image || "" }, pick: x.pick, flagged: !!x.flagged };
       }) });
     DX.store.set(HISTORY, rows.slice(0, 15)); DX.store.set(KEY, null); render();
   }
