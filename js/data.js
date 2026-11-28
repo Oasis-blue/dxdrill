@@ -1,14 +1,14 @@
 /* Shared helpers and data loading for DxDrill. */
 window.DX = window.DX || {};
 (function () {
-  var DX = window.DX;
+  var DX = window.DX, storageFailureLogged = false;
 
   DX.store = {
     get: function (k, d) {
-      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { if (DX.errors) DX.errors.capture("STORAGE-001", e, "Reading local device storage", false); return d; }
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Reading local device storage", false); } return d; }
     },
     set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (DX.errors) DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); /* storage may be blocked */ }
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); } /* storage may be blocked */ }
     }
   };
 
