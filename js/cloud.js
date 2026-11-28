@@ -516,7 +516,7 @@
     var p = C.profile || { display_name: "", class_id: "", is_admin: false };
     var admin = "";
     if (p.is_admin) {
-      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors</a><a href="#features">Question quality</a><a href="#account#members">Members</a><a href="#feedback">Student feedback</a><a href="#account#reports">Question reports</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
+      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
         return '<div class="teamrow"><div class="field"><label class="label" for="cn-' + c.id + '">' + esc(c.label) + ' name</label><input type="text" id="cn-' + c.id + '" value="' + esc(c.name) + '" maxlength="30" placeholder="Not set yet"></div>' +
           '<div class="field"><label class="label" for="cl-' + c.id + '">Level</label><input type="text" id="cl-' + c.id + '" value="' + esc(c.level) + '" maxlength="8" placeholder="300L"></div>' +
           '<button class="btn small" data-act="clsave" data-id="' + c.id + '">Save</button></div>';
@@ -549,7 +549,10 @@
   function accountClick(e) {
     var b = e.target.closest("[data-act]"); if (!b || b.disabled || !C.ok) return;
     var a = b.getAttribute("data-act");
-    if (a === "remsave") {
+    if (a === "admin-jump") {
+      var target = document.getElementById(b.getAttribute("data-target"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (a === "remsave") {
       if (!DX.reminders) return;
       DX.reminders.save().then(function () { if (DX.toast) DX.toast("Reminder schedule saved."); }).catch(function (e) { if (DX.toast) DX.toast(e.message || "Could not save reminder settings."); }); return;
     } else if (a === "remon") {
