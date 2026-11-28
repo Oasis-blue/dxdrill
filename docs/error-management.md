@@ -8,26 +8,35 @@
 
 ## Administrator experience
 - Open Account while signed in as an administrator.
-- The Admin workspace contains **Error reports**.
-- Filter by open, investigating, resolved or all; search the loaded report set by code, module or message.
+- The Admin workspace contains **Error code directory** and **Error reports**.
+- The directory reads directly from `DX.errors.registry` and `DX.errors.adminGuidance`; each registered code displays its student-facing message, technical meaning, severity, module, administrator troubleshooting action and count in the currently loaded incident set.
+- Search the directory by code, message, module or troubleshooting text.
+- Incident reports can be filtered by open, investigating, resolved or all; search the loaded report set by code, module or message.
 - Inspect severity, page, app version, browser, sanitized technical detail and student description.
 - Update incident status without exposing the report table to direct client queries.
 
-## Error-code registry
+## Canonical error-code registry
 
-| Code | Meaning | Severity |
-|---|---|---|
-| APP-ROUTE-001 | A route has no registered page module | High |
-| APP-START-001 | Application startup failed | Critical |
-| APP-SCRIPT-001 | A JavaScript resource failed to load | Critical |
-| APP-JS-001 | Unhandled application JavaScript error | High |
-| DATA-LOAD-001 | Question-bank loading failed | High |
-| EXAM-LOAD-001 | Examination page failed to initialise | High |
-| EXAM-SUBMIT-001 | Examination submission action failed | Critical |
-| NET-REQUEST-001 | An asynchronous network operation failed | Medium |
-| CACHE-UPDATE-001 | Application cache update failed | High |
-| STORAGE-001 | Local device storage failed | High |
-| USER-REPORT-001 | A student submitted a general problem report | Low |
+The following list is generated from the registry in `js/errors.js`. The administrator directory uses that same registry rather than a separately maintained list.
+
+| Code | Student-facing meaning | Severity | Module |
+|---|---|---|---|
+| APP-ROUTE-001 | A page could not be opened. | High | Application |
+| APP-START-001 | DxDrill could not finish starting. | Critical | Application |
+| APP-SCRIPT-001 | A part of DxDrill could not load. | Critical | Application |
+| APP-JS-001 | A page encountered an unexpected problem. | High | Application |
+| DATA-LOAD-001 | Some learning content could not be loaded. | High | Question bank |
+| EXAM-LOAD-001 | Your examination could not be prepared. | High | Examination |
+| EXAM-SUBMIT-001 | Your examination could not be submitted yet. | Critical | Examination |
+| NET-REQUEST-001 | DxDrill could not complete an online request. | Medium | Network |
+| LEARN-PROGRESS-001 | Your synced learning progress could not be loaded. | High | Learning progress |
+| DB-RPC-001 | A learning service is not available in the database yet. | High | Database |
+| DB-PERMISSION-001 | The database did not allow a learning-progress request. | High | Database |
+| AUTH-SESSION-001 | Your sign-in session needs refreshing. | Medium | Authentication |
+| REMINDER-TEST-001 | The test notification could not be sent. | Medium | Study reminders |
+| CACHE-UPDATE-001 | DxDrill could not finish an application update. | High | Offline support |
+| STORAGE-001 | This device could not save some local information. | High | Storage |
+| USER-REPORT-001 | A problem was reported by a student. | Low | User report |
 
 ## Supabase setup
 Run `supabase/update-30.sql` once in the project's Supabase SQL Editor. It creates the private report table and three narrowly scoped RPC functions:
