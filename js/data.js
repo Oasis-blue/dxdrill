@@ -5,10 +5,10 @@ window.DX = window.DX || {};
 
   DX.store = {
     get: function (k, d) {
-      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { if (DX.errors) DX.errors.capture("STORAGE-001", e, "Reading local device storage", false); return d; }
     },
     set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage may be blocked */ }
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (DX.errors) DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); /* storage may be blocked */ }
     }
   };
 
