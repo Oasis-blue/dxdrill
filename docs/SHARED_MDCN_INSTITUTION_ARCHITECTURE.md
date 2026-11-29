@@ -228,3 +228,12 @@ The migration does not modify `profiles`, `profiles.class_id`, existing institut
 ### Run 3 status
 
 The migration file and this architecture note are committed to the existing feature branch. This is a repository change only. It still requires SQL review and execution in the intended Supabase environment, followed by database-level tests of editor assignment, rights clearance/revocation, learner visibility, unpublished-child isolation and derivative review before any learner-facing UI is enabled.
+
+
+## Run 5 — structured PBL authoring and derivative review (29 November 2026)
+
+The existing authoring workspace now supports ordered PBL/case sections through `library_item_parts`, including staged reveals, learning objectives, context, discussion prompts and facilitator instructions. Each section is authored and published separately, and learner visibility inherits the published source item and rights-cleared collection rules.
+
+The workspace also supports MCQ and True/False practice derivatives linked to their canonical source item. MCQs are validated for a question, four options, a valid answer index and explanation. True/False derivatives require a stem and at least one fully explained boolean statement. Derivatives are saved as drafts, submitted for review, and approved/rejected through the existing database review trigger. Non-admin authors cannot approve their own work. Approval does not import content into the live question bank; live-bank linking remains a separate admin-only action.
+
+Run 5 uses the existing schema from `update-35.sql`; no new migration or changes to learner progress/question-bank tables are required. The module is included in the app shell and service-worker cache, with app version 14.97. Repository checks confirmed balanced JavaScript delimiters and matching app/service-worker versions. No browser/database smoke test has yet been run, and the PR remains unmerged/undeployed.
