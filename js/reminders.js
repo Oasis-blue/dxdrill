@@ -104,7 +104,7 @@
       });
     }).then(function (sub) {
       if (!sub || typeof sub.toJSON !== "function" || !sub.endpoint) {
-        throw new Error("This browser did not create a push subscription. Local notifications work, but remote push is not available in this browser session. Try leaving private browsing, then enable reminders again.");
+        throw new Error("This browser did not return a valid push subscription. Check Web Push support and this site's notification permission, then try again.");
       }
       var payload;
       try { payload = sub.toJSON(); } catch (e) {
