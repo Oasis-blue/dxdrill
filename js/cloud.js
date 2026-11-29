@@ -130,7 +130,7 @@
   function showLearningProgressFailure(S, error, stage) {
     var failure = learningProgressFailure(error);
     var raw = String(error && error.message || error || "Unknown server error");
-    raw = raw.replace(/https?:\\/\\/\\S+/g, "[url]").replace(/(token|password|authorization)\\s*[:=]\\s*\\S+/ig, "$1=[redacted]").slice(0, 220);
+    raw = raw.replace(/https?:\/\/\S+/g, "[url]").replace(/(token|password|authorization)\s*[:=]\s*\S+/ig, "$1=[redacted]").slice(0, 220);
     S.technical = [String(error && error.code || ""), raw].filter(Boolean).join(" · ").slice(0, 240);
     S.error = failure.message;
     var incident = DX.errors ? DX.errors.capture(failure.code, error, "Learning progress: " + stage, false) : null;
