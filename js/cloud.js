@@ -681,7 +681,7 @@
       DX.reminders.localTest().catch(function (e) { if (DX.toast) DX.toast(e.message || "Device notification test failed."); }); return;
     } else if (a === "remoff") {
       if (!DX.reminders) return;
-      DX.reminders.disable().then(function () { if (DX.toast) DX.toast("Study reminders turned off on this device."); }).catch(function (e) { if (DX.toast) DX.toast(e.message || "Could not turn off notifications."); }); return;
+      DX.reminders.disable().then(function () { if (DX.toast) DX.toast("Study reminders turned off in this browser."); }).catch(function (e) { if (DX.toast) DX.toast(e.message || "Could not turn off notifications."); }); return;
     }
     if (a === "showpw") {
       C.showpw = !C.showpw;
