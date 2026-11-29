@@ -822,3 +822,18 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .library-admin .field{min-width:0}
 .library-admin .teamrow{align-items:flex-start}
 @media(max-width:560px){.library-collection-head{flex-direction:column}.library-create{padding:13px}}
+
+
+/* Structured PBL stages and practice-derivative review workspace */
+.library-workflows{border-top:1px solid var(--line);padding-top:20px}
+.library-workflow-card{gap:15px}
+.library-workflow-card>.row{align-items:flex-start;justify-content:space-between}
+.library-workflow-card>.row>div{min-width:0;display:grid;gap:4px}
+.library-workflow-block{display:grid;gap:10px;padding-top:13px;border-top:1px solid var(--line)}
+.library-workflow-block h5{margin:0;font-size:14px}
+.library-workflow-block .library-item-form{margin-top:4px}
+.library-workflow-block .field input,.library-workflow-block .field select,.library-workflow-block textarea{width:100%;min-height:42px;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg)}
+.library-workflow-block textarea{resize:vertical;font:inherit}
+.library-json-preview{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:9px;background:var(--surface2);font-size:12px}
+.library-workflow-card .rep-item .row{align-items:center}
+@media(max-width:560px){.library-workflow-card{padding:13px}.library-workflow-block .library-item-form{padding:12px}}
