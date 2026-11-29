@@ -926,3 +926,11 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .library-collection-body>.library-items{margin-top:6px}
 .library-collection-list>summary{padding:12px}
 .catalogue-modal .derivative-feedback{line-height:1.45}
+
+
+.library-source-summary{display:grid;gap:5px;cursor:pointer;list-style:none}
+.library-source-summary::-webkit-details-marker{display:none}
+.library-source-summary .hint{line-height:1.45;overflow-wrap:anywhere}
+.library-source-body{padding-top:10px}
+.library-item-create{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.library-item-create>summary{cursor:pointer;font-weight:650}
