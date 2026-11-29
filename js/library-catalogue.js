@@ -184,13 +184,13 @@
     var revealed = Number(S.revealed[item.id]) || 0;
     var stageHtml = always.map(function (p) { return '<div class="catalogue-case-part"><span class="label">' + esc(p.part_type.replace(/_/g," ")) + '</span>' + (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '' + richText(p.body) + '</div>'; }).join("");
     stages.forEach(function (g, i) {
-      if (i < revealed) stageHtml += '<div class="catalogue-case-part"><span class="label">Stage ' + esc(g.order) + '</span>' + g.parts.map(function (p) { return (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '<p>' + esc(p.body) + '</p>'; }).join("") + '</div>';
+      if (i < revealed) stageHtml += '<div class="catalogue-case-part"><span class="label">Stage ' + esc(g.order) + '</span>' + g.parts.map(function (p) { return (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + richText(p.body); }).join("") + '</div>';
     });
     var next = stages[revealed];
     var revealButton = next ? '<button type="button" class="btn small" data-catalogue-act="reveal" data-id="' + esc(item.id) + '">Reveal next case stage</button>' : "";
     var c = collectionFor(item);
     return '<article class="catalogue-item"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
-      '<div class="catalogue-source-prompt">' + richText(item.prompt) + '</div> +
+      '<div class="catalogue-source-prompt">' + richText(item.prompt) + '</div>' +
       (parts.length ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
       answersHtml(item) + derivativesHtml(item) + '</article>';
   }
