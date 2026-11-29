@@ -176,7 +176,7 @@
       '<div class="field"><label class="label" for="lib-item-prompt-' + esc(c.id) + '">Original question or case wording</label><textarea id="lib-item-prompt-' + esc(c.id) + '" rows="4" placeholder="Preserve the source wording here"></textarea></div>' +
       '<div class="field"><label class="label" for="lib-item-topic-' + esc(c.id) + '">MDCN curriculum topic</label><select id="lib-item-topic-' + esc(c.id) + '">' + topicOptions() + '</select></div>' +
       '<button type="button" class="btn small primary" data-act="lib-item-create" data-id="' + esc(c.id) + '">Save source item as draft</button>' +
-      '</div></details></div></details>';
+      '</div></details></details></div></details>';
   }
   function render() {
     if (!L.editor) return "";
