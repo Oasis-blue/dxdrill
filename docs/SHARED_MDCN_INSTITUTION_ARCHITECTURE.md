@@ -109,3 +109,37 @@ Recommended learner filters: institution of origin, academic year/session, resou
 ## Repository audit baseline
 
 At the time of this decision, the checked `supabase/setup.sql` and institution migrations (`update-32.sql`, `update-33.sql`) contain no resource-library tables or Supabase Storage bucket/object policies for this feature. The current navigation also has no learner-facing Resources/Library route. Therefore implementation needs a new additive data/storage design and a new UI entry point; it must not repurpose the shared question bank or alter existing progress tables.
+
+## Structured learning library content model (29 November 2026)
+
+### Catalogue taxonomy
+
+"Past Questions" is the umbrella collection for formal examination questions and papers. It is not a peer category beside incourses or MB examinations.
+
+- **Past Questions → MB examinations** — record the examination set/cohort and year/session. FUHSO's initial MB collection is U20, the Pioneer Set; do not create MB collections for other sets until those examinations exist and source material is supplied.
+- **Past Questions → Incourses** — record the set/cohort, year/session, subject/course, and assessment sitting where known.
+- **Past Questions → Other formal assessments** — retain the actual assessment type as metadata rather than creating overlapping top-level categories.
+- **Class PBLs** — a distinct learning-content type, with case stages, learning objectives, prompts, suggested responses, and facilitator/marking rubrics where supplied.
+
+Question format is an item-level property, not a collection-level assumption. A paper or assessment may contain essay, short-answer, MCQ, or other question formats. Keep original source wording and structure intact.
+
+### Source content and practice derivatives
+
+- Store authored content as structured text and fields; the initial library is not a PDF/document-upload repository.
+- Preserve the source item as the canonical record. Keep proposed/model answers, official answer keys, marking schemes, and rubrics as distinct records or clearly typed sections with provenance and review status.
+- Generated MCQ, True/False, and other practice items are derivatives linked to their source item. They must never silently replace or rewrite the original source.
+- Generated derivatives must enter a review queue and must not be added to the shared live question bank until an authorised reviewer approves them. Preserve source linkage and generation/review provenance when approved.
+- Map resources and derivatives to existing shared subject/topic IDs where appropriate. Do not invent duplicate institution-specific topic trees.
+
+### Initial authoring and moderation permissions
+
+- Initially, only platform admins and explicitly authorised content editors may create, edit, submit for review, publish, reject, archive, or manage library content.
+- Student submissions are not enabled in the initial release.
+- Design the content and moderation model so a later student-facing contribution/checker page can be added. Future student contributions must enter a pending-review state and must not become visible in the learner catalogue or live question bank until approved.
+- Keep content-editor permissions separate from institution membership and ordinary learner permissions. Being a student or institution member does not automatically grant content-editing rights.
+
+### FUHSO initial scope and factual guardrails
+
+- The first FUHSO MB collection is **U20 — Pioneer Set**. It is the only set identified as having written MB examinations so far.
+- Other sets' available material should be classified as incourses and/or class PBLs according to what was actually done; do not label those as MB examinations.
+- Keep academic year/session, cohort/set, subject, assessment type, and source provenance as separate metadata fields so the catalogue remains accurate as more material is added.
