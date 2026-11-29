@@ -647,5 +647,14 @@
     window.scrollTo(0, y);
   }
 
+  /* Practice one curriculum topic directly, used by the account progress panel. */
+  DX.practiceTopic = function (topicId) {
+    if (!topicId || !scopeQs({ kind: "custom", topicIds: [topicId] }).length) return false;
+    P.scope = { kind: "custom", topicIds: [topicId] };
+    P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = "all"; P.mode = "study";
+    P.view = "setup"; P.run = null; P.secOpen = false;
+    return true;
+  };
+
   DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
