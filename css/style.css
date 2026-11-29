@@ -804,3 +804,21 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-tf-actions .exam-option.chosen{border-color:var(--accent);background:var(--accent-soft,rgba(20,120,140,.12))}
 
 .exam-options:has(.exam-tf-statement){display:block}
+
+
+/* Structured learning library authoring */
+.library-admin{border-top:2px solid var(--accent)}
+.library-admin>header{display:flex;flex-direction:column;gap:4px}
+.library-admin>header h2{margin:0}
+.library-create,.library-item-form{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.library-collection{gap:12px}
+.library-collection-head{align-items:flex-start;justify-content:space-between;gap:12px}
+.library-collection-head h3{margin:2px 0 0}
+.library-items{padding-top:10px;border-top:1px solid var(--line)}
+.library-items>summary{cursor:pointer;padding:8px 0}
+.library-item-form{margin-top:14px}
+.library-item-form h4{margin-top:0}
+.library-admin textarea{width:100%;resize:vertical}
+.library-admin .field{min-width:0}
+.library-admin .teamrow{align-items:flex-start}
+@media(max-width:560px){.library-collection-head{flex-direction:column}.library-create{padding:13px}}
