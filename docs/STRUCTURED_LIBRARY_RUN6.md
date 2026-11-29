@@ -7,7 +7,7 @@ Run 6 adds the learner-facing `#library` route and a Resources navigation link. 
 - One shared catalogue for authenticated DxDrill learners across participating institutions.
 - Past Questions are grouped by MB examination, incourse and other formal assessment; Class PBLs remain a separate type.
 - Search across collection titles, question text, topic, cohort and source attribution.
-- Filters for resource type, institution of origin, academic year and subject/topic.
+- Filters for the Past Questions umbrella and its MB/incourse/other-assessment subtypes, separate Class PBLs, institution of origin, academic year, session/sitting and subject/topic.
 - Collection cards retain institution/source attribution, cohort, year/session and sitting date where available.
 - Original source question wording is preserved.
 - Published PBL parts with reveal order are disclosed progressively, one stage at a time. Non-staged published context/objectives/instructions remain visible.
