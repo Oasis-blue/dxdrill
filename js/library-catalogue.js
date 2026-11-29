@@ -118,38 +118,38 @@
     function inline(text) {
       var s = esc(text);
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-      s = s.replace(/\\*\\*([^*\\n]+)\\*\\*/g, "<strong>$1</strong>");
-      s = s.replace(/__([^_\\n]+)__/g, "<strong>$1</strong>");
-      s = s.replace(/(^|[^*])\\*([^*\\n]+)\\*(?!\\*)/g, "$1<em>$2</em>");
-      s = s.replace(/(^|[^_])_([^_\\n]+)_(?!_)/g, "$1<em>$2</em>");
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/__([^_\n]+)__/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+      s = s.replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>");
       return s;
     }
-    var lines = String(value == null ? "" : value).replace(/\\r/g, "").split("\\n");
+    var lines = String(value == null ? "" : value).replace(/\r/g, "").split("\n");
     var out = "", paragraph = [], list = [], ordered = false;
     function fp() { if (paragraph.length) { out += "<p>" + paragraph.map(inline).join("<br>") + "</p>"; paragraph = []; } }
     function fl() { if (list.length) { out += (ordered ? "<ol>" : "<ul>") + list.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + (ordered ? "</ol>" : "</ul>"); list = []; } }
-    function cells(line) { return line.trim().replace(/^\\|/,"").replace(/\\|$/,"").split("|").map(function (x){return x.trim();}); }
-    function isRule(line) { return /^\\s*\\|?\\s*:?-{3,}:?\\s*(?:\\|\\s*:?-{3,}:?\\s*)+\\|?\\s*$/.test(line); }
+    function cells(line) { return line.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(function (x){return x.trim();}); }
+    function isRule(line) { return /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line); }
     for (var i = 0; i < lines.length; i++) {
       var raw = lines[i], t = raw.trim(), m;
       if (!t) { fp(); fl(); continue; }
-      if (i + 1 < lines.length && /^\\s*\\|/.test(raw) && isRule(lines[i+1])) {
+      if (i + 1 < lines.length && /^\s*\|/.test(raw) && isRule(lines[i+1])) {
         fp(); fl();
         var heads = cells(raw), j = i + 2, rows = [];
-        while (j < lines.length && /^\\s*\\|/.test(lines[j]) && lines[j].trim()) { rows.push(cells(lines[j])); j++; }
+        while (j < lines.length && /^\s*\|/.test(lines[j]) && lines[j].trim()) { rows.push(cells(lines[j])); j++; }
         out += "<div class=\"catalogue-table-wrap\"><table class=\"catalogue-answer-table\"><thead><tr>" +
           heads.map(function (h) { return "<th>" + inline(h) + "</th>"; }).join("") +
           "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + heads.map(function (_, k) { return "<td>" + inline(r[k] || "") + "</td>"; }).join(""); }).join("") +
           "</tbody></table></div>";
         i = j - 1; continue;
       }
-      m = t.match(/^(#{1,4})\\s+(.+)$/);
+      m = t.match(/^(#{1,4})\s+(.+)$/);
       if (m) { fp(); fl(); out += "<h" + (m[1].length + 2) + " class=\"library-text-subhead\">" + inline(m[2]) + "</h" + (m[1].length + 2) + ">"; continue; }
-      m = t.match(/^(?:([0-9]+)[.)]|[-*•])\\s+(.*)$/);
+      m = t.match(/^(?:([0-9]+)[.)]|[-*•])\s+(.*)$/);
       if (m) { fp(); var isOrdered = !!m[1]; if (list.length && ordered !== isOrdered) fl(); ordered = isOrdered; list.push(m[2]); continue; }
-      if (/^>\\s?/.test(t)) { fp(); fl(); out += "<blockquote>" + inline(t.replace(/^>\\s?/, "")) + "</blockquote>"; continue; }
+      if (/^>\s?/.test(t)) { fp(); fl(); out += "<blockquote>" + inline(t.replace(/^>\s?/, "")) + "</blockquote>"; continue; }
       fl();
-      if (/^(?:question|answer|part|section)\\s+[A-Z0-9]/i.test(t) || /^\\([a-z0-9]+\\)/i.test(t)) {
+      if (/^(?:question|answer|part|section)\s+[A-Z0-9]/i.test(t) || /^\([a-z0-9]+\)/i.test(t)) {
         fp(); out += '<h4 class="library-text-subhead">' + inline(t) + "</h4>"; continue;
       }
       paragraph.push(t);
