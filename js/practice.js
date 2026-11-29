@@ -220,9 +220,9 @@
           var on = selected.indexOf(t.id) > -1;
           h += '<button type="button" class="topic custom-topic-check' + (on ? ' selected' : '') + '" data-act="custom-topic" data-id="' + esc(t.id) + '" role="checkbox" aria-checked="' + on + '"><span class="custom-topic-mark" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="custom-topic-name">' + esc(t.name) + '</span><small>' + t.count + ' questions · ' + (on ? 'Included' : 'Not included') + '</small></button>';
         });
-        h += '</div></details>';
+        h += '</div></details></div>';
       });
-      h += '</div></details></div>';
+      h += '</section></details>';
     });
     var selectedNames = [];
     subjects.forEach(function (sub) {
@@ -507,13 +507,17 @@
           if (ar.id === b.getAttribute("data-id")) ids = topicIdsForArea(ar);
         }); });
       } else ids = [b.getAttribute("data-id")];
-      var anySelected = ids.some(function (id) { return (P.customTopicIds || []).indexOf(id) > -1; });
       if (!P.customTopicIds) P.customTopicIds = [];
-      ids.forEach(function (id) {
-        var ix = P.customTopicIds.indexOf(id);
-        if (anySelected) { if (ix > -1) P.customTopicIds.splice(ix, 1); }
-        else if (ix < 0) P.customTopicIds.push(id);
-      });
+      var allSelected = ids.length > 0 && ids.every(function (id) { return P.customTopicIds.indexOf(id) > -1; });
+      if (a === "custom-topic") {
+        var topicIndex = P.customTopicIds.indexOf(ids[0]);
+        if (topicIndex > -1) P.customTopicIds.splice(topicIndex, 1);
+        else P.customTopicIds.push(ids[0]);
+      } else if (a === "custom-area" && allSelected) {
+        ids.forEach(function (id) { var ix = P.customTopicIds.indexOf(id); if (ix > -1) P.customTopicIds.splice(ix, 1); });
+      } else {
+        ids.forEach(function (id) { if (P.customTopicIds.indexOf(id) < 0) P.customTopicIds.push(id); });
+      }
       var ty = window.scrollY; render(); window.scrollTo(0, ty);
     } else if (a === "custom-finish") {
       var topicIds = (P.customTopicIds || []).slice();
