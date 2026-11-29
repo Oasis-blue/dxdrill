@@ -127,6 +127,15 @@
   DX.library.reload = function () {
     return baseReload().then(function () { return loadExtra(true); });
   };
+  DX.library.hasDraftWorkflowContent = function (collectionId) {
+    var ids = S.items.filter(function (item) {
+      var collection = itemCollection(item);
+      return collection && collection.id === collectionId;
+    }).map(function (item) { return item.id; });
+    return S.parts.some(function (part) {
+      return ids.indexOf(part.item_id) > -1 && (part.status === "draft" || part.status === "pending_review");
+    });
+  };
   DX.library.workflowItemHtml = function (item) {
     var col = itemCollection(item);
     var content = (col && (col.collection_type === "pbl" || item.item_format === "case") ? partHtml(item) : "") + derivativeHtml(item);
