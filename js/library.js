@@ -142,7 +142,7 @@
     }).join("");
     return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
-      '<details class="library-child-content"><summary><b>Proposed answers and marking rubric (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
+      '<details class="library-child-content"><summary><b>Answers, marking rubric and practice tools (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
       '<div class="library-item-form"><h5>Add a proposed / official answer</h5>' +
       '<div class="field"><label class="label" for="lib-answer-kind-' + esc(item.id) + '">Answer type</label><select id="lib-answer-kind-' + esc(item.id) + '"><option value="proposed_model">Proposed model answer</option><option value="official_key">Official answer key</option><option value="facilitator_notes">Facilitator notes</option></select></div>' +
@@ -161,9 +161,9 @@
     var admin = !!(cloud().profile && cloud().profile.is_admin);
     var canPublish = c.rights_status === "cleared" && c.status !== "archived" && c.status !== "published";
     var rights = admin ? (c.rights_status !== "cleared" ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label><textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div><button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Sharing rights cleared · ' + esc(c.rights_basis || "Basis recorded") + '</p>') : "";
-    return '<article class="card library-collection"><div class="row library-collection-head"><div><p class="eyebrow">' +
+    return '<details class="card library-collection"><summary class="library-collection-summary"><div><p class="eyebrow">' +
       esc(c.collection_type === "pbl" ? "Class PBL" : "Past Questions · " + c.collection_type.replace(/_/g, " ")) +
-      '</p><h3>' + esc(c.title) + '</h3></div><span class="label">' + esc(c.status) + '</span></div>' +
+      '</p><h3>' + esc(c.title) + '</h3></div><span class="label">' + esc(c.status) + '</span><span class="hint">' + items.length + ' source items</span></summary><div class="library-collection-body">' +
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
@@ -176,7 +176,7 @@
       '<div class="field"><label class="label" for="lib-item-prompt-' + esc(c.id) + '">Original question or case wording</label><textarea id="lib-item-prompt-' + esc(c.id) + '" rows="4" placeholder="Preserve the source wording here"></textarea></div>' +
       '<div class="field"><label class="label" for="lib-item-topic-' + esc(c.id) + '">MDCN curriculum topic</label><select id="lib-item-topic-' + esc(c.id) + '">' + topicOptions() + '</select></div>' +
       '<button type="button" class="btn small primary" data-act="lib-item-create" data-id="' + esc(c.id) + '">Save source item as draft</button>' +
-      '</div></details></article>';
+      '</div></details>';
   }
   function render() {
     if (!L.editor) return "";
