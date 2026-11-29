@@ -2,7 +2,7 @@
    Reads are restricted by the library RLS policies; this page never requests drafts. */
 (function () {
   var DX = window.DX;
-  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", subject: "all" }, revealed: {} };
+  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {} };
   var app = null;
   function C() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
@@ -74,9 +74,11 @@
   function filteredCollections() {
     var f = S.filters, q = f.q.toLowerCase();
     return S.collections.filter(function (c) {
-      if (f.type !== "all" && c.collection_type !== f.type) return false;
+      if (f.type === "past_questions" && c.collection_type === "pbl") return false;
+      if (f.type !== "all" && f.type !== "past_questions" && c.collection_type !== f.type) return false;
       if (f.origin !== "all" && (c.source_institution_label || c.source_attribution || "Unspecified") !== f.origin) return false;
       if (f.year !== "all" && (c.academic_year || "Unspecified") !== f.year) return false;
+      if (f.session !== "all" && (c.session_label || "Unspecified") !== f.session) return false;
       var items = S.items.filter(function (x) { return x.collection_id === c.id; });
       if (f.subject !== "all" && !items.some(function (x) { return String(x.subject_id || "") === f.subject || String(x.topic_id || "") === f.subject; }) && String(c.subject_id || "") !== f.subject) return false;
       if (q) {
@@ -95,7 +97,7 @@
   function filterValues(key) {
     var map = {};
     S.collections.forEach(function (c) {
-      var v = key === "origin" ? (c.source_institution_label || c.source_attribution || "Unspecified") : (c.academic_year || "Unspecified");
+      var v = key === "origin" ? (c.source_institution_label || c.source_attribution || "Unspecified") : key === "year" ? (c.academic_year || "Unspecified") : (c.session_label || "Unspecified");
       map[v] = true;
     });
     return Object.keys(map).sort().map(function (v) { return { value: v, label: v }; });
@@ -201,17 +203,23 @@
       app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="note bad">' + esc(S.error) + '</p></header><button class="btn small" data-catalogue-act="retry">Try again</button></div>';
       return;
     }
-    var types = [{value:"mb",label:"MB examinations"},{value:"incourse",label:"Incourses"},{value:"other_assessment",label:"Other assessments"},{value:"pbl",label:"Class PBLs"}];
+    var types = [{value:"past_questions",label:"Past Questions · all formal assessments"},{value:"mb",label:"MB examinations"},{value:"incourse",label:"Incourses"},{value:"other_assessment",label:"Other formal assessments"},{value:"pbl",label:"Class PBLs"}];
     var f = S.filters, found = filteredCollections();
+    var formal = found.filter(function (x) { return x.collection_type !== "pbl"; });
+    var pbl = found.filter(function (x) { return x.collection_type === "pbl"; });
+    var results = "";
+    if (formal.length) results += '<section class="section catalogue-group"><header><h2>Past Questions</h2><p class="hint">MB examinations, incourses and other formal assessments</p></header>' + formal.map(collectionHtml).join("") + '</section>';
+    if (pbl.length) results += '<section class="section catalogue-group"><header><h2>Class PBLs</h2><p class="hint">Case-based learning resources, with staged reveals where provided</p></header>' + pbl.map(collectionHtml).join("") + '</section>';
     app.innerHTML = '<div class="wrap wide stack catalogue-page"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="lede">Explore published, rights-cleared questions and learning cases from across DxDrill. Institution of origin is shown for attribution, not as an access boundary.</p></header>' +
       '<section class="catalogue-filters"><div class="field catalogue-search"><label class="label" for="catalogue-q">Search questions and collections</label><input id="catalogue-q" type="search" value="' + esc(f.q) + '" placeholder="Search a topic, question, cohort or school" data-catalogue-filter="q"></div>' +
       '<div class="catalogue-filter-grid"><div class="field"><label class="label" for="catalogue-type">Resource type</label><select id="catalogue-type" data-catalogue-filter="type">' + options(types,f.type,"All resources") + '</select></div>' +
       '<div class="field"><label class="label" for="catalogue-origin">Institution of origin</label><select id="catalogue-origin" data-catalogue-filter="origin">' + options(filterValues("origin"),f.origin,"All institutions") + '</select></div>' +
       '<div class="field"><label class="label" for="catalogue-year">Academic year</label><select id="catalogue-year" data-catalogue-filter="year">' + options(filterValues("year"),f.year,"All years") + '</select></div>' +
+      '<div class="field"><label class="label" for="catalogue-session">Session / sitting</label><select id="catalogue-session" data-catalogue-filter="session">' + options(filterValues("session"),f.session,"All sessions") + '</select></div>' +
       '<div class="field"><label class="label" for="catalogue-subject">Subject / topic</label><select id="catalogue-subject" data-catalogue-filter="subject">' + options(subjectValues(),f.subject,"All subjects and topics") + '</select></div></div>' +
       '<div class="row tight"><button class="btn ghost small" data-catalogue-act="clear">Clear filters</button><button class="btn small" data-catalogue-act="retry">Refresh catalogue</button></div></section>' +
       '<p class="hint">' + found.length + ' collection' + (found.length === 1 ? '' : 's') + ' found</p>' +
-      '<section class="catalogue-results">' + (found.length ? found.map(collectionHtml).join("") : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>';
+      '<section class="catalogue-results">' + (found.length ? results : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>';
   }
   DX.libraryCatalogue = {
     render: function (a) {
@@ -226,7 +234,7 @@
       if (!b) return false;
       var action = b.getAttribute("data-catalogue-act");
       if (action === "retry") { load(true); return true; }
-      if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",subject:"all" }; render(); return true; }
+      if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
       if (action === "reveal") {
         var id = b.getAttribute("data-id");
         S.revealed[id] = (Number(S.revealed[id]) || 0) + 1; render(); return true;
