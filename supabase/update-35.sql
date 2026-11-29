@@ -66,6 +66,7 @@ $$;
 create table if not exists public.library_collections (
   id uuid primary key default gen_random_uuid(),
   source_institution_id uuid references public.institutions(id) on delete set null,
+  source_institution_label text,
   collection_type text not null check (collection_type in ('mb','incourse','other_assessment','pbl')),
   title text not null check (char_length(trim(title)) between 2 and 240),
   cohort_label text,
@@ -101,6 +102,32 @@ create index if not exists library_collections_catalogue
 create index if not exists library_collections_origin
   on public.library_collections (source_institution_id, status);
 
+
+-- Preserve a displayable institution-of-origin label on published resources.
+-- Learners can read the published library across schools without receiving
+-- general read access to the private institution directory.
+create or replace function public.library_capture_source_institution_label()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  if new.source_institution_id is not null then
+    select i.name into new.source_institution_label
+    from public.institutions i where i.id = new.source_institution_id;
+    if not found then
+      raise exception 'source institution not found';
+    end if;
+  end if;
+  return new;
+end
+$;
+drop trigger if exists library_source_institution_label on public.library_collections;
+create trigger library_source_institution_label
+  before insert or update of source_institution_id on public.library_collections
+  for each row execute function public.library_capture_source_institution_label();
+revoke all on function public.library_capture_source_institution_label() from public, anon, authenticated;
 create table if not exists public.library_items (
   id uuid primary key default gen_random_uuid(),
   collection_id uuid not null references public.library_collections(id) on delete cascade,
