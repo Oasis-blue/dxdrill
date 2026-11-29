@@ -97,6 +97,9 @@ create table if not exists public.library_collections (
     and nullif(trim(coalesce(rights_basis,'')), '') is not null
   ))
 );
+alter table public.library_collections
+  add column if not exists source_institution_label text;
+
 create index if not exists library_collections_catalogue
   on public.library_collections (collection_type, status, academic_year, created_at desc);
 create index if not exists library_collections_origin
