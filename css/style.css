@@ -963,3 +963,13 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
   .custom-area-row{grid-template-columns:38px minmax(0,1fr);gap:6px}
   .custom-scope-check{width:38px}
 }
+
+/* Markdown tables and inline formatting in learner resources */
+
+.catalogue-table-wrap{max-width:100%;overflow-x:auto;margin:.65rem 0 1rem;-webkit-overflow-scrolling:touch}
+.catalogue-answer-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.catalogue-answer-table th,.catalogue-answer-table td{padding:.6rem .7rem;border:1px solid var(--line);text-align:left;vertical-align:top}
+.catalogue-answer-table th{background:var(--surface2);font-weight:700}
+.catalogue-answer-block strong,.catalogue-source-prompt strong{font-weight:750}
+.catalogue-answer-block code,.catalogue-source-prompt code{padding:.1rem .3rem;border-radius:4px;background:var(--surface2);font-size:.9em}
+.catalogue-answer-block blockquote,.catalogue-source-prompt blockquote{margin:.5rem 0;padding:.5rem .8rem;border-left:3px solid var(--accent);background:var(--surface2)}
