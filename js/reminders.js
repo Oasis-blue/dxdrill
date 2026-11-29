@@ -96,7 +96,9 @@
       if (!data || !data.publicKey) throw new Error("The reminder service has no public push key configured yet.");
       return navigator.serviceWorker.register("./sw.js").then(function (reg) {
         return reg.pushManager.getSubscription().then(function (existing) {
-          if (existing) return existing.unsubscribe().then(function () { return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64url(data.publicKey) }); });
+          /* Keep a valid existing subscription. Unsubscribing first can destroy a working
+             device registration if a replacement fails (for example in private browsing). */
+          if (existing && existing.endpoint) return existing;
           return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64url(data.publicKey) });
         });
       });
