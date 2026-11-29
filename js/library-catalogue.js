@@ -113,12 +113,12 @@
     return Object.keys(map).sort().map(function (v) { return { value: v, label: map[v] }; });
   }
   function richText(value) {
-    var lines=String(value==null?"":value).replace(/\\r/g,"").split("\\n"),out="",paragraph=[],list=[],ordered=null;
+    var lines=String(value==null?"":value).replace(/\r/g,"").split("\n"),out="",paragraph=[],list=[],ordered=null;
     function fp(){if(paragraph.length){out+='<p>'+paragraph.map(esc).join("<br>")+'</p>';paragraph=[];}}
     function fl(){if(list.length){out+=(ordered?'<ol>':'<ul>')+list.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+(ordered?'</ol>':'</ul>');list=[];ordered=null;}}
-    lines.forEach(function(line){var t=line.trim(),m=t.match(/^(?:([0-9]+)[.)]|[-•])\\s+(.*)$/);if(!t){fp();fl();return;}
+    lines.forEach(function(line){var t=line.trim(),m=t.match(/^(?:([0-9]+)[.)]|[-•])\s+(.*)$/);if(!t){fp();fl();return;}
       if(m){fp();var o=!!m[1];if(list.length&&ordered!==o)fl();ordered=o;list.push(m[2]);return;}fl();
-      if(/^(?:question|answer|part|section)\\s+[A-Z0-9]/i.test(t)||/^\\([a-z0-9]+\\)/i.test(t)){fp();out+='<h4 class="library-text-subhead">'+esc(t)+'</h4>';return;}paragraph.push(t);});
+      if(/^(?:question|answer|part|section)\s+[A-Z0-9]/i.test(t)||/^\([a-z0-9]+\)/i.test(t)){fp();out+='<h4 class="library-text-subhead">'+esc(t)+'</h4>';return;}paragraph.push(t);});
     fp();fl();return out||'<p></p>';
   }
   function quizKey(id,index){return id+":"+index;}
