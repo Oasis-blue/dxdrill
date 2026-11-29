@@ -706,7 +706,7 @@
     else if (a === "inst-redeem") {
       var code = val("inst-code").toUpperCase();
       if (!/^[A-F0-9]{24}$/.test(code)) { C.err = "Enter a valid 24-character invitation code."; return repaint(); }
-      run(C.sb.rpc("redeem_institution_invite", { p_code: code }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true); });
+      run(C.sb.rpc("redeem_institution_invite", { p_code: code }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true).then(repaint); });
     } else if (a === "inst-join") {
       var institutionId = b.getAttribute("data-id");
       run(C.sb.rpc("join_open_institution", { p_institution_id: institutionId }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true); });
@@ -829,7 +829,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData().then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
