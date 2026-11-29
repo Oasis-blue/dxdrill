@@ -112,11 +112,11 @@
     }).join("");
     return '<section class="section stack" id="library-editors"><h3>Content editor access</h3>' +
       '<p class="hint">Only platform admins can appoint or revoke editors. Editors can manage source collections but cannot grant editor access or clear sharing rights.</p>' +
-      (L.editorListError ? '<p class="note bad">' + esc(L.editorListError) + '</p>' : "") +
-      '<div class="field"><label class="label" for="lib-user-search">Find a registered learner by name or email</label>' +
-      '<input id="lib-user-search" type="search" maxlength="80" value="' + esc(L.userSearch) + '" placeholder="Name or email"></div>' +
-      '<button type="button" class="btn small" data-act="lib-user-search">Search members</button>' +
-      (L.userResults.length ? '<div class="stack">' + users + '</div>' : '<p class="muted">Search for a member to grant or revoke content-editor access.</p>') +
+      (L.editorListError ? '<p class="note bad">' + esc(L.editorListError) + ' Editor assignment controls are paused until this migration is applied.</p>' :
+        '<div class="field"><label class="label" for="lib-user-search">Find a registered learner by name or email</label>' +
+        '<input id="lib-user-search" type="search" maxlength="80" value="' + esc(L.userSearch) + '" placeholder="Name or email"></div>' +
+        '<button type="button" class="btn small" data-act="lib-user-search">Search members</button>' +
+        (L.userResults.length ? '<div class="stack">' + users + '</div>' : '<p class="muted">Search for a member to grant or revoke content-editor access.</p>')) +
       '<h4>Current content editors</h4>' +
       (L.editors.length ? L.editors.map(function (x) {
         return '<div class="rep-item"><b>' + esc(x.display_name || "Unnamed learner") + '</b><p class="hint">' + esc(x.email || "") + '</p></div>';
