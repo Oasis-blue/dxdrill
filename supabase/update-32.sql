@@ -250,28 +250,28 @@ $$;
 -- Public directory metadata is intentionally opt-in per institution.
 create or replace function public.institution_directory()
 returns table (id uuid, name text, slug text, open_registration boolean)
-language sql security definer stable set search_path = public, auth as $
+language sql security definer stable set search_path = public, auth as $institution$
   select i.id, i.name, i.slug,
     coalesce((i.settings->>'open_registration')::boolean, false) as open_registration
   from public.institutions i
   where i.status = 'active'
     and coalesce((i.settings->>'directory_visible')::boolean, false) = true
   order by i.name;
-$;
+$institution$;
 
 create or replace function public.my_institution_memberships()
 returns table (institution_id uuid, institution_name text, institution_slug text, role text, joined_at timestamptz)
-language sql security definer stable set search_path = public, auth as $
+language sql security definer stable set search_path = public, auth as $institution$
   select m.institution_id, i.name, i.slug, m.role, m.joined_at
   from public.institution_memberships m
   join public.institutions i on i.id = m.institution_id
   where m.user_id = auth.uid() and m.status = 'active' and i.status = 'active'
   order by i.name;
-$;
+$institution$;
 
 create or replace function public.join_open_institution(p_institution_id uuid)
 returns uuid
-language plpgsql security definer set search_path = public, auth as $
+language plpgsql security definer set search_path = public, auth as $institution$
 begin
   if auth.uid() is null then raise exception 'sign in required' using errcode = '42501'; end if;
   if not exists (
@@ -286,7 +286,7 @@ begin
   if not found then raise exception 'already a member of this institution'; end if;
   return p_institution_id;
 end
-$;
+$institution$;
 
 create or replace function public.institution_admin_members(p_institution_id uuid)
 returns table (
