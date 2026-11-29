@@ -160,7 +160,7 @@
   function collectionHtml(c) {
     var items = collectionItems(c);
     var admin = !!(cloud().profile && cloud().profile.is_admin);
-    var canPublish = c.rights_status === "cleared" && c.status !== "published" && c.status !== "archived";
+    var canPublish = c.rights_status === "cleared" && c.status !== "archived";
     var rights = admin ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label>' +
       '<textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div>' +
       (c.rights_status !== "cleared" ? '<button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Rights cleared. Basis: ' + esc(c.rights_basis || "Recorded") + '</p>') : "";
