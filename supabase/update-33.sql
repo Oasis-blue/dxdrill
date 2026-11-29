@@ -13,6 +13,13 @@ insert into public.platform_feature_flags (key, enabled)
 values ('institutions_ui_enabled', false)
 on conflict (key) do nothing;
 
+create or replace function public.institution_feature_enabled()
+returns boolean
+language sql security definer stable set search_path = public as $
+  select coalesce((select f.enabled from public.platform_feature_flags f
+    where f.key = 'institutions_ui_enabled'), false)
+$;
+
 create or replace function public.platform_institution_admin_data()
 returns jsonb
 language plpgsql security definer stable set search_path = public, auth as $$
@@ -72,10 +79,12 @@ begin
 end
 $$;
 
-revoke all on function public.platform_institution_admin_data(),
+revoke all on function public.institution_feature_enabled(),
+  public.platform_institution_admin_data(),
   public.admin_set_institutions_enabled(boolean),
   public.admin_update_institution_name(uuid,text)
 from public, anon;
+grant execute on function public.institution_feature_enabled() to authenticated;
 grant execute on function public.platform_institution_admin_data(),
   public.admin_set_institutions_enabled(boolean),
   public.admin_update_institution_name(uuid,text)
