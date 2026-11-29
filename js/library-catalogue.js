@@ -2,13 +2,13 @@
    Reads are restricted by the library RLS policies; this page never requests drafts. */
 (function () {
   var DX = window.DX;
-  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {} };
+  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {}, activeCollection: "", activeItem: {} };
   var app = null;
   function C() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
   function reset(id) {
     S.userId = id || ""; S.loading = false; S.loaded = false; S.error = "";
-    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {}; S.quiz = {};
+    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {}; S.quiz = {}; S.activeCollection = ""; S.activeItem = "";
   }
   function load(force) {
     var c = C();
@@ -212,7 +212,22 @@
       '<span class="catalogue-count">' + items.length + ' item' + (items.length === 1 ? '' : 's') + '</span></header>' +
       '<p class="hint">' + esc([c.source_institution_label || c.source_attribution,c.cohort_label,c.academic_year,c.session_label].filter(Boolean).join(" · ")) + '</p>' +
       (c.sitting_date ? '<p class="hint">Sitting date: ' + esc(c.sitting_date) + '</p>' : '') +
-      '<div class="catalogue-items">' + (items.length ? items.map(itemHtml).join("") : '<p class="muted">No published questions are available in this collection yet.</p>') + '</div></article>';
+      '<button type="button" class="btn small catalogue-open-collection" data-catalogue-act="open-collection" data-id="' + esc(c.id) + '">Browse questions →</button></article>';
+  }
+  function resourceModal() {
+    if (!S.activeCollection) return "";
+    var collection = S.collections.filter(function (x) { return x.id === S.activeCollection; })[0];
+    if (!collection) { S.activeCollection = ""; S.activeItem = ""; return ""; }
+    var rows = filteredItems(collection);
+    var item = S.activeItem ? rows.filter(function (x) { return x.id === S.activeItem; })[0] : null;
+    var body = item ?
+      '<button type="button" class="btn ghost small catalogue-back" data-catalogue-act="back-collection">← Back to ' + esc(collection.title) + '</button>' +
+      '<div class="catalogue-detail-content">' + itemHtml(item) + '</div>' :
+      '<p class="hint">Choose a question to open it. Your place in the collection is kept while you browse.</p><div class="catalogue-modal-list">' +
+      (rows.length ? rows.map(function (x) {
+        return '<article class="catalogue-modal-row"><div><span class="label">' + esc(x.item_format.replace(/_/g," ")) + ' · ' + esc(topicLabel(x)) + '</span><p>' + esc(x.prompt.slice(0,220)) + (x.prompt.length>220?'…':'') + '</p></div><button type="button" class="btn small" data-catalogue-act="open-item" data-id="' + esc(x.id) + '">Open question</button></article>';
+      }).join("") : '<p class="muted">No questions match the current filters in this collection.</p>') + '</div>';
+    return '<div class="catalogue-modal-backdrop" role="presentation"><section class="catalogue-modal" role="dialog" aria-modal="true" aria-label="' + esc(item ? "Resource question" : collection.title) + '"><header class="catalogue-modal-head"><div><p class="eyebrow">' + esc(labelType(collection.collection_type)) + '</p><h2>' + esc(item ? "Question" : collection.title) + '</h2></div><button type="button" class="btn ghost small" data-catalogue-act="close-modal">Close ✕</button></header>' + body + '</section></div>';
   }
   function render() {
     if (!app) return;
@@ -249,7 +264,7 @@
       '<div class="field"><label class="label" for="catalogue-subject">Subject / topic</label><select id="catalogue-subject" data-catalogue-filter="subject">' + options(subjectValues(),f.subject,"All subjects and topics") + '</select></div></div>' +
       '<div class="row tight"><button class="btn ghost small" data-catalogue-act="clear">Clear filters</button><button class="btn small" data-catalogue-act="retry">Refresh catalogue</button></div></section>' +
       '<p class="hint">' + found.length + ' collection' + (found.length === 1 ? '' : 's') + ' found</p>' +
-      '<section class="catalogue-results">' + (found.length ? results : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>';
+      '<section class="catalogue-results">' + (found.length ? results : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>' + resourceModal();
   }
   DX.libraryCatalogue = {
     render: function (a) {
@@ -264,6 +279,10 @@
       if (!b) return false;
       var action = b.getAttribute("data-catalogue-act");
       if (action === "retry") { load(true); return true; }
+      if (action === "open-collection") { S.activeCollection = b.getAttribute("data-id"); S.activeItem = ""; render(); return true; }
+      if (action === "open-item") { S.activeItem = b.getAttribute("data-id"); render(); return true; }
+      if (action === "back-collection") { S.activeItem = ""; render(); return true; }
+      if (action === "close-modal") { S.activeCollection = ""; S.activeItem = ""; render(); return true; }
       if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
       if(action==="quiz-select"||action==="quiz-submit"){
         var qid=b.getAttribute("data-id"),idx=Number(b.getAttribute("data-index"))||0,choice=b.getAttribute("data-choice"),qkey=quizKey(qid,idx),state=S.quiz[qkey]||{};
@@ -288,6 +307,6 @@
         if (input) { input.focus(); try { input.setSelectionRange(pos,pos); } catch (_) {} }
       }
     },
-    leave: function () { app = null; }
+    leave: function () { app = null; S.activeCollection = ""; S.activeItem = ""; }
   };
 })();
