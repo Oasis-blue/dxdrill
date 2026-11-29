@@ -117,14 +117,7 @@ create table if not exists public.library_items (
   updated_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (collection_id, sort_order),
-  check (status <> 'published' or exists (
-    select 1 from public.library_collections c
-    where c.id = collection_id
-      and c.status = 'published'
-      and c.rights_status = 'cleared'
-      and c.audience_scope = 'all_authenticated'
-  ))
+  unique (collection_id, sort_order)
 );
 create index if not exists library_items_collection_order
   on public.library_items (collection_id, sort_order);
@@ -183,6 +176,26 @@ create table if not exists public.library_rubric_criteria (
 create index if not exists library_rubric_item
   on public.library_rubric_criteria (item_id, sort_order);
 
+
+create or replace function public.library_touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  new.updated_at := now();
+  return new;
+end
+$;
+drop trigger if exists library_item_part_touch on public.library_item_parts;
+create trigger library_item_part_touch before update on public.library_item_parts
+  for each row execute function public.library_touch_updated_at();
+drop trigger if exists library_answer_touch on public.library_answers;
+create trigger library_answer_touch before update on public.library_answers
+  for each row execute function public.library_touch_updated_at();
+drop trigger if exists library_rubric_touch on public.library_rubric_criteria;
+create trigger library_rubric_touch before update on public.library_rubric_criteria
+  for each row execute function public.library_touch_updated_at();
 create table if not exists public.library_derivatives (
   id uuid primary key default gen_random_uuid(),
   source_item_id uuid not null references public.library_items(id) on delete cascade,
