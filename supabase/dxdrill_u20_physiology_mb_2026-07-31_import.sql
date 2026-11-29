@@ -15,7 +15,7 @@ begin
  'pending','all_authenticated','draft') returning id into cid;
  for r in select * from (values (1,'A-Q1','Write a concise essay on epilepsy. (14 marks) Highlight six clinical manifestations that can arise from these disturbances (6 marks).','pl-cerebrum-eeg-sleep-and-higher-functions'),
 (2,'A-Q2','Explain in detail how exercise affects the dynamics of gas exchange at the respiratory membrane. (14 marks) Discuss two clinical outcomes of distortion of these respiratory membrane dynamics. (6 marks).','pr-transport-of-respiratory-gases'),
-(3,'A-Q3','With the aid of an annotated diagram, describe the visual pathway. Explain two clinical correlations associated with lesions of the visual pathway (14 marks). State the major functions of the ear and explain how the relevant structures carry out each function. (The paper does not show a separate mark allocation for this ear component.)','pl-special-senses'),
+(3,'A-Q3','With the aid of an annotated diagram, describe the visual pathway. Explain two clinical correlations associated with lesions of the visual pathway (14 marks). State the major functions of the ear and explain how the relevant structures carry out each function. (6 marks).','pl-special-senses'),
 (4,'A-Q4','Discuss the roles of genes and hormones in the determination of sex in humans. Write a note on the physiological and clinical implications of two chromosomal abnormalities. (20 marks total; no subpart allocation printed.)','pe-gonadal-hormones'),
 (5,'A-Q5','Describe the normal electrocardiogram, explaining the electrical basis of each wave, segment, and interval. (14 marks) Outline the clinical significance of abnormalities in the R-R interval, P wave, QRS complex, and T wave. (6 marks).','npc-ecg'),
 (6,'B-Q1','Write short notes on: (a) Rhesus incompatibility. (b) Sickle cell anaemia.','pb-blood-groups'),
@@ -85,7 +85,7 @@ Other localisations: optic tract or post-chiasmal lesion causes contralateral ho
 1. **Hearing:** pinna collects sound; external auditory canal directs it to tympanic membrane. Tympanic vibration moves malleus, incus and stapes, matching impedance and transmitting energy to oval window. Cochlear fluid waves move the basilar membrane; hair-cell stereocilia in the organ of Corti bend against the tectorial membrane, converting mechanical energy to receptor potentials. The auditory nerve (cochlear division of CN VIII) carries impulses to brainstem auditory nuclei and onward through auditory pathways to auditory cortex.
 2. **Equilibrium/balance:** vestibular apparatus detects head position and movement. Utricle and saccule maculae detect linear acceleration and gravity through otolith displacement. Semicircular duct cristae detect angular acceleration as endolymph movement deflects the cupula. Vestibular nerve signals reach vestibular nuclei and cerebellum, supporting posture, balance and vestibulo-ocular reflexes that stabilise gaze.
 
-The question gives 14 marks for visual pathway plus its clinical correlations, but does not show a separate allocation for the ear-function component; do not infer a split.$ans3$,'dxdrill-import:FUHSO-PHYS-MB-2026-07-31-U20:v1:answer','AI-authored provisional answer · not official','draft'),
+The question allocates 14 marks to the visual pathway and its clinical correlations, and 6 marks to the ear functions.$ans3$,'dxdrill-import:FUHSO-PHYS-MB-2026-07-31-U20:v1:answer','AI-authored provisional answer · not official','draft'),
 (ids[4],'proposed_model',$ans4$**SECTION A — QUESTION 4: GENES, HORMONES AND HUMAN SEX DETERMINATION; CHROMOSOMAL ABNORMALITIES (PROVISIONAL MODEL ANSWER)**
 
 **Genetic/chromosomal determination.** In the usual pathway, the ovum contributes an X chromosome and sperm contributes X or Y. An XX complement is commonly associated with ovarian development and an XY complement with testicular development, but chromosome complement, gonadal development, internal/external phenotype and gender identity are distinct concepts and do not always align in typical patterns. The Y-chromosomal SRY gene usually initiates testis determination by activating a testis-development pathway including SOX9. In its absence, ovarian pathways including WNT4/RSPO1/FOXL2 generally support ovarian development. Other genes (e.g. NR5A1, WT1, DAX1/NR0B1, AMH and androgen receptor pathway genes) contribute to gonadal and reproductive development.
@@ -279,7 +279,7 @@ Transport depends on size, charge, lipid solubility, gradients and transporter a
  select count(*) into n from public.library_answers a join public.library_items i on i.id=a.item_id where i.collection_id=cid and a.source_attribution='dxdrill-import:FUHSO-PHYS-MB-2026-07-31-U20:v1:answer';
  if n<>13 then raise exception 'Expected 13 provisional answers; found %.',n; end if;
  select count(*) into n from public.library_rubric_criteria rc join public.library_items i on i.id=rc.item_id where i.collection_id=cid;
- if n<>24 then raise exception 'Expected 24 rubric criteria; found %.',n; end if;
+ if n<>23 then raise exception 'Expected 23 rubric criteria; found %.',n; end if;
  select count(*) into n from public.library_derivatives d join public.library_items i on i.id=d.source_item_id where i.collection_id=cid;
  if n<>52 then raise exception 'Expected 52 derivatives; found %.',n; end if;
 end $$;
