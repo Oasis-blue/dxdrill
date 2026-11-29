@@ -147,28 +147,29 @@
       rubrics.map(function (r) { return '<li><b>' + esc(r.criterion) + '</b>' + (r.marks == null ? '' : ' <span class="hint">(' + esc(r.marks) + ' marks)</span>') + (r.descriptor ? '<p>' + esc(r.descriptor) + '</p>' : '') + '</li>'; }).join("") + '</ol></details>';
     return out;
   }
+  function derivativeHtml(d) {
+    var x=normalizeDerivative(d),html='<article class="catalogue-answer-block interactive-derivative" data-derivative-id="'+esc(d.id)+'"><span class="label">Reviewed '+(x.format==="mcq"?"MCQ":"True / False")+'</span>';
+    if(x.format==="mcq"){
+      var key=quizKey(d.id,0),st=S.quiz[key]||{},valid=x.options.length>1&&x.answer>=0&&x.answer<x.options.length;
+      html+='<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p><div class="derivative-options">'+x.options.map(function(o,i){
+        return '<button type="button" class="derivative-option'+(st.selected===i?' is-selected':'')+(st.submitted&&i===x.answer?' is-correct':'')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="0" data-choice="'+i+'"'+(st.submitted?' disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+esc(o)+'</button>';
+      }).join("")+'</div>';
+      html+=st.submitted?'<p class="derivative-feedback '+(st.selected===x.answer?'is-correct':'is-wrong')+'">'+(st.selected===x.answer?'Correct.':'Not quite. Correct answer: '+esc(x.options[x.answer]||''))+'</p>'+richText(x.explanation):
+        '<button type="button" class="btn small primary" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="0"'+(st.selected==null||!valid?' disabled':'')+'>Check answer</button>';
+    }else{
+      html+=(x.stem?'<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p>':'');
+      html+=x.statements.map(function(stm,i){var state=S.quiz[quizKey(d.id,i)]||{},ans=stm.answer===true;
+        return '<div class="derivative-tf-row"><p>'+esc(stm.text||'')+'</p><div class="derivative-tf-actions">'+['True','False'].map(function(v){
+          var selected=state.selected===(v==='True');return '<button type="button" class="btn small '+(selected?'primary':'ghost')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="'+i+'" data-choice="'+(v==='True'?'true':'false')+'"'+(state.submitted?' disabled':'')+'>'+v+'</button>';
+        }).join("")+'</div>'+(state.submitted?'<p class="derivative-feedback '+(state.selected===ans?'is-correct':'is-wrong')+'">'+(state.selected===ans?'Correct.':'Incorrect. The answer is '+(ans?'True.':'False.'))+'</p>'+richText(stm.explanation||''):
+        '<button type="button" class="btn small" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="'+i+'"'+(state.selected==null?' disabled':'')+'>Check statement</button>')+'</div>';
+      }).join("");
+    }
+    return html+'</article>';
+  }
   function derivativesHtml(item) {
-    var rows=S.derivatives.filter(function(x){return x.source_item_id===item.id;});if(!rows.length)return "";
-    return '<details class="catalogue-answer"><summary>Practice questions ('+rows.length+')</summary>'+rows.map(function(d){
-      var x=normalizeDerivative(d),html='<article class="catalogue-answer-block interactive-derivative"><span class="label">Reviewed '+(x.format==="mcq"?"MCQ":"True / False")+'</span>';
-      if(x.format==="mcq"){
-        var key=quizKey(d.id,0),st=S.quiz[key]||{},valid=x.options.length>1&&x.answer>=0&&x.answer<x.options.length;
-        html+='<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p><div class="derivative-options">'+x.options.map(function(o,i){
-          return '<button type="button" class="derivative-option'+(st.selected===i?' is-selected':'')+(st.submitted&&i===x.answer?' is-correct':'')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="0" data-choice="'+i+'"'+(st.submitted?' disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+esc(o)+'</button>';
-        }).join("")+'</div>';
-        html+=st.submitted?'<p class="derivative-feedback '+(st.selected===x.answer?'is-correct':'is-wrong')+'">'+(st.selected===x.answer?'Correct.':'Not quite. Correct answer: '+esc(x.options[x.answer]||''))+'</p>'+richText(x.explanation):
-          '<button type="button" class="btn small primary" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="0"'+(st.selected==null||!valid?' disabled':'')+'>Check answer</button>';
-      }else{
-        html+=(x.stem?'<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p>':'');
-        html+=x.statements.map(function(stm,i){var state=S.quiz[quizKey(d.id,i)]||{},ans=stm.answer===true;
-          return '<div class="derivative-tf-row"><p>'+esc(stm.text||'')+'</p><div class="derivative-tf-actions">'+['True','False'].map(function(v){
-            var selected=state.selected===(v==='True');return '<button type="button" class="btn small '+(selected?'primary':'ghost')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="'+i+'" data-choice="'+(v==='True'?'true':'false')+'"'+(state.submitted?' disabled':'')+'>'+v+'</button>';
-          }).join("")+'</div>'+(state.submitted?'<p class="derivative-feedback '+(state.selected===ans?'is-correct':'is-wrong')+'">'+(state.selected===ans?'Correct.':'Incorrect. The answer is '+(ans?'True.':'False.'))+'</p>'+richText(stm.explanation||''):
-          '<button type="button" class="btn small" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="'+i+'"'+(state.selected==null?' disabled':'')+'>Check statement</button>')+'</div>';
-        }).join("");
-      }
-      return html+'</article>';
-    }).join("")+'</details>';
+    var rows=S.derivatives.filter(function(x){return x.source_item_id===item.id;});
+    return rows.length?'<details class="catalogue-answer"><summary>Practice questions ('+rows.length+')</summary>'+rows.map(derivativeHtml).join("")+'</details>':"";
   }
   function itemHtml(item) {
     var parts = S.parts.filter(function (p) { return p.item_id === item.id && p.part_type !== "instruction"; });
@@ -303,8 +304,14 @@
       if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
       if(action==="quiz-select"||action==="quiz-submit"){
         var qid=b.getAttribute("data-id"),idx=Number(b.getAttribute("data-index"))||0,choice=b.getAttribute("data-choice"),qkey=quizKey(qid,idx),state=S.quiz[qkey]||{};
-        if(action==="quiz-select"&&!state.submitted){state.selected=choice==="true"?true:choice==="false"?false:Number(choice);S.quiz[qkey]=state;renderQuizPreservingView();}
-        if(action==="quiz-submit"&&state.selected!=null&&!state.submitted){state.submitted=true;S.quiz[qkey]=state;render();}
+        if((action==="quiz-select"&&!state.submitted)||(action==="quiz-submit"&&state.selected!=null&&!state.submitted)){
+          if(action==="quiz-select")state.selected=choice==="true"?true:choice==="false"?false:Number(choice);
+          else state.submitted=true;
+          S.quiz[qkey]=state;
+          var derivative=S.derivatives.filter(function(d){return d.id===qid;})[0];
+          var currentCard=app.querySelector('[data-derivative-id="'+qid+'"]');
+          if(derivative&&currentCard) currentCard.outerHTML=derivativeHtml(derivative);
+        }
         return true;
       }
       if (action === "reveal") {
