@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc;
   var L = {
-    loading: false, loaded: false, editor: false, userId: "", collections: [], items: [],
+    loading: false, loaded: false, editor: false, userId: "", collections: [], items: [], answers: [], rubrics: [],
     editors: [], userResults: [], userSearch: "", error: "", editorListError: "",
     busy: false
   };
@@ -42,7 +42,7 @@
     if (!C || !C.user || !C.sb) return Promise.resolve(L);
     if (L.userId !== C.user.id) {
       L.userId = C.user.id; L.loaded = false; L.editor = false;
-      L.collections = []; L.items = []; L.editors = []; L.userResults = [];
+      L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.userResults = [];
       L.userSearch = ""; L.error = ""; L.editorListError = "";
     }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
@@ -76,6 +76,17 @@
           .then(function (items) {
             if (items.error) throw items.error;
             L.items = items.data || [];
+            var itemIds = L.items.map(function (item) { return item.id; });
+            if (!itemIds.length) { L.answers = []; L.rubrics = []; return null; }
+            return Promise.all([
+              C.sb.from("library_answers").select("id,item_id,answer_kind,body,source_attribution,status").in("item_id", itemIds),
+              C.sb.from("library_rubric_criteria").select("id,item_id,sort_order,criterion,descriptor,marks,status").in("item_id", itemIds).order("sort_order", { ascending: true })
+            ]).then(function (children) {
+              if (children[0].error) throw children[0].error;
+              if (children[1].error) throw children[1].error;
+              L.answers = children[0].data || [];
+              L.rubrics = children[1].data || [];
+            });
           });
       });
     }).then(function () {
@@ -117,10 +128,34 @@
   }
   function itemHtml(item) {
     var topic = topicRows().filter(function (t) { return t.id === String(item.topic_id || ""); })[0];
-    return '<div class="rep-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
+    var answers = L.answers.filter(function (x) { return x.item_id === item.id; });
+    var rubrics = L.rubrics.filter(function (x) { return x.item_id === item.id; });
+    var answerHtml = answers.map(function (x) {
+      return '<div class="rep-item"><span class="label">' + esc(x.answer_kind.replace(/_/g, " ")) + ' · ' + esc(x.status) + '</span><p>' + esc(x.body) + '</p>' +
+        (x.source_attribution ? '<p class="hint">Source: ' + esc(x.source_attribution) + '</p>' : '') +
+        (item.status === "published" && x.status === "draft" ? '<button type="button" class="btn small" data-act="lib-answer-publish" data-id="' + esc(x.id) + '">Publish answer</button>' : '') + '</div>';
+    }).join("");
+    var rubricHtml = rubrics.map(function (x) {
+      return '<div class="rep-item"><span class="label">Criterion ' + esc(x.sort_order) + ' · ' + esc(x.status) + (x.marks == null ? '' : ' · ' + esc(x.marks) + ' marks') + '</span><b>' + esc(x.criterion) + '</b>' +
+        (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
+        (item.status === "published" && x.status === "draft" ? '<button type="button" class="btn small" data-act="lib-rubric-publish" data-id="' + esc(x.id) + '">Publish criterion</button>' : '') + '</div>';
+    }).join("");
+    return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
-      (item.status === "draft" ? '<button type="button" class="btn small" data-act="lib-item-publish" data-id="' + esc(item.id) + '">Publish source item</button>' : "") +
-      '</div>';
+      (item.status === "draft" ? '<button type="button" class="btn small" data-act="lib-item-publish" data-id="' + esc(item.id) + '">Publish source item</button>' : '') +
+      '<details class="library-child-content"><summary><b>Proposed answers and marking rubric (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
+      (answerHtml || '<p class="muted">No answer has been added.</p>') +
+      '<div class="library-item-form"><h5>Add a proposed / official answer</h5>' +
+      '<div class="field"><label class="label" for="lib-answer-kind-' + esc(item.id) + '">Answer type</label><select id="lib-answer-kind-' + esc(item.id) + '"><option value="proposed_model">Proposed model answer</option><option value="official_key">Official answer key</option><option value="facilitator_notes">Facilitator notes</option></select></div>' +
+      '<div class="field"><label class="label" for="lib-answer-body-' + esc(item.id) + '">Answer text</label><textarea id="lib-answer-body-' + esc(item.id) + '" rows="4" placeholder="Write the answer separately from the original question"></textarea></div>' +
+      '<div class="field"><label class="label" for="lib-answer-source-' + esc(item.id) + '">Answer source / author attribution (optional)</label><input id="lib-answer-source-' + esc(item.id) + '" maxlength="240"></div>' +
+      '<button type="button" class="btn small" data-act="lib-answer-create" data-id="' + esc(item.id) + '">Save answer as draft</button></div>' +
+      '<h5>Marking rubric</h5>' + (rubricHtml || '<p class="muted">No rubric criteria have been added.</p>') +
+      '<div class="library-item-form"><div class="field"><label class="label" for="lib-rubric-criterion-' + esc(item.id) + '">Criterion</label><input id="lib-rubric-criterion-' + esc(item.id) + '" maxlength="500" placeholder="e.g. Definition and key principles"></div>' +
+      '<div class="field"><label class="label" for="lib-rubric-descriptor-' + esc(item.id) + '">Expected points / descriptor</label><textarea id="lib-rubric-descriptor-' + esc(item.id) + '" rows="3"></textarea></div>' +
+      '<div class="field"><label class="label" for="lib-rubric-marks-' + esc(item.id) + '">Marks (optional)</label><input id="lib-rubric-marks-' + esc(item.id) + '" type="number" min="0" step="0.5"></div>' +
+      '<button type="button" class="btn small" data-act="lib-rubric-create" data-id="' + esc(item.id) + '">Save rubric criterion as draft</button></div>' +
+      '</details></div>';
   }
   function collectionHtml(c) {
     var items = collectionItems(c);
@@ -245,6 +280,45 @@
         notify("Original source item saved as a draft.");
         return reload();
       }).catch(function (error) { notify(error.message || "Could not save the source item.", true); b.disabled = false; });
+      return true;
+    }
+    if (action === "lib-answer-create") {
+      var answerBody = val("lib-answer-body-" + id);
+      if (!answerBody) { notify("Enter the proposed or official answer text.", true); return true; }
+      b.disabled = true;
+      C.sb.from("library_answers").insert({
+        item_id: id, answer_kind: val("lib-answer-kind-" + id), body: answerBody,
+        source_attribution: val("lib-answer-source-" + id) || null, status: "draft"
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        notify("Answer saved separately as a draft.");
+        return reload();
+      }).catch(function (error) { notify(error.message || "Could not save the answer.", true); b.disabled = false; });
+      return true;
+    }
+    if (action === "lib-rubric-create") {
+      var criterion = val("lib-rubric-criterion-" + id), descriptor = val("lib-rubric-descriptor-" + id);
+      var marksText = val("lib-rubric-marks-" + id), marks = marksText === "" ? null : Number(marksText);
+      if (!criterion) { notify("Enter a marking criterion.", true); return true; }
+      if (marks !== null && (!isFinite(marks) || marks < 0)) { notify("Marks must be a non-negative number.", true); return true; }
+      var order = L.rubrics.filter(function (x) { return x.item_id === id; }).length + 1;
+      b.disabled = true;
+      C.sb.from("library_rubric_criteria").insert({
+        item_id: id, sort_order: order, criterion: criterion, descriptor: descriptor || null,
+        marks: marks, status: "draft"
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        notify("Rubric criterion saved as a draft.");
+        return reload();
+      }).catch(function (error) { notify(error.message || "Could not save the rubric criterion.", true); b.disabled = false; });
+      return true;
+    }
+    if (action === "lib-answer-publish" || action === "lib-rubric-publish") {
+      b.disabled = true;
+      var table = action === "lib-answer-publish" ? "library_answers" : "library_rubric_criteria";
+      C.sb.from(table).update({ status: "published" }).eq("id", id)
+        .then(function (r) { if (r.error) throw r.error; notify("Learning support content published."); return reload(); })
+        .catch(function (error) { notify(error.message || "Could not publish this content. Publish the source item first.", true); b.disabled = false; });
       return true;
     }
     if (action === "lib-item-publish") {
