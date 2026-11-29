@@ -2,7 +2,7 @@
    Reads are restricted by the library RLS policies; this page never requests drafts. */
 (function () {
   var DX = window.DX;
-  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {} };
+  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {} };
   var app = null;
   function C() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
@@ -112,6 +112,27 @@
     });
     return Object.keys(map).sort().map(function (v) { return { value: v, label: map[v] }; });
   }
+  function richText(value) {
+    var lines=String(value==null?"":value).replace(/\\r/g,"").split("\\n"),out="",paragraph=[],list=[],ordered=null;
+    function fp(){if(paragraph.length){out+='<p>'+paragraph.map(esc).join("<br>")+'</p>';paragraph=[];}}
+    function fl(){if(list.length){out+=(ordered?'<ol>':'<ul>')+list.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+(ordered?'</ol>':'</ul>');list=[];ordered=null;}}
+    lines.forEach(function(line){var t=line.trim(),m=t.match(/^(?:([0-9]+)[.)]|[-•])\\s+(.*)$/);if(!t){fp();fl();return;}
+      if(m){fp();var o=!!m[1];if(list.length&&ordered!==o)fl();ordered=o;list.push(m[2]);return;}fl();
+      if(/^(?:question|answer|part|section)\\s+[A-Z0-9]/i.test(t)||/^\\([a-z0-9]+\\)/i.test(t)){fp();out+='<h4 class="library-text-subhead">'+esc(t)+'</h4>';return;}paragraph.push(t);});
+    fp();fl();return out||'<p></p>';
+  }
+  function quizKey(id,index){return id+":"+index;}
+  function normalizeDerivative(d){
+    var x=d.content||{};
+    if(d.derivative_format==="mcq"){
+      var opts=Array.isArray(x.options)?x.options:[],raw=x.answer_index!=null?x.answer_index:x.correct_answer;
+      var ans=Number.isInteger(Number(raw))?Number(raw):opts.findIndex(function(o,i){return String(o).trim().toLowerCase()===String(raw).trim().toLowerCase()||String.fromCharCode(65+i)===String(raw).trim().toUpperCase();});
+      return {format:"mcq",stem:x.question||x.stem||"",options:opts,answer:ans,explanation:x.explanation||""};
+    }
+    var sts=Array.isArray(x.statements)?x.statements:[];
+    if(!sts.length&&x.correct_answer!=null){var a=x.correct_answer,truth=typeof a==="boolean"?a:/^(true|t|yes|1)$/i.test(String(a).trim());sts=[{text:x.statement||x.stem||"",answer:truth,explanation:x.explanation||""}];}
+    return {format:"true_false",stem:x.stem||x.question||"",statements:sts};
+  }
   function answersHtml(item) {
     var rows = S.answers.filter(function (x) { return x.item_id === item.id; });
     var rubrics = S.rubrics.filter(function (x) { return x.item_id === item.id; });
@@ -119,7 +140,7 @@
     if (rows.length) out += '<details class="catalogue-answer"><summary>View answers and facilitator notes (' + rows.length + ')</summary>' +
       rows.map(function (a) {
         var title = a.answer_kind === "official_key" ? "Official answer key" : a.answer_kind === "facilitator_notes" ? "Facilitator notes" : "Proposed model answer";
-        return '<article class="catalogue-answer-block"><span class="label">' + esc(title) + '</span><p>' + esc(a.body) + '</p>' +
+        return '<article class="catalogue-answer-block"><span class="label">' + esc(title) + '</span>' + richText(a.body) +
           (a.source_attribution ? '<p class="hint">Source: ' + esc(a.source_attribution) + '</p>' : '') + '</article>';
       }).join("") + '</details>';
     if (rubrics.length) out += '<details class="catalogue-answer"><summary>Marking rubric (' + rubrics.length + ' criteria)</summary><ol class="catalogue-rubric">' +
@@ -127,18 +148,27 @@
     return out;
   }
   function derivativesHtml(item) {
-    var rows = S.derivatives.filter(function (x) { return x.source_item_id === item.id; });
-    if (!rows.length) return "";
-    return '<details class="catalogue-answer"><summary>Reviewed practice questions (' + rows.length + ')</summary>' + rows.map(function (d) {
-      var x = d.content || {};
-      if (d.derivative_format === "mcq") {
-        return '<article class="catalogue-answer-block"><span class="label">DxDrill-reviewed MCQ</span><p><b>' + esc(x.question || "") + '</b></p><ol type="A">' +
-          (Array.isArray(x.options) ? x.options : []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join("") + '</ol><details><summary>Reveal answer and explanation</summary><p><b>Answer:</b> ' + esc((x.options || [])[Number(x.answer_index)] || "") + '</p><p>' + esc(x.explanation || "") + '</p></details></article>';
+    var rows=S.derivatives.filter(function(x){return x.source_item_id===item.id;});if(!rows.length)return "";
+    return '<details class="catalogue-answer"><summary>Practice questions ('+rows.length+')</summary>'+rows.map(function(d){
+      var x=normalizeDerivative(d),html='<article class="catalogue-answer-block interactive-derivative"><span class="label">Reviewed '+(x.format==="mcq"?"MCQ":"True / False")+'</span>';
+      if(x.format==="mcq"){
+        var key=quizKey(d.id,0),st=S.quiz[key]||{},valid=x.options.length>1&&x.answer>=0&&x.answer<x.options.length;
+        html+='<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p><div class="derivative-options">'+x.options.map(function(o,i){
+          return '<button type="button" class="derivative-option'+(st.selected===i?' is-selected':'')+(st.submitted&&i===x.answer?' is-correct':'')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="0" data-choice="'+i+'"'+(st.submitted?' disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+esc(o)+'</button>';
+        }).join("")+'</div>';
+        html+=st.submitted?'<p class="derivative-feedback '+(st.selected===x.answer?'is-correct':'is-wrong')+'">'+(st.selected===x.answer?'Correct.':'Not quite. Correct answer: '+esc(x.options[x.answer]||''))+'</p>'+richText(x.explanation):
+          '<button type="button" class="btn small primary" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="0"'+(st.selected==null||!valid?' disabled':'')+'>Check answer</button>';
+      }else{
+        html+=(x.stem?'<p class="derivative-stem"><b>'+esc(x.stem)+'</b></p>':'');
+        html+=x.statements.map(function(stm,i){var state=S.quiz[quizKey(d.id,i)]||{},ans=stm.answer===true;
+          return '<div class="derivative-tf-row"><p>'+esc(stm.text||'')+'</p><div class="derivative-tf-actions">'+['True','False'].map(function(v){
+            var selected=state.selected===(v==='True');return '<button type="button" class="btn small '+(selected?'primary':'ghost')+'" data-catalogue-act="quiz-select" data-id="'+esc(d.id)+'" data-index="'+i+'" data-choice="'+(v==='True'?'true':'false')+'"'+(state.submitted?' disabled':'')+'>'+v+'</button>';
+          }).join("")+'</div>'+(state.submitted?'<p class="derivative-feedback '+(state.selected===ans?'is-correct':'is-wrong')+'">'+(state.selected===ans?'Correct.':'Incorrect. The answer is '+(ans?'True.':'False.'))+'</p>'+richText(stm.explanation||''):
+          '<button type="button" class="btn small" data-catalogue-act="quiz-submit" data-id="'+esc(d.id)+'" data-index="'+i+'"'+(state.selected==null?' disabled':'')+'>Check statement</button>')+'</div>';
+        }).join("");
       }
-      var statements = Array.isArray(x.statements) ? x.statements : [];
-      return '<article class="catalogue-answer-block"><span class="label">DxDrill-reviewed True / False</span><p><b>' + esc(x.stem || "") + '</b></p><ol>' +
-        statements.map(function (st) { return '<li>' + esc(st.text) + ' <details class="catalogue-inline-reveal"><summary>Check answer</summary><b>' + (st.answer ? "True" : "False") + '</b><p>' + esc(st.explanation || "") + '</p></details></li>'; }).join("") + '</ol></article>';
-    }).join("") + '</details>';
+      return html+'</article>';
+    }).join("")+'</details>';
   }
   function itemHtml(item) {
     var parts = S.parts.filter(function (p) { return p.item_id === item.id && p.part_type !== "instruction"; });
@@ -152,7 +182,7 @@
     });
     stages.sort(function (a,b) { return a.order - b.order; });
     var revealed = Number(S.revealed[item.id]) || 0;
-    var stageHtml = always.map(function (p) { return '<div class="catalogue-case-part"><span class="label">' + esc(p.part_type.replace(/_/g," ")) + '</span>' + (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '<p>' + esc(p.body) + '</p></div>'; }).join("");
+    var stageHtml = always.map(function (p) { return '<div class="catalogue-case-part"><span class="label">' + esc(p.part_type.replace(/_/g," ")) + '</span>' + (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '' + richText(p.body) + '</div>'; }).join("");
     stages.forEach(function (g, i) {
       if (i < revealed) stageHtml += '<div class="catalogue-case-part"><span class="label">Stage ' + esc(g.order) + '</span>' + g.parts.map(function (p) { return (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '<p>' + esc(p.body) + '</p>'; }).join("") + '</div>';
     });
@@ -160,7 +190,7 @@
     var revealButton = next ? '<button type="button" class="btn small" data-catalogue-act="reveal" data-id="' + esc(item.id) + '">Reveal next case stage</button>' : "";
     var c = collectionFor(item);
     return '<article class="catalogue-item"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
-      '<h3>' + esc(item.prompt) + '</h3>' +
+      '<div class="catalogue-source-prompt">' + richText(item.prompt) + '</div> +
       (parts.length ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
       answersHtml(item) + derivativesHtml(item) + '</article>';
   }
@@ -235,6 +265,12 @@
       var action = b.getAttribute("data-catalogue-act");
       if (action === "retry") { load(true); return true; }
       if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
+      if(action==="quiz-select"||action==="quiz-submit"){
+        var qid=b.getAttribute("data-id"),idx=Number(b.getAttribute("data-index"))||0,choice=b.getAttribute("data-choice"),qkey=quizKey(qid,idx),state=S.quiz[qkey]||{};
+        if(action==="quiz-select"&&!state.submitted){state.selected=choice==="true"?true:choice==="false"?false:Number(choice);S.quiz[qkey]=state;render();}
+        if(action==="quiz-submit"&&state.selected!=null&&!state.submitted){state.submitted=true;S.quiz[qkey]=state;render();}
+        return true;
+      }
       if (action === "reveal") {
         var id = b.getAttribute("data-id");
         S.revealed[id] = (Number(S.revealed[id]) || 0) + 1; render(); return true;
