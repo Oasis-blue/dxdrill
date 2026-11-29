@@ -15,7 +15,7 @@
     if (!c || !c.user || !c.sb) { reset(""); return Promise.resolve(S); }
     if (S.userId !== c.user.id) reset(c.user.id);
     if (S.loading || (S.loaded && !force)) return Promise.resolve(S);
-    S.loading = true; S.error = "";
+    S.loading = true; S.error = ""; render();
     return c.sb.from("library_collections")
       .select("id,source_institution_label,collection_type,title,cohort_label,academic_year,session_label,sitting_date,subject_id,source_attribution,status")
       .eq("status", "published").order("created_at", { ascending: false })
@@ -102,9 +102,10 @@
   }
   function subjectValues() {
     var map = {};
-    S.collections.forEach(function (c) { if (c.subject_id) map[String(c.subject_id)] = String(c.subject_id); });
+    (DX.curriculum.subjects || []).forEach(function (s) { map[String(s.id)] = s.name || s.id; });
+    S.collections.forEach(function (c) { if (c.subject_id && !map[String(c.subject_id)]) map[String(c.subject_id)] = String(c.subject_id); });
     S.items.forEach(function (i) {
-      if (i.subject_id) map[String(i.subject_id)] = String(i.subject_id);
+      if (i.subject_id && !map[String(i.subject_id)]) map[String(i.subject_id)] = String(i.subject_id);
       if (i.topic_id) map[String(i.topic_id)] = topicLabel(i);
     });
     return Object.keys(map).sort().map(function (v) { return { value: v, label: map[v] }; });
@@ -217,7 +218,7 @@
       app = a;
       if (C() && C().user) {
         if (S.loaded && S.userId === C().user.id) render();
-        else { S.loading = true; render(); load(); }
+        else load();
       } else render();
     },
     onClick: function (e) {
