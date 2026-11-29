@@ -1,0 +1,257 @@
+/* Learner-facing shared source library catalogue.
+   Reads are restricted by the library RLS policies; this page never requests drafts. */
+(function () {
+  var DX = window.DX;
+  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {} };
+  var app = null;
+  function C() { return DX.cloud; }
+  function esc(v) { return DX.esc(String(v == null ? "" : v)); }
+  function reset(id) {
+    S.userId = id || ""; S.loading = false; S.loaded = false; S.error = "";
+    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {};
+  }
+  function load(force) {
+    var c = C();
+    if (!c || !c.user || !c.sb) { reset(""); return Promise.resolve(S); }
+    if (S.userId !== c.user.id) reset(c.user.id);
+    if (S.loading || (S.loaded && !force)) return Promise.resolve(S);
+    S.loading = true; S.error = ""; render();
+    return c.sb.from("library_collections")
+      .select("id,source_institution_label,collection_type,title,cohort_label,academic_year,session_label,sitting_date,subject_id,source_attribution,status")
+      .eq("status", "published").order("created_at", { ascending: false })
+      .then(function (cr) {
+        if (cr.error) throw cr.error;
+        S.collections = cr.data || [];
+        var collectionIds = S.collections.map(function (x) { return x.id; });
+        if (!collectionIds.length) { S.items = []; return null; }
+        return c.sb.from("library_items")
+          .select("id,collection_id,sort_order,item_format,prompt,subject_id,topic_id,status")
+          .in("collection_id", collectionIds).eq("status", "published").order("sort_order", { ascending: true })
+          .then(function (ir) {
+            if (ir.error) throw ir.error;
+            S.items = ir.data || [];
+            var ids = S.items.map(function (x) { return x.id; });
+            if (!ids.length) { S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; return null; }
+            return Promise.all([
+              c.sb.from("library_item_parts").select("id,item_id,sort_order,part_type,heading,body,reveal_order,status").in("item_id", ids).eq("status", "published").order("sort_order", { ascending: true }),
+              c.sb.from("library_answers").select("id,item_id,answer_kind,body,source_attribution,status").in("item_id", ids).in("answer_kind", ["proposed_model","official_key"]).eq("status", "published"),
+              c.sb.from("library_rubric_criteria").select("id,item_id,sort_order,criterion,descriptor,marks,status").in("item_id", ids).eq("status", "published").order("sort_order", { ascending: true }),
+              c.sb.from("library_derivatives").select("id,source_item_id,derivative_format,content,generation_method,provenance_notes,review_status,reviewed_at").in("source_item_id", ids).eq("review_status", "approved").order("created_at", { ascending: false })
+            ]).then(function (rows) {
+              rows.forEach(function (r) { if (r.error) throw r.error; });
+              S.parts = rows[0].data || []; S.answers = rows[1].data || [];
+              S.rubrics = rows[2].data || []; S.derivatives = rows[3].data || [];
+            });
+          });
+      }).then(function () {
+        S.loading = false; S.loaded = true; render(); return S;
+      }).catch(function (e) {
+        S.loading = false; S.loaded = true;
+        S.error = e && e.message ? e.message : "The shared library could not be loaded.";
+        render(); return S;
+      });
+  }
+  function topicLabel(item) {
+    var found = null;
+    (DX.curriculum.subjects || []).some(function (s) {
+      return (s.areas || []).some(function (a) {
+        return (a.topics || []).some(function (t) {
+          if (String(t.id) === String(item.topic_id || "")) {
+            found = (s.name || s.id) + " · " + (t.name || t.id); return true;
+          }
+          return false;
+        });
+      });
+    });
+    return found || item.topic_id || item.subject_id || "";
+  }
+  function collectionFor(item) {
+    return S.collections.filter(function (x) { return x.id === item.collection_id; })[0] || {};
+  }
+  function labelType(type) {
+    return type === "pbl" ? "Class PBL" : type === "mb" ? "MB examination" : type === "incourse" ? "Incourse" : "Other formal assessment";
+  }
+  function filteredCollections() {
+    var f = S.filters, q = f.q.toLowerCase();
+    return S.collections.filter(function (c) {
+      if (f.type === "past_questions" && c.collection_type === "pbl") return false;
+      if (f.type !== "all" && f.type !== "past_questions" && c.collection_type !== f.type) return false;
+      if (f.origin !== "all" && (c.source_institution_label || c.source_attribution || "Unspecified") !== f.origin) return false;
+      if (f.year !== "all" && (c.academic_year || "Unspecified") !== f.year) return false;
+      if (f.session !== "all" && (c.session_label || "Unspecified") !== f.session) return false;
+      var items = S.items.filter(function (x) { return x.collection_id === c.id; });
+      if (f.subject !== "all" && !items.some(function (x) { return String(x.subject_id || "") === f.subject || String(x.topic_id || "") === f.subject; }) && String(c.subject_id || "") !== f.subject) return false;
+      if (q) {
+        var hay = [c.title,c.cohort_label,c.academic_year,c.session_label,c.source_institution_label,c.source_attribution]
+          .concat(items.map(function (x) { return x.prompt + " " + topicLabel(x) + " " + x.item_format; })).join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function options(values, selected, allLabel) {
+    return '<option value="all">' + esc(allLabel) + '</option>' + values.map(function (v) {
+      return '<option value="' + esc(v.value) + '"' + (selected === v.value ? " selected" : "") + '>' + esc(v.label) + '</option>';
+    }).join("");
+  }
+  function filterValues(key) {
+    var map = {};
+    S.collections.forEach(function (c) {
+      var v = key === "origin" ? (c.source_institution_label || c.source_attribution || "Unspecified") : key === "year" ? (c.academic_year || "Unspecified") : (c.session_label || "Unspecified");
+      map[v] = true;
+    });
+    return Object.keys(map).sort().map(function (v) { return { value: v, label: v }; });
+  }
+  function subjectValues() {
+    var map = {};
+    (DX.curriculum.subjects || []).forEach(function (s) { map[String(s.id)] = s.name || s.id; });
+    S.collections.forEach(function (c) { if (c.subject_id && !map[String(c.subject_id)]) map[String(c.subject_id)] = String(c.subject_id); });
+    S.items.forEach(function (i) {
+      if (i.subject_id && !map[String(i.subject_id)]) map[String(i.subject_id)] = String(i.subject_id);
+      if (i.topic_id) map[String(i.topic_id)] = topicLabel(i);
+    });
+    return Object.keys(map).sort().map(function (v) { return { value: v, label: map[v] }; });
+  }
+  function answersHtml(item) {
+    var rows = S.answers.filter(function (x) { return x.item_id === item.id; });
+    var rubrics = S.rubrics.filter(function (x) { return x.item_id === item.id; });
+    var out = "";
+    if (rows.length) out += '<details class="catalogue-answer"><summary>View answers and facilitator notes (' + rows.length + ')</summary>' +
+      rows.map(function (a) {
+        var title = a.answer_kind === "official_key" ? "Official answer key" : a.answer_kind === "facilitator_notes" ? "Facilitator notes" : "Proposed model answer";
+        return '<article class="catalogue-answer-block"><span class="label">' + esc(title) + '</span><p>' + esc(a.body) + '</p>' +
+          (a.source_attribution ? '<p class="hint">Source: ' + esc(a.source_attribution) + '</p>' : '') + '</article>';
+      }).join("") + '</details>';
+    if (rubrics.length) out += '<details class="catalogue-answer"><summary>Marking rubric (' + rubrics.length + ' criteria)</summary><ol class="catalogue-rubric">' +
+      rubrics.map(function (r) { return '<li><b>' + esc(r.criterion) + '</b>' + (r.marks == null ? '' : ' <span class="hint">(' + esc(r.marks) + ' marks)</span>') + (r.descriptor ? '<p>' + esc(r.descriptor) + '</p>' : '') + '</li>'; }).join("") + '</ol></details>';
+    return out;
+  }
+  function derivativesHtml(item) {
+    var rows = S.derivatives.filter(function (x) { return x.source_item_id === item.id; });
+    if (!rows.length) return "";
+    return '<details class="catalogue-answer"><summary>Reviewed practice questions (' + rows.length + ')</summary>' + rows.map(function (d) {
+      var x = d.content || {};
+      if (d.derivative_format === "mcq") {
+        return '<article class="catalogue-answer-block"><span class="label">DxDrill-reviewed MCQ</span><p><b>' + esc(x.question || "") + '</b></p><ol type="A">' +
+          (Array.isArray(x.options) ? x.options : []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join("") + '</ol><details><summary>Reveal answer and explanation</summary><p><b>Answer:</b> ' + esc((x.options || [])[Number(x.answer_index)] || "") + '</p><p>' + esc(x.explanation || "") + '</p></details></article>';
+      }
+      var statements = Array.isArray(x.statements) ? x.statements : [];
+      return '<article class="catalogue-answer-block"><span class="label">DxDrill-reviewed True / False</span><p><b>' + esc(x.stem || "") + '</b></p><ol>' +
+        statements.map(function (st) { return '<li>' + esc(st.text) + ' <details class="catalogue-inline-reveal"><summary>Check answer</summary><b>' + (st.answer ? "True" : "False") + '</b><p>' + esc(st.explanation || "") + '</p></details></li>'; }).join("") + '</ol></article>';
+    }).join("") + '</details>';
+  }
+  function itemHtml(item) {
+    var parts = S.parts.filter(function (p) { return p.item_id === item.id && p.part_type !== "instruction"; });
+    var staged = parts.filter(function (p) { return p.reveal_order != null; }).sort(function (a,b) { return a.reveal_order - b.reveal_order || a.sort_order - b.sort_order; });
+    var always = parts.filter(function (p) { return p.reveal_order == null; });
+    var stages = [], seen = {};
+    staged.forEach(function (p) {
+      var key = String(p.reveal_order);
+      if (!seen[key]) { seen[key] = true; stages.push({ order: Number(p.reveal_order), parts: [] }); }
+      stages.filter(function (g) { return g.order === Number(p.reveal_order); })[0].parts.push(p);
+    });
+    stages.sort(function (a,b) { return a.order - b.order; });
+    var revealed = Number(S.revealed[item.id]) || 0;
+    var stageHtml = always.map(function (p) { return '<div class="catalogue-case-part"><span class="label">' + esc(p.part_type.replace(/_/g," ")) + '</span>' + (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '<p>' + esc(p.body) + '</p></div>'; }).join("");
+    stages.forEach(function (g, i) {
+      if (i < revealed) stageHtml += '<div class="catalogue-case-part"><span class="label">Stage ' + esc(g.order) + '</span>' + g.parts.map(function (p) { return (p.heading ? '<h4>' + esc(p.heading) + '</h4>' : '') + '<p>' + esc(p.body) + '</p>'; }).join("") + '</div>';
+    });
+    var next = stages[revealed];
+    var revealButton = next ? '<button type="button" class="btn small" data-catalogue-act="reveal" data-id="' + esc(item.id) + '">Reveal next case stage</button>' : "";
+    var c = collectionFor(item);
+    return '<article class="catalogue-item"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
+      '<h3>' + esc(item.prompt) + '</h3>' +
+      (parts.length ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
+      answersHtml(item) + derivativesHtml(item) + '</article>';
+  }
+  function filteredItems(c) {
+    var items = S.items.filter(function (x) { return x.collection_id === c.id; });
+    var q = S.filters.q.toLowerCase(), f = S.filters;
+    if (f.subject !== "all" && String(c.subject_id || "") !== f.subject) {
+      items = items.filter(function (x) { return String(x.subject_id || "") === f.subject || String(x.topic_id || "") === f.subject; });
+    }
+    if (q) {
+      var meta = [c.title,c.cohort_label,c.academic_year,c.session_label,c.source_institution_label,c.source_attribution].join(" ").toLowerCase();
+      if (meta.indexOf(q) < 0) items = items.filter(function (x) { return (x.prompt + " " + topicLabel(x) + " " + x.item_format).toLowerCase().indexOf(q) > -1; });
+    }
+    return items;
+  }
+  function collectionHtml(c) {
+    var items = filteredItems(c);
+    return '<article class="catalogue-collection"><header><div><p class="eyebrow">' + esc(labelType(c.collection_type)) + '</p><h2>' + esc(c.title) + '</h2></div>' +
+      '<span class="catalogue-count">' + items.length + ' item' + (items.length === 1 ? '' : 's') + '</span></header>' +
+      '<p class="hint">' + esc([c.source_institution_label || c.source_attribution,c.cohort_label,c.academic_year,c.session_label].filter(Boolean).join(" · ")) + '</p>' +
+      (c.sitting_date ? '<p class="hint">Sitting date: ' + esc(c.sitting_date) + '</p>' : '') +
+      '<div class="catalogue-items">' + (items.length ? items.map(itemHtml).join("") : '<p class="muted">No published questions are available in this collection yet.</p>') + '</div></article>';
+  }
+  function render() {
+    if (!app) return;
+    var c = C();
+    if (!c || !c.ok) {
+      app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="lede">The online library is unavailable right now. Try again when DxDrill reconnects.</p></header><button class="btn small" data-catalogue-act="retry">Try again</button></div>';
+      return;
+    }
+    if (!c.user) {
+      app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="lede">Sign in to explore published past questions, class PBLs and reviewed practice material shared across participating institutions.</p></header><a class="btn primary" href="#account" style="text-decoration:none;align-self:flex-start">Sign in or create an account</a></div>';
+      return;
+    }
+    if (S.loading) {
+      app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1></header><p class="muted">Loading published resources…</p></div>';
+      return;
+    }
+    if (S.error) {
+      app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="note bad">' + esc(S.error) + '</p></header><button class="btn small" data-catalogue-act="retry">Try again</button></div>';
+      return;
+    }
+    var types = [{value:"past_questions",label:"Past Questions · all formal assessments"},{value:"mb",label:"MB examinations"},{value:"incourse",label:"Incourses"},{value:"other_assessment",label:"Other formal assessments"},{value:"pbl",label:"Class PBLs"}];
+    var f = S.filters, found = filteredCollections();
+    var formal = found.filter(function (x) { return x.collection_type !== "pbl"; });
+    var pbl = found.filter(function (x) { return x.collection_type === "pbl"; });
+    var results = "";
+    if (formal.length) results += '<section class="section catalogue-group"><header><h2>Past Questions</h2><p class="hint">MB examinations, incourses and other formal assessments</p></header>' + formal.map(collectionHtml).join("") + '</section>';
+    if (pbl.length) results += '<section class="section catalogue-group"><header><h2>Class PBLs</h2><p class="hint">Case-based learning resources, with staged reveals where provided</p></header>' + pbl.map(collectionHtml).join("") + '</section>';
+    app.innerHTML = '<div class="wrap wide stack catalogue-page"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="lede">Explore published, rights-cleared questions and learning cases from across DxDrill. Institution of origin is shown for attribution, not as an access boundary.</p></header>' +
+      '<section class="catalogue-filters"><div class="field catalogue-search"><label class="label" for="catalogue-q">Search questions and collections</label><input id="catalogue-q" type="search" value="' + esc(f.q) + '" placeholder="Search a topic, question, cohort or school" data-catalogue-filter="q"></div>' +
+      '<div class="catalogue-filter-grid"><div class="field"><label class="label" for="catalogue-type">Resource type</label><select id="catalogue-type" data-catalogue-filter="type">' + options(types,f.type,"All resources") + '</select></div>' +
+      '<div class="field"><label class="label" for="catalogue-origin">Institution of origin</label><select id="catalogue-origin" data-catalogue-filter="origin">' + options(filterValues("origin"),f.origin,"All institutions") + '</select></div>' +
+      '<div class="field"><label class="label" for="catalogue-year">Academic year</label><select id="catalogue-year" data-catalogue-filter="year">' + options(filterValues("year"),f.year,"All years") + '</select></div>' +
+      '<div class="field"><label class="label" for="catalogue-session">Session / sitting</label><select id="catalogue-session" data-catalogue-filter="session">' + options(filterValues("session"),f.session,"All sessions") + '</select></div>' +
+      '<div class="field"><label class="label" for="catalogue-subject">Subject / topic</label><select id="catalogue-subject" data-catalogue-filter="subject">' + options(subjectValues(),f.subject,"All subjects and topics") + '</select></div></div>' +
+      '<div class="row tight"><button class="btn ghost small" data-catalogue-act="clear">Clear filters</button><button class="btn small" data-catalogue-act="retry">Refresh catalogue</button></div></section>' +
+      '<p class="hint">' + found.length + ' collection' + (found.length === 1 ? '' : 's') + ' found</p>' +
+      '<section class="catalogue-results">' + (found.length ? results : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>';
+  }
+  DX.libraryCatalogue = {
+    render: function (a) {
+      app = a;
+      if (C() && C().user) {
+        if (S.loaded && S.userId === C().user.id) render();
+        else load();
+      } else render();
+    },
+    onClick: function (e) {
+      var b = e.target.closest("[data-catalogue-act]");
+      if (!b) return false;
+      var action = b.getAttribute("data-catalogue-act");
+      if (action === "retry") { load(true); return true; }
+      if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
+      if (action === "reveal") {
+        var id = b.getAttribute("data-id");
+        S.revealed[id] = (Number(S.revealed[id]) || 0) + 1; render(); return true;
+      }
+      return false;
+    },
+    onInput: function (e) {
+      var key = e.target.getAttribute("data-catalogue-filter");
+      if (!key) return;
+      S.filters[key] = e.target.value;
+      var pos = e.target.selectionStart;
+      render();
+      if (key === "q") {
+        var input = document.getElementById("catalogue-q");
+        if (input) { input.focus(); try { input.setSelectionRange(pos,pos); } catch (_) {} }
+      }
+    },
+    leave: function () { app = null; }
+  };
+})();

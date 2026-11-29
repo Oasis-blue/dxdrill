@@ -73,7 +73,15 @@
     var c = DX.curriculum.classes.filter(function (x) { return x.id === id; })[0];
     return c ? c.label + (c.name ? " · " + c.name : "") : "";
   }
-  function repaint() { var h = (location.hash || "").slice(1); if (h === "account" || h === "board") { var r = h === "account" ? DX.account : DX.board; var target = C.app || app; if (!target || !r || typeof r.render !== "function") return; r.render(target); } }
+  function repaint() {
+    var h = (location.hash || "").slice(1);
+    if (h === "account" || h === "board" || h === "library") {
+      var r = h === "account" ? DX.account : h === "board" ? DX.board : DX.libraryCatalogue;
+      var target = C.app || app || document.getElementById("app");
+      if (!target || !r || typeof r.render !== "function") return;
+      r.render(target);
+    }
+  }
   /* The online part can be switched off (free projects pause when idle) or unreachable. Postgres/auth errors carry a code; a dead server does not. */
   var DOWN = "DxDrill’s online part is not answering. It may be waking up, so try again in a minute. Practice and Hall mode still work, and your scores are kept on this device until it is back.";
   C.isDown = function (e) {
@@ -723,7 +731,7 @@
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Institutions</b><span class="hint"> Feature switch, create and rename institutions</span></summary>' + institutionAdminHtml() + '</details>' : '') + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.library ? DX.library.render() : "") + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Institutions</b><span class="hint"> Feature switch, create and rename institutions</span></summary>' + institutionAdminHtml() + '</details>' : '') + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -742,6 +750,7 @@
   }
   function accountClick(e) {
     var b = e.target.closest("[data-act]"); if (!b || b.disabled || !C.ok) return;
+    if (DX.library && DX.library.onClick && DX.library.onClick(e)) return;
     var a = b.getAttribute("data-act");
     if (a === "inst-admin-toggle") {
       var nextEnabled = b.getAttribute("data-enabled") === "true";
@@ -901,7 +910,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user) loadInstitutionFeatureFlag().then(function () { if (C.profile && C.profile.is_admin) return loadInstitutionAdminData(); }).then(function () { if (INSTITUTIONS_UI_ENABLED) return loadInstitutionData(); }).then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && DX.library) DX.library.load(); if (C.user) loadInstitutionFeatureFlag().then(function () { if (C.profile && C.profile.is_admin) return loadInstitutionAdminData(); }).then(function () { if (INSTITUTIONS_UI_ENABLED) return loadInstitutionData(); }).then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
