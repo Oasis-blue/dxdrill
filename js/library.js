@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc;
   var L = {
-    loading: false, loaded: false, editor: false, collections: [], items: [],
+    loading: false, loaded: false, editor: false, userId: "", collections: [], items: [],
     editors: [], userResults: [], userSearch: "", error: "", editorListError: "",
     busy: false
   };
@@ -40,6 +40,11 @@
   function load(force) {
     var C = cloud();
     if (!C || !C.user || !C.sb) return Promise.resolve(L);
+    if (L.userId !== C.user.id) {
+      L.userId = C.user.id; L.loaded = false; L.editor = false;
+      L.collections = []; L.items = []; L.editors = []; L.userResults = [];
+      L.userSearch = ""; L.error = ""; L.editorListError = "";
+    }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
     L.loading = true; L.error = ""; L.editorListError = "";
     return C.sb.rpc("is_library_editor").then(function (role) {
