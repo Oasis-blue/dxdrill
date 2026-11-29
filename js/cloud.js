@@ -5,7 +5,7 @@
     url: "https://dkullruinrnwjmhlxlpl.supabase.co",
     key: "sb_publishable_azxnKz5UEbn3yuZjyqTZWQ_oYaOs92Z"   /* publishable key: safe to be public */
   };
-  var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
+  var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", adminTab: "library", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
   DX.cloud = C;
   var INSTITUTIONS_UI_ENABLED = false; /* Controlled by platform admin setting from update-33.sql. */
   C.institutionAdmin = { loaded: false, loading: false, enabled: false, institutions: [], error: "" };
@@ -666,6 +666,31 @@
       '<h3>Add an institution</h3><div class="field"><label class="label" for="inst-new-name">Institution name</label><input id="inst-new-name" maxlength="120" placeholder="e.g. College of Medicine, University"></div>' +
       '<button class="btn small primary" data-act="inst-admin-create">Add institution</button><h3>Existing institutions</h3>' + (rows || '<p class="muted">No institutions have been created yet.</p>')) + '</section>';
   }
+  var ADMIN_TABS = [
+    ["library", "Learning library"],
+    ["platform", "Classes & sync"],
+    ["members", "Members"],
+    ["reports", "Question reports"],
+    ["incidents", "Incidents"],
+    ["institutions", "Institutions"]
+  ];
+  function adminTabsHtml(active) {
+    return '<nav class="admin-tabs" aria-label="Admin sections">' + ADMIN_TABS.map(function (t) {
+      return '<button type="button" class="admin-tab' + (active === t[0] ? " on" : "") + '" data-act="atab" data-v="' + t[0] + '"' + (active === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</button>';
+    }).join("") + '</nav>';
+  }
+  function adminTabBody(tab, platformHtml) {
+    if (tab === "library") {
+      var lib = DX.library ? DX.library.render() : "";
+      return lib || '<section class="section stack"><h2>Learning library</h2><p class="muted">Library tools are loading…</p></section>';
+    }
+    if (tab === "platform") return platformHtml;
+    if (tab === "members") return membersAdminHtml();
+    if (tab === "reports") return reportsAdminHtml();
+    if (tab === "incidents") return errorReportsAdminHtml();
+    if (tab === "institutions") return institutionAdminHtml();
+    return "";
+  }
   function institutionAccountHtml() {
     if (!INSTITUTIONS_UI_ENABLED || !C.user) return "";
     var I = C.institutions || { loaded: false, loading: false, memberships: [], directory: [], error: "" };
@@ -718,20 +743,25 @@
     var p = C.profile || { display_name: "", class_id: "", is_admin: false };
     var admin = "";
     if (p.is_admin) {
-      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><button type="button" data-act="admin-jump" data-target="structured-library">Learning library</button><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-institutions">Institution controls</button><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-error-analytics">Incident analytics</button><button type="button" data-act="admin-jump" data-target="admin-error-codes">Error code directory</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
+      admin = '<section class="section stack" id="admin-classes"><h2>Classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
         return '<div class="teamrow"><div class="field"><label class="label" for="cn-' + c.id + '">' + esc(c.label) + ' name</label><input type="text" id="cn-' + c.id + '" value="' + esc(c.name) + '" maxlength="30" placeholder="Not set yet"></div>' +
           '<div class="field"><label class="label" for="cl-' + c.id + '">Level</label><input type="text" id="cl-' + c.id + '" value="' + esc(c.level) + '" maxlength="8" placeholder="300L"></div>' +
           '<button class="btn small" data-act="clsave" data-id="' + c.id + '">Save</button></div>';
       }).join("") + '</section>';
     }
     if (p.is_admin) {
-      admin += '<section class="section stack" id="admin-question-list"><h2>Admin: question list</h2><p class="hint">Only questions on this list count towards leaderboards. After you upload new questions to GitHub and the site has updated, open the site and press this once.</p>' +
+      admin += '<section class="section stack" id="admin-question-list"><h2>Question list sync</h2><p class="hint">Only questions on this list count towards leaderboards. After you upload new questions to GitHub and the site has updated, open the site and press this once.</p>' +
         '<div class="row tight"><button class="btn small primary" data-act="qsync"' + (C.busy ? " disabled" : "") + '>Sync ' + DX.questions.length + ' questions</button></div></section>';
+    }
+    var adminPanel = "";
+    if (p.is_admin) {
+      if (ADMIN_TABS.every(function (t) { return t[0] !== C.adminTab; })) C.adminTab = "library";
+      adminPanel = '<section class="section stack admin-account-tools" id="admin-workspace"><div class="admin-section-head"><div><h2>Admin workspace</h2><p class="hint">Everything you manage, one tab at a time. Site analytics live on the <a href="#features">workspace page</a>.</p></div><div class="row tight"><a class="btn ghost small" href="#features">Analytics &amp; visitors</a><a class="btn ghost small" href="#feedback">Student feedback</a></div></div>' + adminTabsHtml(C.adminTab) + adminTabBody(C.adminTab, admin) + '</section>';
     }
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.library ? DX.library.render() : "") + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Institutions</b><span class="hint"> Feature switch, create and rename institutions</span></summary>' + institutionAdminHtml() + '</details>' : '') + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.library && !p.is_admin ? DX.library.render() : "") + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + adminPanel + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -787,13 +817,9 @@
     } else if (a === "inst-make-invite") {
       var inviteInstitutionId = b.getAttribute("data-id");
       run(C.sb.rpc("admin_create_institution_invite", { p_institution_id: inviteInstitutionId, p_role: "student", p_expires_days: 7, p_max_uses: 1 }), function (r) { C.msg = "Share this one-use invitation code: " + r.data; });
-    } else if (a === "admin-jump") {
-      var target = document.getElementById(b.getAttribute("data-target"));
-      if (target) {
-        var parent = target.parentElement;
-        while (parent) { if (parent.tagName === "DETAILS") parent.open = true; parent = parent.parentElement; }
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+    } else if (a === "atab") {
+      C.adminTab = b.getAttribute("data-v") || "library";
+      repaint(); return;
     } else if (a === "progress-retry") {
       C.loadLearningProgress(true);
       return;

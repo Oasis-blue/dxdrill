@@ -12,7 +12,7 @@
     ["friends", "Peer challenges", "Students create their own topic-based live challenges and invite friends. Uses the Live Rooms page but has its own student-hosted flow."]
   ];
   var SETTINGS = [["friend_max_players", "Players per friend room", 150], ["friend_active_rooms", "Friend rooms in play at once", 500], ["friend_rooms_per_day", "Rooms one student can make per day", 500]];
-  var F = { settings: null, saved: "", map: DX.store.get("dx.features", null) || FALLBACK, loaded: false, err: "", busy: false, reviewId: null };
+  var F = { settings: null, saved: "", map: DX.store.get("dx.features", null) || FALLBACK, loaded: false, err: "", busy: false, reviewId: null, tab: "features" };
   var app = null;
   function C() { return DX.cloud; }
   function isAdmin() { return !!(C() && C().profile && C().profile.is_admin); }
@@ -32,16 +32,38 @@
     render: render, onClick: onClick, leave: function () { }, qualityHtml: function () { return qualityHtml(); }
   };
   function repaint() { if ((location.hash || "") === "#features" && app) render(app); }
+  var WORKSPACE_TABS = [
+    ["features", "Feature switches"],
+    ["activity", "Activity"],
+    ["quality", "Question quality"],
+    ["visitors", "Visitors"]
+  ];
+  function workspaceTabsHtml(active) {
+    return '<nav class="admin-tabs" aria-label="Workspace sections">' + WORKSPACE_TABS.map(function (t) {
+      return '<button type="button" class="admin-tab' + (active === t[0] ? " on" : "") + '" data-act="wtab" data-v="' + t[0] + '"' + (active === t[0] ? ' aria-current="page"' : "") + '>' + t[1] + '</button>';
+    }).join("") + '</nav>';
+  }
+  function workspaceTabBody(tab) {
+    if (tab === "features") {
+      var switches = '<section class="stack">' + LIST.map(function (x) {
+        var on = F.map[x[0]] === true || (F.map[x[0]] === undefined && !!FALLBACK[x[0]]);
+        return '<article class="card"><h2>' + esc(x[1]) + '</h2><p>' + esc(x[2]) + '</p><p><b>' + (on ? "Shown to students" : "Hidden from students") + '</b></p><button class="btn ' + (on ? "ghost" : "primary") + '" data-act="set" data-key="' + x[0] + '" data-on="' + (on ? "0" : "1") + '"' + (F.busy ? " disabled" : "") + '>' + (on ? "Hide" : "Show to students") + '</button></article>';
+      }).join("") + '</section>';
+      return switches + settingsHtml() + '<p class="hint">Practice, Hall mode, Leaderboards, accounts, How to start, Feedback and About are always on.</p>';
+    }
+    if (tab === "activity") return activityHtml();
+    if (tab === "quality") return qualityHtml();
+    if (tab === "visitors") return visitsHtml();
+    return "";
+  }
   function render(a) {
     app = a;
     if (!isAdmin()) { a.innerHTML = '<div class="wrap stack"><h1>Not available</h1><p class="lede">This page is for the admin.</p></div>'; return; }
+    if (WORKSPACE_TABS.every(function (t) { return t[0] !== F.tab; })) F.tab = "features";
     a.innerHTML = '<div class="wrap stack admin-workspace"><header><p class="eyebrow">Admin workspace</p><h1>Features, analytics and quality</h1><p class="lede">Manage what students can see, understand how DxDrill is being used, and spot content that needs review.</p></header>' +
-      '<nav class="admin-jump" aria-label="Admin sections"><button type="button" data-act="scroll-section" data-target="admin-activity">Activity</button><button type="button" data-act="scroll-section" data-target="admin-quality">Question quality</button><button type="button" data-act="scroll-section" data-target="admin-visitors">Visitors</button><a href="#account">Members and reports</a><a href="#feedback">Feedback</a></nav>' +
       (F.err ? '<p class="note bad" role="alert">' + esc(F.err) + '</p>' : "") +
-      '<section class="stack">' + LIST.map(function (x) {
-        var on = F.map[x[0]] === true || (F.map[x[0]] === undefined && !!FALLBACK[x[0]]);
-        return '<article class="card"><h2>' + esc(x[1]) + '</h2><p>' + esc(x[2]) + '</p><p><b>' + (on ? "Shown to students" : "Hidden from students") + '</b></p><button class="btn ' + (on ? "ghost" : "primary") + '" data-act="set" data-key="' + x[0] + '" data-on="' + (on ? "0" : "1") + '"' + (F.busy ? " disabled" : "") + '>' + (on ? "Hide" : "Show to students") + '</button></article>';
-      }).join("") + '</section>' + settingsHtml() + activityHtml() + qualityHtml() + visitsHtml() + '<p class="hint">Practice, Hall mode, Leaderboards, accounts, How to start, Feedback and About are always on.</p></div>';
+      workspaceTabsHtml(F.tab) + workspaceTabBody(F.tab) +
+      '<p class="hint">Members, question reports and incidents live on the <a href="#account">account page</a>; student feedback on the <a href="#feedback">feedback page</a>.</p></div>';
   }
   /* Activity: who answers a lot, and which topics students are finishing. Real data from the answers table; admin accounts are left out. */
   function topicMap() {
@@ -247,12 +269,8 @@
     var exv = e.target.closest ? e.target.closest("[data-act='export-visits']") : null;
     if (exv) { exportVisits(); return; }
     if (e.target.closest && e.target.closest("[data-act='refall']")) { F.act = undefined; F.visits = undefined; repaint(); return; }
-    var jump = e.target.closest ? e.target.closest("[data-act='scroll-section']") : null;
-    if (jump) {
-      var section = document.getElementById(jump.getAttribute("data-target"));
-      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
+    var wtab = e.target.closest ? e.target.closest("[data-act='wtab']") : null;
+    if (wtab) { F.tab = wtab.getAttribute("data-v") || "features"; repaint(); return; }
     var sv = e.target.closest ? e.target.closest("[data-act='savesettings']") : null;
     if (sv) {
       F.busy = true; F.saved = ""; F.err = ""; repaint();
