@@ -218,8 +218,8 @@ Collection type values preserve the agreed taxonomy: `mb`, `incourse`, `other_as
 - Child parts, answers and rubrics inherit visibility from their parent item and collection. Approved derivatives remain separate from the live question bank.
 - Only platform admins can change rights status. Clearance requires a recorded rights basis. Revoking clearance automatically unpublishes the collection, preventing continued catalogue visibility.
 - Content editors can author and manage library records but cannot assign editor roles or clear rights. Collection and item publication is blocked unless the collection is rights-cleared and published for all authenticated learners.
-- Derivative approval records the reviewer. A non-admin author cannot approve their own derivative. Linking an approved derivative to a live question-bank ID is reserved to platform admins and does not itself perform an import.
-- No Storage bucket, attachment policy, student submission flow, frontend route, role assignment, content import, or automatic live-bank promotion is included in this migration.
+- Derivative approval records the reviewer. A non-admin author cannot approve their own derivative; edits to approved derivative content reset it to pending review. A derivative already linked to the live bank cannot be edited by a content editor. Linking an approved derivative to a live question-bank ID is reserved to platform admins and does not itself perform an import.
+- No Storage bucket, attachment policy, student submission flow, frontend route, pre-populated editor assignments, content import, or automatic live-bank promotion is included in this migration. The admin-only assignment function is present, but no user has been granted the editor role by this migration.
 
 ### Compatibility boundary
 
