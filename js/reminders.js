@@ -1,7 +1,7 @@
 /* Account-linked Web Push study reminder controls. Permission is requested only after an explicit button tap. */
 (function () {
   var DX = window.DX;
-  var R = { loaded: false, loading: false, prefs: null, subscription: null, error: "", busy: false };
+  var R = { loaded: false, loading: false, prefs: null, subscription: false, localPushSubscription: false, otherSubscriptions: 0, error: "", busy: false };
   DX.reminders = R;
   /* Supabase function was originally deployed as "swift-action" and later
      renamed in the Dashboard to "study-reminders". Its invocation URL/slug
@@ -30,8 +30,17 @@
       if (res.error) { R.error = "Reminder settings are not available yet. The database update-24.sql must be run first."; return; }
       R.prefs = res.data || defaults();
       R.prefs.local_time = normalizeTime(R.prefs.local_time);
-      return sb.from("study_push_subscriptions").select("id").then(function (s) {
-        R.subscription = !s.error && s.data && s.data.length > 0;
+      return Promise.all([
+        sb.from("study_push_subscriptions").select("endpoint"),
+        ("serviceWorker" in navigator ? navigator.serviceWorker.getRegistration("./") : Promise.resolve(null))
+          .then(function (reg) { return reg && reg.pushManager ? reg.pushManager.getSubscription() : null; })
+      ]).then(function (results) {
+        var rows = results[0] && !results[0].error && Array.isArray(results[0].data) ? results[0].data : [];
+        var localSub = results[1];
+        var localEndpoint = localSub && localSub.endpoint ? localSub.endpoint : "";
+        R.localPushSubscription = !!localEndpoint;
+        R.subscription = !!(localEndpoint && rows.some(function (row) { return row.endpoint === localEndpoint; }));
+        R.otherSubscriptions = rows.filter(function (row) { return !localEndpoint || row.endpoint !== localEndpoint; }).length;
         repaint();
       });
     }).catch(function () { R.loading = false; R.loaded = true; R.error = "Could not load reminder settings. Check your connection."; });
@@ -67,13 +76,16 @@
   };
   R.enable = function () {
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-      return Promise.reject(new Error("Push reminders are not supported by this browser."));
+      return Promise.reject(new Error("Push reminders are not supported by this browser. Try a browser with Web Push and service-worker support."));
     }
     if (!window.isSecureContext) return Promise.reject(new Error("Push reminders require a secure HTTPS connection."));
     if (!client()) return Promise.reject(new Error("Sign in before enabling reminders."));
+    if (Notification.permission === "denied") {
+      return Promise.reject(new Error("Notifications are blocked for this browser. Open this site's permissions, change Notifications to Allow, then return and tap Enable again."));
+    }
     R.busy = true;
     return Notification.requestPermission().then(function (permission) {
-      if (permission !== "granted") throw new Error("Allow notifications in your browser settings to enable study reminders.");
+      if (permission !== "granted") throw new Error("Allow notifications for this site in your browser to enable study reminders.");
       return authHeaders();
     }).then(function (headers) {
       return fetch(FN, { method: "GET", headers: headers });
@@ -102,7 +114,7 @@
   };
   R.localTest = function () {
     if (!("serviceWorker" in navigator) || !("Notification" in window)) return Promise.reject(new Error("This browser does not support device notifications."));
-    if (Notification.permission !== "granted") return Promise.reject(new Error("Allow notifications for Chrome before running this device-only test."));
+    if (Notification.permission !== "granted") return Promise.reject(new Error("This browser does not currently have notification permission. Allow notifications for this site, then try the device test again."));
     R.busy = true; R.error = "";
     return navigator.serviceWorker.getRegistration("./").then(function (reg) {
       return reg || navigator.serviceWorker.register("./sw.js");
@@ -187,7 +199,13 @@
       return '<label class="rem-day"><input type="checkbox" data-rem-day value="' + d[0] + '"' + (p.days_of_week.indexOf(d[0]) >= 0 ? " checked" : "") + '> ' + d[1] + '</label>';
     }).join("");
     var supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window) && window.isSecureContext;
-    var status = R.loading ? "Loading your settings…" : R.error ? R.error : !supported ? "Push reminders are not supported in this browser or context." : (typeof Notification !== "undefined" && Notification.permission === "denied") ? "Notifications are blocked in browser settings. Allow them there to enable reminders." : R.subscription && p.enabled ? "Reminders are enabled on this device." : R.subscription ? "This device is subscribed, but the schedule is currently off." : "Reminders are not enabled on this device.";
+    var permissionBlocked = typeof Notification !== "undefined" && Notification.permission === "denied";
+    var status = R.loading ? "Loading your settings…" : R.error ? R.error : !supported ? "Push reminders are not supported in this browser or context." :
+      permissionBlocked ? "Notifications are blocked in this browser. Allow this site's Notifications permission before enabling reminders." :
+      R.subscription && p.enabled ? "This browser is subscribed and reminders are enabled." :
+      R.subscription ? "This browser is subscribed, but the schedule is currently off." :
+      R.otherSubscriptions > 0 ? "Your account has " + R.otherSubscriptions + " other browser/device subscription(s), but this browser is not subscribed." :
+      "Reminders are not enabled in this browser.";
     var displayTime = normalizeTime(p.local_time);
     return '<section class="section stack"><h2>Study reminders</h2><p class="hint">Choose when DxDrill should gently remind you to practise. Reminders are optional and can be switched off at any time.</p>' +
       '<p class="hint">' + DX.esc(status) + '</p>' +
@@ -195,7 +213,8 @@
       '<div class="field"><label class="label" for="rem-zone">Time zone (IANA)</label><input id="rem-zone" type="text" maxlength="80" value="' + DX.esc(p.timezone) + '" placeholder="Africa/Lagos"></div>' +
       '<div class="field"><span class="label">Days</span><div class="rem-days">' + checks + '</div></div>' +
       '<div class="row tight"><button class="btn small" data-act="remsave"' + (R.busy ? " disabled" : "") + '>Save schedule</button>' +
-      (R.subscription ? '<button class="btn small ghost" data-act="remoff"' + (R.busy ? " disabled" : "") + '>Turn off reminders</button><button class="btn small" data-act="remtest"' + (R.busy ? " disabled" : "") + '>Send test notification</button><button class="btn small" data-act="remlocaltest"' + (R.busy ? " disabled" : "") + '>Test notification on this phone only</button>' : '<button class="btn small primary" data-act="remon"' + (R.busy ? " disabled" : "") + '>Enable notifications on this device</button>') + '</div>' +
+      (R.subscription ? '<button class="btn small ghost" data-act="remoff"' + (R.busy ? " disabled" : "") + '>Turn off reminders on this browser</button><button class="btn small" data-act="remtest"' + (R.busy ? " disabled" : "") + '>Send remote test notification</button>' : '<button class="btn small primary" data-act="remon"' + (R.busy ? " disabled" : "") + '>Enable notifications in this browser</button>') +
+      '<button class="btn small" data-act="remlocaltest"' + (R.busy ? " disabled" : "") + '>Test notification on this browser</button></div>' +
       '<p class="hint">Your browser will ask permission only when you press Enable. On iPhone/iPad, add DxDrill to your Home Screen first. Push delivery also depends on your browser and device notification settings.</p></section>';
   };
 })();
