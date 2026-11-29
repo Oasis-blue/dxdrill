@@ -192,6 +192,7 @@
       '<div class="teamrow"><div class="field"><label class="label" for="lib-cohort">Cohort / set</label><input id="lib-cohort" maxlength="80" placeholder="e.g. U20 Pioneer Set"></div>' +
       '<div class="field"><label class="label" for="lib-year">Academic year</label><input id="lib-year" maxlength="30" placeholder="e.g. 2025/2026"></div></div>' +
       '<div class="field"><label class="label" for="lib-session">Session / sitting</label><input id="lib-session" maxlength="80" placeholder="e.g. First MB examination"></div>' +
+      '<div class="field"><label class="label" for="lib-sitting-date">Sitting date (optional)</label><input id="lib-sitting-date" type="date"></div>' +
       '<div class="field"><label class="label" for="lib-subject">Primary subject (optional)</label><select id="lib-subject">' + subjectOptions("") + '</select></div>' +
       '<div class="field"><label class="label" for="lib-origin">Institution / source attribution</label><input id="lib-origin" maxlength="240" placeholder="e.g. FUHSO · College of Medicine"></div>' +
       '<div class="field"><label class="label" for="lib-provenance">Source and provenance notes</label><textarea id="lib-provenance" rows="2" placeholder="Where the questions came from, source details and context"></textarea></div>' +
@@ -238,7 +239,8 @@
       C.sb.from("library_collections").insert({
         collection_type: type, title: title, cohort_label: val("lib-cohort") || null,
         academic_year: val("lib-year") || null, session_label: val("lib-session") || null,
-        subject_id: val("lib-subject") || null, source_attribution: val("lib-origin") || null,
+        sitting_date: val("lib-sitting-date") || null, subject_id: val("lib-subject") || null,
+        source_attribution: val("lib-origin") || null,
         provenance_notes: val("lib-provenance") || null, rights_status: "pending",
         audience_scope: "all_authenticated", status: "draft"
       }).select("id").single().then(function (r) {
