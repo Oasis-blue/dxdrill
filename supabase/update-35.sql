@@ -160,6 +160,27 @@ create table if not exists public.library_answers (
 create index if not exists library_answers_item
   on public.library_answers (item_id, answer_kind, status);
 
+
+create or replace function public.library_guard_answer_metadata()
+returns trigger
+language plpgsql
+set search_path = public, auth
+as $
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := auth.uid();
+  else
+    new.created_by := old.created_by;
+  end if;
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  return new;
+end
+$;
+drop trigger if exists library_answer_metadata_guard on public.library_answers;
+create trigger library_answer_metadata_guard
+  before insert or update on public.library_answers
+  for each row execute function public.library_guard_answer_metadata();
 create table if not exists public.library_rubric_criteria (
   id uuid primary key default gen_random_uuid(),
   item_id uuid not null references public.library_items(id) on delete cascade,
@@ -245,6 +266,7 @@ begin
   end if;
 
   new.updated_by := auth.uid();
+  new.updated_at := now();
   new.created_by := old.created_by;
   if new.rights_status is distinct from old.rights_status then
     if not public.is_admin() then
@@ -256,6 +278,9 @@ begin
     end if;
     new.rights_reviewed_by := auth.uid();
     new.rights_reviewed_at := now();
+    if new.rights_status <> 'cleared' and new.status = 'published' then
+      new.status := 'draft';
+    end if;
   else
     new.rights_reviewed_by := old.rights_reviewed_by;
     new.rights_reviewed_at := old.rights_reviewed_at;
@@ -285,9 +310,10 @@ begin
     new.created_by := old.created_by;
   end if;
   new.updated_by := auth.uid();
+  new.updated_at := now();
   return new;
 end
-$$;
+$;
 drop trigger if exists library_item_metadata_guard on public.library_items;
 create trigger library_item_metadata_guard
   before insert or update on public.library_items
