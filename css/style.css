@@ -875,3 +875,17 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
   .catalogue-collection{padding:14px}
   .catalogue-item{padding:12px}
 }
+
+/* Structured library publication and learner-friendly question presentation */
+.library-publish-panel{margin:1rem 0;padding:1rem;border:1px solid var(--line,#d8dee8);border-radius:14px;background:var(--surface-2,rgba(127,127,127,.06))}
+.library-text-subhead{margin:1rem 0 .35rem;font-size:1rem;font-weight:700}
+.catalogue-source-prompt{font-size:1rem;line-height:1.75}.catalogue-source-prompt p{margin:.5rem 0}
+.catalogue-source-prompt ol,.catalogue-source-prompt ul,.catalogue-answer-block ol,.catalogue-answer-block ul{padding-left:1.5rem;margin:.45rem 0 .8rem}
+.catalogue-source-prompt li,.catalogue-answer-block li{padding:.18rem 0;line-height:1.65}
+.interactive-derivative{margin-top:.85rem}.derivative-stem{font-size:1rem;line-height:1.65}
+.derivative-options{display:grid;gap:.55rem;margin:.8rem 0}
+.derivative-option{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;padding:.75rem;border:1px solid var(--line,#d8dee8);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+.derivative-option>span{font-weight:700;min-width:1.35rem}.derivative-option.is-selected{border-color:var(--accent,#4778d0);background:rgba(71,120,208,.09)}
+.derivative-option.is-correct{border-color:#218653;background:rgba(33,134,83,.09)}
+.derivative-tf-row{padding:.8rem 0;border-top:1px solid var(--line,#d8dee8)}.derivative-tf-actions{display:flex;gap:.5rem;margin:.5rem 0}
+.derivative-feedback{font-weight:700;margin:.7rem 0 .25rem}.derivative-feedback.is-correct{color:#218653}.derivative-feedback.is-wrong{color:#bd4a42}
