@@ -110,7 +110,7 @@
           '<button type="button" class="btn small ' + (isActive ? "ghost" : "primary") + '" data-act="lib-editor-toggle" data-id="' + id + '" data-enabled="' + (!isActive) + '">' +
           (isActive ? "Revoke editor access" : "Make content editor") + '</button>') + '</div>';
     }).join("");
-    return '<section class="section stack" id="library-editors"><h3>Content editor access</h3>' +
+    return '<details class="section stack library-editor-directory" id="library-editors"><summary><b>Content editor access</b><span class="hint"> Appoint and manage trusted editors</span></summary><div class="library-editor-body"><h3>Content editor access</h3>' +
       '<p class="hint">Only platform admins can appoint or revoke editors. Editors can manage source collections but cannot grant editor access or clear sharing rights.</p>' +
       (L.editorListError ? '<p class="note bad">' + esc(L.editorListError) + ' Editor assignment controls are paused until this migration is applied.</p>' :
         '<div class="field"><label class="label" for="lib-user-search">Find a registered learner by name or email</label>' +
@@ -121,7 +121,7 @@
       (L.editors.length ? L.editors.map(function (x) {
         return '<div class="rep-item"><b>' + esc(x.display_name || "Unnamed learner") + '</b><p class="hint">' + esc(x.email || "") + '</p></div>';
       }).join("") : '<p class="muted">No additional content editors are appointed. Platform admins always have access.</p>') +
-      '</section>';
+      '</div></details>';
   }
   function collectionItems(collection) {
     return L.items.filter(function (item) { return item.collection_id === collection.id; });
@@ -133,7 +133,7 @@
     var answerHtml = answers.map(function (x) {
       return '<div class="rep-item"><span class="label">' + esc(x.answer_kind.replace(/_/g, " ")) + ' · ' + esc(x.status) + '</span><p>' + esc(x.body) + '</p>' +
         (x.source_attribution ? '<p class="hint">Source: ' + esc(x.source_attribution) + '</p>' : '') +
-         + '</div>';
+        '</div>';
     }).join("");
     var rubricHtml = rubrics.map(function (x) {
       return '<div class="rep-item"><span class="label">Criterion ' + esc(x.sort_order) + ' · ' + esc(x.status) + (x.marks == null ? '' : ' · ' + esc(x.marks) + ' marks') + '</span><b>' + esc(x.criterion) + '</b>' +
@@ -142,7 +142,6 @@
     }).join("");
     return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
-       +
       '<details class="library-child-content"><summary><b>Proposed answers and marking rubric (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
       '<div class="library-item-form"><h5>Add a proposed / official answer</h5>' +
@@ -155,22 +154,20 @@
       '<div class="field"><label class="label" for="lib-rubric-descriptor-' + esc(item.id) + '">Expected points / descriptor</label><textarea id="lib-rubric-descriptor-' + esc(item.id) + '" rows="3"></textarea></div>' +
       '<div class="field"><label class="label" for="lib-rubric-marks-' + esc(item.id) + '">Marks (optional)</label><input id="lib-rubric-marks-' + esc(item.id) + '" type="number" min="0" step="0.5"></div>' +
       '<button type="button" class="btn small" data-act="lib-rubric-create" data-id="' + esc(item.id) + '">Save rubric criterion as draft</button></div>' +
-      '</details></div>';
+      (DX.library.workflowItemHtml ? DX.library.workflowItemHtml(item) : "") + '</details></div>';
   }
   function collectionHtml(c) {
     var items = collectionItems(c);
     var admin = !!(cloud().profile && cloud().profile.is_admin);
-    var canPublish = c.rights_status === "cleared" && c.status !== "archived";
-    var rights = admin ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label>' +
-      '<textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div>' +
-      (c.rights_status !== "cleared" ? '<button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Rights cleared. Basis: ' + esc(c.rights_basis || "Recorded") + '</p>') : "";
+    var canPublish = c.rights_status === "cleared" && c.status !== "archived" && c.status !== "published";
+    var rights = admin ? (c.rights_status !== "cleared" ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label><textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div><button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Sharing rights cleared · ' + esc(c.rights_basis || "Basis recorded") + '</p>') : "";
     return '<article class="card library-collection"><div class="row library-collection-head"><div><p class="eyebrow">' +
       esc(c.collection_type === "pbl" ? "Class PBL" : "Past Questions · " + c.collection_type.replace(/_/g, " ")) +
       '</p><h3>' + esc(c.title) + '</h3></div><span class="label">' + esc(c.status) + '</span></div>' +
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
-      (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">One action publishes the collection, source questions, learner-safe answers, rubrics and case sections. Facilitator-only notes stay private; only independently approved practice derivatives are shown to learners.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish everything</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="hint">Published · learner-safe content is live together.</p>' : "")) +
+      (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish collection</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
       '<details class="library-items"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
       '<div class="library-item-form"><h4>Add an original source item</h4>' +
@@ -186,7 +183,7 @@
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
     if (L.loading) return '<section class="section stack"><h2>Structured learning library</h2><p class="muted">Loading collections and permissions…</p></section>';
     if (L.error) return '<section class="section stack"><h2>Structured learning library</h2><p class="note bad">' + esc(L.error) + '</p><button type="button" class="btn small" data-act="lib-refresh">Retry</button></section>';
-    var form = '<section class="section stack library-create"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type. Only create MB collections for cohorts that have actually sat the examination; the currently confirmed FUHSO MB source is U20 Pioneer Set.</p>' +
+    var form = '<details class="section stack library-create library-create-collapsed"><summary><b>Create a source collection</b><span class="hint"> Add past questions, an assessment or a class PBL</span></summary><div class="library-create-body"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type. Only create MB collections for cohorts that have actually sat the examination; the currently confirmed FUHSO MB source is U20 Pioneer Set.</p>' +
       '<div class="field"><label class="label" for="lib-type">Collection type</label><select id="lib-type"><option value="mb">MB examination</option><option value="incourse">Incourse</option><option value="other_assessment">Other formal assessment</option><option value="pbl">Class PBL</option></select></div>' +
       '<div class="field"><label class="label" for="lib-title">Collection title</label><input id="lib-title" maxlength="240" placeholder="e.g. U20 Pioneer Set · MB Part I"></div>' +
       '<div class="teamrow"><div class="field"><label class="label" for="lib-cohort">Cohort / set</label><input id="lib-cohort" maxlength="80" placeholder="e.g. U20 Pioneer Set"></div>' +
@@ -196,7 +193,7 @@
       '<div class="field"><label class="label" for="lib-subject">Primary subject (optional)</label><select id="lib-subject">' + subjectOptions("") + '</select></div>' +
       '<div class="field"><label class="label" for="lib-origin">Institution / source attribution</label><input id="lib-origin" maxlength="240" placeholder="e.g. FUHSO · College of Medicine"></div>' +
       '<div class="field"><label class="label" for="lib-provenance">Source and provenance notes</label><textarea id="lib-provenance" rows="2" placeholder="Where the questions came from, source details and context"></textarea></div>' +
-      '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></section>';
+      '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text. It is not a file-upload repository, and source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
       '<section class="section stack"><h3>Source collections</h3>' +
