@@ -114,7 +114,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 begin
   if new.source_institution_id is not null then
     select i.name into new.source_institution_label
@@ -125,7 +125,7 @@ begin
   end if;
   return new;
 end
-$;
+$$;
 drop trigger if exists library_source_institution_label on public.library_collections;
 create trigger library_source_institution_label
   before insert or update of source_institution_id on public.library_collections
@@ -195,7 +195,7 @@ create or replace function public.library_guard_answer_metadata()
 returns trigger
 language plpgsql
 set search_path = public, auth
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     new.created_by := auth.uid();
@@ -206,7 +206,7 @@ begin
   new.updated_at := now();
   return new;
 end
-$;
+$$;
 drop trigger if exists library_answer_metadata_guard on public.library_answers;
 create trigger library_answer_metadata_guard
   before insert or update on public.library_answers
@@ -232,12 +232,12 @@ create or replace function public.library_touch_updated_at()
 returns trigger
 language plpgsql
 set search_path = public
-as $
+as $$
 begin
   new.updated_at := now();
   return new;
 end
-$;
+$$;
 drop trigger if exists library_item_part_touch on public.library_item_parts;
 create trigger library_item_part_touch before update on public.library_item_parts
   for each row execute function public.library_touch_updated_at();
@@ -343,7 +343,7 @@ begin
   new.updated_at := now();
   return new;
 end
-$;
+$$;
 drop trigger if exists library_item_metadata_guard on public.library_items;
 create trigger library_item_metadata_guard
   before insert or update on public.library_items
