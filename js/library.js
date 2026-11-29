@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc;
   var L = {
     loading: false, loaded: false, editor: false, userId: "", collections: [], items: [], answers: [], rubrics: [],
-    editors: [], userResults: [], userSearch: "", error: "", editorListError: "",
+    editors: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", error: "", editorListError: "",
     busy: false
   };
   function cloud() { return DX.cloud; }
@@ -43,7 +43,7 @@
     if (L.userId !== C.user.id) {
       L.userId = C.user.id; L.loaded = false; L.editor = false;
       L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.userResults = [];
-      L.userSearch = ""; L.error = ""; L.editorListError = "";
+      L.userSearch = ""; L.collectionSearch = ""; L.collectionType = "all"; L.error = ""; L.editorListError = "";
     }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
     L.loading = true; L.error = ""; L.editorListError = "";
@@ -126,6 +126,15 @@
   function collectionItems(collection) {
     return L.items.filter(function (item) { return item.collection_id === collection.id; });
   }
+  function visibleCollections() {
+    var q = L.collectionSearch.toLowerCase();
+    return L.collections.filter(function (c) {
+      if (L.collectionType !== "all" && c.collection_type !== L.collectionType) return false;
+      if (!q) return true;
+      return [c.title,c.cohort_label,c.academic_year,c.session_label,c.source_institution_label,c.source_attribution]
+        .filter(Boolean).join(" ").toLowerCase().indexOf(q) > -1;
+    });
+  }
   function itemHtml(item) {
     var topic = topicRows().filter(function (t) { return t.id === String(item.topic_id || ""); })[0];
     var answers = L.answers.filter(function (x) { return x.item_id === item.id; });
@@ -200,8 +209,11 @@
       '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text. It is not a file-upload repository, and source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
-      '<details class="section stack library-collection-list"><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' collection' + (L.collections.length === 1 ? '' : 's') + '</span></summary><div class="library-collection-list-body">' +
-      (L.collections.length ? L.collections.map(collectionHtml).join("") : '<p class="muted">No collections yet. Create the first draft above.</p>') + '</div></details>' +
+      '<details class="section stack library-collection-list"><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' total</span></summary><div class="library-collection-list-body">' +
+      '<div class="library-collection-filters"><div class="field"><label class="label" for="lib-collection-search">Find a collection</label><input id="lib-collection-search" type="search" value="' + esc(L.collectionSearch) + '" placeholder="Search title, cohort, year or institution"></div>' +
+      '<div class="field"><label class="label" for="lib-collection-type">Resource type</label><select id="lib-collection-type"><option value="all"' + (L.collectionType === "all" ? " selected" : "") + '>All types</option><option value="mb"' + (L.collectionType === "mb" ? " selected" : "") + '>MB examinations</option><option value="incourse"' + (L.collectionType === "incourse" ? " selected" : "") + '>Incourses</option><option value="other_assessment"' + (L.collectionType === "other_assessment" ? " selected" : "") + '>Other assessments</option><option value="pbl"' + (L.collectionType === "pbl" ? " selected" : "") + '>Class PBLs</option></select></div></div>' +
+      '<p class="hint">' + visibleCollections().length + ' of ' + L.collections.length + ' collections shown</p>' +
+      (L.collections.length ? (visibleCollections().length ? visibleCollections().map(collectionHtml).join("") : '<p class="muted">No collections match this search. Try another term or choose All types.</p>') : '<p class="muted">No collections yet. Create the first draft above.</p>') + '</div></details>' +
       (admin ? editorDirectoryHtml() : "") + '</section>';
   }
   function reload() { L.loaded = false; return load(true); }
@@ -333,5 +345,18 @@
     }
     return true;
   }
+  document.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "lib-collection-search") return;
+    L.collectionSearch = e.target.value;
+    var pos = e.target.selectionStart;
+    repaint();
+    var input = document.getElementById("lib-collection-search");
+    if (input) { input.focus(); try { input.setSelectionRange(pos, pos); } catch (_) {} }
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "lib-collection-type") return;
+    L.collectionType = e.target.value || "all";
+    repaint();
+  });
   DX.library = { load: load, render: render, onClick: onClick, reload: reload };
 })();
