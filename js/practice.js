@@ -200,7 +200,7 @@
       var subOn = subTopics.length > 0 && subSelected === subTopics.length;
       var subStatus = !subSelected ? 'None included' : (subOn ? 'All included' : 'Partially included');
       var subQuestions = scopeQs({ kind: "custom", topicIds: subTopics.filter(function (id) { return selected.indexOf(id) > -1; }) }).length;
-      h += '<details class="acc subj custom-subject"><summary><span>' + esc(sub.name) + '</span><small>' + (subOn ? '✓ All topics included' : (subSelected ? '◐ Custom selection' : '○ No topics selected')) + ' · ' + subSelected + '/' + subTopics.length + ' topics · ' + subQuestions + ' questions</small></summary>' +
+      h += '<details class="acc subj custom-subject" data-subject-id="' + esc(sub.id) + '"><summary><span>' + esc(sub.name) + '</span><small>' + (subOn ? '✓ All topics included' : (subSelected ? '◐ Custom selection' : '○ No topics selected')) + ' · ' + subSelected + '/' + subTopics.length + ' topics · ' + subQuestions + ' questions</small></summary>' +
         '<section class="section subjbody"><p class="hint custom-sub-help">Choose the whole subject, or clear it and pick only the topics covered in class.</p><div class="shead">' +
         '<button class="btn ghost small" data-act="custom-sub-all" data-id="' + esc(sub.id) + '" aria-pressed="' + subOn + '">Select all topics</button>' +
         '<button class="btn ghost small" data-act="custom-sub-clear" data-id="' + esc(sub.id) + '">Clear subject</button></div>';
@@ -211,7 +211,7 @@
         var areaQuestions = scopeQs({ kind: "custom", topicIds: ids.filter(function (id) { return selected.indexOf(id) > -1; }) }).length;
         var areaChecked = ids.length > 0 && n === ids.length;
         var areaMixed = n > 0 && n < ids.length;
-        h += '<div class="custom-area-row"><button type="button" class="custom-scope-check' + (areaChecked ? ' is-checked' : (areaMixed ? ' is-mixed' : '')) + '" role="checkbox" aria-checked="' + (areaMixed ? 'mixed' : areaChecked) + '" aria-label="' + (areaChecked ? 'Remove all topics from ' : 'Include all topics in ') + esc(a.name) + '" data-act="custom-area" data-id="' + esc(a.id) + '"><span aria-hidden="true">' + (areaChecked ? '✓' : (areaMixed ? '−' : '')) + '</span></button><details class="acc custom-area"><summary><span>' + esc(a.name) + '</span><small>' + (areaChecked ? '✓ All included' : (areaMixed ? '◐ Partially included' : '○ None included')) + ' · ' + n + '/' + ids.length + ' topics · ' + areaQuestions + ' questions</small></summary><div class="topics">';
+        h += '<div class="custom-area-row"><button type="button" class="custom-scope-check' + (areaChecked ? ' is-checked' : (areaMixed ? ' is-mixed' : '')) + '" role="checkbox" aria-checked="' + (areaMixed ? 'mixed' : areaChecked) + '" aria-label="' + (areaChecked ? 'Remove all topics from ' : 'Include all topics in ') + esc(a.name) + '" data-act="custom-area" data-id="' + esc(a.id) + '"><span aria-hidden="true">' + (areaChecked ? '✓' : (areaMixed ? '−' : '')) + '</span></button><details class="acc custom-area" data-area-id="' + esc(a.id) + '"><summary><span>' + esc(a.name) + '</span><small>' + (areaChecked ? '✓ All included' : (areaMixed ? '◐ Partially included' : '○ None included')) + ' · ' + n + '/' + ids.length + ' topics · ' + areaQuestions + ' questions</small></summary><div class="topics">';
         a.topics.forEach(function (t) {
           if (!t.count) {
             h += '<button class="topic empty" disabled><span>' + esc(t.name) + '</span><small>none yet</small></button>';
@@ -236,6 +236,27 @@
       '</section>' +
       '<section class="row stickystart"><button class="btn primary" data-act="custom-finish"' + (selectedQuestions ? '' : ' disabled') + '>Continue · ' + selectedQuestions + ' questions</button>' +
       '<button class="btn ghost" data-act="custom-back">Back</button></section></div>';
+  }
+
+  /* Keep the student's place in the long topic tree while checkboxes update. */
+  function renderCustomPreservingOpen() {
+    var openSubjects = [], openAreas = [], y = window.scrollY;
+    if (app) {
+      Array.prototype.forEach.call(app.querySelectorAll("details.custom-subject[open]"), function (el) { openSubjects.push(el.getAttribute("data-subject-id")); });
+      Array.prototype.forEach.call(app.querySelectorAll("details.custom-area[open]"), function (el) { openAreas.push(el.getAttribute("data-area-id")); });
+    }
+    render();
+    if (app) {
+      openSubjects.forEach(function (id) {
+        var el = app.querySelector('details.custom-subject[data-subject-id="' + id + '"]');
+        if (el) el.open = true;
+      });
+      openAreas.forEach(function (id) {
+        var el = app.querySelector('details.custom-area[data-area-id="' + id + '"]');
+        if (el) el.open = true;
+      });
+    }
+    window.scrollTo(0, y);
   }
 
   /* ---------- setup ---------- */
@@ -488,15 +509,15 @@
     } else if (a === "custom-back") {
       P.customStep = "subjects"; render(); window.scrollTo(0, 0);
     } else if (a === "custom-reset") {
-      P.customTopicIds = topicsForSubjects(P.customSubjects || []); render(); window.scrollTo(0, 0);
+      P.customTopicIds = topicsForSubjects(P.customSubjects || []); renderCustomPreservingOpen();
     } else if (a === "custom-sub-clear") {
       var clearSub = DX.curriculum.subjects.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
       var clearIds = [];
       if (clearSub) clearSub.areas.forEach(function (ar) { clearIds = clearIds.concat(topicIdsForArea(ar)); });
       P.customTopicIds = (P.customTopicIds || []).filter(function (id) { return clearIds.indexOf(id) < 0; });
-      var sy = window.scrollY; render(); window.scrollTo(0, sy);
+      renderCustomPreservingOpen();
     } else if (a === "custom-clear-topics") {
-      P.customTopicIds = []; render(); window.scrollTo(0, 0);
+      P.customTopicIds = []; renderCustomPreservingOpen();
     } else if (a === "custom-sub-all" || a === "custom-area" || a === "custom-topic") {
       var ids = [];
       if (a === "custom-sub-all") {
@@ -518,7 +539,7 @@
       } else {
         ids.forEach(function (id) { if (P.customTopicIds.indexOf(id) < 0) P.customTopicIds.push(id); });
       }
-      var ty = window.scrollY; render(); window.scrollTo(0, ty);
+      renderCustomPreservingOpen();
     } else if (a === "custom-finish") {
       var topicIds = (P.customTopicIds || []).slice();
       if (!topicIds.length) return;
