@@ -101,9 +101,22 @@
         });
       });
     }).then(function (sub) {
+      if (!sub || typeof sub.toJSON !== "function" || !sub.endpoint) {
+        throw new Error("This browser did not create a push subscription. Local notifications work, but remote push is not available in this browser session. Try leaving private browsing, then enable reminders again.");
+      }
+      var payload;
+      try { payload = sub.toJSON(); } catch (e) {
+        throw new Error("The browser created an invalid push subscription. Please try enabling reminders again.");
+      }
+      if (!payload || !payload.endpoint || !payload.keys || !payload.keys.p256dh || !payload.keys.auth) {
+        throw new Error("The browser returned an incomplete push subscription. Remote reminders cannot be registered yet.");
+      }
       return authHeaders().then(function (headers) {
-        return fetch(FN, { method: "POST", headers: headers, body: JSON.stringify({ action: "subscribe", subscription: sub.toJSON(), userAgent: navigator.userAgent.slice(0, 500) }) });
-      }).then(function (res) { if (!res.ok) throw new Error("Could not save this device's push subscription."); return sub; });
+        return fetch(FN, { method: "POST", headers: headers, body: JSON.stringify({ action: "subscribe", subscription: payload, userAgent: navigator.userAgent.slice(0, 500) }) });
+      }).then(function (res) {
+        if (!res.ok) throw new Error("Could not save this browser's push subscription.");
+        return sub;
+      });
     }).then(function () {
       R.subscription = true; R.busy = false; R.error = "";
       R.prefs = R.prefs || defaults(); R.prefs.enabled = true;
