@@ -252,10 +252,10 @@ create or replace function public.institution_directory()
 returns table (id uuid, name text, slug text, open_registration boolean)
 language sql security definer stable set search_path = public, auth as $institution$
   select i.id, i.name, i.slug,
-    coalesce((i.settings->>'open_registration')::boolean, false) as open_registration
+    coalesce(i.settings->'open_registration' = 'true'::jsonb, false) as open_registration
   from public.institutions i
   where i.status = 'active'
-    and coalesce((i.settings->>'directory_visible')::boolean, false) = true
+    and coalesce(i.settings->'directory_visible' = 'true'::jsonb, false)
   order by i.name;
 $institution$;
 
@@ -278,7 +278,7 @@ begin
     select 1 from public.institutions i
     where i.id = p_institution_id and i.status = 'active'
       and coalesce((i.settings->>'directory_visible')::boolean, false) = true
-      and coalesce((i.settings->>'open_registration')::boolean, false) = true
+      and coalesce(i.settings->'open_registration' = 'true'::jsonb, false)
   ) then raise exception 'institution is not accepting open registrations'; end if;
   insert into public.institution_memberships (institution_id, user_id, role, status)
   values (p_institution_id, auth.uid(), 'student', 'active')
