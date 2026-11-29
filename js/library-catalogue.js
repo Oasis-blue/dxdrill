@@ -276,6 +276,7 @@
     },
     onClick: function (e) {
       var b = e.target.closest("[data-catalogue-act]");
+      if (!b && e.target.classList && e.target.classList.contains("catalogue-modal-backdrop")) { S.activeCollection = ""; S.activeItem = ""; render(); return true; }
       if (!b) return false;
       var action = b.getAttribute("data-catalogue-act");
       if (action === "retry") { load(true); return true; }
