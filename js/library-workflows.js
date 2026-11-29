@@ -2,7 +2,7 @@
    This module extends the existing library workspace without changing its data model. */
 (function () {
   var DX = window.DX;
-  if (!DX.library || !DX.cloud) return;
+  if (!DX.library) return;
   var baseLoad = DX.library.load, baseRender = DX.library.render, baseClick = DX.library.onClick, baseReload = DX.library.reload;
   var S = { userId: "", editor: false, loading: false, loaded: false, error: "", items: [], collections: [], parts: [], derivatives: [] };
   function C() { return DX.cloud; }
