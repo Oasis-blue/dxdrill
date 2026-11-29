@@ -34,7 +34,7 @@
             if (!ids.length) { S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; return null; }
             return Promise.all([
               c.sb.from("library_item_parts").select("id,item_id,sort_order,part_type,heading,body,reveal_order,status").in("item_id", ids).eq("status", "published").order("sort_order", { ascending: true }),
-              c.sb.from("library_answers").select("id,item_id,answer_kind,body,source_attribution,status").in("item_id", ids).eq("status", "published"),
+              c.sb.from("library_answers").select("id,item_id,answer_kind,body,source_attribution,status").in("item_id", ids).in("answer_kind", ["proposed_model","official_key"]).eq("status", "published"),
               c.sb.from("library_rubric_criteria").select("id,item_id,sort_order,criterion,descriptor,marks,status").in("item_id", ids).eq("status", "published").order("sort_order", { ascending: true }),
               c.sb.from("library_derivatives").select("id,source_item_id,derivative_format,content,generation_method,provenance_notes,review_status,reviewed_at").in("source_item_id", ids).eq("review_status", "approved").order("created_at", { ascending: false })
             ]).then(function (rows) {
@@ -141,7 +141,7 @@
     }).join("") + '</details>';
   }
   function itemHtml(item) {
-    var parts = S.parts.filter(function (p) { return p.item_id === item.id; });
+    var parts = S.parts.filter(function (p) { return p.item_id === item.id && p.part_type !== "instruction"; });
     var staged = parts.filter(function (p) { return p.reveal_order != null; }).sort(function (a,b) { return a.reveal_order - b.reveal_order || a.sort_order - b.sort_order; });
     var always = parts.filter(function (p) { return p.reveal_order == null; });
     var stages = [], seen = {};
