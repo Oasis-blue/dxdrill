@@ -77,7 +77,7 @@
     var h = (location.hash || "").slice(1);
     if (h === "account" || h === "board" || h === "library") {
       var r = h === "account" ? DX.account : h === "board" ? DX.board : DX.libraryCatalogue;
-      var target = C.app || app;
+      var target = C.app || app || document.getElementById("app");
       if (!target || !r || typeof r.render !== "function") return;
       r.render(target);
     }
