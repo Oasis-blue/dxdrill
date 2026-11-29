@@ -7,7 +7,8 @@
   };
   var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
   DX.cloud = C;
-  var INSTITUTIONS_UI_ENABLED = false; /* Enable only after update-32.sql is applied and verified. */
+  var INSTITUTIONS_UI_ENABLED = false; /* Controlled by platform admin setting from update-33.sql. */
+  C.institutionAdmin = { loaded: false, loading: false, enabled: false, institutions: [], error: "" };
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
@@ -620,6 +621,33 @@
       return I;
     }).catch(function () { I.loading = false; I.loaded = true; I.error = "Could not reach the institution service."; return I; });
   }
+  function loadInstitutionAdminData(force) {
+    var A = C.institutionAdmin;
+    if (!C.user || !C.profile || !C.profile.is_admin || A.loading || (A.loaded && !force)) return Promise.resolve(A);
+    A.loading = true; A.error = "";
+    return C.sb.rpc("platform_institution_admin_data").then(function (r) {
+      A.loading = false; A.loaded = true;
+      if (r.error) { A.error = "Institution administration is unavailable. Apply supabase/update-33.sql in Supabase."; return A; }
+      var data = r.data || {};
+      A.enabled = data.enabled === true;
+      A.institutions = Array.isArray(data.institutions) ? data.institutions : [];
+      INSTITUTIONS_UI_ENABLED = A.enabled;
+      return A;
+    }).catch(function () { A.loading = false; A.loaded = true; A.error = "Could not reach institution administration."; return A; });
+  }
+  function institutionAdminHtml() {
+    if (!C.profile || !C.profile.is_admin) return "";
+    var A = C.institutionAdmin, rows = A.institutions.map(function (i) {
+      return '<div class="rep-item"><div class="field"><label class="label" for="inst-name-' + esc(i.id) + '">Institution name</label><input id="inst-name-' + esc(i.id) + '" maxlength="120" value="' + esc(i.name) + '"></div>' +
+        '<p class="hint">Slug: ' + esc(i.slug) + ' · ' + esc(i.status) + ' · ' + (i.directory_visible ? 'Listed' : 'Private') + ' · ' + (i.open_registration ? 'Open registration' : 'Invitation only') + '</p>' +
+        '<button class="btn small" data-act="inst-admin-rename" data-id="' + esc(i.id) + '">Save name</button></div>';
+    }).join("");
+    return '<section class="section stack" id="admin-institutions"><h2>Institution controls</h2><p class="hint">Turning this feature off hides institution options but does not delete institutions, memberships, or invitations.</p>' +
+      (A.loading && !A.loaded ? '<p class="muted">Loading institution controls…</p>' : A.error ? '<p class="note bad">' + esc(A.error) + '</p>' :
+      '<div class="rep-item"><b>Institution features</b><p class="hint">Currently ' + (A.enabled ? 'enabled' : 'disabled') + ' for signed-in users.</p><button class="btn small ' + (A.enabled ? 'ghost' : 'primary') + '" data-act="inst-admin-toggle" data-enabled="' + (!A.enabled) + '">' + (A.enabled ? 'Disable institution features' : 'Enable institution features') + '</button></div>' +
+      '<h3>Add an institution</h3><div class="field"><label class="label" for="inst-new-name">Institution name</label><input id="inst-new-name" maxlength="120" placeholder="e.g. College of Medicine, University"></div>' +
+      '<button class="btn small primary" data-act="inst-admin-create">Add institution</button><h3>Existing institutions</h3>' + (rows || '<p class="muted">No institutions have been created yet.</p>')) + '</section>';
+  }
   function institutionAccountHtml() {
     if (!INSTITUTIONS_UI_ENABLED || !C.user) return "";
     var I = C.institutions || { loaded: false, loading: false, memberships: [], directory: [], error: "" };
@@ -672,7 +700,7 @@
     var p = C.profile || { display_name: "", class_id: "", is_admin: false };
     var admin = "";
     if (p.is_admin) {
-      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-error-analytics">Incident analytics</button><button type="button" data-act="admin-jump" data-target="admin-error-codes">Error code directory</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
+      admin = '<section class="section stack admin-account-tools"><h2>Admin workspace</h2><p class="hint">Quick access to platform controls, learner reporting and content support.</p><div class="admin-jump"><a href="#features">Analytics and visitors · Question quality</a><button type="button" data-act="admin-jump" data-target="admin-institutions">Institution controls</button><button type="button" data-act="admin-jump" data-target="admin-members">Members</button><button type="button" data-act="admin-jump" data-target="admin-reports">Question reports</button><button type="button" data-act="admin-jump" data-target="admin-error-analytics">Incident analytics</button><button type="button" data-act="admin-jump" data-target="admin-error-codes">Error code directory</button><button type="button" data-act="admin-jump" data-target="admin-errors">Error reports</button><a href="#feedback">Student feedback</a></div></section><section class="section stack" id="admin-classes"><h2>Admin: classes</h2><p class="hint">Rename a class or move it to a new level (for example 300L to 400L at the start of a session). Changes are saved for everyone.</p>' + DX.curriculum.classes.map(function (c) {
         return '<div class="teamrow"><div class="field"><label class="label" for="cn-' + c.id + '">' + esc(c.label) + ' name</label><input type="text" id="cn-' + c.id + '" value="' + esc(c.name) + '" maxlength="30" placeholder="Not set yet"></div>' +
           '<div class="field"><label class="label" for="cl-' + c.id + '">Level</label><input type="text" id="cl-' + c.id + '" value="' + esc(c.level) + '" maxlength="8" placeholder="300L"></div>' +
           '<button class="btn small" data-act="clsave" data-id="' + c.id + '">Save</button></div>';
@@ -685,7 +713,7 @@
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details>' : '') + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Institutions</b><span class="hint"> Feature switch, create and rename institutions</span></summary>' + institutionAdminHtml() + '</details>' : '') + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -705,6 +733,30 @@
   function accountClick(e) {
     var b = e.target.closest("[data-act]"); if (!b || b.disabled || !C.ok) return;
     var a = b.getAttribute("data-act");
+    if (a === "inst-admin-toggle") {
+      var nextEnabled = b.getAttribute("data-enabled") === "true";
+      run(C.sb.rpc("admin_set_institutions_enabled", { p_enabled: nextEnabled }), function () {
+        C.institutionAdmin.loaded = false; C.institutions = { loaded: false, loading: false, memberships: [], directory: [], error: "" };
+        loadInstitutionAdminData(true).then(function () { if (INSTITUTIONS_UI_ENABLED) loadInstitutionData(true).then(repaint); else repaint(); });
+        C.msg = "Institution features " + (nextEnabled ? "enabled" : "disabled") + ".";
+      }); return;
+    } else if (a === "inst-admin-create") {
+      var newName = val("inst-new-name");
+      if (newName.length < 2 || newName.length > 120) { C.err = "Enter an institution name between 2 and 120 characters."; return repaint(); }
+      var slug = newName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/g, "");
+      if (slug.length < 3) { C.err = "Use a name containing at least three letters or numbers so a slug can be created."; return repaint(); }
+      run(C.sb.rpc("admin_create_institution", { p_name: newName, p_slug: slug, p_settings: { directory_visible: false, open_registration: false } }), function () {
+        C.msg = "Institution created. It is private and invitation-only by default.";
+        C.institutionAdmin.loaded = false; loadInstitutionAdminData(true).then(repaint);
+      }); return;
+    } else if (a === "inst-admin-rename") {
+      var renameId = b.getAttribute("data-id"), renameName = val("inst-name-" + renameId);
+      if (renameName.length < 2 || renameName.length > 120) { C.err = "Enter an institution name between 2 and 120 characters."; return repaint(); }
+      run(C.sb.rpc("admin_update_institution_name", { p_institution_id: renameId, p_name: renameName }), function () {
+        C.msg = "Institution name updated. Its slug, memberships, and invitations are unchanged.";
+        C.institutionAdmin.loaded = false; loadInstitutionAdminData(true).then(function () { C.institutions = { loaded: false, loading: false, memberships: [], directory: [], error: "" }; if (INSTITUTIONS_UI_ENABLED) loadInstitutionData(true).then(repaint); else repaint(); });
+      }); return;
+    }
     if (a === "inst-refresh") { loadInstitutionData(true).then(repaint); return; }
     else if (a === "inst-redeem") {
       var code = val("inst-code").toUpperCase();
@@ -839,7 +891,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData().then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && C.profile && C.profile.is_admin) loadInstitutionAdminData().then(repaint); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData().then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
