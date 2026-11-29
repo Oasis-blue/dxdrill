@@ -7,7 +7,7 @@
   };
   var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
   DX.cloud = C;
-  var INSTITUTIONS_UI_ENABLED = false; /* Enable only after update-32.sql is applied and verified. */
+  var INSTITUTIONS_UI_ENABLED = true; /* STAGING-ONLY test branch; never merge this branch to production. */
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
