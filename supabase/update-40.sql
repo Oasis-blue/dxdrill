@@ -30,8 +30,7 @@ begin
     raise exception 'Expected exactly five U20 Anatomy source items; found %. No changes made.', n;
   end if;
 
-  create temporary table anatomy_topic_mapping_before
-  on commit drop as
+  create temporary table anatomy_topic_mapping_before as
   select source_item_label, topic_id as previous_topic_id
   from public.library_items
   where collection_id = cid
