@@ -571,9 +571,17 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .la-topic:last-child{border-bottom:0}
 .la-topic-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
 .la-topic-head strong{font-variant-numeric:tabular-nums;color:var(--accent)}
-.la-track{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
-.la-track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.la-topic-link{text-align:left;padding:0;min-height:0;font-weight:700;color:var(--fg)}
+.la-topic-link:hover{color:var(--accent)}
 .la-topic p{margin:0;font-size:11px}
+.progress-focus{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 15px;border:1.5px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.progress-focus p{margin:2px 0 0}
+.progress-focus .eyebrow{color:var(--accent)}
+@media(max-width:560px){.progress-focus{flex-direction:column;align-items:stretch}.progress-focus .btn{text-align:center}}
+.progress-trends{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--surface)}
+.progress-trends>summary{display:flex;flex-direction:column;gap:2px;cursor:pointer;list-style:none}
+.progress-trends>summary::-webkit-details-marker{display:none}
+.progress-trends-body{padding-top:12px}
 
 
 /* Student achievements and shareable progress card */

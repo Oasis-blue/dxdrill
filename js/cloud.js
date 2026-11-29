@@ -250,12 +250,13 @@
     var sortedTopics = topics.slice().sort(function (a, b) { return topicActivity(b) - topicActivity(a); });
     function topicRow(t) {
       var name = DX.topicById[t.topic] ? DX.topicById[t.topic].name : t.topic;
+      var drill = topicActivity(t) ? '<button type="button" class="btn ghost small" data-act="progress-drill" data-topic="' + esc(t.topic) + '">Practise this topic</button>' : "";
       return '<div class="rep-item"><b>' + esc(name) + '</b><p class="hint">MCQ: ' + (t.mcq_attempts || 0) + ' attempts · ' + (t.mcq_correct || 0) + ' correct · ' + pct(t.mcq_accuracy) +
-        ' &nbsp;|&nbsp; T/F: ' + (t.tf_stems || 0) + ' stems · ' + (t.tf_statements || 0) + ' statements · ' + pct(t.tf_accuracy) + '</p></div>';
+        ' &nbsp;|&nbsp; T/F: ' + (t.tf_stems || 0) + ' stems · ' + (t.tf_statements || 0) + ' statements · ' + pct(t.tf_accuracy) + '</p>' + drill + '</div>';
     }
     function topicBar(t, rank) {
       var score = topicAccuracy(t), name = DX.topicById[t.topic] ? DX.topicById[t.topic].name : t.topic;
-      return '<div class="la-topic"><div class="la-topic-head"><b>' + rank + '. ' + esc(name) + '</b><strong>' + score + '%</strong></div>' +
+      return '<div class="la-topic"><div class="la-topic-head"><button type="button" class="linkbtn la-topic-link" data-act="progress-drill" data-topic="' + esc(t.topic) + '">' + esc(name) + '</button><strong>' + score + '%</strong></div>' +
         '<div class="la-track"><i style="width:' + score + '%"></i></div><p class="hint">' + topicActivity(t) + ' responses · ' + (t.mcq_attempts || 0) + ' MCQ / ' + (t.tf_statements || 0) + ' T/F</p></div>';
     }
     function recentRow(x) {
@@ -271,16 +272,23 @@
       '<p class="muted">No topic is currently below 70% with at least 5 combined responses. Keep practising to build reliable comparisons.</p>';
     var recentPreview = recent.slice(0, 3).map(recentRow).join("");
     var recentMore = recent.slice(3).map(recentRow).join("");
+    var focusTopic = weak.length ? weak[0] : null;
+    var focusName = focusTopic ? (DX.topicById[focusTopic.topic] ? DX.topicById[focusTopic.topic].name : focusTopic.topic) : "";
+    var focusHtml = focusTopic ? '<div class="progress-focus"><div><p class="eyebrow">Suggested next step</p><p>Your weakest topic right now is <b>' + esc(focusName) + '</b> at ' + topicAccuracy(focusTopic) + '%.</p></div><button type="button" class="btn primary" data-act="progress-drill" data-topic="' + esc(focusTopic.topic) + '">Practise ' + esc(focusName) + '</button></div>' :
+      (evidenced.length ? '<p class="hint">Every topic you have attempted is at or above 70% accuracy. Well done.</p>' : '');
     return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">Synced to your account. MCQ attempts include repeat practice; leaderboard points still count each distinct correctly answered question only.</p>' +
       '<h3>Overall</h3><div class="statrow"><div class="stat"><b>' + (d.overall_attempts || 0) + '</b><span>responses</span></div>' +
       '<div class="stat"><b>' + (d.overall_correct || 0) + '</b><span>correct</span></div><div class="stat"><b>' + pct(d.overall_accuracy) + '</b><span>accuracy</span></div>' +
       '<div class="stat"><b>' + (d.mcq_questions || 0) + '</b><span>distinct MCQs</span></div></div>' +
-      '<h3>MCQ</h3><p class="hint">' + (d.mcq_attempts || 0) + ' responses · ' + (d.mcq_correct || 0) + ' correct · ' + pct(d.mcq_accuracy) + ' accuracy</p>' +
-      '<h3>True/False</h3><p class="hint">' + (d.tf_stems_attempted || 0) + ' stem attempts · ' + (d.tf_stems_completed || 0) + ' fully completed · ' + (d.tf_statements || 0) + ' statements · ' + pct(d.tf_accuracy) + ' accuracy</p>' +
+      '<div class="statrow"><div class="stat"><b>' + pct(d.mcq_accuracy) + '</b><span>MCQ accuracy</span></div><div class="stat"><b>' + (d.mcq_attempts || 0) + '</b><span>MCQ responses</span></div>' +
+      '<div class="stat"><b>' + pct(d.tf_accuracy) + '</b><span>T/F accuracy</span></div><div class="stat"><b>' + (d.tf_statements || 0) + '</b><span>T/F statements</span></div></div>' +
+      '<h3>True/False stems</h3><p class="hint">' + (d.tf_stems_attempted || 0) + ' stems attempted · ' + (d.tf_stems_completed || 0) + ' fully completed</p>' +
+      focusHtml +
       '<h3>Strongest topics</h3><p class="hint">Ranked by combined MCQ and True/False accuracy, using topics with at least 5 responses.</p>' + strongHtml +
       '<h3>Topics needing attention</h3><p class="hint">Topics below 70% accuracy after at least 5 combined responses.</p>' + weakHtml +
       '<h3>Topic activity</h3>' + (topics.length ? topicPreview + (topicMore ? '<details class="rep-more"><summary>Show all ' + topics.length + ' topics</summary>' + topicMore + '</details>' : '') : '<p class="muted">No synced topic activity yet. Complete a signed-in practice session to begin.</p>') +
-      '<h3>Recent practice</h3>' + (recent.length ? recentPreview + (recentMore ? '<details class="rep-more"><summary>Show all ' + recent.length + ' recent entries</summary>' + recentMore + '</details>' : '') : '<p class="muted">No recent synced activity.</p>') + analyticsHtml() + '</section>';
+      '<h3>Recent practice</h3>' + (recent.length ? recentPreview + (recentMore ? '<details class="rep-more"><summary>Show all ' + recent.length + ' recent entries</summary>' + recentMore + '</details>' : '') : '<p class="muted">No recent synced activity.</p>') +
+      '<details class="rep-more progress-trends"><summary><b>Detailed trends</b><span class="hint"> Daily practice and 14-day topic movements</span></summary><div class="progress-trends-body">' + analyticsHtml() + '</div></details>' + '</section>';
   }
   function loadClasses() {
     return C.sb.from("classes").select("id,name,level").then(function (r) {
@@ -822,6 +830,10 @@
       repaint(); return;
     } else if (a === "progress-retry") {
       C.loadLearningProgress(true);
+      return;
+    } else if (a === "progress-drill") {
+      var drillTopic = b.getAttribute("data-topic");
+      if (DX.practiceTopic && DX.practiceTopic(drillTopic)) { location.hash = "#practice"; }
       return;
     } else if (a === "remsave") {
       if (!DX.reminders) return;
