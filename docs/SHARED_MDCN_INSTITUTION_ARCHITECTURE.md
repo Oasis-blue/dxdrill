@@ -194,3 +194,37 @@ The exact column constraints and RPC signatures should be finalised in the migra
 The existing code and schema support a safe additive design. The recommended direction is a structured, text-first source library with separate collections, source items, ordered case parts, typed answers, rubric criteria, and linked practice derivatives; a dedicated content-editor role; and server-enforced publication controls.
 
 This is a design/audit outcome only. No SQL migration, application route, role assignment, content import, question-bank edit, storage bucket, or production setting has been changed by Run 2.
+
+
+## Run 3 — structured library database foundation (29 November 2026)
+
+Added `supabase/update-35.sql` as an additive migration on the architecture branch. It is prepared for review and manual execution; it has **not** been run against the Supabase production database.
+
+### Schema added
+
+- `library_content_editors` — platform-wide editor assignments. Only platform admins can assign or revoke an editor through `admin_set_library_content_editor`. Institution membership and institution-admin status do not grant library editing rights.
+- `library_collections` — source collections with source institution, collection type, title, cohort/set, academic year/session, sitting date, source attribution, rights evidence, audience scope and publication state.
+- `library_items` — canonical source questions/cases with stable UUIDs, order, item format, original prompt and subject/topic ID references.
+- `library_item_parts` — ordered structured blocks for PBL stages, prompts, learning objectives, context and instructions.
+- `library_answers` — typed proposed/model answers, official answer keys and facilitator notes, with separate provenance.
+- `library_rubric_criteria` — ordered marking criteria, descriptors and optional marks.
+- `library_derivatives` — generated/adapted MCQ, True/False and other practice content linked to its source item, with review provenance and an optional approved live-bank mapping field.
+
+Collection type values preserve the agreed taxonomy: `mb`, `incourse`, `other_assessment`, and `pbl`. The learner-facing Past Questions grouping is formed from the first three; PBL remains separate. No U20 sample content or other cohort records are inserted.
+
+### Security and publication controls
+
+- All library tables have RLS enabled. Anonymous users receive no library access. Authenticated learners can read only published collection/item content whose rights are explicitly cleared for the shared authenticated DxDrill audience.
+- Child parts, answers and rubrics inherit visibility from their parent item and collection. Approved derivatives remain separate from the live question bank.
+- Only platform admins can change rights status. Clearance requires a recorded rights basis. Revoking clearance automatically unpublishes the collection, preventing continued catalogue visibility.
+- Content editors can author and manage library records but cannot assign editor roles or clear rights. Collection and item publication is blocked unless the collection is rights-cleared and published for all authenticated learners.
+- Derivative approval records the reviewer. A non-admin author cannot approve their own derivative. Linking an approved derivative to a live question-bank ID is reserved to platform admins and does not itself perform an import.
+- No Storage bucket, attachment policy, student submission flow, frontend route, role assignment, content import, or automatic live-bank promotion is included in this migration.
+
+### Compatibility boundary
+
+The migration does not modify `profiles`, `profiles.class_id`, existing institution memberships/classes, static question JSON, existing MCQ/True-False IDs, answer history, TF attempts, scoring, streaks, analytics or leaderboards. Subject/topic mappings are stored as references to the existing shared curriculum IDs; no duplicate curriculum tree is introduced.
+
+### Run 3 status
+
+The migration file and this architecture note are committed to the existing feature branch. This is a repository change only. It still requires SQL review and execution in the intended Supabase environment, followed by database-level tests of editor assignment, rights clearance/revocation, learner visibility, unpublished-child isolation and derivative review before any learner-facing UI is enabled.
