@@ -138,7 +138,7 @@
     var rubricHtml = rubrics.map(function (x) {
       return '<div class="rep-item"><span class="label">Criterion ' + esc(x.sort_order) + ' · ' + esc(x.status) + (x.marks == null ? '' : ' · ' + esc(x.marks) + ' marks') + '</span><b>' + esc(x.criterion) + '</b>' +
         (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
-         + '</div>';
+        '</div>';
     }).join("");
     return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
@@ -196,8 +196,8 @@
       '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text. It is not a file-upload repository, and source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
-      '<section class="section stack"><h3>Source collections</h3>' +
-      (L.collections.length ? L.collections.map(collectionHtml).join("") : '<p class="muted">No collections yet. Create the first draft above.</p>') + '</section>' +
+      '<details class="section stack library-collection-list"><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' collection' + (L.collections.length === 1 ? '' : 's') + '</span></summary><div class="library-collection-list-body">' +
+      (L.collections.length ? L.collections.map(collectionHtml).join("") : '<p class="muted">No collections yet. Create the first draft above.</p>') + '</div></details>' +
       (admin ? editorDirectoryHtml() : "") + '</section>';
   }
   function reload() { L.loaded = false; return load(true); }
