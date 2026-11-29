@@ -189,9 +189,9 @@
     var selectedQuestions = scopeQs({ kind: "custom", topicIds: selected }).length;
     var h = '<div class="wrap stack"><button class="backtop" data-act="custom-back" type="button">← Change subjects</button>' +
       '<header><p class="eyebrow">Custom practice · 2 of 2</p><h1>Choose areas and topics</h1>' +
-      '<p class="lede">Everything starts included. Expand a subject to customise it, then expand an area to choose individual topics. Subjects and areas stay collapsed until you open them.</p></header>' +
-      '<section class="row tight"><button class="btn ghost small" data-act="custom-reset">Restore all selected subjects</button>' +
-      '<button class="btn ghost small" data-act="custom-clear-topics">Clear all topics</button></section>';
+      '<p class="lede">All available topics in your chosen subjects start included. If you only want topics you have covered in class, clear a subject or area, then tick just the topics you want. The green checkmarks show exactly what will be practised.</p></header>' +
+      '<section class="row tight"><button class="btn ghost small" data-act="custom-reset">Select all topics in chosen subjects</button>' +
+      '<button class="btn ghost small" data-act="custom-clear-topics">Clear every topic</button></section>';
     subjects.forEach(function (sub) {
       if (chosen.indexOf(sub.id) < 0) return;
       var subTopics = [];
@@ -200,29 +200,40 @@
       var subOn = subTopics.length > 0 && subSelected === subTopics.length;
       var subStatus = !subSelected ? 'None included' : (subOn ? 'All included' : 'Partially included');
       var subQuestions = scopeQs({ kind: "custom", topicIds: subTopics.filter(function (id) { return selected.indexOf(id) > -1; }) }).length;
-      h += '<details class="acc subj custom-subject"><summary><span>' + esc(sub.name) + '</span><small>' + subStatus + ' · ' + subSelected + '/' + subTopics.length + ' topics · ' + subQuestions + ' questions</small></summary>' +
-        '<section class="section subjbody"><div class="shead"><button class="btn ghost small" data-act="custom-sub-all" data-id="' + esc(sub.id) + '" aria-pressed="' + subOn + '">' +
-        (subSelected ? 'Clear subject' : 'Select whole subject') + '</button></div>';
+      h += '<details class="acc subj custom-subject"><summary><span>' + esc(sub.name) + '</span><small>' + (subOn ? '✓ All topics included' : (subSelected ? '◐ Custom selection' : '○ No topics selected')) + ' · ' + subSelected + '/' + subTopics.length + ' topics · ' + subQuestions + ' questions</small></summary>' +
+        '<section class="section subjbody"><p class="hint custom-sub-help">Choose the whole subject, or clear it and pick only the topics covered in class.</p><div class="shead">' +
+        '<button class="btn ghost small" data-act="custom-sub-all" data-id="' + esc(sub.id) + '" aria-pressed="' + subOn + '">Select all topics</button>' +
+        '<button class="btn ghost small" data-act="custom-sub-clear" data-id="' + esc(sub.id) + '">Clear subject</button></div>';
       sub.areas.forEach(function (a) {
         var ids = topicIdsForArea(a), n = ids.filter(function (id) { return selected.indexOf(id) > -1; }).length;
         var areaOn = ids.length > 0 && n === ids.length;
         var areaStatus = !n ? 'None' : (areaOn ? 'All' : 'Some');
         var areaQuestions = scopeQs({ kind: "custom", topicIds: ids.filter(function (id) { return selected.indexOf(id) > -1; }) }).length;
-        h += '<details class="acc custom-area"><summary><span>' + esc(a.name) + '</span><small>' + areaStatus + ' · ' + n + '/' + ids.length + ' topics · ' + areaQuestions + ' questions</small></summary><div class="topics">' +
-          '<button class="btn ghost small" data-act="custom-area" data-id="' + esc(a.id) + '">' + (n ? 'Clear this area' : 'Select whole area') + '</button>';
+        var areaChecked = ids.length > 0 && n === ids.length;
+        var areaMixed = n > 0 && n < ids.length;
+        h += '<div class="custom-area-row"><button type="button" class="custom-scope-check' + (areaChecked ? ' is-checked' : (areaMixed ? ' is-mixed' : '')) + '" role="checkbox" aria-checked="' + (areaMixed ? 'mixed' : areaChecked) + '" aria-label="' + (areaChecked ? 'Remove all topics from ' : 'Include all topics in ') + esc(a.name) + '" data-act="custom-area" data-id="' + esc(a.id) + '"><span aria-hidden="true">' + (areaChecked ? '✓' : (areaMixed ? '−' : '')) + '</span></button><details class="acc custom-area"><summary><span>' + esc(a.name) + '</span><small>' + (areaChecked ? '✓ All included' : (areaMixed ? '◐ Partially included' : '○ None included')) + ' · ' + n + '/' + ids.length + ' topics · ' + areaQuestions + ' questions</small></summary><div class="topics">';
         a.topics.forEach(function (t) {
           if (!t.count) {
             h += '<button class="topic empty" disabled><span>' + esc(t.name) + '</span><small>none yet</small></button>';
             return;
           }
           var on = selected.indexOf(t.id) > -1;
-          h += '<button class="topic' + (on ? ' selected' : '') + '" data-act="custom-topic" data-id="' + esc(t.id) + '" aria-pressed="' + on + '"><span>' + esc(t.name) + '</span><small>' + t.count + ' questions · ' + (on ? 'Selected' : 'Add') + '</small></button>';
+          h += '<button type="button" class="topic custom-topic-check' + (on ? ' selected' : '') + '" data-act="custom-topic" data-id="' + esc(t.id) + '" role="checkbox" aria-checked="' + on + '"><span class="custom-topic-mark" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="custom-topic-name">' + esc(t.name) + '</span><small>' + t.count + ' questions · ' + (on ? 'Included' : 'Not included') + '</small></button>';
         });
         h += '</div></details>';
       });
-      h += '</section></details>';
+      h += '</div></details></div>';
     });
-    return h + '<section class="section"><p class="muted">' + selected.length + ' topics selected · ' + selectedQuestions + ' questions included</p></section>' +
+    var selectedNames = [];
+    subjects.forEach(function (sub) {
+      if (chosen.indexOf(sub.id) < 0) return;
+      sub.areas.forEach(function (area) { area.topics.forEach(function (topic) {
+        if (topic.count > 0 && selected.indexOf(topic.id) > -1) selectedNames.push(esc(sub.name + ' · ' + area.name + ' · ' + topic.name));
+      }); });
+    });
+    return h + '<section class="section custom-selection-summary"><div><b>' + selected.length + ' topics selected</b><span class="muted">' + selectedQuestions + ' questions included</span></div>' +
+      (selectedNames.length ? '<details><summary>Review exactly what is included</summary><ul>' + selectedNames.map(function (name) { return '<li>' + name + '</li>'; }).join('') + '</ul></details>' : '') +
+      '</section>' +
       '<section class="row stickystart"><button class="btn primary" data-act="custom-finish"' + (selectedQuestions ? '' : ' disabled') + '>Continue · ' + selectedQuestions + ' questions</button>' +
       '<button class="btn ghost" data-act="custom-back">Back</button></section></div>';
   }
@@ -478,6 +489,12 @@
       P.customStep = "subjects"; render(); window.scrollTo(0, 0);
     } else if (a === "custom-reset") {
       P.customTopicIds = topicsForSubjects(P.customSubjects || []); render(); window.scrollTo(0, 0);
+    } else if (a === "custom-sub-clear") {
+      var clearSub = DX.curriculum.subjects.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
+      var clearIds = [];
+      if (clearSub) clearSub.areas.forEach(function (ar) { clearIds = clearIds.concat(topicIdsForArea(ar)); });
+      P.customTopicIds = (P.customTopicIds || []).filter(function (id) { return clearIds.indexOf(id) < 0; });
+      var sy = window.scrollY; render(); window.scrollTo(0, sy);
     } else if (a === "custom-clear-topics") {
       P.customTopicIds = []; render(); window.scrollTo(0, 0);
     } else if (a === "custom-sub-all" || a === "custom-area" || a === "custom-topic") {
