@@ -127,10 +127,21 @@
   DX.library.reload = function () {
     return baseReload().then(function () { return loadExtra(true); });
   };
-  DX.library.render = function () {
-    var html = baseRender();
-    return html ? html + workflowHtml() : html;
+  DX.library.hasDraftWorkflowContent = function (collectionId) {
+    var ids = S.items.filter(function (item) {
+      var collection = itemCollection(item);
+      return collection && collection.id === collectionId;
+    }).map(function (item) { return item.id; });
+    return S.parts.some(function (part) {
+      return ids.indexOf(part.item_id) > -1 && (part.status === "draft" || part.status === "pending_review");
+    });
   };
+  DX.library.workflowItemHtml = function (item) {
+    var col = itemCollection(item);
+    var content = (col && (col.collection_type === "pbl" || item.item_format === "case") ? partHtml(item) : "") + derivativeHtml(item);
+    return '<details class="library-workflow-item"><summary><b>Case stages and practice derivatives</b><span class="hint"> Edit staged PBL content or manage MCQ / T-F review</span></summary>' + content + '</details>';
+  };
+  DX.library.render = function () { return baseRender(); };
   function validDerivative(format, obj) {
     if (!obj || typeof obj !== "object" || Array.isArray(obj)) return "Enter a JSON object.";
     if (format === "mcq") {
