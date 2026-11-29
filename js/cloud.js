@@ -70,7 +70,7 @@
     var c = DX.curriculum.classes.filter(function (x) { return x.id === id; })[0];
     return c ? c.label + (c.name ? " · " + c.name : "") : "";
   }
-  function repaint() { var h = (location.hash || "").slice(1); if (h === "account" || h === "board") { var r = h === "account" ? DX.account : DX.board; r.render(app); } }
+  function repaint() { var h = (location.hash || "").slice(1); if (h === "account" || h === "board") { var r = h === "account" ? DX.account : DX.board; var target = C.app || app; if (!target || !r || typeof r.render !== "function") return; r.render(target); } }
   /* The online part can be switched off (free projects pause when idle) or unreachable. Postgres/auth errors carry a code; a dead server does not. */
   var DOWN = "DxDrill’s online part is not answering. It may be waking up, so try again in a minute. Practice and Hall mode still work, and your scores are kept on this device until it is back.";
   C.isDown = function (e) {
