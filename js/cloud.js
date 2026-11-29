@@ -910,7 +910,34 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && DX.library) DX.library.load(); if (C.user) loadInstitutionFeatureFlag().then(function () { if (C.profile && C.profile.is_admin) return loadInstitutionAdminData(); }).then(function () { if (INSTITUTIONS_UI_ENABLED) return loadInstitutionData(); }).then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  /* Load institution context once per account view. Repaint only when its first load
+     changes the rendered state; repainting unconditionally here creates a render loop. */
+  var institutionAccountLoad = null;
+  function loadAccountInstitutionData() {
+    if (!C.user) return Promise.resolve();
+    if (institutionAccountLoad) return institutionAccountLoad;
+    var wasFeatureLoaded = C.institutionFeatureLoaded;
+    var wasFeatureEnabled = INSTITUTIONS_UI_ENABLED;
+    var wasAdminLoaded = C.institutionAdmin.loaded;
+    var wasInstitutionLoaded = !!(C.institutions && C.institutions.loaded);
+    institutionAccountLoad = loadInstitutionFeatureFlag().then(function () {
+      if (C.profile && C.profile.is_admin) return loadInstitutionAdminData();
+    }).then(function () {
+      if (INSTITUTIONS_UI_ENABLED) return loadInstitutionData();
+    }).then(function () {
+      var changed = wasFeatureLoaded !== C.institutionFeatureLoaded ||
+        wasFeatureEnabled !== INSTITUTIONS_UI_ENABLED ||
+        (C.profile && C.profile.is_admin && wasAdminLoaded !== C.institutionAdmin.loaded) ||
+        (INSTITUTIONS_UI_ENABLED && wasInstitutionLoaded !== !!(C.institutions && C.institutions.loaded));
+      if (changed && location.hash === "#account") repaint();
+    }).catch(function () {
+      /* The account page remains usable if optional institution services are offline. */
+    }).then(function () {
+      institutionAccountLoad = null;
+    });
+    return institutionAccountLoad;
+  }
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && DX.library) DX.library.load(); if (C.user) loadAccountInstitutionData(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
