@@ -21,7 +21,8 @@ Run 6 adds the learner-facing `#library` route and a Resources navigation link. 
 - RLS remains the security boundary: collection rights must be cleared and audience must be `all_authenticated`; item and child visibility inherit from the source item.
 - Draft, pending, rejected, archived, rights-uncleared and restricted resources are not exposed to learners.
 - Institution of origin is attribution/filter metadata, not an access restriction.
-- No new SQL migration is required. No direct write actions are exposed on the learner route.
+- `supabase/update-37.sql` tightens learner RLS so published facilitator notes and facilitator-instruction parts remain editor-only. Apply it after update-36.sql before learner smoke testing. The UI also omits these content types as defence in depth.
+- No direct write actions are exposed on the learner route.
 
 ## Compatibility and validation
 
@@ -30,4 +31,4 @@ Run 6 adds the learner-facing `#library` route and a Resources navigation link. 
 - Added the script to the service-worker shell and bumped app/service-worker version to 14.98.
 - The route does not modify the live question bank, question IDs, answer histories, scores, streaks, analytics, profiles or institution memberships.
 - No Storage bucket, file uploads, student submissions, automatic derivative promotion or new access policy is included.
-- Repository-level JavaScript syntax/structure and wiring checks are required before merge. Live authenticated learner/editor smoke tests remain outstanding.
+- Repository-level JavaScript syntax/structure and wiring checks are required before merge. Live authenticated learner/editor smoke tests remain outstanding. Run 6 is not ready for learner rollout until update-37.sql has been applied and cross-role visibility is tested.
