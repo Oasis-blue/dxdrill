@@ -161,8 +161,20 @@
       (stageHtml ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
       answersHtml(item) + derivativesHtml(item) + '</article>';
   }
-  function collectionHtml(c) {
+  function filteredItems(c) {
     var items = S.items.filter(function (x) { return x.collection_id === c.id; });
+    var q = S.filters.q.toLowerCase(), f = S.filters;
+    if (f.subject !== "all" && String(c.subject_id || "") !== f.subject) {
+      items = items.filter(function (x) { return String(x.subject_id || "") === f.subject || String(x.topic_id || "") === f.subject; });
+    }
+    if (q) {
+      var meta = [c.title,c.cohort_label,c.academic_year,c.session_label,c.source_institution_label,c.source_attribution].join(" ").toLowerCase();
+      if (meta.indexOf(q) < 0) items = items.filter(function (x) { return (x.prompt + " " + topicLabel(x) + " " + x.item_format).toLowerCase().indexOf(q) > -1; });
+    }
+    return items;
+  }
+  function collectionHtml(c) {
+    var items = filteredItems(c);
     return '<article class="catalogue-collection"><header><div><p class="eyebrow">' + esc(labelType(c.collection_type)) + '</p><h2>' + esc(c.title) + '</h2></div>' +
       '<span class="catalogue-count">' + items.length + ' item' + (items.length === 1 ? '' : 's') + '</span></header>' +
       '<p class="hint">' + esc([c.source_institution_label || c.source_attribution,c.cohort_label,c.academic_year,c.session_label].filter(Boolean).join(" · ")) + '</p>' +
@@ -201,7 +213,13 @@
       '<section class="catalogue-results">' + (found.length ? found.map(collectionHtml).join("") : '<div class="empty-note">No published resources match those filters yet. Try a broader search or clear the filters.</div>') + '</section></div>';
   }
   DX.libraryCatalogue = {
-    render: function (a) { app = a; if (C() && C().user) load(); else render(); },
+    render: function (a) {
+      app = a;
+      if (C() && C().user) {
+        if (S.loaded && S.userId === C().user.id) render();
+        else { S.loading = true; render(); load(); }
+      } else render();
+    },
     onClick: function (e) {
       var b = e.target.closest("[data-catalogue-act]");
       if (!b) return false;
