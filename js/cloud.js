@@ -129,6 +129,9 @@
   }
   function showLearningProgressFailure(S, error, stage) {
     var failure = learningProgressFailure(error);
+    var raw = String(error && error.message || error || "Unknown server error");
+    raw = raw.replace(/https?:\\/\\/\\S+/g, "[url]").replace(/(token|password|authorization)\\s*[:=]\\s*\\S+/ig, "$1=[redacted]").slice(0, 220);
+    S.technical = [String(error && error.code || ""), raw].filter(Boolean).join(" · ").slice(0, 240);
     S.error = failure.message;
     var incident = DX.errors ? DX.errors.capture(failure.code, error, "Learning progress: " + stage, false) : null;
     S.errorCode = incident ? incident.code : failure.code;
@@ -158,7 +161,7 @@
       }
       return;
     }
-    S.loading = true; S.error = ""; S.errorCode = "";
+    S.loading = true; S.error = ""; S.errorCode = ""; S.technical = "";
     C.sb.rpc("my_learning_progress", { p_map: learningTopicMap() }).then(function (r) {
       S.loading = false; S.loaded = true;
       if (r.error) showLearningProgressFailure(S, r.error, "my_learning_progress RPC");
@@ -216,6 +219,7 @@
     if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2><p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
     if (S.error) return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">' + esc(S.error) + '</p>' +
       (S.errorCode ? '<p class="hint">Reference: <b>' + esc(S.errorCode) + '</b></p>' : '') +
+      (C.profile && C.profile.is_admin && S.technical ? '<p class="hint"><b>Admin diagnostic:</b> ' + esc(S.technical) + '</p>' : '') +
       '<button class="btn small" data-act="progress-retry"' + (S.loading ? ' disabled' : '') + '>Retry learning progress</button></section>';
     var pct = function (v) { return v == null ? "—" : Number(v) + "%"; };
     var topicActivity = function (t) { return Number(t.mcq_attempts || 0) + Number(t.tf_statements || 0); };
