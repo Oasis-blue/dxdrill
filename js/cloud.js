@@ -561,7 +561,7 @@
   }
 
   /* ---------- admin: members ---------- */
-  C.members = { q: "", cls: "", rows: [], counts: [], loaded: false, error: "", confirm: null };
+  C.members = { q: "", cls: "", rows: [], counts: [], loaded: false, error: "", confirm: null, page: 0 };
   function loadMembers() {
     var M = C.members; M.error = "";
     Promise.all([C.sb.rpc("admin_members", { p_search: M.q, p_class: M.cls || null, p_limit: 50 }), C.sb.rpc("admin_class_counts")]).then(function (r) {
@@ -571,7 +571,10 @@
     }).catch(function () { M.error = "Could not reach the server."; M.loaded = true; M.loading = false; repaint(); });
   }
   function membersAdminHtml() {
-    var M = C.members, total = 0;
+    var M = C.members, total = 0, pageSize = 5;
+    var pageCount = Math.max(1, Math.ceil(M.rows.length / pageSize));
+    M.page = Math.max(0, Math.min(Number(M.page) || 0, pageCount - 1));
+    var visibleRows = M.rows.slice(M.page * pageSize, (M.page + 1) * pageSize);
     M.counts.forEach(function (x) { total += Number(x.members) || 0; });
     var cc = M.counts.map(function (x) { return esc(x.class_id ? classLabel(x.class_id) || x.class_id : "No class") + " " + x.members; }).join(" · ");
     var head = '<section class="section stack" id="admin-members"><h2>Admin: members</h2>' + (M.loaded && !M.error ? '<p class="hint">' + total + ' member' + (total === 1 ? "" : "s") + (cc ? " · " + cc : "") + '</p>' : "") +
@@ -582,7 +585,7 @@
     if (!M.loaded) return head + '<p class="muted">Loading…</p></section>';
     if (M.error) return head + '<p class="note bad">' + esc(M.error) + '</p></section>';
     if (!M.rows.length) return head + '<p class="muted">Nobody matches.</p></section>';
-    return head + '<p class="hint">Newest first, up to 50. Search to find someone.</p>' + M.rows.map(function (m) {
+    return head + '<p class="hint">Newest first, up to 50 results. Showing ' + (M.page * pageSize + 1) + '-' + Math.min((M.page + 1) * pageSize, M.rows.length) + '. Search to find someone.</p>' + visibleRows.map(function (m) {
       var id = esc(m.user_id), cf = M.confirm && M.confirm.id === m.user_id ? M.confirm.kind : "";
       var joined = m.joined ? String(m.joined).slice(0, 10) : "";
       var acts = m.is_admin ? '<span class="muted">Admin account</span>' :
@@ -595,7 +598,7 @@
         '<div class="teamrow"><div class="field"><input type="text" id="mn-' + id + '" value="' + esc(m.display_name) + '" maxlength="40" aria-label="Name"></div>' +
         '<div class="field">' + classSelect("mc-" + id, m.class_id || "") + '</div></div>' +
         '<div class="row tight">' + acts + '</div>' + box + '</div>';
-    }).join("") + '</section>';
+    }).join("") + (pageCount > 1 ? '<div class="row tight admin-pagination"><button class="btn ghost small" data-act="mpage" data-page="prev"' + (M.page === 0 ? ' disabled' : '') + '>Previous</button><span class="hint">Page ' + (M.page + 1) + ' of ' + pageCount + '</span><button class="btn ghost small" data-act="mpage" data-page="next"' + (M.page >= pageCount - 1 ? ' disabled' : '') + '>Next</button></div>' : '') + '</section>';
   }
   function memberRow(id) { return C.members.rows.filter(function (x) { return x.user_id === id; })[0]; }
 
@@ -682,7 +685,7 @@
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + admin + (p.is_admin ? membersAdminHtml() + reportsAdminHtml() + errorReportsAdminHtml() : "") + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + (p.is_admin ? '<details class="section stack admin-collapse"><summary><b>Platform administration</b><span class="hint"> Classes, question sync and platform tools</span></summary>' + admin + '</details><details class="section stack admin-collapse"><summary><b>Members</b><span class="hint"> Search and manage student accounts</span></summary>' + membersAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Question reports</b><span class="hint"> Review student-reported questions</span></summary>' + reportsAdminHtml() + '</details><details class="section stack admin-collapse"><summary><b>Incident reports and analytics</b><span class="hint"> Diagnostics, severity and error codes</span></summary>' + errorReportsAdminHtml() + '</details>' : '') + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -715,7 +718,11 @@
       run(C.sb.rpc("admin_create_institution_invite", { p_institution_id: inviteInstitutionId, p_role: "student", p_expires_days: 7, p_max_uses: 1 }), function (r) { C.msg = "Share this one-use invitation code: " + r.data; });
     } else if (a === "admin-jump") {
       var target = document.getElementById(b.getAttribute("data-target"));
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target) {
+        var parent = target.parentElement;
+        while (parent) { if (parent.tagName === "DETAILS") parent.open = true; parent = parent.parentElement; }
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     } else if (a === "progress-retry") {
       C.loadLearningProgress(true);
       return;
@@ -791,8 +798,11 @@
       if (val("ac-pw").length < 6) { C.err = "Use a password of at least 6 characters."; return repaint(); }
       if (val("ac-pw") !== val("ac-pw2")) { C.err = "The two passwords do not match."; return repaint(); }
       run(C.sb.auth.updateUser({ password: val("ac-pw") }), function () { C.mode = "in"; C.msg = "Password changed. You are signed in."; });
+    } else if (a === "mpage") {
+      C.members.page = Math.max(0, C.members.page + (b.getAttribute("data-page") === "next" ? 1 : -1));
+      repaint();
     } else if (a === "msearch") {
-      C.members.q = val("ms-q"); C.members.cls = val("ms-class"); C.members.confirm = null; C.members.loaded = false; C.members.loading = true; repaint(); loadMembers();
+      C.members.q = val("ms-q"); C.members.cls = val("ms-class"); C.members.page = 0; C.members.confirm = null; C.members.loaded = false; C.members.loading = true; repaint(); loadMembers();
     } else if (a === "msave") {
       var mid = b.getAttribute("data-id"), mnm = val("mn-" + mid), mcl = val("mc-" + mid);
       if (mnm.length < 2) { C.err = "A name needs at least 2 characters."; return repaint(); }
