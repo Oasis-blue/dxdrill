@@ -12,7 +12,7 @@ create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.institutions (
-  id uuid primary key default extensions.gen_random_uuid(),
+  id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(trim(name)) between 2 and 120),
   slug text not null unique check (slug ~ '^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$'),
   status text not null default 'active' check (status in ('active','suspended')),
@@ -42,7 +42,7 @@ create index if not exists institution_memberships_institution
 -- Cohorts owned by an institution; kept distinct from the existing shared
 -- U20-U26 classes until the application integration phase.
 create table if not exists public.institution_classes (
-  id uuid primary key default extensions.gen_random_uuid(),
+  id uuid primary key default gen_random_uuid(),
   institution_id uuid not null references public.institutions(id) on delete cascade,
   name text not null check (char_length(trim(name)) between 1 and 80),
   level text not null default '' check (char_length(level) <= 40),
@@ -55,7 +55,7 @@ create index if not exists institution_classes_institution
 -- Only a SHA-256 hash is stored. The raw invite code is returned once by the
 -- creation RPC and is never readable from the table.
 create table if not exists public.institution_invites (
-  id uuid primary key default extensions.gen_random_uuid(),
+  id uuid primary key default gen_random_uuid(),
   institution_id uuid not null references public.institutions(id) on delete cascade,
   code_hash bytea not null unique,
   role text not null default 'student' check (role in ('student','admin')),
