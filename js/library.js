@@ -159,7 +159,11 @@
   function collectionHtml(c) {
     var items = collectionItems(c);
     var admin = !!(cloud().profile && cloud().profile.is_admin);
-    var canPublish = c.rights_status === "cleared" && c.status !== "archived" && c.status !== "published";
+    var hasDraftUpdates = items.some(function (x) { return x.status === "draft" || x.status === "pending_review"; }) ||
+      L.answers.some(function (x) { return items.some(function (i) { return i.id === x.item_id; }) && (x.status === "draft" || x.status === "pending_review"); }) ||
+      L.rubrics.some(function (x) { return items.some(function (i) { return i.id === x.item_id; }) && (x.status === "draft" || x.status === "pending_review"); }) ||
+      !!(DX.library.hasDraftWorkflowContent && DX.library.hasDraftWorkflowContent(c.id));
+    var canPublish = c.rights_status === "cleared" && c.status !== "archived" && (c.status !== "published" || hasDraftUpdates);
     var rights = admin ? (c.rights_status !== "cleared" ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label><textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div><button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Sharing rights cleared · ' + esc(c.rights_basis || "Basis recorded") + '</p>') : "";
     return '<details class="card library-collection"><summary class="library-collection-summary"><div><p class="eyebrow">' +
       esc(c.collection_type === "pbl" ? "Class PBL" : "Past Questions · " + c.collection_type.replace(/_/g, " ")) +
@@ -167,7 +171,7 @@
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
-      (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish collection</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
+      (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">' + (c.status === "published" ? "Publish updates" : "Publish collection") + '</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
       '<details class="library-items"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
       '<details class="library-item-create"><summary><b>Add an original source item</b></summary><div class="library-item-form">' +
