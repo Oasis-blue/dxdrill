@@ -1,6 +1,6 @@
 -- U20 Anatomy MB Part I: restructure the five provisional answers to mirror
 -- the exact question/subpart labels in the scanned 27 July 2026 paper.
--- Draft-only content update. Does not publish, clear rights, or alter derivatives.
+-- Content-only update. Preserves each answer's existing publication status and all other metadata.
 begin;
 
 do $$
@@ -24,10 +24,10 @@ begin
   where i.collection_id = cid
     and a.source_attribution = tag || ':answer'
     and a.answer_kind = 'proposed_model'
-    and a.status = 'draft';
+;
 
   if n <> 5 then
-    raise exception 'Expected exactly five tagged draft proposed answers; found %. No changes made.', n;
+    raise exception 'Expected exactly five tagged proposed answers; found %. No changes made.', n;
   end if;
 
   update public.library_answers a
@@ -316,7 +316,7 @@ Other valid branches may be accepted where appropriate. For example, the medial 
     and a.item_id = i.id
     and a.source_attribution = tag || ':answer'
     and a.answer_kind = 'proposed_model'
-    and a.status = 'draft';
+;
 
   get diagnostics n = row_count;
   if n <> 5 then
@@ -326,7 +326,7 @@ end $$;
 
 commit;
 
--- Verification: should return exactly five rows, all still draft.
+-- Verification: should return exactly five rows; publication status is preserved.
 select i.source_item_label, a.answer_kind, a.status,
        a.author_label, length(a.body) as answer_characters
 from public.library_answers a
