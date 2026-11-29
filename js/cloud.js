@@ -9,6 +9,7 @@
   DX.cloud = C;
   var INSTITUTIONS_UI_ENABLED = false; /* Controlled by platform admin setting from update-33.sql. */
   C.institutionAdmin = { loaded: false, loading: false, enabled: false, institutions: [], error: "" };
+  C.institutionFeatureLoaded = false;
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
@@ -621,6 +622,15 @@
       return I;
     }).catch(function () { I.loading = false; I.loaded = true; I.error = "Could not reach the institution service."; return I; });
   }
+  function loadInstitutionFeatureFlag(force) {
+    if (!C.user || (C.institutionFeatureLoaded && !force)) return Promise.resolve(INSTITUTIONS_UI_ENABLED);
+    return C.sb.rpc("institution_feature_enabled").then(function (r) {
+      if (r.error) return INSTITUTIONS_UI_ENABLED;
+      C.institutionFeatureLoaded = true;
+      INSTITUTIONS_UI_ENABLED = r.data === true;
+      return INSTITUTIONS_UI_ENABLED;
+    }).catch(function () { return INSTITUTIONS_UI_ENABLED; });
+  }
   function loadInstitutionAdminData(force) {
     var A = C.institutionAdmin;
     if (!C.user || !C.profile || !C.profile.is_admin || A.loading || (A.loaded && !force)) return Promise.resolve(A);
@@ -891,7 +901,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && C.profile && C.profile.is_admin) loadInstitutionAdminData().then(repaint); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData().then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user) loadInstitutionFeatureFlag().then(function () { if (C.profile && C.profile.is_admin) return loadInstitutionAdminData(); }).then(function () { if (INSTITUTIONS_UI_ENABLED) return loadInstitutionData(); }).then(repaint); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
