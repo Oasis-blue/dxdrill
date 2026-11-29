@@ -277,7 +277,7 @@ begin
   if not exists (
     select 1 from public.institutions i
     where i.id = p_institution_id and i.status = 'active'
-      and coalesce((i.settings->>'directory_visible')::boolean, false) = true
+      and coalesce(i.settings->'directory_visible' = 'true'::jsonb, false)
       and coalesce(i.settings->'open_registration' = 'true'::jsonb, false)
   ) then raise exception 'institution is not accepting open registrations'; end if;
   insert into public.institution_memberships (institution_id, user_id, role, status)
