@@ -176,17 +176,22 @@
     return navigator.serviceWorker.getRegistration("./").then(function (reg) {
       return reg && reg.pushManager ? reg.pushManager.getSubscription() : null;
     }).then(function (sub) {
-      var remove = sub ? sub.endpoint : null;
+      var remove = sub ? sub.endpoint : "";
       return (sub ? sub.unsubscribe() : Promise.resolve()).then(function () {
-        return sb.from("study_push_subscriptions").delete().eq("user_id", DX.cloud.user.id);
+        if (!remove) return null;
+        return sb.from("study_push_subscriptions").delete().eq("user_id", DX.cloud.user.id).eq("endpoint", remove);
       });
-    }).then(function () {
-      R.subscription = false; R.busy = false;
-      var off = R.prefs || defaults(); off.enabled = false; R.prefs = off;
-      return sb.from("study_reminder_preferences").upsert({ user_id: DX.cloud.user.id, enabled: false, local_time: off.local_time, timezone: off.timezone, days_of_week: off.days_of_week, reminder_type: "daily_practice" }, { onConflict: "user_id" });
     }).then(function (res) {
       if (res && res.error) throw res.error;
-      repaint();
+      R.subscription = false; R.localPushSubscription = false; R.busy = false;
+      /* Reminder preferences are account-wide. Keep the schedule enabled if another
+         browser/device still has a subscription; only turn it off when none remain. */
+      if (R.otherSubscriptions > 0) { repaint(); return null; }
+      var off = R.prefs || defaults(); off.enabled = false; R.prefs = off;
+      return sb.from("study_reminder_preferences").upsert({ user_id: DX.cloud.user.id, enabled: false, local_time: off.local_time, timezone: off.timezone, days_of_week: off.days_of_week, reminder_type: "daily_practice" }, { onConflict: "user_id" }).then(function (saved) {
+        if (saved.error) throw saved.error;
+        repaint();
+      });
     }).catch(function (e) { R.busy = false; R.error = e.message || "Could not disable reminders."; repaint(); throw e; });
   };
   R.homeHtml = function () {
