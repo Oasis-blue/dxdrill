@@ -133,16 +133,16 @@
     var answerHtml = answers.map(function (x) {
       return '<div class="rep-item"><span class="label">' + esc(x.answer_kind.replace(/_/g, " ")) + ' · ' + esc(x.status) + '</span><p>' + esc(x.body) + '</p>' +
         (x.source_attribution ? '<p class="hint">Source: ' + esc(x.source_attribution) + '</p>' : '') +
-        (item.status === "published" && x.status === "draft" ? '<button type="button" class="btn small" data-act="lib-answer-publish" data-id="' + esc(x.id) + '">Publish answer</button>' : '') + '</div>';
+         + '</div>';
     }).join("");
     var rubricHtml = rubrics.map(function (x) {
       return '<div class="rep-item"><span class="label">Criterion ' + esc(x.sort_order) + ' · ' + esc(x.status) + (x.marks == null ? '' : ' · ' + esc(x.marks) + ' marks') + '</span><b>' + esc(x.criterion) + '</b>' +
         (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
-        (item.status === "published" && x.status === "draft" ? '<button type="button" class="btn small" data-act="lib-rubric-publish" data-id="' + esc(x.id) + '">Publish criterion</button>' : '') + '</div>';
+         + '</div>';
     }).join("");
     return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
-      (item.status === "draft" ? '<button type="button" class="btn small" data-act="lib-item-publish" data-id="' + esc(item.id) + '">Publish source item</button>' : '') +
+       +
       '<details class="library-child-content"><summary><b>Proposed answers and marking rubric (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
       '<div class="library-item-form"><h5>Add a proposed / official answer</h5>' +
@@ -170,7 +170,7 @@
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
-      (canPublish ? '<button type="button" class="btn small primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish collection</button>' : "") +
+      (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">One action publishes the collection, source questions, learner-safe answers, rubrics and case sections. Facilitator-only notes stay private; only independently approved practice derivatives are shown to learners.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish everything</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="hint">Published · learner-safe content is live together.</p>' : "")) +
       '<details class="library-items"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
       '<div class="library-item-form"><h4>Add an original source item</h4>' +
@@ -262,9 +262,9 @@
     }
     if (action === "lib-collection-publish") {
       b.disabled = true;
-      C.sb.from("library_collections").update({ status: "published", audience_scope: "all_authenticated" }).eq("id", id)
-        .then(function (r) { if (r.error) throw r.error; notify("Collection published to authenticated DxDrill learners."); return reload(); })
-        .catch(function (error) { notify(error.message || "Could not publish the collection. Check that rights are cleared.", true); b.disabled = false; });
+      C.sb.rpc("library_publish_collection", { p_collection_id: id })
+        .then(function (r) { if (r.error) throw r.error; var result = r.data || {}; notify("Published together: " + (result.source_items_published || 0) + " questions, " + (result.answers_published || 0) + " answers, " + (result.rubric_criteria_published || 0) + " rubric criteria and " + (result.case_parts_published || 0) + " case sections."); return reload(); })
+        .catch(function (error) { notify(error.message || "Could not publish the collection. Check rights clearance and source items.", true); b.disabled = false; });
       return true;
     }
     if (action === "lib-item-create") {
