@@ -564,6 +564,7 @@
   }
 
     function refreshProgress() {
+    if (!app) return;
     if ((P.view !== "pick" && P.view !== "setup") || (P.run && !P.run.done)) return;
     var root = document.getElementById("app");
     var y = window.scrollY;

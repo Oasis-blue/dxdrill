@@ -137,9 +137,9 @@
     S.errorCode = incident ? incident.code : failure.code;
   }
   function refreshLearningProgressPanels() {
-    repaint();
-    if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
-    if (DX.refreshStreakPanel) DX.refreshStreakPanel();
+    try { repaint(); } catch (e) { /* a panel render error is not a progress-load failure */ }
+    try { if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); } catch (e) { }
+    try { if (DX.refreshStreakPanel) DX.refreshStreakPanel(); } catch (e) { }
   }
   function loadMyTFStats(force) {
     var S = C.tfStats;
