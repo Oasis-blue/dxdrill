@@ -7,7 +7,7 @@ DxDrill has one shared medical-learning core and multiple institution contexts. 
 The platform should distinguish three scopes:
 
 1. **Shared learning core** — the common MDCN-aligned curriculum structure, subject/topic identifiers, learning objectives, and platform question bank. All eligible medical students can use this content regardless of institution.
-2. **Institution-owned learning resources** — past examination papers, incourses, PBL cases, departmental handouts, local assessments, and institution-specific marking guides. These belong to an institution and are visible according to that institution's membership and publication rules.
+2. **Institution-origin learning resources** — past examination papers, incourses, PBL cases, departmental handouts, local assessments, and institution-specific marking guides. These retain their institution of origin for attribution and filtering, but approved/published resources are discoverable and readable by every DxDrill learner account, regardless of the learner's institution. Origin is not an access boundary.
 3. **Learner identity and context** — a student's institution membership, programme, admission cohort/class, and institution role. This controls institution-specific resources and administration; it does not redefine the shared curriculum.
 
 ## Non-negotiable invariants
@@ -17,8 +17,11 @@ The platform should distinguish three scopes:
 - A student's institution membership must not silently change their shared curriculum access.
 - Existing FUHSO accounts, profiles.class_id values, answers, scores, streaks, analytics, and leaderboards must continue to work unchanged during rollout.
 - Institution classes/cohorts are institution-scoped. They are not replacements for, or aliases of, shared curriculum topics.
-- Institution-owned resources must be isolated by institution on the server, not merely hidden in the UI.
-- A resource may be explicitly platform-wide/shared in a future content model, but it must never become public simply because it has no institution assigned.
+- Resource origin and resource audience are separate fields/concepts. An institution-of-origin label must never silently restrict access to that institution's members.
+- Published resources with cleared sharing rights are readable by all authenticated DxDrill learner accounts, regardless of institution. Anonymous internet access is not implied by this decision.
+- Drafts, pending reviews, rejected submissions, and archived resources are excluded from the learner-facing catalogue. Moderation access is role-controlled.
+- Restricted resources are exceptional and require an explicit access scope plus a recorded reason/rights basis; they are never restricted merely because an institution is named as origin.
+- File storage permissions must enforce the same audience and publication rules as resource metadata. Hiding a link in the UI is not access control.
 - Institution-specific curriculum variations, if ever required, should be represented as mappings or overlays onto shared topic IDs—not copied question banks or forked topic trees.
 
 ## Current implementation baseline
@@ -34,7 +37,7 @@ The current frontend still uses the legacy profiles.class_id and shared DX.curri
 - Platform → shared curriculum → shared subjects/topics/objectives → shared question bank.
 - Platform → institutions → institution memberships.
 - Institution → institution classes/cohorts → member learner context.
-- Institution → institution-owned resources → optional references to shared subject/topic IDs.
+- Institution → resources originating from that institution → optional references to shared subject/topic IDs; origin does not imply exclusive visibility.
 - Learner → shared progress and answers, plus institution membership/context.
 
 A learner's progress against shared questions remains the learner's own platform progress. Institution membership may be used for institution-level reporting later, but must not create duplicate progress histories.
@@ -56,14 +59,17 @@ A learner's progress against shared questions remains the learner's own platform
 - Define a safe FUHSO onboarding/backfill plan only after the actual existing class values and intended cohort mapping have been reviewed.
 - Do not automatically assign every existing account to an institution based only on a legacy class label.
 
-### C. Build the institution resource library
+### C. Build the cross-institution learning resources library
 
-- Add metadata for past papers, incourses, PBL cases, model answers, rubrics, and departmental resources.
-- Scope institution-owned records and file access by institution membership and role.
-- Support draft, review, published, and archived states.
-- Record source/provenance and rights/permission status before publication.
-- Link resources to shared subject/topic IDs where applicable.
-- Keep official answers distinct from suggested or community-contributed answers.
+- Make the learner-facing catalogue available to every authenticated DxDrill learner, not just members of the resource's originating institution.
+- Store institution of origin as attribution/filter metadata, separately from audience/access scope.
+- Support past papers, incourses, PBL cases, model answers, rubrics, lecture notes, handouts, and other approved study resources.
+- Provide search and filters for institution of origin, academic year/session, resource type, subject, shared curriculum topic, and verification/publication status where appropriate.
+- Support draft, pending review, published, rejected, and archived states; only eligible published records appear in learner search results.
+- Record source/provenance, submitter, review history, and explicit sharing/permission basis before publication. Do not publish copyrighted or institution-confidential material without a suitable permission basis.
+- Distinguish trust labels such as Official, DxDrill-reviewed, and Community-contributed from access scope. A trust label is not a substitute for rights review.
+- Keep official answer keys distinct from suggested/community-contributed explanations, and label each clearly.
+- Enforce metadata and file access together with server-side policies. Public-to-all DxDrill learners means all authenticated platform accounts, not anonymous public internet access. Exceptional restricted resources require an explicit scope and reason.
 
 ### D. Institution administration and reporting
 
@@ -81,7 +87,7 @@ A learner's progress against shared questions remains the learner's own platform
 
 1. Existing FUHSO users can still sign in and use the full shared question bank.
 2. Shared question IDs, topic IDs, answer history, scores, streaks, and analytics are unchanged.
-3. A learner in Institution A cannot read Institution B's private resources, members, or reports.
+3. A learner in Institution A can discover and read published, rights-cleared resources originating from Institution B; they cannot read Institution B's drafts, restricted resources, members, or reports.
 4. Institution admins cannot grant themselves platform-admin privileges or administer another institution.
 5. Institution-specific class IDs cannot be used across institutions.
 6. Disabling the institution UI does not delete memberships, classes, invitations, or resources.
@@ -90,3 +96,16 @@ A learner's progress against shared questions remains the learner's own platform
 ## Scope boundary
 
 This document records the architecture and rollout contract. It does not itself enable institution features, migrate users, alter the shared question bank, or create resource tables. Those changes should be delivered as separately reviewed additive migrations and application changes.
+
+
+## Resource-library visibility decision (29 November 2026)
+
+The default learner experience is a shared, cross-institution catalogue. A student at any participating school can search for and read published, rights-cleared resources uploaded by another school. The institution of origin is shown prominently and can be used as a filter; it is provenance, not an entitlement check. This avoids siloing useful past questions and PBL learning materials by school.
+
+The initial audience decision covers authenticated DxDrill learner accounts across all institutions. It does not automatically expose files to anonymous visitors or the general internet. Resource-level exceptions may be restricted only through an explicit access scope supported by a documented reason or rights requirement. All publication and file-download paths must enforce the same policy server-side.
+
+Recommended learner filters: institution of origin, academic year/session, resource type, subject, and topic. Recommended resource types include past questions/papers, incourses, PBL cases, answer keys/model answers, lecture notes, handouts, and other study resources. Verification labels (Official, DxDrill-reviewed, Community-contributed) describe provenance/review confidence, not who may access a resource.
+
+## Repository audit baseline
+
+At the time of this decision, the checked `supabase/setup.sql` and institution migrations (`update-32.sql`, `update-33.sql`) contain no resource-library tables or Supabase Storage bucket/object policies for this feature. The current navigation also has no learner-facing Resources/Library route. Therefore implementation needs a new additive data/storage design and a new UI entry point; it must not repurpose the shared question bank or alter existing progress tables.
