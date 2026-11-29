@@ -65,7 +65,7 @@
     var rows = parts.map(function (p) {
       return '<div class="rep-item"><div class="row tight"><span class="label">' + esc(p.part_type.replace(/_/g, " ")) + ' · ' + esc(p.status) + '</span>' +
         (p.reveal_order == null ? '' : '<span class="label">Reveal ' + esc(p.reveal_order) + '</span>') + '</div>' +
-        (p.heading ? '<b>' + esc(p.heading) + '</b>' : '') + '<p>' + esc(p.body) + '</p>' + + '</div>';
+        (p.heading ? '<b>' + esc(p.heading) + '</b>' : '') + '<p>' + esc(p.body) + '</p></div>';
     }).join("");
     return '<section class="library-workflow-block"><h5>Structured case stages and learning content</h5>' +
       (rows || '<p class="muted">No structured parts yet. Add staged reveals, learning objectives, context or instructions without flattening the case into one prompt.</p>') +
