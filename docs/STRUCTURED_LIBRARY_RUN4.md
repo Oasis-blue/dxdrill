@@ -33,6 +33,6 @@ Run 4 adds the first admin/content-editor interface on top of the schema created
 
 ## Boundaries
 
-This run does not build the learner-facing catalogue, structured answer/rubric editor, PBL staged reveal workflow, derivative MCQ/True-False review interface, bulk import, or file storage. It does not enable student submissions. It does not change existing profile/class mappings, question-bank files, answer history, scoring, streaks, analytics, or leaderboards.
+This run does not build the learner-facing catalogue, PBL staged reveal workflow, derivative MCQ/True-False review interface, bulk import, or file storage. It does not enable student submissions. It does not change existing profile/class mappings, question-bank files, answer history, scoring, streaks, analytics, or leaderboards.
 
 The SQL migration and frontend changes are repository artifacts until deployed/applied. A successful repository commit is not a substitute for the manual smoke test above.
