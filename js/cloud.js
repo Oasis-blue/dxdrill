@@ -709,7 +709,7 @@
       run(C.sb.rpc("redeem_institution_invite", { p_code: code }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true).then(repaint); });
     } else if (a === "inst-join") {
       var institutionId = b.getAttribute("data-id");
-      run(C.sb.rpc("join_open_institution", { p_institution_id: institutionId }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true); });
+      run(C.sb.rpc("join_open_institution", { p_institution_id: institutionId }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true).then(repaint); });
     } else if (a === "inst-make-invite") {
       var inviteInstitutionId = b.getAttribute("data-id");
       run(C.sb.rpc("admin_create_institution_invite", { p_institution_id: inviteInstitutionId, p_role: "student", p_expires_days: 7, p_max_uses: 1 }), function (r) { C.msg = "Share this one-use invitation code: " + r.data; });
