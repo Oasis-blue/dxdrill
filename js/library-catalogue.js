@@ -161,7 +161,7 @@
     var c = collectionFor(item);
     return '<article class="catalogue-item"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
       '<h3>' + esc(item.prompt) + '</h3>' +
-      (stageHtml ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
+      (parts.length ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
       answersHtml(item) + derivativesHtml(item) + '</article>';
   }
   function filteredItems(c) {
