@@ -137,9 +137,14 @@
     S.errorCode = incident ? incident.code : failure.code;
   }
   function refreshLearningProgressPanels() {
-    try { repaint(); } catch (e) { /* a panel render error is not a progress-load failure */ }
-    try { if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); } catch (e) { }
-    try { if (DX.refreshStreakPanel) DX.refreshStreakPanel(); } catch (e) { }
+    function recordPanelError(error, panel) {
+      try {
+        if (DX.errors && DX.errors.capture) DX.errors.capture("UI-PANEL-001", error, "Learning progress triggered UI refresh: " + panel, false);
+      } catch (_) {}
+    }
+    try { repaint(); } catch (e) { recordPanelError(e, "account repaint"); }
+    try { if (DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress(); } catch (e) { recordPanelError(e, "practice progress"); }
+    try { if (DX.refreshStreakPanel) DX.refreshStreakPanel(); } catch (e) { recordPanelError(e, "streak panel"); }
   }
   function loadMyTFStats(force) {
     var S = C.tfStats;
