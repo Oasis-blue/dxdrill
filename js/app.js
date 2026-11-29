@@ -132,6 +132,7 @@
     home: { render: home },
     play: { render: playHub },
     practice: DX.practice,
+    library: DX.libraryCatalogue,
     exam: DX.exam,
     hall: DX.hall,
     board: DX.board,
@@ -153,7 +154,7 @@
   };
 
   /* A small "back" link above pages that sit one level down. It lives outside #app, so live pages that repaint do not remove it. */
-  var BACK = { exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#play", "Play"], board: ["#home", "Home"], account: ["#home", "Home"] };
+  var BACK = { exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#play", "Play"], board: ["#home", "Home"], account: ["#home", "Home"], library: ["#home", "Home"] };
   function backBar(h) {
     var bar = document.getElementById("backbar"), a = document.getElementById("backlink"), b = BACK[h];
     if (!bar || !a) return;
