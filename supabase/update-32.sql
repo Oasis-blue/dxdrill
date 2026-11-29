@@ -247,6 +247,47 @@ begin
 end
 $$;
 
+-- Public directory metadata is intentionally opt-in per institution.
+create or replace function public.institution_directory()
+returns table (id uuid, name text, slug text, open_registration boolean)
+language sql security definer stable set search_path = public, auth as $
+  select i.id, i.name, i.slug,
+    coalesce((i.settings->>'open_registration')::boolean, false) as open_registration
+  from public.institutions i
+  where i.status = 'active'
+    and coalesce((i.settings->>'directory_visible')::boolean, false) = true
+  order by i.name;
+$;
+
+create or replace function public.my_institution_memberships()
+returns table (institution_id uuid, institution_name text, institution_slug text, role text, joined_at timestamptz)
+language sql security definer stable set search_path = public, auth as $
+  select m.institution_id, i.name, i.slug, m.role, m.joined_at
+  from public.institution_memberships m
+  join public.institutions i on i.id = m.institution_id
+  where m.user_id = auth.uid() and m.status = 'active' and i.status = 'active'
+  order by i.name;
+$;
+
+create or replace function public.join_open_institution(p_institution_id uuid)
+returns uuid
+language plpgsql security definer set search_path = public, auth as $
+begin
+  if auth.uid() is null then raise exception 'sign in required' using errcode = '42501'; end if;
+  if not exists (
+    select 1 from public.institutions i
+    where i.id = p_institution_id and i.status = 'active'
+      and coalesce((i.settings->>'directory_visible')::boolean, false) = true
+      and coalesce((i.settings->>'open_registration')::boolean, false) = true
+  ) then raise exception 'institution is not accepting open registrations'; end if;
+  insert into public.institution_memberships (institution_id, user_id, role, status)
+  values (p_institution_id, auth.uid(), 'student', 'active')
+  on conflict (institution_id, user_id) do nothing;
+  if not found then raise exception 'already a member of this institution'; end if;
+  return p_institution_id;
+end
+$;
+
 create or replace function public.institution_admin_members(p_institution_id uuid)
 returns table (
   user_id uuid, display_name text, role text, status text, joined_at timestamptz
@@ -271,7 +312,10 @@ revoke all on function public.institution_is_admin(uuid),
   public.admin_set_institution_admin(uuid, uuid, boolean),
   public.admin_create_institution_invite(uuid, text, integer, integer),
   public.redeem_institution_invite(text),
-  public.institution_admin_members(uuid)
+  public.institution_admin_members(uuid),
+  public.institution_directory(),
+  public.my_institution_memberships(),
+  public.join_open_institution(uuid)
 from public, anon;
 
 grant execute on function public.institution_is_admin(uuid),
@@ -280,7 +324,10 @@ grant execute on function public.institution_is_admin(uuid),
   public.admin_set_institution_admin(uuid, uuid, boolean),
   public.admin_create_institution_invite(uuid, text, integer, integer),
   public.redeem_institution_invite(text),
-  public.institution_admin_members(uuid)
+  public.institution_admin_members(uuid),
+  public.institution_directory(),
+  public.my_institution_memberships(),
+  public.join_open_institution(uuid)
 to authenticated;
 
 -- Existing profiles, class assignments, scores, answer history, streaks,
