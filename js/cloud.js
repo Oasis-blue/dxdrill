@@ -7,6 +7,7 @@
   };
   var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
   DX.cloud = C;
+  var INSTITUTIONS_UI_ENABLED = false; /* Enable only after update-32.sql is applied and verified. */
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
@@ -604,6 +605,37 @@
       return '<option value="' + c.id + '"' + (sel === c.id ? " selected" : "") + '>' + esc(c.label + (c.name ? " · " + c.name : "") + " · " + c.level) + '</option>';
     }).join("") + '</select>';
   }
+  function loadInstitutionData(force) {
+    var I = C.institutions || (C.institutions = { loaded: false, loading: false, memberships: [], directory: [], error: "" });
+    if (!INSTITUTIONS_UI_ENABLED || !C.user || I.loading || (I.loaded && !force)) return Promise.resolve(I);
+    I.loading = true; I.error = "";
+    return Promise.all([C.sb.rpc("my_institution_memberships"), C.sb.rpc("institution_directory")]).then(function (r) {
+      I.loading = false; I.loaded = true;
+      if (r[0].error || r[1].error) { I.error = "Institution options are temporarily unavailable."; return I; }
+      I.memberships = Array.isArray(r[0].data) ? r[0].data : [];
+      I.directory = Array.isArray(r[1].data) ? r[1].data : [];
+      return I;
+    }).catch(function () { I.loading = false; I.loaded = true; I.error = "Could not reach the institution service."; return I; });
+  }
+  function institutionAccountHtml() {
+    if (!INSTITUTIONS_UI_ENABLED || !C.user) return "";
+    var I = C.institutions || { loaded: false, loading: false, memberships: [], directory: [], error: "" };
+    var memberships = I.memberships.map(function (m) {
+      return '<div class="rep-item"><b>' + esc(m.institution_name) + '</b><p class="hint">' + esc(m.role) + ' · member since ' + esc(String(m.joined_at || "").slice(0,10)) + '</p>' +
+        (m.role === "admin" || (C.profile && C.profile.is_admin) ? '<button class="btn small" data-act="inst-make-invite" data-id="' + esc(m.institution_id) + '">Create student invitation</button>' : '') + '</div>';
+    }).join("");
+    var directory = I.directory.map(function (d) {
+      var member = I.memberships.some(function (m) { return m.institution_id === d.id; });
+      return '<div class="rep-item"><b>' + esc(d.name) + '</b><p class="hint">' + (d.open_registration ? 'Open registration' : 'Invitation required') + '</p>' +
+        (member ? '<span class="label">Already joined</span>' : d.open_registration ? '<button class="btn small" data-act="inst-join" data-id="' + esc(d.id) + '">Join institution</button>' : '') + '</div>';
+    }).join("");
+    return '<section class="section stack" id="institution-memberships"><h2>Institutions</h2><p class="hint">Your institution membership is separate from your existing DxDrill class and does not change your MDCN curriculum access.</p>' +
+      '<div class="row tight"><button class="btn ghost small" data-act="inst-refresh">Refresh</button></div>' +
+      (I.loading && !I.loaded ? '<p class="muted">Loading institution options…</p>' : I.error ? '<p class="note bad">' + esc(I.error) + '</p>' :
+        '<h3>Your memberships</h3>' + (memberships || '<p class="muted">You have not joined an institution.</p>') +
+        '<h3>Join with an invitation</h3><div class="field"><label class="label" for="inst-code">Invitation code</label><input id="inst-code" type="text" maxlength="24" autocomplete="off" placeholder="Enter your 24-character code"></div><button class="btn small primary" data-act="inst-redeem">Redeem invitation</button>' +
+        '<h3>Institution directory</h3>' + (directory || '<p class="muted">No institutions are currently listed. Ask your institution administrator for an invitation.</p>')) + '</section>';
+  }
   function showPw() { return '<button type="button" class="btn ghost small" data-act="showpw" aria-pressed="' + (!!C.showpw) + '" style="margin-top:6px">' + (C.showpw ? "Hide password" : "Show password") + '</button>'; }
   function accountView() {
     var note = (C.err ? '<p class="note bad" role="alert">' + esc(C.err) + '</p>' : "") + (C.msg && C.msg !== "offline" ? '<p class="note">' + esc(C.msg) + '</p>' : "");
@@ -650,7 +682,7 @@
     return '<div class="wrap stack"><header><p class="eyebrow">Account</p><h1>' + esc(p.display_name || "Your account") + '</h1><p class="lede">' + esc(C.user.email || "") + (p.is_admin ? " · admin" : "") + '</p></header>' + note +
       '<section class="section stack"><div class="field"><label class="label" for="ac-name">Name shown on the leaderboard</label><input type="text" id="ac-name" maxlength="40" value="' + esc(p.display_name) + '"></div>' +
       '<div class="field"><label class="label" for="ac-class">Class</label>' + classSelect("ac-class", p.class_id || "") + '</div>' +
-      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + admin + (p.is_admin ? membersAdminHtml() + reportsAdminHtml() + errorReportsAdminHtml() : "") + '</div>';
+      '<div class="row tight"><button class="btn primary" data-act="psave">Save</button><button class="btn ghost" data-act="signout">Sign out</button><a class="btn" href="#board" style="text-decoration:none">Open leaderboards</a></div></section>' + institutionAccountHtml() + (DX.reminders ? DX.reminders.html() : "") + progressHtml() + admin + (p.is_admin ? membersAdminHtml() + reportsAdminHtml() + errorReportsAdminHtml() : "") + '</div>';
   }
   /* What the person has typed on the account form is remembered, so an error message does not wipe their fields. Passwords stay in memory only. */
   var F = {}, FIELDS = ["ac-name", "ac-class", "ac-email", "ac-pw", "ac-pw2"];
@@ -670,7 +702,18 @@
   function accountClick(e) {
     var b = e.target.closest("[data-act]"); if (!b || b.disabled || !C.ok) return;
     var a = b.getAttribute("data-act");
-    if (a === "admin-jump") {
+    if (a === "inst-refresh") { loadInstitutionData(true).then(repaint); return; }
+    else if (a === "inst-redeem") {
+      var code = val("inst-code").toUpperCase();
+      if (!/^[A-F0-9]{24}$/.test(code)) { C.err = "Enter a valid 24-character invitation code."; return repaint(); }
+      run(C.sb.rpc("redeem_institution_invite", { p_code: code }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true); });
+    } else if (a === "inst-join") {
+      var institutionId = b.getAttribute("data-id");
+      run(C.sb.rpc("join_open_institution", { p_institution_id: institutionId }), function () { C.msg = "Institution joined successfully."; C.institutions.loaded = false; loadInstitutionData(true); });
+    } else if (a === "inst-make-invite") {
+      var inviteInstitutionId = b.getAttribute("data-id");
+      run(C.sb.rpc("admin_create_institution_invite", { p_institution_id: inviteInstitutionId, p_role: "student", p_expires_days: 7, p_max_uses: 1 }), function (r) { C.msg = "Share this one-use invitation code: " + r.data; });
+    } else if (a === "admin-jump") {
       var target = document.getElementById(b.getAttribute("data-target"));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (a === "progress-retry") {
@@ -786,7 +829,7 @@
     var map = { "ms-q": "msearch", "ac-pw": null };
     if (e.target.id === "ms-q") { var bt = document.querySelector('[data-act="msearch"]'); if (bt) bt.click(); }
   });
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (INSTITUTIONS_UI_ENABLED && C.user) loadInstitutionData(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
