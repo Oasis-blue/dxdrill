@@ -203,7 +203,7 @@ Added `supabase/update-35.sql` as an additive migration on the architecture bran
 ### Schema added
 
 - `library_content_editors` — platform-wide editor assignments. Only platform admins can assign or revoke an editor through `admin_set_library_content_editor`. Institution membership and institution-admin status do not grant library editing rights.
-- `library_collections` — source collections with source institution, collection type, title, cohort/set, academic year/session, sitting date, source attribution, rights evidence, audience scope and publication state.
+- `library_collections` — source collections with source institution, a safe display-label snapshot of the institution name, collection type, title, cohort/set, academic year/session, sitting date, source attribution, rights evidence, audience scope and publication state. The snapshot lets cross-institution learners see resource origin without opening the private institution directory.
 - `library_items` — canonical source questions/cases with stable UUIDs, order, item format, original prompt and subject/topic ID references.
 - `library_item_parts` — ordered structured blocks for PBL stages, prompts, learning objectives, context and instructions.
 - `library_answers` — typed proposed/model answers, official answer keys and facilitator notes, with separate provenance.
