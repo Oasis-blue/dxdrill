@@ -229,6 +229,22 @@
       }).join("") : '<p class="muted">No questions match the current filters in this collection.</p>') + '</div>';
     return '<div class="catalogue-modal-backdrop" role="presentation"><section class="catalogue-modal" role="dialog" aria-modal="true" aria-label="' + esc(item ? "Resource question" : collection.title) + '"><header class="catalogue-modal-head"><div><p class="eyebrow">' + esc(labelType(collection.collection_type)) + '</p><h2>' + esc(item ? "Question" : collection.title) + '</h2></div><button type="button" class="btn ghost small" data-catalogue-act="close-modal">Close ✕</button></header>' + body + '</section></div>';
   }
+  function renderQuizPreservingView() {
+    var scrollX = window.scrollX || 0, scrollY = window.scrollY || 0;
+    var modal = app && app.querySelector(".catalogue-modal");
+    var modalScrollTop = modal ? modal.scrollTop : 0;
+    var detailStates = modal ? Array.prototype.map.call(modal.querySelectorAll("details"), function (node) { return node.open; }) : [];
+    render();
+    window.requestAnimationFrame(function () {
+      window.scrollTo(scrollX, scrollY);
+      var nextModal = app && app.querySelector(".catalogue-modal");
+      if (!nextModal) return;
+      nextModal.scrollTop = modalScrollTop;
+      Array.prototype.forEach.call(nextModal.querySelectorAll("details"), function (node, index) {
+        if (index < detailStates.length) node.open = detailStates[index];
+      });
+    });
+  }
   function render() {
     if (!app) return;
     var c = C();
@@ -287,7 +303,7 @@
       if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
       if(action==="quiz-select"||action==="quiz-submit"){
         var qid=b.getAttribute("data-id"),idx=Number(b.getAttribute("data-index"))||0,choice=b.getAttribute("data-choice"),qkey=quizKey(qid,idx),state=S.quiz[qkey]||{};
-        if(action==="quiz-select"&&!state.submitted){state.selected=choice==="true"?true:choice==="false"?false:Number(choice);S.quiz[qkey]=state;render();}
+        if(action==="quiz-select"&&!state.submitted){state.selected=choice==="true"?true:choice==="false"?false:Number(choice);S.quiz[qkey]=state;renderQuizPreservingView();}
         if(action==="quiz-submit"&&state.selected!=null&&!state.submitted){state.submitted=true;S.quiz[qkey]=state;render();}
         return true;
       }
