@@ -143,3 +143,54 @@ Question format is an item-level property, not a collection-level assumption. A 
 - The first FUHSO MB collection is **U20 — Pioneer Set**. It is the only set identified as having written MB examinations so far.
 - Other sets' available material should be classified as incourses and/or class PBLs according to what was actually done; do not label those as MB examinations.
 - Keep academic year/session, cohort/set, subject, assessment type, and source provenance as separate metadata fields so the catalogue remains accurate as more material is added.
+
+## Run 2 — existing-system compatibility audit and proposed content model (29 November 2026)
+
+### Confirmed existing implementation
+
+- The learner question bank is currently delivered as static JSON files listed in `data/manifest.json`. The loader in `js/data.js` resolves every question to the existing shared curriculum subject/area/topic IDs and attaches its source filename.
+- MCQs are stored as question records with stable string IDs, prompt, options, answer index, explanation, and optional fields such as open-ended prompt/accepted answers, image, verification and references.
+- True/False stems are a distinct `type: "tf"` record with a stem prompt and an array of statements, each carrying a boolean answer and explanation. The loader validates these records and stores them separately in `DX.tfStems`.
+- Learner answers, True/False attempts, question reports, profiles and leaderboard-valid question IDs are separate Supabase records. Existing answer history and score calculations rely on stable question IDs.
+- Admin authorization currently centres on `profiles.is_admin` and `public.is_admin()`. Institution membership/admin roles are a separate, currently feature-gated system. No content-editor role or content-library authoring permission system was found.
+- The existing Question Quality Check in `js/features.js` is a local browser-side heuristic review aid for loaded MCQs and T/F stems. It is not a content editor, moderation queue, approval workflow, or publication mechanism.
+- Existing question reports are learner-submitted flags for existing bank question IDs. They are not a suitable storage model for new essay/PBL content submissions.
+- No resource-library tables, library publication workflow, library route, or resource storage bucket/policies were found in the audited setup and migrations. The initial library can therefore be text-first without introducing file storage.
+- Existing FUHSO classes such as U20 are represented in the legacy `classes`/profile class flow. The institution-class tables introduced separately are not yet integrated with that learner flow. Do not silently equate these identifiers or migrate learner class memberships as part of the library.
+
+### Proposed data model (design recommendation; not yet implemented)
+
+Use a relational source library, separate from the live question bank:
+
+1. **`library_collections`** — a source paper/set or PBL collection. Store institution of origin (nullable reference), collection kind (MB, incourse, other formal assessment, PBL), display title, cohort/set label, academic year/session, sitting/date where known, source/rights status, provenance, publication status and timestamps. "Past Questions" is the learner-facing umbrella for formal assessment collections; MB/incourse/other assessment are collection filters, not competing top-level categories. PBL remains a separate learner-facing content type.
+2. **`library_items`** — individual source questions or case records in a collection, with stable ID, order, subject/topic mapping, item format (essay, short answer, MCQ, etc.), original wording, publication/review state and source attribution. A paper may contain mixed item formats.
+3. **`library_item_parts`** — ordered structured text blocks for multi-part content such as PBL case reveals, prompts, learning objectives and other staged content. This avoids flattening a PBL into one long text field and supports future progressive disclosure.
+4. **`library_answers`** — separate answer records with an explicit kind such as proposed/model answer or official answer key, plus author/source, review status and provenance. Never imply that a proposed answer is an official institutional answer.
+5. **`library_rubric_criteria`** — ordered criteria, descriptors and marks/weights associated with an item or answer, where a marking scheme is available.
+6. **`library_derivatives`** — generated or manually adapted practice records linked to their source item, with format (MCQ/T-F/etc.), content payload, generation provenance, reviewer, review status and optional approved live-bank question ID. A derivative is not live merely because it was generated or saved.
+
+The exact column constraints and RPC signatures should be finalised in the migration design review before SQL is written. Prefer stable UUID primary keys for library records and preserve the existing string IDs for live question-bank records.
+
+### Roles, visibility and workflow
+
+- Add a dedicated content-editor assignment/role, managed only by platform admins. Do not grant editing rights merely because someone belongs to an institution or is an institution admin.
+- Initial write actions are limited to platform admins and assigned content editors. Learners have read access only to published, rights-cleared records.
+- Keep workflow states explicit (at minimum draft, pending review, published, rejected and archived). A resource must not enter student search or catalogue until it is both published and rights-cleared.
+- Enforce visibility in database RLS and any future RPCs, not only by hiding buttons in JavaScript. Avoid direct client writes to privileged publication fields; use narrowly scoped, authorization-checked functions.
+- Do not create a Storage bucket for the initial text-first release. If attachments are introduced later, object access policies must mirror the metadata publication/audience rules.
+- Student contributions remain disabled in the initial release. A future checker/submission page can create pending submissions, but must not confer editor permissions or publish content directly.
+
+### Integration boundaries and safeguards
+
+- Keep source records and generated derivatives separate from `data/questions/*.json` and from learner answer/progress tables.
+- An approved derivative may be promoted into the existing practice bank only through an explicit reviewed integration step. Preserve the source-library ID and derivative provenance in the resulting bank record or an auditable mapping. Do not automatically rewrite static question files or silently inject unreviewed content into `DX.questions`/`DX.tfStems`.
+- Do not reuse an existing question ID for a derivative. Ensure IDs remain unique across MCQ and T/F modes and remain compatible with `valid_questions`, answer history, reports and leaderboard calculations.
+- Existing question-report workflow remains for reporting issues with live bank questions. Library review/moderation is a separate workflow.
+- Search should support text plus filters for source institution, collection kind, cohort/set, academic year/session, subject, topic and item format. Learner results must exclude unpublished, rejected, archived and rights-restricted content.
+- No changes to `profiles.class_id`, institution membership, existing answer rows, True/False attempt rows, streaks, analytics or leaderboard semantics are needed for this feature.
+
+### Run 2 outcome
+
+The existing code and schema support a safe additive design. The recommended direction is a structured, text-first source library with separate collections, source items, ordered case parts, typed answers, rubric criteria, and linked practice derivatives; a dedicated content-editor role; and server-enforced publication controls.
+
+This is a design/audit outcome only. No SQL migration, application route, role assignment, content import, question-bank edit, storage bucket, or production setting has been changed by Run 2.
