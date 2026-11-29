@@ -337,6 +337,20 @@ begin
   end if;
 
   new.created_by := old.created_by;
+  if old.approved_live_question_id is not null
+     and (new.content is distinct from old.content
+       or new.derivative_format is distinct from old.derivative_format)
+     and not public.is_admin() then
+    raise exception 'a derivative linked to the live bank cannot be edited' using errcode = '42501';
+  end if;
+  if old.review_status = 'approved'
+     and (new.content is distinct from old.content
+       or new.derivative_format is distinct from old.derivative_format
+       or new.generation_method is distinct from old.generation_method
+       or new.provenance_notes is distinct from old.provenance_notes)
+     and new.review_status = old.review_status then
+    new.review_status := 'pending_review';
+  end if;
   if new.review_status is distinct from old.review_status then
     if new.review_status = 'approved' then
       if not public.is_library_editor() then
@@ -512,11 +526,20 @@ create policy library_derivatives_read on public.library_derivatives
   for select to authenticated
   using ((review_status = 'approved' and public.library_item_is_visible(source_item_id))
     or public.is_library_editor());
-drop policy if exists library_derivatives_write on public.library_derivatives;
-create policy library_derivatives_write on public.library_derivatives
-  for all to authenticated
+drop policy if exists library_derivatives_insert on public.library_derivatives;
+create policy library_derivatives_insert on public.library_derivatives
+  for insert to authenticated
+  with check (public.is_library_editor() and review_status in ('draft','pending_review'));
+drop policy if exists library_derivatives_update on public.library_derivatives;
+create policy library_derivatives_update on public.library_derivatives
+  for update to authenticated
   using (public.is_library_editor())
   with check (public.is_library_editor());
+drop policy if exists library_derivatives_delete on public.library_derivatives;
+create policy library_derivatives_delete on public.library_derivatives
+  for delete to authenticated
+  using (public.is_library_editor() and review_status <> 'approved'
+    and approved_live_question_id is null);
 
 revoke all on function public.is_library_editor(),
   public.admin_set_library_content_editor(uuid,boolean),
