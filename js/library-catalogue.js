@@ -8,7 +8,7 @@
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
   function reset(id) {
     S.userId = id || ""; S.loading = false; S.loaded = false; S.error = "";
-    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {};
+    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {}; S.quiz = {};
   }
   function load(force) {
     var c = C();
