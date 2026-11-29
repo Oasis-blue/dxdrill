@@ -12,6 +12,7 @@
   C.institutionFeatureLoaded = false;
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
+  C.tfSync = { error: "", lastError: "", syncing: false, lastSyncedAt: 0 };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
   DX.remoteMissedIds = {};
   C.loadReviewMistakes = function (force) {
@@ -232,6 +233,8 @@
   }
   function progressHtml() {
     var S = C.tfStats, d = S.data || {}, topics = d.topics || [], recent = d.recent || [];
+    var pendingTF = tfQueue(), pendingStatements = pendingTF.reduce(function (n, x) { return n + (Number(x.answered_count) || 0); }, 0);
+    var tfSyncNote = pendingTF.length ? '<div class="note '+(C.tfSync.error ? 'bad' : '')+'" role="status"><b>' + pendingStatements + ' T/F statements waiting to sync</b><p class="hint">These attempts are retained on this device and have not yet been confirmed as synced to your account.</p>' + (C.tfSync.error ? '<p class="hint">Sync issue: ' + esc(C.tfSync.error) + '</p>' : '') + '<button class="btn small" data-act="tf-sync-retry"' + (C.tfSync.syncing ? ' disabled' : '') + '>' + (C.tfSync.syncing ? 'Syncing…' : 'Retry T/F sync') + '</button></div>' : '';
     if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2><p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
     if (S.error) return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">' + esc(S.error) + '</p>' +
       (S.errorCode ? '<p class="hint">Reference: <b>' + esc(S.errorCode) + '</b></p>' : '') +
@@ -276,7 +279,7 @@
     var focusName = focusTopic ? (DX.topicById[focusTopic.topic] ? DX.topicById[focusTopic.topic].name : focusTopic.topic) : "";
     var focusHtml = focusTopic ? '<div class="progress-focus"><div><p class="eyebrow">Suggested next step</p><p>Your weakest topic right now is <b>' + esc(focusName) + '</b> at ' + topicAccuracy(focusTopic) + '%.</p></div><button type="button" class="btn primary" data-act="progress-drill" data-topic="' + esc(focusTopic.topic) + '">Practise ' + esc(focusName) + '</button></div>' :
       (evidenced.length ? '<p class="hint">Every topic you have attempted is at or above 70% accuracy. Well done.</p>' : '');
-    return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">Synced to your account. MCQ attempts include repeat practice; leaderboard points still count each distinct correctly answered question only.</p>' +
+    return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">Synced to your account. MCQ attempts include repeat practice; leaderboard points still count each distinct correctly answered question only.</p>' + tfSyncNote +
       '<h3>Overall</h3><div class="statrow"><div class="stat"><b>' + (d.overall_attempts || 0) + '</b><span>responses</span></div>' +
       '<div class="stat"><b>' + (d.overall_correct || 0) + '</b><span>correct</span></div><div class="stat"><b>' + pct(d.overall_accuracy) + '</b><span>accuracy</span></div>' +
       '<div class="stat"><b>' + (d.mcq_questions || 0) + '</b><span>distinct MCQs</span></div></div>' +
@@ -350,25 +353,38 @@
   function tfQueue() { return DX.store.get("dx.tf.pending", []); }
   var tfFlushing = false, tfRetryBlocked = false;
   function flushTF() {
-    if (!C.ok || !C.user || tfFlushing || tfRetryBlocked) return Promise.resolve();
-    var q = tfQueue(); if (!q.length) return Promise.resolve();
+    if (!C.ok || !C.user || tfFlushing || tfRetryBlocked) return Promise.resolve(false);
+    var q = tfQueue();
+    if (!q.length) { C.tfSync.syncing = false; C.tfSync.error = ""; return Promise.resolve(true); }
     var batch = q.slice(0, 100), sent = Object.create(null);
     batch.forEach(function (x) { sent[x.attempt_id + "|" + x.stem_id] = 1; });
-    tfFlushing = true;
+    tfFlushing = true; C.tfSync.syncing = true;
     return C.sb.from("tf_attempts").upsert(batch.map(function (x) {
-      return { attempt_id: x.attempt_id, stem_id: x.stem_id, topic_id: x.topic_id,
+      return { user_id: C.user.id, attempt_id: x.attempt_id, stem_id: x.stem_id, topic_id: x.topic_id,
         answered_count: x.answered_count, correct_count: x.correct_count, total_count: x.total_count };
     }), { onConflict: "user_id,attempt_id,stem_id", ignoreDuplicates: true }).then(function (r) {
-      if (!r.error) {
-        DX.store.set("dx.tf.pending", tfQueue().filter(function (x) { return !sent[x.attempt_id + "|" + x.stem_id]; }));
-        tfRetryBlocked = false;
-      } else if (/daily limit/i.test(r.error.message || "")) {
-        /* Keep the unsent attempts. Retry after the limit window, not by deleting learning history. */
-        tfRetryBlocked = true;
-      }
       tfFlushing = false;
-      if (!r.error && tfQueue().length) return flushTF();
-    }).catch(function () { tfFlushing = false; });
+      if (r.error) {
+        var msg = String(r.error.message || "Unknown database error").replace(/https?:\/\/\S+/g, "[url]").slice(0, 220);
+        C.tfSync.error = /daily limit/i.test(msg) ? "The daily T/F sync limit has been reached. Your attempts are still saved on this device; try again later." : "The server rejected the T/F sync. Your attempts are still saved on this device.";
+        C.tfSync.lastError = [r.error.code || "", msg].filter(Boolean).join(" · ");
+        if (/daily limit/i.test(msg)) tfRetryBlocked = true;
+        C.tfSync.syncing = false; repaint();
+        return false;
+      }
+      DX.store.set("dx.tf.pending", tfQueue().filter(function (x) { return !sent[x.attempt_id + "|" + x.stem_id]; }));
+      tfRetryBlocked = false; C.tfSync.error = ""; C.tfSync.lastError = "";
+      if (tfQueue().length) return flushTF();
+      C.tfSync.syncing = false; C.tfSync.lastSyncedAt = Date.now();
+      if (C.tfStats && C.tfStats.loaded) loadMyTFStats(true); else repaint();
+      return true;
+    }).catch(function (error) {
+      tfFlushing = false; C.tfSync.syncing = false;
+      var msg = String(error && error.message || error || "Network request failed").replace(/https?:\/\/\S+/g, "[url]").slice(0, 220);
+      C.tfSync.error = "Could not reach the server to sync T/F attempts. They are still saved on this device.";
+      C.tfSync.lastError = [error && error.code || "", msg].filter(Boolean).join(" · ");
+      repaint(); return false;
+    });
   }
   var mcqFlushing = false, mcqRetryBlocked = false;
   function flush() {
@@ -437,10 +453,10 @@
       .catch(function () { C.cardReviews.error = "Flashcard progress is saved on this device and will sync when available."; return false; });
   };
   C.submitTF = function (attempt) {
-    if (!attempt || !attempt.answered_count) return;
+    if (!attempt || !attempt.answered_count || !attempt.stem_id) return Promise.resolve(false);
     var item = {
       attempt_id: String(attempt.attempt_id || (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12))),
-      stem_id: String(attempt.stem_id), topic_id: String(attempt.topic_id),
+      stem_id: String(attempt.stem_id), topic_id: String(attempt.topic_id || ""),
       answered_count: Math.max(1, Math.min(5, Number(attempt.answered_count) || 0)),
       correct_count: Math.max(0, Math.min(5, Number(attempt.correct_count) || 0)),
       total_count: Math.max(4, Math.min(5, Number(attempt.total_count) || 4))
@@ -450,7 +466,8 @@
     var q = tfQueue().concat([item]), seen = Object.create(null);
     q = q.filter(function (x) { var k = x.attempt_id + "|" + x.stem_id; if (seen[k]) return false; seen[k] = 1; return true; });
     DX.store.set("dx.tf.pending", q.slice(-500));
-    flushTF();
+    C.tfSync.error = ""; C.tfSync.lastError = "";
+    return flushTF();
   };
   window.addEventListener("online", function () { mcqRetryBlocked = false; tfRetryBlocked = false; flush(); if (C.user && C.loadCardReviews) C.loadCardReviews(true); });
 
@@ -830,6 +847,10 @@
       repaint(); return;
     } else if (a === "progress-retry") {
       C.loadLearningProgress(true);
+      return;
+    } else if (a === "tf-sync-retry") {
+      tfRetryBlocked = false; C.tfSync.error = ""; C.tfSync.lastError = ""; C.tfSync.syncing = true; repaint();
+      flushTF();
       return;
     } else if (a === "progress-drill") {
       var drillTopic = b.getAttribute("data-topic");
