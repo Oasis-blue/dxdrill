@@ -186,7 +186,7 @@
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
     if (L.loading) return '<section class="section stack"><h2>Structured learning library</h2><p class="muted">Loading collections and permissions…</p></section>';
     if (L.error) return '<section class="section stack"><h2>Structured learning library</h2><p class="note bad">' + esc(L.error) + '</p><button type="button" class="btn small" data-act="lib-refresh">Retry</button></section>';
-    var form = '<section class="section stack library-create"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type.</p>' +
+    var form = '<section class="section stack library-create"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type. Only create MB collections for cohorts that have actually sat the examination; the currently confirmed FUHSO MB source is U20 Pioneer Set.</p>' +
       '<div class="field"><label class="label" for="lib-type">Collection type</label><select id="lib-type"><option value="mb">MB examination</option><option value="incourse">Incourse</option><option value="other_assessment">Other formal assessment</option><option value="pbl">Class PBL</option></select></div>' +
       '<div class="field"><label class="label" for="lib-title">Collection title</label><input id="lib-title" maxlength="240" placeholder="e.g. U20 Pioneer Set · MB Part I"></div>' +
       '<div class="teamrow"><div class="field"><label class="label" for="lib-cohort">Cohort / set</label><input id="lib-cohort" maxlength="80" placeholder="e.g. U20 Pioneer Set"></div>' +
