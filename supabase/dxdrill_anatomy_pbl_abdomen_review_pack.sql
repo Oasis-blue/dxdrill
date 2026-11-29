@@ -31,9 +31,9 @@ $j$::jsonb) as x(q text,a text,f text,m jsonb,t jsonb)
  returning id
 ), di as (
  insert into public.library_derivatives(source_item_id,derivative_format,content,generation_method,provenance_notes,review_status)
- select id,fmt,body,'AI-authored from source PBL case','Draft only; not official; faculty review required before approval','draft'
- from targets t cross join lateral(values('mcq',m),('true_false',t)) v(fmt,body)
- where not exists(select 1 from public.library_derivatives d where d.source_item_id=targets.id and d.derivative_format=fmt and d.provenance_notes='Draft only; not official; faculty review required before approval')
+ select z.id,fmt,body,'AI-authored from source PBL case','Draft only; not official; faculty review required before approval','draft'
+ from targets z cross join lateral(values('mcq',z.m),('true_false',z.t)) v(fmt,body)
+ where not exists(select 1 from public.library_derivatives d where d.source_item_id=z.id and d.derivative_format=fmt and d.provenance_notes='Draft only; not official; faculty review required before approval')
  returning id
 )
 select (select count(*) from targets) as cases_matched,
