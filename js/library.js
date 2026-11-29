@@ -140,7 +140,7 @@
         (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
         '</div>';
     }).join("");
-    return '<div class="rep-item library-source-item"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span>' +
+    return '<details class="rep-item library-source-item"><summary class="library-source-summary"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span><span class="hint">' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</span></summary><div class="library-source-body">' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
       '<details class="library-child-content"><summary><b>Answers, marking rubric and practice tools (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
@@ -154,7 +154,7 @@
       '<div class="field"><label class="label" for="lib-rubric-descriptor-' + esc(item.id) + '">Expected points / descriptor</label><textarea id="lib-rubric-descriptor-' + esc(item.id) + '" rows="3"></textarea></div>' +
       '<div class="field"><label class="label" for="lib-rubric-marks-' + esc(item.id) + '">Marks (optional)</label><input id="lib-rubric-marks-' + esc(item.id) + '" type="number" min="0" step="0.5"></div>' +
       '<button type="button" class="btn small" data-act="lib-rubric-create" data-id="' + esc(item.id) + '">Save rubric criterion as draft</button></div>' +
-      (DX.library.workflowItemHtml ? DX.library.workflowItemHtml(item) : "") + '</details></div>';
+      (DX.library.workflowItemHtml ? DX.library.workflowItemHtml(item) : "") + '</details></div></details>';
   }
   function collectionHtml(c) {
     var items = collectionItems(c);
@@ -170,13 +170,13 @@
       (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">Publish collection</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
       '<details class="library-items"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
-      '<div class="library-item-form"><h4>Add an original source item</h4>' +
+      '<details class="library-item-create"><summary><b>Add an original source item</b></summary><div class="library-item-form">' +
       '<div class="field"><label class="label" for="lib-item-format-' + esc(c.id) + '">Question / case format</label><select id="lib-item-format-' + esc(c.id) + '">' +
       '<option value="essay">Essay</option><option value="short_answer">Short answer</option><option value="mcq">MCQ</option><option value="true_false">True / False</option><option value="mixed">Mixed</option><option value="case">Case</option><option value="other">Other</option></select></div>' +
       '<div class="field"><label class="label" for="lib-item-prompt-' + esc(c.id) + '">Original question or case wording</label><textarea id="lib-item-prompt-' + esc(c.id) + '" rows="4" placeholder="Preserve the source wording here"></textarea></div>' +
       '<div class="field"><label class="label" for="lib-item-topic-' + esc(c.id) + '">MDCN curriculum topic</label><select id="lib-item-topic-' + esc(c.id) + '">' + topicOptions() + '</select></div>' +
       '<button type="button" class="btn small primary" data-act="lib-item-create" data-id="' + esc(c.id) + '">Save source item as draft</button>' +
-      '</div></details>';
+      '</div></details></div></details>';
   }
   function render() {
     if (!L.editor) return "";
