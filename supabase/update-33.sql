@@ -15,10 +15,10 @@ on conflict (key) do nothing;
 
 create or replace function public.institution_feature_enabled()
 returns boolean
-language sql security definer stable set search_path = public as $
+language sql security definer stable set search_path = public as $feature$
   select coalesce((select f.enabled from public.platform_feature_flags f
     where f.key = 'institutions_ui_enabled'), false)
-$;
+$feature$;
 
 create or replace function public.platform_institution_admin_data()
 returns jsonb
