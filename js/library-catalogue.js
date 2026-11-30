@@ -226,7 +226,7 @@
     var next = stages[revealed];
     var revealButton = next ? '<button type="button" class="btn small" data-catalogue-act="reveal" data-id="' + esc(item.id) + '">Reveal next case stage</button>' : "";
     var c = collectionFor(item);
-    return '<article class="catalogue-item"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
+    return '<article class="catalogue-item" data-library-item-id="' + esc(item.id) + '"><div class="catalogue-item-head"><span class="label">' + esc(item.item_format.replace(/_/g," ")) + '</span><span class="catalogue-topic">' + esc(topicLabel(item)) + '</span></div>' +
       '<div class="catalogue-source-prompt">' + richText(item.prompt) + '</div>' +
       (parts.length ? '<section class="catalogue-case-parts">' + stageHtml + revealButton + '</section>' : '') +
       answersHtml(item) + derivativesHtml(item) + '</article>';
