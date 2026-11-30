@@ -359,10 +359,10 @@
     var batch = q.slice(0, 100), sent = Object.create(null);
     batch.forEach(function (x) { sent[x.attempt_id + "|" + x.stem_id] = 1; });
     tfFlushing = true; C.tfSync.syncing = true;
-    return C.sb.from("tf_attempts").upsert(batch.map(function (x) {
-      return { user_id: C.user.id, attempt_id: x.attempt_id, stem_id: x.stem_id, topic_id: x.topic_id,
+    return C.sb.rpc("record_tf_attempts", { p_rows: batch.map(function (x) {
+      return { attempt_id: x.attempt_id, stem_id: x.stem_id, topic_id: x.topic_id,
         answered_count: x.answered_count, correct_count: x.correct_count, total_count: x.total_count };
-    }), { onConflict: "user_id,attempt_id,stem_id", ignoreDuplicates: true }).then(function (r) {
+    }) }).then(function (r) {
       tfFlushing = false;
       if (r.error) {
         var msg = String(r.error.message || "Unknown database error").replace(/https?:\/\/\S+/g, "[url]").slice(0, 220);
