@@ -749,3 +749,17 @@ Three original, independently worded MCQs were added to `data/questions/pb-fluid
 One five-statement T/F set, `tf-general-physiology-source-001`, was added to `data/questions/tf-core-expansion.json`, covering ventilatory compensation for acidosis, correct interpretation of a p value, osmoreceptor/vasopressin responses, the initial haemodynamic effects of the Valsalva manoeuvre, and renal potassium handling in acidosis.
 
 The EMQs 640–649 were reviewed as matching-format material and considered against existing topic coverage; no dedicated EMQ type was fabricated. All new records are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Sport and Exercise Physiology reconciliation (30 November 2026)
+
+Reviewed source MCQs 650–686 and EMQs 687–691, including the corresponding answer explanations. Existing coverage was checked in the skeletal muscle, exercise/hypoxia, cardiac output, temperature regulation and muscle bioenergetics banks. Many central concepts (VO2max, lactate threshold, exercise hyperaemia, aerobic muscle adaptation, exercise heat stress, altitude and substrate use) were already represented and were not duplicated. The EMQs were reviewed as matching-format material; no dedicated EMQ type was fabricated or imported as ordinary MCQs.
+
+Three original, independently worded MCQs were added to `data/questions/phys-muscle.json`:
+- `mus-090`: early neural adaptations responsible for strength gains before measurable hypertrophy (source MCQ 654).
+- `mus-091`: exercise-associated hypoglycaemia in a person using injected insulin, including delayed risk (source MCQ 662; EMQ 689).
+- `mus-092`: sympathetic and vagal contributions to anticipatory arousal before competitive sport (source MCQ 679; MCQ 683).
+
+One five-statement T/F set, `tf-phys-exercise-source-001`, was added to `data/questions/tf-core-expansion.json`, covering endurance-muscle oxidative adaptations, local exercise hyperaemia, early neural strength gains, heat-related vasodilation and delayed post-exercise hypoglycaemia.
+
+All new records are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
