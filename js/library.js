@@ -80,8 +80,7 @@
       ];
       if (C.profile && C.profile.is_admin) tasks.push(C.sb.rpc("admin_list_library_content_editors"));
       return Promise.all(tasks).then(function (results) {
-        if (results[0].error) throw results[0].error;
-        L.revisions = results[0].data || [];
+        L.revisions = results[0].error ? [] : (results[0].data || []);
         if (results[1].error) throw results[1].error;
         L.collections = results[1].data || [];
         if (C.profile && C.profile.is_admin) {
