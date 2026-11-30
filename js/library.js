@@ -166,12 +166,12 @@
     var answerHtml = answers.map(function (x) {
       return '<div class="rep-item"><span class="label">' + esc(x.answer_kind.replace(/_/g, " ")) + ' · ' + esc(x.status) + '</span><p>' + esc(x.body) + '</p>' +
         (x.source_attribution ? '<p class="hint">Source: ' + esc(x.source_attribution) + '</p>' : '') +
-        '</div>';
+        '<button type="button" class="btn small" data-act="lib-edit" data-type="answer" data-id="' + esc(x.id) + '">Edit answer</button></div>';
     }).join("");
     var rubricHtml = rubrics.map(function (x) {
       return '<div class="rep-item"><span class="label">Criterion ' + esc(x.sort_order) + ' · ' + esc(x.status) + (x.marks == null ? '' : ' · ' + esc(x.marks) + ' marks') + '</span><b>' + esc(x.criterion) + '</b>' +
         (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
-        '</div>';
+        '<button type="button" class="btn small" data-act="lib-edit" data-type="rubric" data-id="' + esc(x.id) + '">Edit criterion</button></div>';
     }).join("");
     return '<details class="rep-item library-source-item" data-library-key="item-' + esc(item.id) + '"><summary class="library-source-summary"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span><span class="hint">' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</span></summary><div class="library-source-body">' +
       '<p>' + esc(item.prompt) + '</p><div class="row"><button type="button" class="btn small" data-act="lib-edit" data-type="item" data-id="' + esc(item.id) + '">Edit question</button>' + (item.status === "published" ? '<button type="button" class="btn small ghost" data-act="lib-state" data-type="item" data-state="unpublish" data-id="' + esc(item.id) + '">Unpublish</button>' : '') + (item.status === "archived" ? '<button type="button" class="btn small" data-act="lib-state" data-type="item" data-state="restore" data-id="' + esc(item.id) + '">Restore</button>' : '<button type="button" class="btn small ghost" data-act="lib-state" data-type="item" data-state="archive" data-id="' + esc(item.id) + '">Archive</button>') + '</div><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
