@@ -156,7 +156,31 @@
     if (!E.run || E.run.done) return;
     clearTimer(); var r = E.run, s = summary(), duration = Math.max(0, Math.min(r.duration || (r.deadline - r.startedAt), Math.floor((Date.now() - r.startedAt) / 1000) * 1000));
     r.done = true; r.autoSubmitted = !!auto; r.finishedAt = Date.now(); r.summary = s;
-    DX.record(r.items.filter(function (x) { return !isTF(x.q) && x.pick !== null; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; }));
+    /* Exam answers use the same cloud activity pipeline as ordinary practice.
+       The run start time is stable across a resumed exam, so a T/F stem is only
+       submitted once for this exam even if the finish handler is retried. */
+    var mcqAnswers = r.items.filter(function (x) {
+      return !isTF(x.q) && x.pick !== null;
+    }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
+    DX.record(mcqAnswers);
+    if (DX.cloud && DX.cloud.submit && mcqAnswers.length) DX.cloud.submit(mcqAnswers);
+
+    if (DX.cloud && DX.cloud.submitTF) {
+      var examAttemptId = "exam-" + Number(r.startedAt || r.finishedAt).toString(36);
+      r.items.filter(function (x) { return isTF(x.q); }).forEach(function (x) {
+        var answeredCount = 0, correctCount = 0;
+        x.q.items.forEach(function (st, i) {
+          var pick = x.pick && x.pick[i];
+          if (pick !== "t" && pick !== "f") return;
+          answeredCount++;
+          if ((pick === "t") === st.answer) correctCount++;
+        });
+        if (answeredCount) DX.cloud.submitTF({
+          attempt_id: examAttemptId, stem_id: x.q.id, topic_id: x.q.topic || "",
+          answered_count: answeredCount, correct_count: correctCount, total_count: x.q.items.length
+        });
+      });
+    }
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
       correct: s.right, percent: s.percent, net: s.net, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
       distribution: r.config.distribution, items: r.items.map(function (x) {
