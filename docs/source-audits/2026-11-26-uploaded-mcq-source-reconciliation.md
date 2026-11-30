@@ -644,3 +644,21 @@ Two original, independently worded MCQs were added:
 One five-statement T/F set, `tf-pr-respiratory-source-001`, was added covering alveolar water-vapour pressure, age-related pulmonary changes, regional V/Q variation, equal pulmonary/systemic flow, and passive quiet expiration. Existing coverage was retained where the source's other MCQ/EMQ concepts were already represented.
 
 All three new records are independently worded and include explanations. They remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill pass, not a claim of one-to-one reproduction of every printed source question or independent validation of every historical source explanation.
+
+
+## Alimentary System reconciliation — 30 November 2026
+
+Reviewed the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., Alimentary System section: source MCQs 195–249 and EMQs 250–260, including the corresponding answer pages. Existing coverage was checked across the four GI physiology banks before additions; overlapping concepts were not copied as duplicate questions, and no source wording or answer explanations were reproduced.
+
+Five original MCQs were added for gaps or useful coverage distinctions:
+
+| Bank | New item(s) | Source concepts |
+|---|---|---|
+| `pi-motor-functions-of-the-gi-tract` | `-023`, `-024` | Sacral parasympathetic defaecation pathway (MCQ 200); lower oesophageal sphincter barrier (MCQ 249) |
+| `pi-digestion-and-absorption` | `-014` | Duodenal, vitamin D-dependent calcium absorption (MCQ 221) |
+| `pi-accessory-organs` | `-013` | Hepatic ammonia detoxification and hepatic encephalopathy (MCQ 244) |
+| `pi-diets-bmr-and-malnutrition` | `-006`, `-007` | Positive nitrogen balance in growth (MCQ 214); brown-fat thermogenesis in neonates (MCQ 213) |
+
+Added `tf-pi-alimentary-source-001`, a five-statement original true/false set synthesising the defaecation reflex, regional absorption, hepatic ammonia handling and brown-fat thermogenesis. Source EMQs 250–260 were reviewed as part of the reconciliation; their concepts informed the gap assessment and T/F synthesis rather than being copied into a parallel EMQ bank.
+
+All new items are marked `verified: false`; the T/F set is marked `draft-unverified`. Structural checks confirm unique IDs, four options per MCQ, valid zero-based answer indices, populated explanations, and five Boolean-answer T/F statements. Academic/content review remains outstanding. No deployment or production configuration was changed.
