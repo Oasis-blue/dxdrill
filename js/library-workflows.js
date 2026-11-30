@@ -228,7 +228,7 @@
       if (!window.confirm("Are you sure you want to " + verb + "? This will not add questions to the live question bank.")) return true;
       b.disabled = true;
       var ids = eligible.map(function (d) { return d.id; });
-      var batchSize = 50, changed = 0, failed = false;
+      var batchSize = 50, changed = 0;
       function updateBatch(offset) {
         if (offset >= ids.length) {
           notify(changed + " of " + ids.length + " derivatives " + (isSubmitAll ? "sent for review." : "approved."));
@@ -245,7 +245,6 @@
           });
       }
       updateBatch(0).catch(function (err) {
-        failed = true;
         notify(changed + " of " + ids.length + " derivatives were updated before the request failed. " +
           (err && err.message ? err.message : "The remaining batches could not be completed.") +
           " Refreshing the queue so you can safely retry.", true);
