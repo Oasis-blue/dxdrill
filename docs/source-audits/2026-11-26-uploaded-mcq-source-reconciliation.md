@@ -721,3 +721,17 @@ Three original, independently worded MCQs were added:
 One five-statement T/F set, `tf-endocrine-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering circadian ACTH/cortisol regulation, glucocorticoid effects on wound healing, insulin-mediated potassium shift, PTH-related phosphate excretion and calcitriol-dependent intestinal calcium absorption.
 
 All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Reproductive System chapter (30 November 2026)
+
+Reviewed the Reproductive System section of the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., covering source MCQs 513–567 and EMQs 568–576, including the corresponding answer pages. Existing physiology reproductive banks were checked for puberty, male reproductive physiology, the ovarian/menstrual cycle, pregnancy/parturition and contraception. Existing coverage was retained where concepts were already represented; EMQs were used in the coverage review and were not copied into the single-best-answer bank as ordinary MCQs.
+
+Three original, independently worded MCQs were added:
+- `pp-male-reproductive-system-006`: epididymal maturation and storage of spermatozoa (source MCQ 515; EMQ 574).
+- `pp-pregnancy-and-parturition-006`: transplacental transfer of maternal IgG and passive neonatal immunity (source MCQ 536).
+- `pp-pregnancy-and-parturition-007`: postpartum pituitary ischaemia following severe haemorrhage (source MCQ 558).
+
+One five-statement T/F set, `tf-reproductive-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering the LH surge, prevention of polyspermy, placental circulatory separation, postnatal pulmonary vascular transition and postpartum pituitary injury.
+
+All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
