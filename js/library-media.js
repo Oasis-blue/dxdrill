@@ -154,14 +154,24 @@
       if (alt.length < 3) { toast("Add an accessible description of the image.", true); return; }
       busy[itemId] = true; upload.disabled = true;
       var path = itemId + "/" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2)) + "." + extension(file);
-      var uploaded = false, stage = "Storage upload";
-      c.sb.storage.from(bucket).upload(path, file, { contentType: file.type, upsert: false })
+      var uploaded = false, stage = "Checking attachment order", nextSortOrder = 0;
+      c.sb.from("library_item_media").select("sort_order").eq("item_id", itemId)
+        .order("sort_order", { ascending: false }).limit(1)
         .then(function (r) {
           if (r.error) throw r.error;
+          var rows = r.data || [];
+          nextSortOrder = rows.length ? Number(rows[0].sort_order) + 1 : 0;
+          if (!Number.isSafeInteger(nextSortOrder) || nextSortOrder > 2147483647) {
+            throw new Error("This question has reached the maximum supported image order.");
+          }
+          stage = "Storage upload";
+          return c.sb.storage.from(bucket).upload(path, file, { contentType: file.type, upsert: false });
+        }).then(function (r) {
+          if (r && r.error) throw r.error;
           uploaded = true;
           stage = "Saving attachment record";
           return c.sb.from("library_item_media").insert({
-            item_id: itemId, media_kind: "image", sort_order: Date.now(),
+            item_id: itemId, media_kind: "image", sort_order: nextSortOrder,
             storage_path: path, file_name: file.name, mime_type: file.type, byte_size: file.size,
             alt_text: alt, caption: capInput && capInput.value.trim() || null, status: "draft"
           });
