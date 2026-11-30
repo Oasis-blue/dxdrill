@@ -693,3 +693,17 @@ Three original MCQs were added to `data/questions/pl-special-senses.json`:
 One five-statement T/F set, `tf-pl-special-senses-source-001`, was added to `data/questions/tf-core-expansion.json`, covering cone/rod dark adaptation, endolymph composition and potential, taste intensity coding, otolith versus semicircular-canal function, and the audiometric pattern of conductive hearing loss.
 
 All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Urinary System chapter (30 November 2026)
+
+Reviewed source MCQs 395–434 and EMQs 435–444, including the corresponding answer pages. Compared the chapter against the existing renal physiology banks for renal structure/haemodynamics, urine formation, urine concentration, renal acid-base regulation, renal function/failure, micturition, dialysis/diuretics and fluid/electrolyte balance. Existing coverage was broad; only distinct gaps were added.
+
+Three original MCQs were added:
+- `phys-renal-acidbase-032`: renal ammonium excretion and new bicarbonate generation in chronic respiratory acidosis (source MCQ 434).
+- `phys-urine-formation-072`: near-zero clearance below the transport maximum for a completely reabsorbed solute (source MCQ 403).
+- `phys-micturition-032`: sympathetic control of the bladder during the storage phase (source MCQ 426; EMQ 435).
+
+One five-statement T/F set, `tf-urinary-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering afferent arteriolar constriction, clearance below transport maximum, ADH action, aldosterone and potassium handling, and sympathetic bladder storage.
+
+The EMQs were reviewed as matching-format material and checked against existing coverage; they were not copied into the single-best-answer banks as ordinary MCQs. All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not one-to-one transcription or independent validation of every printed answer explanation. No production deployment or learner-runtime test is implied.
