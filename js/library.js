@@ -174,7 +174,7 @@
         '</div>';
     }).join("");
     return '<details class="rep-item library-source-item" data-library-key="item-' + esc(item.id) + '"><summary class="library-source-summary"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span><span class="hint">' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</span></summary><div class="library-source-body">' +
-      '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
+      '<p>' + esc(item.prompt) + '</p><div class="row"><button type="button" class="btn small" data-act="lib-edit" data-type="item" data-id="' + esc(item.id) + '">Edit question</button>' + (item.status === "published" ? '<button type="button" class="btn small ghost" data-act="lib-state" data-type="item" data-state="unpublish" data-id="' + esc(item.id) + '">Unpublish</button>' : '') + (item.status === "archived" ? '<button type="button" class="btn small" data-act="lib-state" data-type="item" data-state="restore" data-id="' + esc(item.id) + '">Restore</button>' : '<button type="button" class="btn small ghost" data-act="lib-state" data-type="item" data-state="archive" data-id="' + esc(item.id) + '">Archive</button>') + '</div><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
       '<details class="library-child-content"><summary><b>Answers, marking rubric and practice tools (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
       '<div class="library-item-form"><h5>Add a proposed / official answer</h5>' +
@@ -204,6 +204,7 @@
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
+      '<div class="row library-admin-actions">' + (c.status === "published" ? '<button type="button" class="btn small ghost" data-act="lib-state" data-type="collection" data-state="unpublish" data-id="' + esc(c.id) + '">Unpublish</button>' : "") + (c.status === "archived" ? '<button type="button" class="btn small" data-act="lib-state" data-type="collection" data-state="restore" data-id="' + esc(c.id) + '">Restore</button>' : '<button type="button" class="btn small ghost" data-act="lib-state" data-type="collection" data-state="archive" data-id="' + esc(c.id) + '">Archive</button>') + '<button type="button" class="btn small" data-act="lib-edit" data-type="collection" data-id="' + esc(c.id) + '">Edit details</button></div>' +
       (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">' + (c.status === "published" ? "Publish updates" : "Publish collection") + '</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
       '<details class="library-items" data-library-key="items-' + esc(c.id) + '"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
@@ -263,6 +264,36 @@
     var C = cloud(), action = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     if (!C || !C.sb || !C.user || !L.editor) return true;
     if (action === "lib-refresh") { reload(); return true; }
+    if (action === "lib-edit") {
+      var type = b.getAttribute("data-type"), row, payload = {};
+      if (type === "collection") {
+        row = L.collections.filter(function(x){return x.id===id;})[0]; if(!row)return true;
+        var title = window.prompt("Collection title", row.title); if(title===null)return true;
+        var cohort = window.prompt("Cohort / set", row.cohort_label || ""); if(cohort===null)return true;
+        var session = window.prompt("Session label", row.session_label || ""); if(session===null)return true;
+        var year = window.prompt("Academic year", row.academic_year || ""); if(year===null)return true;
+        payload = {title:title,cohort_label:cohort,session_label:session,academic_year:year};
+      } else if (type === "item") {
+        row = L.items.filter(function(x){return x.id===id;})[0]; if(!row)return true;
+        var promptText = window.prompt("Original question / case wording",row.prompt); if(promptText===null)return true;
+        payload = {prompt:promptText};
+      } else if (type === "answer") {
+        row = L.answers.filter(function(x){return x.id===id;})[0]; if(!row)return true;
+        var answerText = window.prompt("Answer text",row.body); if(answerText===null)return true;
+        payload = {body:answerText};
+      } else if (type === "rubric") {
+        row = L.rubrics.filter(function(x){return x.id===id;})[0]; if(!row)return true;
+        var criterionText = window.prompt("Rubric criterion",row.criterion); if(criterionText===null)return true;
+        var descriptorText = window.prompt("Rubric descriptor",row.descriptor || ""); if(descriptorText===null)return true;
+        payload = {criterion:criterionText,descriptor:descriptorText};
+      }
+      if (!payload || !Object.keys(payload).length) return true;
+      b.disabled=true;
+      C.sb.rpc("library_stage_revision",{p_entity_type:type,p_entity_id:id,p_payload:payload})
+        .then(function(r){if(r.error)throw r.error;notify(r.data && r.data.mode==="revision" ? "Published edit submitted for independent review." : "Draft updated.");return reload();})
+        .catch(function(error){notify(error.message || "Could not save this edit.",true);b.disabled=false;});
+      return true;
+    }
     if (action === "lib-state") {
       b.disabled = true;
       C.sb.rpc("library_set_content_state", { p_entity_type: b.getAttribute("data-type"), p_entity_id: id, p_action: b.getAttribute("data-state") })
