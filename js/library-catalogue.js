@@ -2,13 +2,13 @@
    Reads are restricted by the library RLS policies; this page never requests drafts. */
 (function () {
   var DX = window.DX;
-  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {}, activeCollection: "", activeItem: "" };
+  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {}, activeCollection: "", activeItem: "", collectionListScrollTop: 0 };
   var app = null;
   function C() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
   function reset(id) {
     S.userId = id || ""; S.loading = false; S.loaded = false; S.error = "";
-    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {}; S.quiz = {}; S.activeCollection = ""; S.activeItem = "";
+    S.collections = []; S.items = []; S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; S.revealed = {}; S.quiz = {}; S.activeCollection = ""; S.activeItem = ""; S.collectionListScrollTop = 0;
   }
   function load(force) {
     var c = C();
@@ -334,8 +334,24 @@
       var action = b.getAttribute("data-catalogue-act");
       if (action === "retry") { load(true); return true; }
       if (action === "open-collection") { S.activeCollection = b.getAttribute("data-id"); S.activeItem = ""; render(); return true; }
-      if (action === "open-item") { S.activeItem = b.getAttribute("data-id"); render(); return true; }
-      if (action === "back-collection") { S.activeItem = ""; render(); return true; }
+      if (action === "open-item") {
+        var currentModal = app && app.querySelector(".catalogue-modal");
+        S.collectionListScrollTop = currentModal ? currentModal.scrollTop : 0;
+        S.activeItem = b.getAttribute("data-id"); render();
+        window.requestAnimationFrame(function () {
+          var nextModal = app && app.querySelector(".catalogue-modal");
+          if (nextModal) nextModal.scrollTop = 0;
+        });
+        return true;
+      }
+      if (action === "back-collection") {
+        S.activeItem = ""; render();
+        window.requestAnimationFrame(function () {
+          var nextModal = app && app.querySelector(".catalogue-modal");
+          if (nextModal) nextModal.scrollTop = S.collectionListScrollTop || 0;
+        });
+        return true;
+      }
       if (action === "close-modal") { S.activeCollection = ""; S.activeItem = ""; render(); return true; }
       if (action === "clear") { S.filters = { q:"",type:"all",origin:"all",year:"all",session:"all",subject:"all" }; render(); return true; }
       if(action==="quiz-select"||action==="quiz-submit"){
