@@ -79,3 +79,15 @@ This is a progress checkpoint, not a claim that all 1,106 stem starts have been 
 A follow-up check against `tf-checker.html`, `docs/tf-master-prompt.md` and the README identified that the nine newly added T/F stems initially had only three statements each. This did not meet DxDrill's required format of four or five statements per stem. The nine stems were corrected by adding one independently judged, explained statement to each. Their references were replaced with direct HTTPS source URLs. All nine remain `verified:false` / `draft-unverified`.
 
 The corrected T/F bank was re-fetched from `main` and parsed successfully. Each of the nine corrected stems now has exactly four statements, mixed True/False keys, statement-specific explanations, and HTTPS references. The T/F bank remains at 539 stems. This is a structural validation; medical accuracy and source-to-claim support still require academic review, and the full 15-unit source reconciliation remains incomplete.
+
+
+## Unit I reconciliation checkpoint — 1 December 2026
+
+The source PDF was inspected directly (PDF pages 8–11). Unit I contains 18 numbered MCQs plus two grouped matching exercises (questions 6–8 and 9–11). The source items were checked against the existing cell-physiology and homeostasis MCQ banks and the shared T/F bank before additions were made.
+
+- Existing coverage identified: glycocalyx; mRNA function; phagocytic uptake and intracellular digestion; differential gene expression; regulatory RNA; several organelle functions; cholesterol and membrane fluidity; and baroreceptor/control-system gain principles.
+- Four source-informed MCQs were added for genuine underrepresented learning points: degeneracy of the genetic code, proto-oncogene function, timing of DNA replication relative to mitosis, and the membrane-enclosed nucleus as a eukaryotic feature. IDs: pg-cell-physiology-and-membrane-transport-038 through -041.
+- One four-statement T/F set was added to the existing physiology topic in tf-core-expansion.json: tf-pg-cell-source-003.
+- All five additions are marked unverified/draft-unverified and require academic review. They are independently worded and do not reproduce the source question text.
+
+This is a Unit I progress checkpoint, not a claim that all source items or both matching exercises have been fully reconciled. The remaining Unit I matching items and source answer explanations still need a complete item-level cross-check; the other 14 units remain outstanding. The printed answer key has not been independently validated.
