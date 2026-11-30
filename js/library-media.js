@@ -88,31 +88,42 @@
   function mediaPanel(itemId, host) {
     var c = cloud();
     if (!c || !c.sb || !c.user) return;
+    var panel = host.querySelector(".library-media-panel");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.className = "library-media-panel library-workflow-block";
+      panel.innerHTML = '<h5>Question images</h5><div class="library-media-list"><p class="muted">Loading attached images…</p></div>' +
+        '<div class="library-item-form"><div class="field"><label class="label" for="library-media-file-' + esc(itemId) + '">Image file (JPEG, PNG, WebP or GIF; max 5 MB)</label>' +
+        '<input type="file" id="library-media-file-' + esc(itemId) + '" accept="image/jpeg,image/png,image/webp,image/gif"></div>' +
+        '<div class="field"><label class="label" for="library-media-alt-' + esc(itemId) + '">Accessible description</label>' +
+        '<input id="library-media-alt-' + esc(itemId) + '" maxlength="500" placeholder="Describe what the image shows"></div>' +
+        '<div class="field"><label class="label" for="library-media-caption-' + esc(itemId) + '">Caption (optional)</label>' +
+        '<input id="library-media-caption-' + esc(itemId) + '" maxlength="500" placeholder="e.g. ECG tracing supplied with the original question"></div>' +
+        '<button type="button" class="btn small" data-library-media-upload="' + esc(itemId) + '">Upload image as draft</button></div>';
+      host.appendChild(panel);
+    }
+    var list = panel.querySelector(".library-media-list");
+    if (panel.getAttribute("data-loading") === "1") return;
+    panel.setAttribute("data-loading", "1");
     c.sb.from("library_item_media").select("id,item_id,storage_path,file_name,alt_text,caption,status,sort_order")
       .eq("item_id", itemId).order("sort_order", { ascending: true })
       .then(function (r) {
         if (r.error) throw r.error;
+        if (!list || !list.isConnected) return;
         var rows = r.data || [];
-        var panel = host.querySelector(".library-media-panel");
-        if (!panel) {
-          panel = document.createElement("section"); panel.className = "library-media-panel library-workflow-block";
-          host.appendChild(panel);
-        }
-        panel.innerHTML = '<h5>Question images</h5>' +
-          (rows.length ? rows.map(function (m) {
-            return '<div class="rep-item"><span class="label">' + esc(m.status) + '</span><p>' + esc(m.file_name) + ' · ' + esc(m.alt_text) + '</p>' +
-              '<button type="button" class="btn small" data-library-media-preview="' + esc(m.id) + '">Preview</button>' +
-              (m.status === "draft" ? '<button type="button" class="btn small primary" data-library-media-publish="' + esc(m.id) + '" data-item="' + esc(itemId) + '">Publish image with source question</button>' : '') +
-              '</div>';
-          }).join("") : '<p class="muted">No images attached yet.</p>') +
-          '<div class="library-item-form"><div class="field"><label class="label" for="library-media-file-' + esc(itemId) + '">Image file (JPEG, PNG, WebP or GIF; max 5 MB)</label>' +
-          '<input type="file" id="library-media-file-' + esc(itemId) + '" accept="image/jpeg,image/png,image/webp,image/gif"></div>' +
-          '<div class="field"><label class="label" for="library-media-alt-' + esc(itemId) + '">Accessible description</label>' +
-          '<input id="library-media-alt-' + esc(itemId) + '" maxlength="500" placeholder="Describe what the image shows"></div>' +
-          '<div class="field"><label class="label" for="library-media-caption-' + esc(itemId) + '">Caption (optional)</label>' +
-          '<input id="library-media-caption-' + esc(itemId) + '" maxlength="500" placeholder="e.g. ECG tracing supplied with the original question"></div>' +
-          '<button type="button" class="btn small" data-library-media-upload="' + esc(itemId) + '">Upload image as draft</button></div>';
-      }).catch(function (e) { console.warn("Question media metadata unavailable:", e && e.message); });
+        list.innerHTML = rows.length ? rows.map(function (m) {
+          return '<div class="rep-item"><span class="label">' + esc(m.status) + '</span><p>' + esc(m.file_name) + ' · ' + esc(m.alt_text) +
+            (m.caption ? ' · ' + esc(m.caption) : '') + '</p>' +
+            '<button type="button" class="btn small" data-library-media-preview="' + esc(m.id) + '">Preview</button>' +
+            (m.status === "draft" ? '<button type="button" class="btn small primary" data-library-media-publish="' + esc(m.id) + '" data-item="' + esc(itemId) + '">Publish image with source question</button>' : '') +
+            '</div>';
+        }).join("") : '<p class="muted">No images attached yet.</p>';
+      }).catch(function (e) {
+        console.warn("Question media metadata unavailable:", e);
+        if (list && list.isConnected) list.innerHTML = '<p class="note bad">Could not load attached images: ' + esc(errorText(e)) + '</p>';
+      }).finally(function () {
+        panel.removeAttribute("data-loading");
+      });
   }
   function enhanceAdmin() {
     if (location.hash !== "#account") return;
@@ -160,7 +171,7 @@
           if (fileInput) fileInput.value = "";
           var host = document.querySelector("[data-library-key='item-" + itemId + "'] .library-source-body") ||
             document.querySelector("[data-library-key='item-" + itemId + "']");
-          if (host) mediaPanel(itemId, host);
+          if (host) { var panel = host.querySelector(".library-media-panel"); if (panel) panel.removeAttribute("data-loading"); mediaPanel(itemId, host); }
         }).catch(function (err) {
           var detail = errorText(err);
           console.error("Question image upload failed during " + stage + ":", err);
@@ -199,7 +210,7 @@
           if (r.error) throw r.error;
           if (r.data.status !== "published") throw new Error("Publish the source question first.");
           return c3.sb.from("library_item_media").update({ status: "published" }).eq("id", mid);
-        }).then(function (r) { if (r.error) throw r.error; toast("Question image published."); var host = document.querySelector("[data-library-key='item-" + itemId2 + "'] .library-source-body"); if (host) mediaPanel(itemId2, host); })
+        }).then(function (r) { if (r.error) throw r.error; toast("Question image published."); var host = document.querySelector("[data-library-key='item-" + itemId2 + "'] .library-source-body"); if (host) { var panel = host.querySelector(".library-media-panel"); if (panel) panel.removeAttribute("data-loading"); mediaPanel(itemId2, host); } })
         .catch(function (err) { toast(err.message || "Could not publish image.", true); publish.disabled = false; });
     }
   }, true);
