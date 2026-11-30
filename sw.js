@@ -1,6 +1,6 @@
 /* DxDrill service worker: lets the site open and run with no connection.
    Bump VERSION whenever you change files in js/, css/ or index.html so phones pick up the new code. */
-var VERSION = "dxdrill-v15.10";
+var VERSION = "dxdrill-v15.11";
 var IMG = "dxdrill-img";   /* pictures live in their own cache that is kept when VERSION changes, so a bad connection after an update does not lose them */
 var SHELL = [
   "./", "index.html", "help.html", "checker.html", "tf-checker.html", "manifest.webmanifest", "css/style.css",
@@ -71,7 +71,17 @@ function networkFirst(req) {
 function staleWhileRevalidate(req) {
   return caches.open(VERSION).then(function (cache) {
     return cache.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) { if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone()); return res; });
+      var net = fetch(req).then(function (res) {
+        if (res && (res.ok || res.type === "opaque")) {
+          cache.put(req, res.clone()).catch(function () { /* A cache write must not break the live response. */ });
+        }
+        return res;
+      }).catch(function (err) {
+        /* A cached response is already being served. A failed background refresh is expected
+           on flaky/offline connections and must not become an unhandled rejection. */
+        if (hit) return hit;
+        throw err;
+      });
       return hit || net;
     });
   });
