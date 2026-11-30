@@ -613,3 +613,19 @@ The *MCQs and EMQs in Human Physiology*, 6th edition, Body Fluids chapter was re
 One distinct T/F coverage gap was identified in potassium depletion and hyperkalaemia physiology: potassium loss through gastrointestinal secretions, reduced gut motility in potassium depletion, ECG changes, potassium release after muscle injury, and insulin-mediated cellular potassium uptake. A five-statement, original reworded set, `tf-pn-potassium-physiology-001`, was added to `data/questions/tf-core-expansion.json` under the existing `pn-fluid-and-electrolyte-balance` topic. It is marked `verified:false` and `reviewStatus:draft-unverified` pending academic review. Existing MCQs already cover potassium disorders and their ECG/acute management features, so no redundant MCQ was added in this chapter pass.
 
 The chapter's EMQs were inspected, but they are not imported as if they were ordinary single-best-answer MCQs: the current question-bank format does not provide a dedicated extended-matching item type. Their content remains a separate future-format consideration. This pass is a targeted source-to-bank coverage review, not a one-to-one transcription of all 67 prompts or independent validation of the printed answer key. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Cardiovascular system chapter (30 November 2026)
+
+The cardiovascular chapter of *MCQs and EMQs in Human Physiology*, 6th edition, was reviewed from the uploaded 361-page PDF. Its source MCQs are numbered 68–126 and its EMQs are numbered 127–138. The MCQ answer explanations and all 12 EMQ sets were reviewed alongside the stems.
+
+The existing cardiovascular banks were cross-checked across cardiac muscle/cycle, ECG, cardiac output, arterial pressure/peripheral resistance, special circulations and cardiovascular control. Existing coverage already represents many of the chapter's core concepts, including coronary flow, heart sounds, ventricular filling, venous capacitance, cardiac conduction, autonomic control, vascular resistance, Starling forces, Fick and indicator-dilution methods, baroreflexes, special circulations, and cardiovascular responses to exercise and shock. The source EMQs were treated as matching-format material, not imported verbatim or misrepresented as single-best-answer questions; their learning points were checked against the existing banks and used only where they exposed a distinct coverage gap.
+
+Three original, independently worded MCQs were added:
+- `pc-cardiac-output-029`: collecting-cuff placement and pressure in venous-occlusion plethysmography.
+- `pc-arterial-pressure-and-peripheral-resistance-039`: the effects of large-artery stiffness on compliance, pulse pressure and pulse-wave velocity.
+- `pc-special-circulations-046`: the mechanism of intermittent claudication in peripheral arterial disease.
+
+One five-statement T/F set, `tf-pc-cardio-source-001`, was added for arterial stiffness, venous-occlusion plethysmography, cutaneous arterio-venous anastomoses, intermittent claudication and withdrawal of sympathetic vasoconstrictor tone. Existing coverage was retained where it already tested the relevant EMQ concepts; no redundant bulk conversion of all matching stems was performed.
+
+All four new records are independently worded, carry explanations and remain `verified:false` / `draft-unverified` pending academic review. The source chapter has received a targeted gap-fill pass, not a claim that every printed source item has a one-to-one bank counterpart or that the source's historical clinical statements have been independently validated. No production deployment or learner-runtime test is implied.
