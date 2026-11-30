@@ -115,3 +115,15 @@ The source answer key (PDF pages 11–14) was checked for all 18 numbered MCQs a
 Five additional independently worded MCQs were added for the specific gaps exposed by the matching exercises and MCQ 13: Golgi α-mannosidase II, cytosolic initiation of secretory-protein translation, trans-Golgi packaging, nuclear transcription, and the role of DNA helicase. IDs end in 042–046. All additions remain `verified:false`; they require academic review. The source key was used for source alignment, not treated as independent validation of the underlying physiology.
 
 Unit I now has a documented item-level mapping for its 18 numbered MCQs and both grouped matching exercises. This is a completed first-pass reconciliation, not academic sign-off. The remaining 14 units are still outstanding.
+
+
+## Unit II item-level reconciliation checkpoint — 1 December 2026
+
+The Unit II source section (PDF pages 15–42) contains 67 numbered questions, including linked question groups 3–6, 26–27, 30–31, 32–34, 36–38, 40–42, 43–45, 49–50, 51–52 and 55–59. The printed answer explanations were reviewed through question 67. Matching was checked against the existing cell/membrane, excitable-tissue/action-potential, synapse, and muscle banks before adding content.
+
+- Existing bank coverage accounts for the major concepts in the source: osmolarity and tonicity; Nernst and Goldman equations; resting potential and ionic driving force; voltage-gated Na+ and K+ channel phases; myelination and saltatory conduction; motor-unit recruitment and size principle; skeletal sarcomere bands, cross-bridge cycling, excitation–contraction coupling, tetanus and muscle fibre types; smooth-muscle calmodulin/MLCK regulation, latch state and calcium sensitisation; neuromuscular transmission; myasthenia gravis and Lambert–Eaton syndrome; and disuse atrophy.
+- Specific reinforcement gaps addressed with original, independently worded items: transient red-cell shrinkage followed by volume recovery when exposed to permeant urea (cell bank item 047); the relation between myosin ATPase activity and maximal shortening velocity (muscle bank item mus-093); and a five-statement T/F synthesis covering permeant-solute volume shifts, osmolarity calculation, filament sliding and muscle shortening mechanics (tf-pg-membrane-muscle-source-001).
+- Source question 35 contains an apparent answer-key inconsistency: the printed key labels option D, but its explanation states that chamber A has ten times the sodium concentration of chamber B, which corresponds to option A in the printed choices. This is flagged for academic review and has not been silently corrected in the bank.
+- Diagram-dependent questions (including the membrane-potential points, transport curves, and length–tension traces) were mapped conceptually; their original diagrams are not reproduced as text-only items. No attempt was made to infer missing diagram labels where the figure itself is required.
+
+The new additions remain unverified/draft-unverified. This is a first-pass Unit II reconciliation checkpoint, not academic sign-off; source answer-key accuracy and diagram interpretation still require independent review.
