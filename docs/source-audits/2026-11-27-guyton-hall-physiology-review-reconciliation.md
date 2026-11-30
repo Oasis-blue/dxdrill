@@ -127,3 +127,16 @@ The Unit II source section (PDF pages 15–42) contains 67 numbered questions, i
 - Diagram-dependent questions (including the membrane-potential points, transport curves, and length–tension traces) were mapped conceptually; their original diagrams are not reproduced as text-only items. No attempt was made to infer missing diagram labels where the figure itself is required.
 
 The new additions remain unverified/draft-unverified. This is a first-pass Unit II reconciliation checkpoint, not academic sign-off; source answer-key accuracy and diagram interpretation still require independent review.
+
+
+## Unit III item-level reconciliation checkpoint — 1 December 2026
+
+The Unit III source section (PDF pages 43–71) contains 79 numbered questions. The source stems and answer explanations were reviewed, and coverage was cross-checked against the existing cardiac muscle/cardiac-cycle, ECG and cardiac-output MCQ banks and the shared T/F bank.
+
+- Existing coverage was found for pressure-volume loops, stroke volume/ejection fraction, heart sounds, valve timing, cardiac action-potential phases, calcium-dependent cardiac contraction, SA/AV nodal electrophysiology, autonomic regulation, AV nodal delay, conduction-system hierarchy, ECG calibration and limb leads, Einthoven's law, QT/PR/QRS intervals, mean electrical axis, axis deviation, bundle branch block, myocardial infarction patterns, atrial fibrillation, AV blocks, premature beats, ventricular tachycardia/fibrillation, cardiac output and cardiac reserve.
+- Two targeted MCQ reinforcements were added: the slow intrinsic escape rate of distal Purkinje pacemakers (cardiac-cycle bank item 047) and the AV dissociation pattern of complete heart block (ECG bank item 028).
+- One five-statement T/F synthesis was added covering pacemaker hierarchy, AV nodal delay, refractory period and re-entry, atrial fibrillation and complete AV block (tf-pc-guyton-heart-source-001).
+- Several source questions depend on ECG tracings, axis diagrams or pressure-volume figures. These were matched conceptually against existing banks; no missing figure details were guessed or reconstructed from text extraction alone.
+- The source key was checked against the explanations, but the answer key has not been independently validated. Source items are not copied verbatim into DxDrill.
+
+All additions remain unverified/draft-unverified and require academic review. This is a first-pass Unit III reconciliation checkpoint, not academic sign-off.
