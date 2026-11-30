@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc;
   var L = {
     loading: false, loaded: false, editor: false, userId: "", collections: [], items: [], answers: [], rubrics: [],
-    editors: [], revisions: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", collectionStatus: "all", error: "", editorListError: "",
+    editors: [], revisions: [], audit: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", collectionStatus: "all", error: "", editorListError: "",
     busy: false
   };
   function cloud() { return DX.cloud; }
@@ -60,7 +60,7 @@
     if (!C || !C.user || !C.sb) return Promise.resolve(L);
     if (L.userId !== C.user.id) {
       L.userId = C.user.id; L.loaded = false; L.editor = false;
-      L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.revisions = []; L.userResults = [];
+      L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.revisions = []; L.audit = []; L.userResults = [];
       L.userSearch = ""; L.collectionSearch = ""; L.collectionType = "all"; L.collectionStatus = "all"; L.error = ""; L.editorListError = "";
     }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
@@ -76,16 +76,18 @@
         C.sb.from("library_revisions").select("id,entity_type,entity_id,payload,status,created_by,created_at").eq("status","pending_review").order("created_at",{ascending:true}),
         C.sb.from("library_collections")
           .select("id,source_institution_label,collection_type,title,cohort_label,academic_year,session_label,subject_id,source_attribution,provenance_notes,rights_status,rights_basis,audience_scope,status,created_at")
-          .order("created_at", { ascending: false })
+          .order("created_at", { ascending: false }),
+        C.sb.from("library_audit_log").select("id,entity_type,entity_id,action,actor_id,before_data,after_data,note,created_at").order("created_at", { ascending: false }).limit(100)
       ];
       if (C.profile && C.profile.is_admin) tasks.push(C.sb.rpc("admin_list_library_content_editors"));
       return Promise.all(tasks).then(function (results) {
         L.revisions = results[0].error ? [] : (results[0].data || []);
         if (results[1].error) throw results[1].error;
         L.collections = results[1].data || [];
+        L.audit = results[2] && !results[2].error ? (results[2].data || []) : [];
         if (C.profile && C.profile.is_admin) {
-          if (results[2] && results[2].error) L.editorListError = "Apply supabase/update-36.sql to show the current editor list.";
-          else if (results[2]) L.editors = results[2].data || [];
+          if (results[3] && results[3].error) L.editorListError = "Apply supabase/update-36.sql to show the current editor list.";
+          else if (results[3]) L.editors = results[3].data || [];
         }
         if (!L.collections.length) { L.items = []; return null; }
         var ids = L.collections.map(function (c) { return c.id; });
@@ -228,6 +230,19 @@
           '<button type="button" class="btn small ghost" data-act="lib-revision-review" data-decision="reject" data-id="' + esc(r.id) + '">Reject</button></div>';
       }).join('') + '</details>';
   }
+  function auditHistoryHtml() {
+    var rows = L.audit.map(function (entry) {
+      var details = [];
+      if (entry.before_data) details.push('<p><b>Before</b>: <code>' + esc(JSON.stringify(entry.before_data)) + '</code></p>');
+      if (entry.after_data) details.push('<p><b>After</b>: <code>' + esc(JSON.stringify(entry.after_data)) + '</code></p>');
+      if (entry.note) details.push('<p><b>Note</b>: ' + esc(entry.note) + '</p>');
+      return '<div class="rep-item"><b>' + esc(String(entry.action || '').replace(/_/g, ' ')) + '</b><p class="hint">' +
+        esc(entry.entity_type) + ' · ' + esc(String(entry.entity_id || '').slice(0, 8)) + ' · ' +
+        esc(new Date(entry.created_at).toLocaleString()) + '</p>' + details.join('') + '</div>';
+    }).join('');
+    return '<details class="section stack"><summary><b>Content audit history</b><span class="hint">Latest ' + L.audit.length + ' recorded changes</span></summary>' +
+      (rows || '<p class="muted">No audit events recorded yet.</p>') + '</details>';
+  }
   function render() {
     if (!L.editor) return "";
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
@@ -246,7 +261,7 @@
       '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text, with secure image attachments available where a source question requires them. Source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
-      (DX.library && DX.library.workflowReviewQueueHtml ? DX.library.workflowReviewQueueHtml() : "") + revisionQueueHtml() +
+      (DX.library && DX.library.workflowReviewQueueHtml ? DX.library.workflowReviewQueueHtml() : "") + revisionQueueHtml() + auditHistoryHtml() +
       '<details class="section stack library-collection-list"' + (L.collectionSearch || L.collectionType !== "all" || L.collectionStatus !== "all" ? ' open' : '') + '><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' total</span></summary><div class="library-collection-list-body">' +
       '<div class="library-collection-filters"><div class="field"><label class="label" for="lib-collection-search">Find a collection</label><input id="lib-collection-search" type="search" value="' + esc(L.collectionSearch) + '" placeholder="Search title, cohort, year or institution"></div>' +
       '<div class="field"><label class="label" for="lib-collection-type">Resource type</label><select id="lib-collection-type"><option value="all"' + (L.collectionType === "all" ? " selected" : "") + '>All types</option><option value="mb"' + (L.collectionType === "mb" ? " selected" : "") + '>MB examinations</option><option value="incourse"' + (L.collectionType === "incourse" ? " selected" : "") + '>Incourses</option><option value="other_assessment"' + (L.collectionType === "other_assessment" ? " selected" : "") + '>Other assessments</option><option value="pbl"' + (L.collectionType === "pbl" ? " selected" : "") + '>Class PBLs</option></select></div>' +
