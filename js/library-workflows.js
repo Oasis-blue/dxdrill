@@ -119,11 +119,32 @@
       '<div class="field"><label class="label" for="libx-derivative-notes-' + esc(item.id) + '">Provenance / adaptation notes</label><textarea id="libx-derivative-notes-' + esc(item.id) + '" rows="2"></textarea></div>' +
       '<button class="btn small" data-act="libx-derivative-create" data-id="' + esc(item.id) + '">Save derivative as draft</button></div></section>';
   }
+  function derivativeReviewQueueHtml() {
+    var admin = !!(C().profile && C().profile.is_admin);
+    var active = S.derivatives.filter(function (d) { return d.review_status === "draft" || d.review_status === "pending_review" || d.review_status === "rejected"; });
+    var pending = active.filter(function (d) { return d.review_status === "pending_review"; }).length;
+    var drafts = active.filter(function (d) { return d.review_status === "draft"; }).length;
+    var rejected = active.filter(function (d) { return d.review_status === "rejected"; }).length;
+    var rows = active.map(function (d) {
+      var item = S.items.filter(function (x) { return x.id === d.source_item_id; })[0] || {};
+      var col = itemCollection(item), author = d.created_by === S.userId, content = d.content || {};
+      var question = content.question || content.stem || content.statement || item.prompt || "Practice derivative";
+      var actions = "";
+      if (d.review_status === "draft" || d.review_status === "rejected") {
+        actions = '<button class="btn small primary" data-act="libx-derivative-submit" data-id="' + esc(d.id) + '">Send for review</button>';
+      } else if (d.review_status === "pending_review") {
+        actions = ((!author || admin) ? '<button class="btn small primary" data-act="libx-derivative-approve" data-id="' + esc(d.id) + '">Approve</button><button class="btn small ghost" data-act="libx-derivative-reject" data-id="' + esc(d.id) + '">Reject</button>' : '<p class="hint">Another editor must review this derivative; authors cannot approve their own work.</p>');
+      }
+      return '<article class="rep-item"><div class="row tight"><b>' + esc(d.derivative_format.replace(/_/g, " ").toUpperCase()) + '</b><span class="label">' + esc(d.review_status.replace(/_/g, " ")) + '</span></div><p class="hint">' + esc(col.title || "Source collection") + '</p><p>' + esc(String(question).slice(0, 260)) + '</p><details><summary>Inspect full practice content</summary><pre class="library-json-preview">' + esc(JSON.stringify(content, null, 2)) + '</pre></details>' + (d.provenance_notes ? '<p class="hint">' + esc(d.provenance_notes) + '</p>' : "") + actions + '</article>';
+    }).join("");
+    return '<section class="section stack library-derivative-review"><h3>MCQ / True–False review queue</h3><p class="hint">This is the approval area. Draft items must first be sent for review; pending items show Approve and Reject here. Approval makes the derivative available in the learner library, not the live question bank.</p><div class="row tight"><span class="label">' + pending + ' awaiting approval</span><span class="label">' + drafts + ' drafts</span><span class="label">' + rejected + ' rejected</span></div>' + (rows || '<p class="muted">No MCQ or True/False derivatives need review.</p>') + '</section>';
+  }
   function workflowHtml() {
     if (!S.editor) return "";
     if (S.loading) return '<section class="section stack"><h3>Structured PBL and practice workflows</h3><p class="muted">Loading stages and derivatives…</p></section>';
     if (S.error) return '<section class="section stack"><h3>Structured PBL and practice workflows</h3><p class="note bad">' + esc(S.error) + '</p><button class="btn small" data-act="libx-refresh">Retry workflow data</button></section>';
     var html = '<section class="section stack library-workflows"><h3>Structured PBL and practice workflows</h3><p class="hint">Build PBL cases in ordered, separately publishable sections. Create MCQ and True/False derivatives for review while preserving the original source item.</p>';
+    html += derivativeReviewQueueHtml();
     S.items.forEach(function (item) {
       var col = itemCollection(item);
       html += '<article class="card library-workflow-card"><div class="row tight"><div><p class="eyebrow">' + esc(col.collection_type === "pbl" ? "Class PBL" : "Source item") + '</p><b>' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</b></div><span class="label">' + esc(item.status) + '</span></div>' +
