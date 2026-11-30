@@ -679,3 +679,17 @@ Three original MCQs were added:
 Added `tf-pl-neuromuscular-source-001`, a five-statement original true/false set covering spinothalamic crossing, spinal reflexes, papilloedema, hyperalgesia and muscle spindle innervation. EMQs 331–340 were reviewed; their case-matching concepts were considered against existing banks, with no separate EMQ copy created.
 
 All new items remain `verified: false`; the T/F set is `draft-unverified`. Structural checks confirm unique IDs, four options per MCQ, valid zero-based answer indices, populated explanations and five Boolean-answer T/F statements. Academic/content review remains outstanding. No deployment or production configuration was changed.
+
+
+## Roddie & Wallace — Special Senses chapter (30 November 2026)
+
+Reviewed source MCQs 341–384 and EMQs 385–394 in the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., including the corresponding answer pages. Compared the section against the existing `pl-special-senses` bank (151 questions at the start of this pass), spanning visual optics and pathways, retinal physiology, audition, vestibular function, taste, smell and clinical correlations. The source EMQs were reviewed as matching-format material and their concepts were checked against existing coverage; they were not copied into the single-best-answer bank as if they were ordinary MCQs.
+
+Three original MCQs were added to `data/questions/pl-special-senses.json`:
+- `pl-special-senses-152`: reduced caloric response in unilateral peripheral vestibular hypofunction (source MCQ 382).
+- `pl-special-senses-153`: graded taste-receptor potentials and frequency coding of afferent impulses (source MCQs 347 and 369).
+- `pl-special-senses-154`: audiometric air-bone gap distinguishing conductive from sensorineural hearing loss (source MCQ 370; EMQ 394).
+
+One five-statement T/F set, `tf-pl-special-senses-source-001`, was added to `data/questions/tf-core-expansion.json`, covering cone/rod dark adaptation, endolymph composition and potential, taste intensity coding, otolith versus semicircular-canal function, and the audiometric pattern of conductive hearing loss.
+
+All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
