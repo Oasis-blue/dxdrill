@@ -763,3 +763,15 @@ Three original, independently worded MCQs were added to `data/questions/phys-mus
 One five-statement T/F set, `tf-phys-exercise-source-001`, was added to `data/questions/tf-core-expansion.json`, covering endurance-muscle oxidative adaptations, local exercise hyperaemia, early neural strength gains, heat-related vasodilation and delayed post-exercise hypoglycaemia.
 
 All new records are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Interpretative Questions reconciliation (1 December 2026)
+
+Reviewed the Interpretative Questions section, source MCQs 692–708 and EMQs 709–714, including the printed answer explanations and the associated graph/table interpretation tasks. Coverage checks included oxygen and carbon-dioxide dissociation, respiratory mechanics and pulmonary function, acid–base interpretation, renal glucose handling and clearance, red-cell indices, ECG interpretation, ventricular function, special senses, exercise haemodynamics, renal perfusion, glucose tolerance and growth. Existing banks already cover many of the underlying physiological principles; matching-format EMQs were retained as coverage references and were not imported as ordinary single-best-answer MCQs.
+
+One original MCQ was added to `data/questions/phys-renal-tests-failure.json`:
+- `phys-renal-tests-failure-024`: calculation and interpretation of separate-kidney creatinine and PAH clearances from ureteric urine collections, identifying reduced effective renal plasma flow in unilateral renal artery stenosis (source MCQ 705).
+
+One five-statement T/F set, `tf-interpretive-physiology-source-001`, was added to `data/questions/tf-core-expansion.json`, covering the 2,3-BPG shift, airflow timing, glucose transport maximum, unilateral PAH clearance and hypoxia-related peripheral vasoconstriction (source MCQs 692, 693, 700, 705 and 707).
+
+The six EMQs (709–714) were reviewed as matching-format material, including menstrual-cycle traces, exercise responses, the ventricular pressure–volume loop, flow–volume loop, lower-body suction and catecholamine infusion responses. No dedicated EMQ type was fabricated. All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic verification. This is targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of every printed answer. No production deployment or learner-runtime test is implied.
