@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc;
   var L = {
     loading: false, loaded: false, editor: false, userId: "", collections: [], items: [], answers: [], rubrics: [],
-    editors: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", collectionStatus: "all", error: "", editorListError: "",
+    editors: [], revisions: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", collectionStatus: "all", error: "", editorListError: "",
     busy: false
   };
   function cloud() { return DX.cloud; }
@@ -60,7 +60,7 @@
     if (!C || !C.user || !C.sb) return Promise.resolve(L);
     if (L.userId !== C.user.id) {
       L.userId = C.user.id; L.loaded = false; L.editor = false;
-      L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.userResults = [];
+      L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.revisions = []; L.userResults = [];
       L.userSearch = ""; L.collectionSearch = ""; L.collectionType = "all"; L.collectionStatus = "all"; L.error = ""; L.editorListError = "";
     }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
@@ -73,6 +73,7 @@
         return null;
       }
       var tasks = [
+        C.sb.from("library_revisions").select("id,entity_type,entity_id,payload,status,created_by,created_at").eq("status","pending_review").order("created_at",{ascending:true}),
         C.sb.from("library_collections")
           .select("id,source_institution_label,collection_type,title,cohort_label,academic_year,session_label,subject_id,source_attribution,provenance_notes,rights_status,rights_basis,audience_scope,status,created_at")
           .order("created_at", { ascending: false })
@@ -80,10 +81,12 @@
       if (C.profile && C.profile.is_admin) tasks.push(C.sb.rpc("admin_list_library_content_editors"));
       return Promise.all(tasks).then(function (results) {
         if (results[0].error) throw results[0].error;
-        L.collections = results[0].data || [];
+        L.revisions = results[0].data || [];
+        if (results[1].error) throw results[1].error;
+        L.collections = results[1].data || [];
         if (C.profile && C.profile.is_admin) {
-          if (results[1].error) L.editorListError = "Apply supabase/update-36.sql to show the current editor list.";
-          else L.editors = results[1].data || [];
+          if (results[2] && results[2].error) L.editorListError = "Apply supabase/update-36.sql to show the current editor list.";
+          else if (results[2]) L.editors = results[2].data || [];
         }
         if (!L.collections.length) { L.items = []; return null; }
         var ids = L.collections.map(function (c) { return c.id; });
@@ -212,6 +215,19 @@
       '<button type="button" class="btn small primary" data-act="lib-item-create" data-id="' + esc(c.id) + '">Save source item as draft</button>' +
       '</div></details></details></div></details>';
   }
+  function revisionQueueHtml() {
+    if (!L.revisions.length) return '<details class="section stack"><summary><b>Revision review queue</b><span class="hint">No pending revisions</span></summary><p class="muted">Published-content edits awaiting independent review will appear here.</p></details>';
+    return '<details class="section stack" open><summary><b>Revision review queue</b><span class="hint">' + L.revisions.length + ' awaiting review</span></summary>' +
+      L.revisions.map(function(r) {
+        var fields = Object.keys(r.payload || {}).map(function(k) {
+          var v = r.payload[k];
+          return '<p><b>' + esc(k.replace(/_/g, ' ')) + '</b>: ' + esc(typeof v === 'string' ? v : JSON.stringify(v)) + '</p>';
+        }).join('');
+        return '<div class="rep-item"><span class="label">' + esc(r.entity_type) + ' · ' + esc(String(r.entity_id).slice(0,8)) + '</span><p class="hint">Submitted ' + esc(new Date(r.created_at).toLocaleString()) + '</p>' + fields +
+          '<button type="button" class="btn small primary" data-act="lib-revision-review" data-decision="approve" data-id="' + esc(r.id) + '">Approve</button> ' +
+          '<button type="button" class="btn small ghost" data-act="lib-revision-review" data-decision="reject" data-id="' + esc(r.id) + '">Reject</button></div>';
+      }).join('') + '</details>';
+  }
   function render() {
     if (!L.editor) return "";
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
@@ -230,7 +246,7 @@
       '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text, with secure image attachments available where a source question requires them. Source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
-      (DX.library && DX.library.workflowReviewQueueHtml ? DX.library.workflowReviewQueueHtml() : "") +
+      (DX.library && DX.library.workflowReviewQueueHtml ? DX.library.workflowReviewQueueHtml() : "") + revisionQueueHtml() +
       '<details class="section stack library-collection-list"' + (L.collectionSearch || L.collectionType !== "all" || L.collectionStatus !== "all" ? ' open' : '') + '><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' total</span></summary><div class="library-collection-list-body">' +
       '<div class="library-collection-filters"><div class="field"><label class="label" for="lib-collection-search">Find a collection</label><input id="lib-collection-search" type="search" value="' + esc(L.collectionSearch) + '" placeholder="Search title, cohort, year or institution"></div>' +
       '<div class="field"><label class="label" for="lib-collection-type">Resource type</label><select id="lib-collection-type"><option value="all"' + (L.collectionType === "all" ? " selected" : "") + '>All types</option><option value="mb"' + (L.collectionType === "mb" ? " selected" : "") + '>MB examinations</option><option value="incourse"' + (L.collectionType === "incourse" ? " selected" : "") + '>Incourses</option><option value="other_assessment"' + (L.collectionType === "other_assessment" ? " selected" : "") + '>Other assessments</option><option value="pbl"' + (L.collectionType === "pbl" ? " selected" : "") + '>Class PBLs</option></select></div>' +
@@ -247,6 +263,20 @@
     var C = cloud(), action = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     if (!C || !C.sb || !C.user || !L.editor) return true;
     if (action === "lib-refresh") { reload(); return true; }
+    if (action === "lib-state") {
+      b.disabled = true;
+      C.sb.rpc("library_set_content_state", { p_entity_type: b.getAttribute("data-type"), p_entity_id: id, p_action: b.getAttribute("data-state") })
+        .then(function(r) { if (r.error) throw r.error; notify("Content status updated."); return reload(); })
+        .catch(function(error) { notify(error.message || "Could not update content status.", true); b.disabled = false; });
+      return true;
+    }
+    if (action === "lib-revision-review") {
+      b.disabled = true;
+      C.sb.rpc("library_review_revision", { p_revision_id: id, p_decision: b.getAttribute("data-decision"), p_note: null })
+        .then(function(r) { if (r.error) throw r.error; notify("Revision decision saved."); return reload(); })
+        .catch(function(error) { notify(error.message || "Could not review this revision.", true); b.disabled = false; });
+      return true;
+    }
     if (action === "lib-user-search") {
       if (!C.profile || !C.profile.is_admin) return true;
       L.userSearch = val("lib-user-search");
