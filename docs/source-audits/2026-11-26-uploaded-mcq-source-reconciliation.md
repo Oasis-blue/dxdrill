@@ -707,3 +707,17 @@ Three original MCQs were added:
 One five-statement T/F set, `tf-urinary-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering afferent arteriolar constriction, clearance below transport maximum, ADH action, aldosterone and potassium handling, and sympathetic bladder storage.
 
 The EMQs were reviewed as matching-format material and checked against existing coverage; they were not copied into the single-best-answer banks as ordinary MCQs. All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not one-to-one transcription or independent validation of every printed answer explanation. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Endocrine System chapter (30 November 2026)
+
+Reviewed the Endocrine System section of the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., covering source MCQs 445–501 and EMQs 502–507, including the corresponding answer pages. The existing physiology endocrine banks were checked across hypothalamic-pituitary regulation, adrenal glands, pancreatic hormones and other hormones/calcium-thyroid physiology. Existing coverage was retained where concepts were already represented; EMQ concepts were considered in the coverage review rather than copied into the single-best-answer bank as ordinary MCQs.
+
+Three original, independently worded MCQs were added:
+- `pe-hypothalamus-and-pituitary-006`: circadian hypothalamic-pituitary drive and the pre-waking cortisol rise (source MCQs 447 and 479).
+- `pe-adrenal-glands-006`: glucocorticoid suppression of fibroblast activity and wound repair (source MCQs 451 and 492).
+- `pe-pancreas-006`: insulin-mediated cellular potassium uptake in hyperkalaemia (source MCQs 463 and 483).
+
+One five-statement T/F set, `tf-endocrine-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering circadian ACTH/cortisol regulation, glucocorticoid effects on wound healing, insulin-mediated potassium shift, PTH-related phosphate excretion and calcitriol-dependent intestinal calcium absorption.
+
+All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
