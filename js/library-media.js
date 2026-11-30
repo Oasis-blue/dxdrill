@@ -7,7 +7,30 @@
   var bucket = "library-question-media", busy = {}, learnerPending = {};
   function cloud() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
-  function toast(msg, bad) { if (DX.toast) DX.toast(msg, bad ? "error" : "success"); }
+  function toast(msg, bad) {
+    if (typeof DX.toast === "function") {
+      try { DX.toast(msg, bad ? "error" : "success"); return; } catch (e) { console.warn("DxDrill toast failed:", e); }
+    }
+    var region = document.getElementById("toast-region");
+    if (!region) {
+      region = document.createElement("div");
+      region.id = "toast-region";
+      region.className = "dxtoast-region";
+      region.setAttribute("aria-live", "polite");
+      region.setAttribute("aria-atomic", "true");
+      document.body.appendChild(region);
+    }
+    var note = document.createElement("p");
+    note.className = "note " + (bad ? "bad" : "good");
+    note.setAttribute("role", bad ? "alert" : "status");
+    note.textContent = msg;
+    region.appendChild(note);
+    window.setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 8000);
+  }
+  function errorText(err) {
+    if (!err) return "Unknown error";
+    return [err.message, err.details, err.hint, err.code ? "Code: " + err.code : ""].filter(Boolean).join(" · ") || String(err);
+  }
   function extension(file) {
     var m = { "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif" };
     return m[file.type] || "";
@@ -120,9 +143,12 @@
       if (alt.length < 3) { toast("Add an accessible description of the image.", true); return; }
       busy[itemId] = true; upload.disabled = true;
       var path = itemId + "/" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2)) + "." + extension(file);
+      var uploaded = false, stage = "Storage upload";
       c.sb.storage.from(bucket).upload(path, file, { contentType: file.type, upsert: false })
         .then(function (r) {
           if (r.error) throw r.error;
+          uploaded = true;
+          stage = "Saving attachment record";
           return c.sb.from("library_item_media").insert({
             item_id: itemId, media_kind: "image", sort_order: Date.now(),
             storage_path: path, file_name: file.name, mime_type: file.type, byte_size: file.size,
@@ -132,10 +158,26 @@
           if (r.error) throw r.error;
           toast("Image uploaded and attached as a draft. It will appear to learners only when published.");
           if (fileInput) fileInput.value = "";
-          var host = document.querySelector("[data-library-key='item-" + itemId + "'] .library-source-body");
+          var host = document.querySelector("[data-library-key='item-" + itemId + "'] .library-source-body") ||
+            document.querySelector("[data-library-key='item-" + itemId + "']");
           if (host) mediaPanel(itemId, host);
         }).catch(function (err) {
-          toast(err && err.message ? err.message : "Image upload failed.", true);
+          var detail = errorText(err);
+          console.error("Question image upload failed during " + stage + ":", err);
+          if (uploaded) {
+            return c.sb.storage.from(bucket).remove([path]).then(function (cleanup) {
+              if (cleanup.error) {
+                console.error("Orphaned question image could not be removed:", cleanup.error);
+                toast(stage + " failed: " + detail + ". The uploaded file could not be cleaned up; contact an administrator.", true);
+              } else {
+                toast(stage + " failed: " + detail + ". The incomplete upload was cleaned up; no attachment was saved.", true);
+              }
+            }).catch(function (cleanupError) {
+              console.error("Question image cleanup failed:", cleanupError);
+              toast(stage + " failed: " + detail + ". Cleanup also failed: " + errorText(cleanupError), true);
+            });
+          }
+          toast(stage + " failed: " + detail, true);
         }).finally(function () { busy[itemId] = false; upload.disabled = false; });
       return;
     }
