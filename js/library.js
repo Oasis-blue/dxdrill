@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc;
   var L = {
     loading: false, loaded: false, editor: false, userId: "", collections: [], items: [], answers: [], rubrics: [],
-    editors: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", error: "", editorListError: "",
+    editors: [], userResults: [], userSearch: "", collectionSearch: "", collectionType: "all", collectionStatus: "all", error: "", editorListError: "",
     busy: false
   };
   function cloud() { return DX.cloud; }
@@ -13,8 +13,19 @@
     else if (cloud()) cloud().msg = message;
   }
   function repaint() {
-    var C = cloud();
-    if (location.hash === "#account" && C && C.app && DX.account) DX.account.render(C.app);
+    var C = cloud(), openKeys = [];
+    if (location.hash === "#account" && C && C.app && DX.account) {
+      Array.prototype.forEach.call(C.app.querySelectorAll("[data-library-key][open]"), function (node) {
+        openKeys.push(node.getAttribute("data-library-key"));
+      });
+      DX.account.render(C.app);
+      openKeys.forEach(function (key) {
+        var node = Array.prototype.find.call(C.app.querySelectorAll("[data-library-key]"), function (el) {
+          return el.getAttribute("data-library-key") === key;
+        });
+        if (node) node.open = true;
+      });
+    }
   }
   function topicRows() {
     var rows = [];
@@ -43,7 +54,7 @@
     if (L.userId !== C.user.id) {
       L.userId = C.user.id; L.loaded = false; L.editor = false;
       L.collections = []; L.items = []; L.answers = []; L.rubrics = []; L.editors = []; L.userResults = [];
-      L.userSearch = ""; L.collectionSearch = ""; L.collectionType = "all"; L.error = ""; L.editorListError = "";
+      L.userSearch = ""; L.collectionSearch = ""; L.collectionType = "all"; L.collectionStatus = "all"; L.error = ""; L.editorListError = "";
     }
     if (L.loading || (L.loaded && !force)) return Promise.resolve(L);
     L.loading = true; L.error = ""; L.editorListError = "";
@@ -130,6 +141,9 @@
     var q = L.collectionSearch.toLowerCase();
     return L.collections.filter(function (c) {
       if (L.collectionType !== "all" && c.collection_type !== L.collectionType) return false;
+      if (L.collectionStatus === "unpublished" && c.status !== "draft" && c.status !== "pending_review") return false;
+      if (L.collectionStatus === "published" && c.status !== "published") return false;
+      if (L.collectionStatus === "archived" && c.status !== "archived") return false;
       if (!q) return true;
       return [c.title,c.cohort_label,c.academic_year,c.session_label,c.source_institution_label,c.source_attribution]
         .filter(Boolean).join(" ").toLowerCase().indexOf(q) > -1;
@@ -149,7 +163,7 @@
         (x.descriptor ? '<p class="hint">' + esc(x.descriptor) + '</p>' : '') +
         '</div>';
     }).join("");
-    return '<details class="rep-item library-source-item"><summary class="library-source-summary"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span><span class="hint">' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</span></summary><div class="library-source-body">' +
+    return '<details class="rep-item library-source-item" data-library-key="item-' + esc(item.id) + '"><summary class="library-source-summary"><span class="label">' + esc(item.item_format.replace(/_/g, " ")) + ' · ' + esc(item.status) + '</span><span class="hint">' + esc(item.prompt.slice(0, 150)) + (item.prompt.length > 150 ? "…" : "") + '</span></summary><div class="library-source-body">' +
       '<p>' + esc(item.prompt) + '</p><p class="hint">' + esc(topic ? topic.subjectName + " · " + topic.name : item.topic_id || "Topic not mapped") + '</p>' +
       '<details class="library-child-content"><summary><b>Answers, marking rubric and practice tools (' + answers.length + ' answers · ' + rubrics.length + ' criteria)</b></summary>' +
       (answerHtml || '<p class="muted">No answer has been added.</p>') +
@@ -174,14 +188,14 @@
       !!(DX.library.hasDraftWorkflowContent && DX.library.hasDraftWorkflowContent(c.id));
     var canPublish = c.rights_status === "cleared" && c.status !== "archived" && (c.status !== "published" || hasDraftUpdates);
     var rights = admin ? (c.rights_status !== "cleared" ? '<div class="field"><label class="label" for="lib-rights-' + esc(c.id) + '">Rights evidence / permission basis</label><textarea id="lib-rights-' + esc(c.id) + '" rows="2" placeholder="Record the permission, licence or other basis for sharing"></textarea></div><button type="button" class="btn small" data-act="lib-rights-clear" data-id="' + esc(c.id) + '">Clear sharing rights</button>' : '<p class="hint">Sharing rights cleared · ' + esc(c.rights_basis || "Basis recorded") + '</p>') : "";
-    return '<details class="card library-collection"><summary class="library-collection-summary"><div><p class="eyebrow">' +
+    return '<details class="card library-collection" data-library-key="collection-' + esc(c.id) + '"><summary class="library-collection-summary"><div><p class="eyebrow">' +
       esc(c.collection_type === "pbl" ? "Class PBL" : "Past Questions · " + c.collection_type.replace(/_/g, " ")) +
       '</p><h3>' + esc(c.title) + '</h3></div><span class="label">' + esc(c.status) + '</span><span class="hint">' + items.length + ' source items</span></summary><div class="library-collection-body">' +
       '<p class="hint">' + esc([c.cohort_label, c.academic_year, c.session_label, c.source_institution_label || c.source_attribution].filter(Boolean).join(" · ") || "Source details not yet recorded") + '</p>' +
       '<p class="hint">Rights: ' + esc(c.rights_status) + ' · ' + items.length + ' source item' + (items.length === 1 ? "" : "s") + '</p>' +
       rights +
       (canPublish ? (items.length ? '<div class="library-publish-panel"><p class="hint">Publish the collection and learner-safe source content together. Facilitator-only notes stay private; practice derivatives still require independent approval.</p><button type="button" class="btn primary" data-act="lib-collection-publish" data-id="' + esc(c.id) + '">' + (c.status === "published" ? "Publish updates" : "Publish collection") + '</button></div>' : '<p class="note">Add at least one source question before publishing.</p>') : (c.status === "published" ? '<p class="library-published-state">✓ Published · visible in Resources</p>' : c.status === "archived" ? '<p class="hint">Archived · hidden from learners.</p>' : "")) +
-      '<details class="library-items"><summary><b>Source items (' + items.length + ')</b></summary>' +
+      '<details class="library-items" data-library-key="items-' + esc(c.id) + '"><summary><b>Source items (' + items.length + ')</b></summary>' +
       (items.length ? items.map(itemHtml).join("") : '<p class="muted">No source questions or cases have been added yet.</p>') +
       '<details class="library-item-create"><summary><b>Add an original source item</b></summary><div class="library-item-form">' +
       '<div class="field"><label class="label" for="lib-item-format-' + esc(c.id) + '">Question / case format</label><select id="lib-item-format-' + esc(c.id) + '">' +
@@ -194,7 +208,7 @@
   function render() {
     if (!L.editor) return "";
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
-    if (L.loading) return '<section class="section stack"><h2>Structured learning library</h2><p class="muted">Loading collections and permissions…</p></section>';
+    if (L.loading && !L.loaded) return '<section class="section stack"><h2>Structured learning library</h2><p class="muted">Loading collections and permissions…</p></section>';
     if (L.error) return '<section class="section stack"><h2>Structured learning library</h2><p class="note bad">' + esc(L.error) + '</p><button type="button" class="btn small" data-act="lib-refresh">Retry</button></section>';
     var form = '<details class="section stack library-create library-create-collapsed"><summary><b>Create a source collection</b><span class="hint"> Add past questions, an assessment or a class PBL</span></summary><div class="library-create-body"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type. Only create MB collections for cohorts that have actually sat the examination; the currently confirmed FUHSO MB source is U20 Pioneer Set.</p>' +
       '<div class="field"><label class="label" for="lib-type">Collection type</label><select id="lib-type"><option value="mb">MB examination</option><option value="incourse">Incourse</option><option value="other_assessment">Other formal assessment</option><option value="pbl">Class PBL</option></select></div>' +
@@ -209,14 +223,15 @@
       '<button type="button" class="btn primary" data-act="lib-collection-create">Create draft collection</button></div></details>';
     return '<section class="section stack library-admin" id="structured-library"><header><p class="eyebrow">Content management</p><h2>Structured learning library</h2><p class="hint">Original assessment and PBL content is stored as structured text. It is not a file-upload repository, and source items remain separate from practice-bank derivatives.</p></header>' +
       (L.error ? '<p class="note bad">' + esc(L.error) + '</p>' : "") + form +
-      '<details class="section stack library-collection-list"' + (L.collectionSearch || L.collectionType !== "all" ? ' open' : '') + '><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' total</span></summary><div class="library-collection-list-body">' +
+      '<details class="section stack library-collection-list"' + (L.collectionSearch || L.collectionType !== "all" || L.collectionStatus !== "all" ? ' open' : '') + '><summary><b>Source collections</b><span class="hint">' + L.collections.length + ' total</span></summary><div class="library-collection-list-body">' +
       '<div class="library-collection-filters"><div class="field"><label class="label" for="lib-collection-search">Find a collection</label><input id="lib-collection-search" type="search" value="' + esc(L.collectionSearch) + '" placeholder="Search title, cohort, year or institution"></div>' +
-      '<div class="field"><label class="label" for="lib-collection-type">Resource type</label><select id="lib-collection-type"><option value="all"' + (L.collectionType === "all" ? " selected" : "") + '>All types</option><option value="mb"' + (L.collectionType === "mb" ? " selected" : "") + '>MB examinations</option><option value="incourse"' + (L.collectionType === "incourse" ? " selected" : "") + '>Incourses</option><option value="other_assessment"' + (L.collectionType === "other_assessment" ? " selected" : "") + '>Other assessments</option><option value="pbl"' + (L.collectionType === "pbl" ? " selected" : "") + '>Class PBLs</option></select></div></div>' +
+      '<div class="field"><label class="label" for="lib-collection-type">Resource type</label><select id="lib-collection-type"><option value="all"' + (L.collectionType === "all" ? " selected" : "") + '>All types</option><option value="mb"' + (L.collectionType === "mb" ? " selected" : "") + '>MB examinations</option><option value="incourse"' + (L.collectionType === "incourse" ? " selected" : "") + '>Incourses</option><option value="other_assessment"' + (L.collectionType === "other_assessment" ? " selected" : "") + '>Other assessments</option><option value="pbl"' + (L.collectionType === "pbl" ? " selected" : "") + '>Class PBLs</option></select></div>' +
+      '<div class="field"><label class="label" for="lib-collection-status">Publication status</label><select id="lib-collection-status"><option value="all"' + (L.collectionStatus === "all" ? " selected" : "") + '>All statuses</option><option value="unpublished"' + (L.collectionStatus === "unpublished" ? " selected" : "") + '>Unpublished (draft / pending review)</option><option value="published"' + (L.collectionStatus === "published" ? " selected" : "") + '>Published</option><option value="archived"' + (L.collectionStatus === "archived" ? " selected" : "") + '>Archived</option></select></div></div>' +
       '<p class="hint">' + visibleCollections().length + ' of ' + L.collections.length + ' collections shown</p>' +
       (L.collections.length ? (visibleCollections().length ? visibleCollections().map(collectionHtml).join("") : '<p class="muted">No collections match this search. Try another term or choose All types.</p>') : '<p class="muted">No collections yet. Create the first draft above.</p>') + '</div></details>' +
       (admin ? editorDirectoryHtml() : "") + '</section>';
   }
-  function reload() { L.loaded = false; return load(true); }
+  function reload() { return load(true); }
   function onClick(e) {
     var b = e.target.closest("[data-act]");
     if (!b || b.getAttribute("data-act").indexOf("lib-") !== 0) return false;
@@ -356,6 +371,11 @@
   document.addEventListener("change", function (e) {
     if (!e.target || e.target.id !== "lib-collection-type") return;
     L.collectionType = e.target.value || "all";
+    repaint();
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "lib-collection-status") return;
+    L.collectionStatus = e.target.value || "all";
     repaint();
   });
   DX.library = { load: load, render: render, onClick: onClick, reload: reload };
