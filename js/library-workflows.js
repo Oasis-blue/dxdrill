@@ -176,6 +176,7 @@
       return ids.indexOf(part.item_id) > -1 && (part.status === "draft" || part.status === "pending_review");
     });
   };
+  DX.library.workflowReviewQueueHtml = function () { return S.editor && !S.loading && !S.error ? derivativeReviewQueueHtml() : ""; };
   DX.library.workflowItemHtml = function (item) {
     var col = itemCollection(item);
     var content = (col && (col.collection_type === "pbl" || item.item_format === "case") ? partHtml(item) : "") + derivativeHtml(item);
