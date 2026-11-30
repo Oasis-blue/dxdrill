@@ -144,7 +144,13 @@
       }
       return '<article class="rep-item"><div class="row tight"><b>' + esc(d.derivative_format.replace(/_/g, " ").toUpperCase()) + '</b><span class="label">' + esc(d.review_status.replace(/_/g, " ")) + '</span></div><p class="hint">' + esc(col.title || "Source collection") + '</p><p>' + esc(String(question).slice(0, 260)) + '</p><details><summary>Inspect full practice content</summary><pre class="library-json-preview">' + esc(JSON.stringify(content, null, 2)) + '</pre></details>' + (d.provenance_notes ? '<p class="hint">' + esc(d.provenance_notes) + '</p>' : "") + actions + '</article>';
     }).join("");
-    return '<section class="section stack library-derivative-review"><h3>MCQ / True–False review queue</h3><p class="hint">This is the approval area. Draft items must first be sent for review; pending items show Approve and Reject here. Approval makes the derivative available in the learner library, not the live question bank.</p><div class="row tight"><span class="label">' + pending + ' awaiting approval</span><span class="label">' + drafts + ' drafts</span><span class="label">' + rejected + ' rejected</span></div>' + (rows || '<p class="muted">No MCQ or True/False derivatives need review.</p>') + '</section>';
+    var eligibleApproval = active.filter(function (d) { return d.review_status === "pending_review" && (d.created_by !== S.userId || admin); }).length;
+    var submitCount = drafts + rejected;
+    return '<details class="section stack library-derivative-review"><summary><b>MCQ / True–False review queue</b><span class="hint"> ' + pending + ' awaiting approval · ' + drafts + ' drafts · ' + rejected + ' rejected</span></summary><div class="library-derivative-review-body"><p class="hint">Review and manage practice derivatives here. Approval makes a derivative available in the learner library; it does not add it to the live question bank.</p><div class="row tight"><span class="label">' + pending + ' awaiting approval</span><span class="label">' + drafts + ' drafts</span><span class="label">' + rejected + ' rejected</span></div><div class="row tight library-derivative-bulk-actions">' +
+      '<button class="btn small" data-act="libx-derivative-submit-all"' + (submitCount ? '' : ' disabled') + '>Send all eligible for review (' + submitCount + ')</button>' +
+      '<button class="btn small primary" data-act="libx-derivative-approve-all"' + (eligibleApproval ? '' : ' disabled') + '>Approve all eligible (' + eligibleApproval + ')</button></div>' +
+      '<p class="hint">Bulk approval excludes your own submissions unless you are an administrator. Individual review controls remain available below.</p>' +
+      (rows || '<p class="muted">No MCQ or True/False derivatives need review.</p>') + '</div></details>';
   }
   function workflowHtml() {
     if (!S.editor) return "";
@@ -209,6 +215,31 @@
       b.disabled = true;
       p.then(function (r) { if (r && r.error) throw r.error; notify(success); return refresh(true); })
         .catch(function (err) { notify(err && err.message ? err.message : "The change could not be saved.", true); b.disabled = false; });
+    }
+    if (action === "libx-derivative-submit-all" || action === "libx-derivative-approve-all") {
+      var isSubmitAll = action === "libx-derivative-submit-all";
+      var adminBulk = !!(cloud.profile && cloud.profile.is_admin);
+      var eligible = S.derivatives.filter(function (d) {
+        if (isSubmitAll) return d.review_status === "draft" || d.review_status === "rejected";
+        return d.review_status === "pending_review" && (d.created_by !== cloud.user.id || adminBulk);
+      });
+      if (!eligible.length) { notify(isSubmitAll ? "There are no drafts or rejected derivatives to submit." : "There are no derivatives eligible for bulk approval.", true); return true; }
+      var verb = isSubmitAll ? "send " + eligible.length + " derivatives for independent review" : "approve " + eligible.length + " pending derivatives and make them available in the learner library";
+      if (!window.confirm("Are you sure you want to " + verb + "? This will not add questions to the live question bank.")) return true;
+      b.disabled = true;
+      var ids = eligible.map(function (d) { return d.id; });
+      cloud.sb.from("library_derivatives").update({ review_status: isSubmitAll ? "pending_review" : "approved" }).in("id", ids).select("id")
+        .then(function (r) {
+          if (r.error) throw r.error;
+          var changed = (r.data || []).length;
+          notify(changed + " of " + ids.length + " derivatives " + (isSubmitAll ? "sent for review." : "approved."));
+          return refresh(true);
+        }).catch(function (err) {
+          notify(err && err.message ? err.message : "The bulk update could not be completed.", true);
+          b.disabled = false;
+          return refresh(true);
+        });
+      return true;
     }
     if (action === "libx-refresh") { refresh(true); return true; }
     if (action === "libx-part-create") {
