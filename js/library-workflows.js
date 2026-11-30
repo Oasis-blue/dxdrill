@@ -10,7 +10,19 @@
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
   function notify(message, bad) { if (DX.toast) DX.toast(message, bad ? "error" : "success"); }
   function repaint() {
-    if (location.hash === "#account" && C().app && DX.account) DX.account.render(C().app);
+    var cloud = C(), openKeys = [];
+    if (location.hash === "#account" && cloud.app && DX.account) {
+      Array.prototype.forEach.call(cloud.app.querySelectorAll("[data-library-key][open]"), function (node) {
+        openKeys.push(node.getAttribute("data-library-key"));
+      });
+      DX.account.render(cloud.app);
+      openKeys.forEach(function (key) {
+        var node = Array.prototype.find.call(cloud.app.querySelectorAll("[data-library-key]"), function (el) {
+          return el.getAttribute("data-library-key") === key;
+        });
+        if (node) node.open = true;
+      });
+    }
   }
   function reset(id) {
     S.userId = id || ""; S.editor = false; S.loading = false; S.loaded = false; S.error = "";
