@@ -91,3 +91,27 @@ The source PDF was inspected directly (PDF pages 8–11). Unit I contains 18 num
 - All five additions are marked unverified/draft-unverified and require academic review. They are independently worded and do not reproduce the source question text.
 
 This is a Unit I progress checkpoint, not a claim that all source items or both matching exercises have been fully reconciled. The remaining Unit I matching items and source answer explanations still need a complete item-level cross-check; the other 14 units remain outstanding. The printed answer key has not been independently validated.
+
+
+### Unit I item-level reconciliation — continuation
+
+The source answer key (PDF pages 11–14) was checked for all 18 numbered MCQs and both matching exercises. Source answer-key matches were confirmed as follows:
+
+- MCQ 1 (glycocalyx): existing coverage in cell bank item 010.
+- MCQ 2 (mRNA): existing coverage in item 028.
+- MCQ 3 (actin in pinocytosis and phagocytosis): existing vesicular/endocytosis coverage; source distinction reviewed.
+- MCQ 4 (cell-specific gene expression): existing coverage in item 030.
+- MCQ 5 (microRNA mechanism): existing regulatory-RNA coverage in item 031.
+- Matching 6–8: acid lipase A → lysosome (existing item 001); α-mannosidase II → Golgi (new item 042); immune-related cell-surface carbohydrate layer → glycocalyx (existing item 010).
+- Matching 9–11: translation initiation → cytosol (new item 043); secreted-protein sorting/packaging → trans-Golgi network (new item 044); nuclear gene transcription → nucleus (new item 045).
+- MCQ 12 (degeneracy of genetic code): new item 038.
+- MCQ 13 (helicase is not directly involved in transcription): new item 046.
+- MCQ 14 (proto-oncogene product): new item 039.
+- MCQ 15 (DNA replication precedes mitosis): new item 040.
+- MCQ 16 (cholesterol and membrane fluidity): existing item 009.
+- MCQ 17 (nucleus distinguishes eukaryotes): new item 041.
+- MCQ 18 (baroreceptor feedback gain): existing homeostasis item 011; source answer is −1.0.
+
+Five additional independently worded MCQs were added for the specific gaps exposed by the matching exercises and MCQ 13: Golgi α-mannosidase II, cytosolic initiation of secretory-protein translation, trans-Golgi packaging, nuclear transcription, and the role of DNA helicase. IDs end in 042–046. All additions remain `verified:false`; they require academic review. The source key was used for source alignment, not treated as independent validation of the underlying physiology.
+
+Unit I now has a documented item-level mapping for its 18 numbered MCQs and both grouped matching exercises. This is a completed first-pass reconciliation, not academic sign-off. The remaining 14 units are still outstanding.
