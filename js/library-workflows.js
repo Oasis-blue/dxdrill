@@ -84,7 +84,7 @@
     var rows = parts.map(function (p) {
       return '<div class="rep-item"><div class="row tight"><span class="label">' + esc(p.part_type.replace(/_/g, " ")) + ' · ' + esc(p.status) + '</span>' +
         (p.reveal_order == null ? '' : '<span class="label">Reveal ' + esc(p.reveal_order) + '</span>') + '</div>' +
-        (p.heading ? '<b>' + esc(p.heading) + '</b>' : '') + '<p>' + esc(p.body) + '</p></div>';
+        (p.heading ? '<b>' + esc(p.heading) + '</b>' : '') + '<p>' + esc(p.body) + '</p><button class="btn small" data-act="libx-part-edit" data-id="' + esc(p.id) + '">Edit section</button> ' + (p.status === 'published' ? '<button class="btn small ghost" data-act="libx-part-state" data-state="unpublish" data-id="' + esc(p.id) + '">Unpublish</button>' : '<button class="btn small ghost" data-act="libx-part-state" data-state="archive" data-id="' + esc(p.id) + '">Archive</button>') + '</div>';
     }).join("");
     return '<section class="library-workflow-block"><h5>Structured case stages and learning content</h5>' +
       (rows || '<p class="muted">No structured parts yet. Add staged reveals, learning objectives, context or instructions without flattening the case into one prompt.</p>') +
@@ -254,6 +254,20 @@
       return true;
     }
     if (action === "libx-refresh") { refresh(true); return true; }
+    if (action === "libx-part-edit") {
+      var partRow = S.parts.filter(function(x){return x.id===id;})[0]; if(!partRow)return true;
+      var heading = window.prompt("Section heading",partRow.heading || ""); if(heading===null)return true;
+      var bodyText = window.prompt("Section content",partRow.body); if(bodyText===null)return true;
+      var revealText = window.prompt("Reveal order (leave blank for none)",partRow.reveal_order == null ? "" : String(partRow.reveal_order)); if(revealText===null)return true;
+      var revealValue = revealText.trim()==="" ? null : Number(revealText);
+      if(revealValue!==null && (!Number.isInteger(revealValue)||revealValue<1)){notify("Reveal order must be a positive whole number.",true);return true;}
+      finish(cloud.sb.rpc("library_stage_revision",{p_entity_type:"part",p_entity_id:id,p_payload:{heading:heading,body:bodyText,reveal_order:revealValue}}),"PBL section edit saved or submitted for review.");
+      return true;
+    }
+    if (action === "libx-part-state") {
+      finish(cloud.sb.rpc("library_set_content_state",{p_entity_type:"part",p_entity_id:id,p_action:b.getAttribute("data-state")}),"PBL section status updated.");
+      return true;
+    }
     if (action === "libx-part-create") {
       var body = val("libx-part-body-" + id), revealText = val("libx-part-reveal-" + id);
       var reveal = revealText === "" ? null : Number(revealText);
