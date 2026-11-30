@@ -629,3 +629,18 @@ Three original, independently worded MCQs were added:
 One five-statement T/F set, `tf-pc-cardio-source-001`, was added for arterial stiffness, venous-occlusion plethysmography, cutaneous arterio-venous anastomoses, intermittent claudication and withdrawal of sympathetic vasoconstrictor tone. Existing coverage was retained where it already tested the relevant EMQ concepts; no redundant bulk conversion of all matching stems was performed.
 
 All four new records are independently worded, carry explanations and remain `verified:false` / `draft-unverified` pending academic review. The source chapter has received a targeted gap-fill pass, not a claim that every printed source item has a one-to-one bank counterpart or that the source's historical clinical statements have been independently validated. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — Respiratory system chapter (30 November 2026)
+
+The respiratory chapter was reviewed from the uploaded 361-page PDF. The source section contains MCQs 139–187 and EMQs 188–194, with answer explanations. The source MCQs and matching-format EMQs were compared against the existing respiratory physiology banks: mechanics of breathing, transport of respiratory gases, pulmonary function tests, hypoxia/special environments and control of respiration.
+
+Existing banks already cover substantial overlap, including respiratory pressures and compliance, surfactant, airway resistance, lung volumes, diffusion, oxygen and carbon dioxide carriage, V/Q matching, chemoreceptors, respiratory reflexes, altitude, diving, hypoxia, spirometry, DLCO, COPD and pneumothorax. EMQ concepts were checked for coverage but not blindly converted into duplicate MCQs.
+
+Two original, independently worded MCQs were added:
+- `pr-mechanics-of-breathing-038`: alveolar humidification and the temperature dependence of saturated water-vapour pressure (source MCQ 139).
+- `pr-pulmonary-function-tests-031`: age-related changes in elastic recoil, residual volume and closing volume (source MCQ 144).
+
+One five-statement T/F set, `tf-pr-respiratory-source-001`, was added covering alveolar water-vapour pressure, age-related pulmonary changes, regional V/Q variation, equal pulmonary/systemic flow, and passive quiet expiration. Existing coverage was retained where the source's other MCQ/EMQ concepts were already represented.
+
+All three new records are independently worded and include explanations. They remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill pass, not a claim of one-to-one reproduction of every printed source question or independent validation of every historical source explanation.
