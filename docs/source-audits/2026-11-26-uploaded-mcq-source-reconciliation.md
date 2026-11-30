@@ -533,3 +533,10 @@ Five original MCQs were added to each of three existing curriculum topic banks a
 Each bank's `topic` value matches an existing topic ID in `data/curriculum.json`. New questions have unique IDs, four options, valid answer indices and explanations; they remain `verified: false` pending academic review. This is targeted curriculum-aligned expansion, not a claim of exhaustive reconciliation of every uploaded source.
 
 **Cumulative source-reconciliation additions: 313 original questions** (298 previously recorded plus these 15).
+
+
+## KLM upper-limb chapter — targeted question-level pass (30 November 2026)
+
+The duplicate upload pair `Klm Anatomy Mcqs (1).pdf` / `Klm Anatomy Mcqs (1)(1).pdf` was treated as one source. The sixth-edition *Appleton & Lange Review of Anatomy* was read directly for Chapter 2, The Upper Limb: the text-based single-best-answer items 1–83 and their answer/explanation section were compared with the existing `gr-upper-limb` bank. The bank already covers most of the chapter's core osteology, joints, muscles, brachial plexus, peripheral nerves, vessels, compartments, clinical lesions and common congenital digit anomalies. Two distinct coverage gaps were added as independently worded questions: `gr-upper-limb-205` (palmaris brevis function) and `gr-upper-limb-206` (Poland anomaly and pectoralis major absence). Both remain `verified: false`.
+
+The chapter's image-identification items 84–98 were not counted as reconciled in this pass; their diagrams require separate visual review. This is a targeted gap-fill, not a claim that all 83 text items were imported. The upper-limb bank now contains 206 questions. Cumulative source-reconciliation additions recorded in this audit: **49 original questions** (47 previously recorded plus these 2). The edited bank was re-fetched and structurally validated after the final update; this does not constitute academic review or a browser/runtime test.
