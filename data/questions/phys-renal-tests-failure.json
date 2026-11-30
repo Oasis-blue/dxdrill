@@ -529,6 +529,30 @@
       "answer": 0,
       "explain": "Reduced renal erythropoietin production causes a hypoproliferative anaemia, typically with an inappropriately low reticulocyte count. Iron deficiency and inflammation may coexist and should also be assessed.",
       "verified": false
+    },
+    {
+      "id": "phys-renal-tests-failure-024",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Interpretation of split renal function and clearance",
+      "q": "A patient with severe unilateral renal artery stenosis has simultaneous ureteric urine collections. Plasma creatinine is 1 mg/dL and plasma PAH is 3 mg/dL. The left kidney produces 0.2 mL/min urine containing creatinine 100 mg/dL and PAH 1000 mg/dL; the right produces 6 mL/min urine containing creatinine 10 mg/dL and PAH 150 mg/dL. Which interpretation is correct?",
+      "options": [
+        "The left kidney has a creatinine clearance of 60 mL/min and normal filtration",
+        "The right kidney has a PAH clearance of 300 mL/min, while the left is approximately 67 mL/min",
+        "The left kidney has a renal blood flow of approximately 900 mL/min",
+        "The right kidney is the stenotic kidney because its urine flow is higher",
+        "The patient is unlikely to be hypertensive because unilateral renal ischaemia suppresses renin"
+      ],
+      "answer": 1,
+      "explain": "Clearance = urine concentration × urine flow / plasma concentration. Left creatinine clearance = 100 × 0.2 / 1 = 20 mL/min; right = 10 × 6 / 1 = 60 mL/min. PAH clearance is approximately 67 mL/min on the left and 300 mL/min on the right, indicating markedly reduced effective renal plasma flow on the left. With haematocrit 33%, right renal blood flow would be about 300/(1−0.33) ≈ 448 mL/min. Ischaemia of the left kidney can increase renin release and contribute to hypertension.",
+      "verified": false,
+      "open": {
+        "q": "How do you calculate separate-kidney creatinine and PAH clearances from ureteric urine collections, and what does a markedly reduced PAH clearance on one side suggest?",
+        "accept": [
+          "Clearance = urine concentration × urine flow / plasma concentration; reduced unilateral PAH clearance suggests reduced effective renal plasma flow on that side",
+          "UV/P; reduced PAH clearance indicates reduced renal plasma flow"
+        ]
+      }
     }
   ]
 }
