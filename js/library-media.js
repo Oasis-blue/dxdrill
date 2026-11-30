@@ -4,7 +4,7 @@
   "use strict";
   var DX = window.DX;
   if (!DX) return;
-  var bucket = "library-question-media", busy = {};
+  var bucket = "library-question-media", busy = {}, learnerPending = {};
   function cloud() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
   function toast(msg, bad) { if (DX.toast) DX.toast(msg, bad ? "error" : "success"); }
@@ -21,9 +21,10 @@
   function renderLearnerMedia() {
     var c = cloud(), root = document.querySelector("#app");
     if (!c || !c.user || !c.sb || !root || location.hash !== "#library") return;
-    var cards = Array.prototype.slice.call(root.querySelectorAll(".catalogue-item[data-library-item-id]"));
+    var cards = Array.prototype.slice.call(root.querySelectorAll(".catalogue-item[data-library-item-id]")).filter(function (el) { return el.getAttribute("data-library-media-rendered") !== "1"; });
     if (!cards.length) return;
-    var ids = cards.map(function (el) { return el.getAttribute("data-library-item-id"); });
+    var ids = cards.map(function (el) { return el.getAttribute("data-library-item-id"); }).filter(function (id) { if (learnerPending[id]) return false; learnerPending[id] = true; return true; });
+    if (!ids.length) return;
     c.sb.from("library_item_media").select("id,item_id,storage_path,alt_text,caption,sort_order")
       .in("item_id", ids).eq("status", "published").order("sort_order", { ascending: true })
       .then(function (r) {
@@ -38,6 +39,7 @@
           var media = rows.filter(function (m) { return m.item_id === id; });
           var old = card.querySelector(".catalogue-source-media");
           if (old) old.remove();
+          card.setAttribute("data-library-media-rendered", "1");
           if (!media.length) return;
           var section = document.createElement("div");
           section.className = "catalogue-source-media";
@@ -58,7 +60,7 @@
           var prompt = card.querySelector(".catalogue-source-prompt");
           if (prompt) prompt.insertAdjacentElement("afterend", section);
         });
-      }).catch(function (e) { console.warn("Question media could not be loaded:", e && e.message); });
+      }).catch(function (e) { console.warn("Question media could not be loaded:", e && e.message); }).finally(function () { ids.forEach(function (id) { learnerPending[id] = false; }); });
   }
   function mediaPanel(itemId, host) {
     var c = cloud();
@@ -130,7 +132,8 @@
           if (r.error) throw r.error;
           toast("Image uploaded and attached as a draft. It will appear to learners only when published.");
           if (fileInput) fileInput.value = "";
-          refreshAdmin();
+          var host = document.querySelector("[data-library-key='item-" + itemId + "'] .library-source-body");
+          if (host) mediaPanel(itemId, host);
         }).catch(function (err) {
           toast(err && err.message ? err.message : "Image upload failed.", true);
         }).finally(function () { busy[itemId] = false; upload.disabled = false; });
@@ -154,7 +157,7 @@
           if (r.error) throw r.error;
           if (r.data.status !== "published") throw new Error("Publish the source question first.");
           return c3.sb.from("library_item_media").update({ status: "published" }).eq("id", mid);
-        }).then(function (r) { if (r.error) throw r.error; toast("Question image published."); refreshAdmin(); })
+        }).then(function (r) { if (r.error) throw r.error; toast("Question image published."); var host = document.querySelector("[data-library-key='item-" + itemId2 + "'] .library-source-body"); if (host) mediaPanel(itemId2, host); })
         .catch(function (err) { toast(err.message || "Could not publish image.", true); publish.disabled = false; });
     }
   }, true);
