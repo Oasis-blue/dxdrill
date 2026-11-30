@@ -766,7 +766,7 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 
 
 /* Error management: unobtrusive reporting, accessible dialog and admin diagnostics. */
-#dx-report-trigger{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--surface);color:var(--fg);box-shadow:0 3px 14px rgba(0,0,0,.12);font:600 13px var(--font-body);cursor:pointer}
+#dx-report-trigger{position:fixed;left:14px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--surface);color:var(--fg);box-shadow:0 3px 14px rgba(0,0,0,.12);font:600 13px var(--font-body);cursor:pointer}
 .dx-error-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(8,18,26,.62)}
 .dx-error-dialog{position:relative;width:min(100%,520px);max-height:min(88vh,760px);overflow:auto;display:grid;gap:12px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--fg);box-shadow:0 18px 60px rgba(0,0,0,.28)}
 .dx-error-dialog h2{margin:0}.dx-error-dialog .lede{margin:0}.dx-error-dialog textarea{width:100%;min-height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:11px;background:var(--bg);color:var(--fg);font:inherit}
@@ -776,7 +776,7 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .dx-error-page{padding-top:22px;padding-bottom:22px}
 .dx-error-context{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;padding:10px;border-radius:9px;background:var(--surface2);font-size:12px}
 #admin-errors details{margin:8px 0}#admin-errors summary{cursor:pointer;color:var(--accent);font-weight:600}
-@media(max-width:520px){#dx-report-trigger{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;padding:9px 12px}.dx-error-dialog{padding:18px}}
+@media(max-width:520px){#dx-report-trigger{left:10px;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;padding:9px 12px}.dx-error-dialog{padding:18px}}
 
 
 /* DxDrill portrait achievement cards and individual share actions */
@@ -944,7 +944,7 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .library-item-create>summary{cursor:pointer;font-weight:650}
 
 
-.library-collection-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:12px;align-items:end;margin:8px 0}
+.library-collection-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr) minmax(200px,1fr);gap:12px;align-items:end;margin:8px 0}
 @media(max-width:560px){.library-collection-filters{grid-template-columns:1fr}}
 
 
