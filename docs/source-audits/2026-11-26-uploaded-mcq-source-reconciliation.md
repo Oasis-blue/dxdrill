@@ -735,3 +735,17 @@ Three original, independently worded MCQs were added:
 One five-statement T/F set, `tf-reproductive-system-source-001`, was added to `data/questions/tf-core-expansion.json`, covering the LH surge, prevention of polyspermy, placental circulatory separation, postnatal pulmonary vascular transition and postpartum pituitary injury.
 
 All additions are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
+
+
+## Roddie & Wallace — General Questions reconciliation (30 November 2026)
+
+Reviewed the General Questions section of the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., covering source MCQs 577–639 and EMQs 640–649, including the corresponding answer explanations. Compared the chapter's general physiology concepts against the existing cell physiology, homeostasis, body-fluid, cardiovascular, respiratory, temperature-regulation, sleep and related banks. The section revisits many concepts already represented elsewhere; matching-format EMQs were reviewed for coverage but were not copied into the single-best-answer banks as ordinary MCQs.
+
+Three original, independently worded MCQs were added to `data/questions/pb-fluid-compartments.json`:
+- `pb-fluid-compartments-026`: distinction between total plasma osmotic pressure and colloid (oncotic) pressure (source MCQ 600).
+- `pb-fluid-compartments-027`: the larger extracellular-fluid fraction in infants (source MCQ 633).
+- `pb-fluid-compartments-028`: capillary fluid absorption after haemorrhage due to reduced capillary hydrostatic pressure (source MCQ 619).
+
+One five-statement T/F set, `tf-general-physiology-source-001`, was added to `data/questions/tf-core-expansion.json`, covering ventilatory compensation for acidosis, correct interpretation of a p value, osmoreceptor/vasopressin responses, the initial haemodynamic effects of the Valsalva manoeuvre, and renal potassium handling in acidosis.
+
+The EMQs 640–649 were reviewed as matching-format material and considered against existing topic coverage; no dedicated EMQ type was fabricated. All new records are independently worded, include explanations and remain `verified:false` / `draft-unverified` pending academic review. This is a targeted gap-fill reconciliation, not a one-to-one transcription of every source prompt or independent validation of all printed answer explanations. No production deployment or learner-runtime test is implied.
