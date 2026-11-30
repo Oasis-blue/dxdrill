@@ -161,12 +161,12 @@
   function normalizeDerivative(d){
     var x=d.content||{};
     if(d.derivative_format==="mcq"){
-      var opts=Array.isArray(x.options)?x.options:[],raw=x.answer_index!=null?x.answer_index:x.correct_answer;
+      var opts=Array.isArray(x.options)?x.options:[],raw=x.answer_index!=null?x.answer_index:(x.correct_answer!=null?x.correct_answer:x.answer);
       var ans=Number.isInteger(Number(raw))?Number(raw):opts.findIndex(function(o,i){return String(o).trim().toLowerCase()===String(raw).trim().toLowerCase()||String.fromCharCode(65+i)===String(raw).trim().toUpperCase();});
       return {format:"mcq",stem:x.question||x.stem||"",options:opts,answer:ans,explanation:x.explanation||""};
     }
     var sts=Array.isArray(x.statements)?x.statements:[];
-    if(!sts.length&&x.correct_answer!=null){var a=x.correct_answer,truth=typeof a==="boolean"?a:/^(true|t|yes|1)$/i.test(String(a).trim());sts=[{text:x.statement||x.stem||"",answer:truth,explanation:x.explanation||""}];}
+    if(!sts.length&&(x.correct_answer!=null||x.answer!=null)){var a=x.correct_answer!=null?x.correct_answer:x.answer,truth=typeof a==="boolean"?a:/^(true|t|yes|1)$/i.test(String(a).trim());sts=[{text:x.statement||x.stem||x.question||"",answer:truth,explanation:x.explanation||""}];}
     return {format:"true_false",stem:x.stem||x.question||"",statements:sts};
   }
   function answersHtml(item) {
