@@ -662,3 +662,20 @@ Five original MCQs were added for gaps or useful coverage distinctions:
 Added `tf-pi-alimentary-source-001`, a five-statement original true/false set synthesising the defaecation reflex, regional absorption, hepatic ammonia handling and brown-fat thermogenesis. Source EMQs 250–260 were reviewed as part of the reconciliation; their concepts informed the gap assessment and T/F synthesis rather than being copied into a parallel EMQ bank.
 
 All new items are marked `verified: false`; the T/F set is marked `draft-unverified`. Structural checks confirm unique IDs, four options per MCQ, valid zero-based answer indices, populated explanations, and five Boolean-answer T/F statements. Academic/content review remains outstanding. No deployment or production configuration was changed.
+
+
+## Neuromuscular System reconciliation — 30 November 2026
+
+Reviewed source MCQs 261–330 and EMQs 331–340 in the uploaded *MCQs and EMQs in Human Physiology*, 6th ed., including their answer pages. Compared the source coverage against the existing neurophysiology, reflex, spinal cord/brainstem, cerebral function, posture/movement and muscle banks. The source section spans a broad set of already represented concepts; only distinct coverage gaps were added, and no source item was copied verbatim.
+
+Three original MCQs were added:
+
+| Bank | New item | Source concept |
+|---|---|---|
+| `pl-receptors-and-reflexes` | `-041`, `-042` | Visceral nociception/colic (MCQs 305, 315); inflammatory sensitisation and hyperalgesia (MCQ 325) |
+| `pl-spinal-cord-brain-stem-cerebellum-and-basal-gang` | `-111` | Mechanism of papilloedema and distinction from glaucomatous cupping (MCQ 313) |
+| `pl-control-of-posture-and-movement` | `-061` | Muscle spindle afferents and stretch reflex (EMQ 338) |
+
+Added `tf-pl-neuromuscular-source-001`, a five-statement original true/false set covering spinothalamic crossing, spinal reflexes, papilloedema, hyperalgesia and muscle spindle innervation. EMQs 331–340 were reviewed; their case-matching concepts were considered against existing banks, with no separate EMQ copy created.
+
+All new items remain `verified: false`; the T/F set is `draft-unverified`. Structural checks confirm unique IDs, four options per MCQ, valid zero-based answer indices, populated explanations and five Boolean-answer T/F statements. Academic/content review remains outstanding. No deployment or production configuration was changed.
