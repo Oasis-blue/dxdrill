@@ -282,7 +282,7 @@
     var focusName = focusTopic ? (DX.topicById[focusTopic.topic] ? DX.topicById[focusTopic.topic].name : focusTopic.topic) : "";
     var focusHtml = focusTopic ? '<div class="progress-focus"><div><p class="eyebrow">Suggested next step</p><p>Your weakest topic right now is <b>' + esc(focusName) + '</b> at ' + topicAccuracy(focusTopic) + '%.</p></div><button type="button" class="btn primary" data-act="progress-drill" data-topic="' + esc(focusTopic.topic) + '">Practise ' + esc(focusName) + '</button></div>' :
       (evidenced.length ? '<p class="hint">Every topic you have attempted is at or above 70% accuracy. Well done.</p>' : '');
-    return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">Synced to your account. MCQ attempts include repeat practice; leaderboard points still count each distinct correctly answered question only.</p>' + tfSyncNote +
+    return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">Synced to your account. MCQ attempts include repeat practice; leaderboard points still count each distinct correctly answered question only.</p>' + mcqSyncNote + tfSyncNote +
       '<h3>Overall</h3><div class="statrow"><div class="stat"><b>' + (d.overall_attempts || 0) + '</b><span>responses</span></div>' +
       '<div class="stat"><b>' + (d.overall_correct || 0) + '</b><span>correct</span></div><div class="stat"><b>' + pct(d.overall_accuracy) + '</b><span>accuracy</span></div>' +
       '<div class="stat"><b>' + (d.mcq_questions || 0) + '</b><span>distinct MCQs</span></div></div>' +
