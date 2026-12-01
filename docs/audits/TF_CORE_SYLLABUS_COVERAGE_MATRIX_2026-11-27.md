@@ -2,8 +2,8 @@
 
 **Date:** 27 November 2026  
 **Question-bank source:** `data/questions/tf-core-expansion.json`  
-**Source blob SHA:** `79c468b867b77fcfa88368c832ca7d20e729b90a`  
-**Bank scope:** 493 stems / 1,972 true-false statements. Counts below include both verified and draft/unverified stems.
+**Source blob SHA:** `d41c6f19acfb27cbd43e3e7e63da8a32a95f9744`  
+**Bank scope:** 581 stems / 2,384 true-false statements. Counts below include both verified and draft/unverified stems.
 
 ## Scope and source-of-truth note
 
@@ -23,10 +23,10 @@ The user's three-subject structure is retained: **Anatomy includes Histology and
 
 | Subject | Stems | Share of three core subjects |
 |---|---:|---:|
-| Anatomy (including Histology and Embryology) | 147 | 32.3% |
-| Physiology | 157 | 34.5% |
-| Medical Biochemistry | 151 | 33.2% |
-| **Core-subject total** | **455** | **100%** |
+| Anatomy (including Histology and Embryology) | 201 | 37.0% |
+| Physiology | 186 | 34.3% |
+| Medical Biochemistry | 156 | 28.7% |
+| **Core-subject total** | **543** | **100%** |
 
 The additional 38 records are outside the three core subjects: 20 Pathology and 18 Pharmacology/therapeutics records. They are excluded from the core-subject denominator.
 
@@ -37,15 +37,15 @@ NUC course anchors include ANA 201a/201b (upper and lower limbs), ANA 202a/202b 
 | Canonical curriculum area | Stems | Initial assessment |
 |---|---:|---|
 | General anatomy | 14 | Present; each topic remains below six stems |
-| Regional / gross anatomy | 47 | Broadest anatomy area; regional balance still varies |
+| Regional / gross anatomy | 96 | Broadest anatomy area; regional balance still varies |
 | General histology | 14 | Thin across several topics |
 | Systemic histology | 27 | Present, but individual systems remain thin |
 | General embryology | 10 | Two stems per topic |
 | Systemic embryology | 20 | Uneven; musculoskeletal development has two stems |
-| Radiological anatomy | 7 | Still thin; topic-level depth remains low |
-| Genetics | 8 | Still thin; each of the five topics now has at least one stem |
+| Radiological anatomy | 11 | All six topics remain below six stems |
+| Genetics | 9 | All five topics remain below six stems |
 
-**Interpretation:** These counts use each question's current canonical topic assignment, not its historical ID prefix. Round 22 added two genetics stems and two imaging-interpretation scenarios; those scenarios remain tagged to gross thorax and abdomen/pelvis topics. Round 23 added two stems to radiological anatomy, Round 24 added four more, and Round 25 added a second musculoskeletal radiology stem. Round 24 added common genetic disorders; Round 25 added the first basic genetic counselling stem and further stems on chromosomes, meiosis and inheritance. All five Anatomy genetics topics now have at least one stem, but each remains below the six-stem target. Genetics material within Medical Biochemistry is not a substitute for Anatomy genetics objectives. Systemic histology, systemic embryology and regional gross anatomy require topic-by-topic depth review.
+**Interpretation:** These counts use each question's current canonical topic assignment, not its historical ID prefix. Round 22 added two genetics stems and two imaging-interpretation scenarios; those scenarios remain tagged to gross thorax and abdomen/pelvis topics. Round 23 added two stems to radiological anatomy, Round 24 added four more, and Round 25 added a second musculoskeletal radiology stem; Round 26 added a second stem each to vascular, neuro, GI and GU radiology. Round 24 added common genetic disorders; Round 25 added the first basic genetic counselling stem and further stems on chromosomes, meiosis and inheritance. All five Anatomy genetics topics now have at least one stem, but each remains below the six-stem target. Genetics material within Medical Biochemistry is not a substitute for Anatomy genetics objectives. Systemic histology, systemic embryology and regional gross anatomy require topic-by-topic depth review.
 
 ## 4. Physiology coverage
 
@@ -53,16 +53,16 @@ NUC course anchors include PHS 201 (introductory/cell physiology and autonomic n
 
 | Canonical curriculum area | Stems | Initial assessment |
 |---|---:|---|
-| General physiology | 6 | Thin; homeostasis has two stems |
-| Blood and body fluids | 16 | Present; each topic has 3–4 stems |
-| Respiratory system | 14 | Present; each topic has 2–3 stems |
-| Cardiovascular system | 21 | Present; arterial pressure/peripheral resistance has one stem |
-| Gastrointestinal tract and nutrition | 15 | Present, but diet/BMR/malnutrition has one stem |
-| Renal system | 23 | Present; dialysis/diuretics and renal endocrine have two each; fluid/electrolyte balance has two |
-| Skin and body temperature | 5 | Thin; skin has two and temperature has three stems |
-| Endocrinology | 16 | Present; gonadal hormones has two stems |
-| Reproduction | 11 | **Thin; male reproduction and contraception now have two stems each** |
-| Neuro-locomotor system | 25 | Broad area; objective-level balance still needed |
+| General physiology | 9 | Homeostasis has four stems; general physiology remains uneven |
+| Blood and body fluids | 16 | All five topics remain below six stems |
+| Respiratory system | 17 | All five topics remain below six stems |
+| Cardiovascular system | 23 | All six topics remain below six stems |
+| Gastrointestinal tract and nutrition | 19 | Three of four topics remain below six stems |
+| Renal system | 29 | All nine topics remain below six stems |
+| Skin and body temperature | 6 | Both topics remain below six stems |
+| Endocrinology | 19 | Four of five topics remain below six stems |
+| Reproduction | 17 | All five topics remain below six stems |
+| Neuro-locomotor system | 31 | Seven of eight topics remain below six stems |
 
 **Additional gap/quality flags:**
 - Special senses now has six stems in the neuro-locomotor area after Round 22; visual and auditory physiology still need objective-level review.
@@ -76,10 +76,10 @@ NUC course anchors include BCH 201 (cell biology, pH and buffers), BCH 203 (carb
 
 | Canonical curriculum area | Stems | Initial assessment |
 |---|---:|---|
-| General biochemistry | 79 | Broad area, but metabolism of biomolecules accounts for 27 stems; other topics range from 5–13 |
-| Applied biochemistry | 67 | Broad area; individual topics range from 6–9 |
+| General biochemistry | 82 | Every topic has at least six stems; topic-level depth still varies |
+| Applied biochemistry | 74 | Every topic has at least six stems; molecular biology, recombinant DNA and immunochemistry each have seven |
 
-**Interpretation:** General biochemistry has 79 stems and Applied biochemistry 67. The broad area counts should not obscure topic imbalance: metabolism of biomolecules has 27 stems, while basic chemistry has five; applied topics range from three to nine. The next audit should check individual pathway steps, rate-limiting enzymes, regulation, tissue specificity, fed/fasting integration, nutritional assessment and practical interpretation.
+**Interpretation:** General biochemistry has 82 stems and Applied biochemistry 74. Every Medical Biochemistry topic has at least six stems, but the lowest-count topics are still only six to eight deep. Continue adding distinct learning objectives rather than padding already dense metabolism topics. The next audit should check individual pathway steps, rate-limiting enzymes, regulation, tissue specificity, fed/fasting integration, nutritional assessment and practical interpretation.
 
 ## 6. Priority gaps for the next expansion
 
@@ -117,7 +117,7 @@ Round 23 added 15 stems / 60 statements, five per core subject. Round 24 added a
 
 ## 8. Topic-depth check against the six-stem target
 
-Across the 119 Anatomy, Physiology and Medical Biochemistry topics in `data/curriculum.json`, **96 currently have fewer than six stems**, and **no topic is empty**. By subject: Anatomy 47 topics below six (none empty), Physiology 49 below six (none empty), and Medical Biochemistry none below six. Round 25 filled the last previously empty topic, `gen-basic-genetic-counselling`, but it now has only one stem. The six-stem target remains a substantial long-term expansion task.
+Across the 119 Anatomy, Physiology and Medical Biochemistry topics in `data/curriculum.json`, **93 currently have fewer than six stems**, and **no topic is empty**. By subject: Anatomy 46 topics below six (none empty), Physiology 47 below six (none empty), and Medical Biochemistry none below six. Round 25 filled the last previously empty topic, `gen-basic-genetic-counselling`; it now has two stems after Round 26. The six-stem target remains a substantial long-term expansion task.
 
 ## 9. Round 23 completed
 
@@ -159,3 +159,8 @@ Round 25 added 15 stems / 60 statements, five per core subject:
 - **Medical Biochemistry:** lipid structure, catecholamine synthesis/degradation, muscle fuel selection, fibrinolysis and membrane lipid asymmetry/fluidity.
 
 All 15 records use existing canonical topic IDs, contain four statements with mixed true/false keys, include direct HTTPS references and remain draft/unverified. After Round 25, the 493-stem bank has 1,972 statements. The core subject totals are Anatomy 147, Physiology 157 and Medical Biochemistry 151. Across 119 core topics, 96 remain below six stems, but none is empty. Biochemistry remains at or above six stems in every topic; Anatomy and Physiology still have 47 and 49 topics below six, respectively.
+
+
+## 15. Round 26 completed
+
+Round 26 added 15 stems / 60 statements, five each in Anatomy, Physiology and Medical Biochemistry. Anatomy additions deepen vascular Doppler, acute neuroimaging, upper-GI fluoroscopy, urinary ultrasound and inheritance patterns. Physiology additions cover cutaneous thermoregulation, pubertal skeletal growth, chemical synaptic transmission, circadian sleep regulation and proprioceptive reflexes. Medical Biochemistry additions cover eukaryotic mRNA processing, DNA hybridisation, complement pathways, carbohydrate reducing properties and enzyme inhibition kinetics. All 15 records use existing canonical topic IDs, have four statements with mixed true/false keys, include direct HTTPS references and remain draft/unverified. The live bank now contains 581 stems / 2,384 statements, including 543 core-subject stems (Anatomy 201, Physiology 186, Medical Biochemistry 156) and 38 additional Pathology/Pharmacology/other records. Across 119 core topics, 93 remain below six stems and none is empty: Anatomy 46, Physiology 47 and Medical Biochemistry zero.
