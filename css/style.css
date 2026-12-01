@@ -812,6 +812,15 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-tf-actions .exam-option{justify-content:center;min-height:44px}
 .exam-tf-actions .exam-option.chosen{border-color:var(--accent);background:var(--accent-soft,rgba(20,120,140,.12))}
 
+/* Keep question-reading typography consistent across practice, exams and live rooms. */
+.exam-question,.exam-option,.exam-review,.exam-tf-statement,
+.qbig,.answerbox .e,.lv h3,.lv p{font-family:var(--font-body)}
+.exam-question{line-height:1.5;letter-spacing:-.01em}
+.exam-option{line-height:1.5}
+.exam-review h3,.exam-review p{font-family:var(--font-body)}
+.qbig{line-height:1.4;letter-spacing:-.01em}
+
+
 .exam-options:has(.exam-tf-statement){display:block}
 
 
