@@ -353,7 +353,7 @@
       DX.qImg(q) + '<h2 class="qtext">' + esc(q.q) + '</h2><div class="opts">' + opts + '</div>' + explain +
       (locked ? '<section class="dx-media-launch"><button class="btn ghost small" data-act="media">Explore visual references for this topic</button><div id="dx-media-results" aria-live="polite"></div></section>' : '') +
       '<div>' + reportHtml(q) + '</div>' +
-      '<div class="actions"><button class="btn ghost" data-act="skip">' + (last ? 'Finish session' : 'Skip question') + '</button>' +
+      '<div class="actions practice-run-actions"><button class="btn ghost" data-act="previous"' + (r.i === 0 ? ' disabled' : '') + '>Previous</button><button class="btn ghost" data-act="skip">' + (last ? 'Finish session' : 'Skip question') + '</button>' +
       (locked || P.mode === "exam" ? '<button class="btn primary" data-act="next">' + (last ? "See results" : "Next question") + '</button>' : '') + '</div></div>';
   }
   function finish() {
@@ -579,6 +579,7 @@
       startRun(list); render(); window.scrollTo(0, 0);
     } else if (a === "pick") pickAnswer(parseInt(b.getAttribute("data-oi"), 10));
     else if (a === "next" || a === "skip") next();
+    else if (a === "previous") { if (P.run && P.run.i > 0) { P.run.i--; render(); window.scrollTo(0, 0); } }
     else if (a === "goto") { var targetIndex = parseInt(b.getAttribute("data-index"), 10); if (Number.isInteger(targetIndex) && targetIndex >= 0 && targetIndex < P.run.items.length) { P.run.i = targetIndex; render(); window.scrollTo(0, 0); } }
     else if (a === "quit" || a === "topics") { P.run = null; P.view = "pick"; render(); window.scrollTo(0, 0); }
     else if (a === "toggle") { P.showAll = !P.showAll; var y = window.scrollY; render(); window.scrollTo(0, y); }
