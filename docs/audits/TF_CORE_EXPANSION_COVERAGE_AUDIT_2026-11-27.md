@@ -19,7 +19,7 @@
 | Records with at least 2 reference entries | 555 |
 | Records with fewer than 2 reference entries | 26 |
 | Marked verified | 172 |
-| Draft/unverified | 406 |
+| Draft/unverified | 409 |
 
 ## Subject allocation
 
@@ -78,7 +78,7 @@ Round 22 added 15 stems / 60 statements, five per core subject, targeting the sy
 
 ## Verification status
 
-172 records remain marked `verified` and 406 remain `draft-unverified`. Their statuses were not changed as part of metadata/reference cleanup. This audit did not re-check the medical accuracy of the 172 records already marked verified, nor did it promote any draft record.
+172 records remain marked `verified` and 409 remain `draft-unverified`. Their statuses were not changed as part of metadata/reference cleanup. This audit did not re-check the medical accuracy of the 172 records already marked verified, nor did it promote any draft record.
 
 ## Coverage interpretation and priorities
 
