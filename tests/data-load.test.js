@@ -6,16 +6,17 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function bootLoader() {
+function bootLoader(withFailures = true) {
   const captures = [];
   const DX = { errors: { capture: (...args) => captures.push(args) } };
   const curriculum = {
     subjects: [{ id: "subject-a", areas: [{ id: "area-a", topics: [{ id: "topic-a" }] }] }]
   };
-  const manifest = { questions: ["good-bank", "missing-bank"], terms: ["terms-missing"] };
+  const manifest = withFailures ? { questions: ["good-bank", "missing-bank"], terms: ["terms-missing"] } : { questions: ["good-bank"], terms: ["terms-good"] };
   const payloads = {
     "data/curriculum.json": curriculum,
     "data/manifest.json": manifest,
+    "data/terms-good.json": { terms: [{ topic: "topic-a", term: "Test term", clues: ["One", "Two", "Three"], forbidden: [] }] },
     "data/questions/good-bank.json": {
       topic: "topic-a",
       questions: [{ id: "q-1", type: "mcq", q: "Test?", options: ["A", "B", "C", "D"], answer: 0, explain: "Test explanation" }]
@@ -52,15 +53,15 @@ test("loader records failed question and term files without discarding loaded qu
   assert.equal(captures.length, 2);
 });
 
-test("loader marks a complete bank as complete when every file loads", async () => {
-  const { DX } = bootLoader();
-  // Replace the fixture manifest and fetch behaviour before invoking the loader.
-  const originalFetch = global.fetch;
-  void originalFetch;
+test("loader reports a complete bank when every file loads", async () => {
+  const { DX } = bootLoader(false);
   await DX.load();
   await DX.loadComplete;
-  // The fixture intentionally contains missing files; this assertion protects the
-  // completion contract rather than pretending the bank was complete.
+
   assert.equal(DX.dataLoad.complete, true);
-  assert.equal(DX.dataLoad.incomplete, true);
+  assert.equal(DX.dataLoad.incomplete, false);
+  assert.equal(DX.dataLoad.questionFilesFailed.length, 0);
+  assert.equal(DX.dataLoad.termFilesFailed.length, 0);
+  assert.equal(DX.questions.length, 1);
+  assert.equal(DX.terms.length, 1);
 });
