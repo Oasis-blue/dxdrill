@@ -8,7 +8,7 @@ window.DX = window.DX || {};
       try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Reading local device storage", false); } return d; }
     },
     set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); } /* storage may be blocked */ }
+      try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); } return false; }
     }
   };
 
