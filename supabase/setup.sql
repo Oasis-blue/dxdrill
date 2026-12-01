@@ -2749,3 +2749,1863 @@ grant execute on function public.join_study_group(text) to authenticated;
 grant execute on function public.set_study_group_goal(uuid,text,text[],integer) to authenticated;
 grant execute on function public.study_group_dashboard() to authenticated;
 grant execute on function public.study_group_detail(uuid) to authenticated;
+
+
+-- ===== Consolidated fresh-install migrations (updates 24, 26-27, 30-38, 40-41) =====
+-- These additive schema migrations are included here so a fresh installation
+-- receives the same database features as an installation upgraded in stages.
+-- Update 25 (scheduled push delivery) remains a separate opt-in operational step:
+-- it requires the Edge Function, Vault secret and pg_cron/pg_net configuration.
+-- Update 39 is a one-off correction for a specific legacy content collection and
+-- is intentionally not part of a clean fresh installation.
+
+
+-- ===== Begin update 24 =====
+-- DxDrill study reminders: account-linked preferences, device subscriptions and delivery deduplication.
+-- Run once in Supabase SQL Editor after the existing setup.sql / update migrations.
+-- No private VAPID keys or service-role credentials belong in this file.
+
+create table if not exists public.study_reminder_preferences (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  enabled boolean not null default false,
+  local_time time not null default '19:00',
+  timezone text not null default 'Africa/Lagos',
+  days_of_week smallint[] not null default array[1,2,3,4,5,6,7]::smallint[],
+  quiet_start time,
+  quiet_end time,
+  reminder_type text not null default 'daily_practice'
+    check (reminder_type in ('daily_practice')),
+  updated_at timestamptz not null default now(),
+  constraint reminder_timezone_not_blank check (length(trim(timezone)) between 1 and 80),
+  constraint reminder_days_valid check (
+    cardinality(days_of_week) between 1 and 7
+    and days_of_week <@ array[1,2,3,4,5,6,7]::smallint[]
+  ),
+  constraint reminder_quiet_hours_pair check (
+    (quiet_start is null and quiet_end is null)
+    or (quiet_start is not null and quiet_end is not null)
+  )
+);
+
+create table if not exists public.study_push_subscriptions (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  endpoint text not null unique check (length(endpoint) between 1 and 2048),
+  p256dh text not null check (length(p256dh) between 1 and 256),
+  auth text not null check (length(auth) between 1 and 256),
+  user_agent text not null default '' check (length(user_agent) <= 500),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  last_success_at timestamptz
+);
+create index if not exists study_push_subscriptions_user on public.study_push_subscriptions(user_id);
+
+-- One reminder category per account and local calendar day, preventing duplicate sends
+-- when the scheduler retries or the user has several subscribed devices.
+create table if not exists public.study_reminder_deliveries (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  reminder_type text not null default 'daily_practice'
+    check (reminder_type in ('daily_practice')),
+  local_date date not null,
+  status text not null default 'queued'
+    check (status in ('queued','sent','failed','skipped')),
+  created_at timestamptz not null default now(),
+  sent_at timestamptz,
+  error_code text,
+  unique (user_id, reminder_type, local_date)
+);
+create index if not exists study_reminder_deliveries_pending
+  on public.study_reminder_deliveries(status, created_at);
+
+alter table public.study_reminder_preferences enable row level security;
+alter table public.study_push_subscriptions enable row level security;
+alter table public.study_reminder_deliveries enable row level security;
+
+drop policy if exists study_reminder_preferences_read_own on public.study_reminder_preferences;
+create policy study_reminder_preferences_read_own on public.study_reminder_preferences
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists study_reminder_preferences_insert_own on public.study_reminder_preferences;
+create policy study_reminder_preferences_insert_own on public.study_reminder_preferences
+  for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists study_reminder_preferences_update_own on public.study_reminder_preferences;
+create policy study_reminder_preferences_update_own on public.study_reminder_preferences
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists study_reminder_preferences_delete_own on public.study_reminder_preferences;
+create policy study_reminder_preferences_delete_own on public.study_reminder_preferences
+  for delete to authenticated using (user_id = auth.uid());
+
+drop policy if exists study_push_subscriptions_read_own on public.study_push_subscriptions;
+create policy study_push_subscriptions_read_own on public.study_push_subscriptions
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists study_push_subscriptions_insert_own on public.study_push_subscriptions;
+create policy study_push_subscriptions_insert_own on public.study_push_subscriptions
+  for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists study_push_subscriptions_delete_own on public.study_push_subscriptions;
+create policy study_push_subscriptions_delete_own on public.study_push_subscriptions
+  for delete to authenticated using (user_id = auth.uid());
+
+-- Students may see their own delivery history, but only the server-side scheduler
+-- (service role) can create, update or mark deliveries.
+drop policy if exists study_reminder_deliveries_read_own on public.study_reminder_deliveries;
+create policy study_reminder_deliveries_read_own on public.study_reminder_deliveries
+  for select to authenticated using (user_id = auth.uid());
+
+revoke all on public.study_reminder_preferences from anon, authenticated;
+revoke all on public.study_push_subscriptions from anon, authenticated;
+revoke all on public.study_reminder_deliveries from anon, authenticated;
+grant select, insert, update, delete on public.study_reminder_preferences to authenticated;
+grant select, insert, delete on public.study_push_subscriptions to authenticated;
+grant select on public.study_reminder_deliveries to authenticated;
+grant all on public.study_reminder_preferences, public.study_push_subscriptions,
+  public.study_reminder_deliveries to service_role;
+grant usage, select on sequence public.study_reminder_deliveries_id_seq to service_role;
+
+comment on table public.study_reminder_preferences is
+  'Per-account opt-in study reminder schedule. Times are interpreted in the saved IANA timezone.';
+comment on table public.study_push_subscriptions is
+  'Per-device Web Push subscriptions. Endpoint keys are private user data and are never exposed to other accounts.';
+comment on table public.study_reminder_deliveries is
+  'Server-managed idempotency log; unique per account, reminder type and local calendar date.';
+
+-- ===== End update 24 =====
+
+
+-- ===== Begin update 26 =====
+-- DxDrill study reminder retry support.
+-- Run once in Supabase SQL Editor after the original reminder migrations.
+-- New deliveries are inserted normally. Existing failed/skipped deliveries may be
+-- reclaimed for retry; queued/sent deliveries remain deduplicated.
+
+create or replace function public.claim_study_reminder_delivery(
+  p_user_id uuid,
+  p_reminder_type text,
+  p_local_date date
+)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  claimed_id bigint;
+begin
+  if p_reminder_type <> 'daily_practice' then
+    raise exception 'Unsupported reminder type';
+  end if;
+
+  insert into public.study_reminder_deliveries as existing (
+    user_id, reminder_type, local_date, status, created_at, sent_at, error_code
+  )
+  values (
+    p_user_id, p_reminder_type, p_local_date, 'queued', now(), null, null
+  )
+  on conflict (user_id, reminder_type, local_date)
+  do update set
+    status = 'queued',
+    created_at = now(),
+    sent_at = null,
+    error_code = null
+  where existing.status in ('failed', 'skipped')
+  returning id into claimed_id;
+
+  return claimed_id;
+end;
+$$;
+
+revoke all on function public.claim_study_reminder_delivery(uuid, text, date) from public, anon, authenticated;
+grant execute on function public.claim_study_reminder_delivery(uuid, text, date) to service_role;
+
+comment on function public.claim_study_reminder_delivery(uuid, text, date) is
+  'Atomically creates a daily reminder delivery or reclaims failed/skipped delivery rows for retry without duplicating queued/sent reminders.';
+
+-- ===== End update 26 =====
+
+
+-- ===== Begin update 27 =====
+-- DxDrill account-synchronised study streaks.
+-- Run once in Supabase SQL Editor. Existing device streak history is merged on first sign-in.
+
+create table if not exists public.study_streak_days (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  local_date date not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, local_date)
+);
+alter table public.study_streak_days enable row level security;
+
+create table if not exists public.study_streak_summaries (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  best_streak integer not null default 0 check (best_streak >= 0),
+  updated_at timestamptz not null default now()
+);
+alter table public.study_streak_summaries enable row level security;
+
+drop policy if exists "Users read own streak days" on public.study_streak_days;
+create policy "Users read own streak days" on public.study_streak_days
+  for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "Users read own streak summary" on public.study_streak_summaries;
+create policy "Users read own streak summary" on public.study_streak_summaries
+  for select to authenticated using (auth.uid() = user_id);
+
+create or replace function public.sync_my_streak(p_days date[], p_best integer default 0)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  all_days jsonb;
+  computed_best integer := 0;
+  current_run integer := 0;
+  latest_day date;
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+  if coalesce(array_length(p_days, 1), 0) > 10000 then raise exception 'too many streak dates'; end if;
+  if coalesce(p_best, 0) < 0 or coalesce(p_best, 0) > 100000 then raise exception 'invalid best streak'; end if;
+
+  insert into public.study_streak_days(user_id, local_date)
+  select uid, d from unnest(coalesce(p_days, array[]::date[])) d
+  where d <= (now() at time zone 'Africa/Lagos')::date
+  on conflict (user_id, local_date) do nothing;
+
+  with ordered as (
+    select local_date,
+      local_date - (row_number() over (order by local_date))::integer as grp
+    from public.study_streak_days where user_id = uid
+  ), runs as (
+    select count(*)::integer as n from ordered group by grp
+  )
+  select coalesce(max(n), 0) into computed_best from runs;
+
+  insert into public.study_streak_summaries(user_id, best_streak, updated_at)
+  values (uid, greatest(computed_best, coalesce(p_best,0)), now())
+  on conflict (user_id) do update
+    set best_streak = greatest(public.study_streak_summaries.best_streak, excluded.best_streak),
+        updated_at = now();
+
+  select max(local_date) into latest_day from public.study_streak_days where user_id = uid;
+  if latest_day is not null then
+    with recursive back as (
+      select latest_day as d
+      union all
+      select b.d - 1 from back b
+      where exists (select 1 from public.study_streak_days x where x.user_id = uid and x.local_date = b.d - 1)
+    )
+    select count(*)::integer into current_run from back;
+  end if;
+
+  select coalesce(jsonb_agg(to_char(local_date, 'YYYY-MM-DD') order by local_date), '[]'::jsonb)
+    into all_days from public.study_streak_days where user_id = uid;
+
+  return jsonb_build_object(
+    'days', all_days,
+    'best', (select best_streak from public.study_streak_summaries where user_id = uid),
+    'current', current_run,
+    'last', latest_day
+  );
+end;
+$$;
+
+revoke all on function public.sync_my_streak(date[], integer) from public, anon;
+grant execute on function public.sync_my_streak(date[], integer) to authenticated;
+comment on function public.sync_my_streak(date[], integer) is
+  'Idempotently merges a signed-in user''s qualifying Lagos calendar days across devices and preserves their best streak.';
+
+-- ===== End update 27 =====
+
+
+-- ===== Begin update 30 =====
+-- DxDrill update-30: privacy-conscious error reporting and admin incident review.
+-- Run once in Supabase SQL Editor. Safe to run again.
+
+create table if not exists public.error_reports (
+  id bigint generated always as identity primary key,
+  reference_code text not null check (reference_code ~ '^[A-Z]+(-[A-Z]+)?-[0-9]{3}$'),
+  module text not null check (char_length(module) between 1 and 40),
+  severity text not null check (severity in ('low','medium','high','critical')),
+  user_message text not null check (char_length(user_message) between 1 and 240),
+  description text not null default '' check (char_length(description) <= 800),
+  technical_message text not null default '' check (char_length(technical_message) <= 240),
+  context jsonb not null default '{}'::jsonb,
+  device_key text not null check (char_length(device_key) between 1 and 80),
+  user_id uuid references auth.users(id) on delete set null,
+  status text not null default 'open' check (status in ('open','investigating','resolved','dismissed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists error_reports_created on public.error_reports(created_at desc);
+create index if not exists error_reports_status on public.error_reports(status, created_at desc);
+create index if not exists error_reports_code on public.error_reports(reference_code);
+
+alter table public.error_reports enable row level security;
+revoke all on public.error_reports from anon, authenticated;
+
+create or replace function public.submit_error_report(
+  p_code text, p_module text, p_severity text, p_message text,
+  p_description text default '', p_context jsonb default '{}'::jsonb, p_device text default ''
+) returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_device text := left(regexp_replace(coalesce(p_device,''),'[^A-Za-z0-9_-]','','g'),80);
+  v_count integer;
+  v_id bigint;
+begin
+  if p_code !~ '^[A-Z]+(-[A-Z]+)?-[0-9]{3}$' or p_severity not in ('low','medium','high','critical')
+     or char_length(coalesce(p_message,'')) not between 1 and 240
+     or char_length(coalesce(p_description,'')) > 800
+     or v_device = '' then raise exception 'invalid error report'; end if;
+  select count(*) into v_count from public.error_reports
+    where device_key=v_device and created_at > now() - interval '24 hours';
+  if v_count >= 12 then raise exception 'report limit reached'; end if;
+  insert into public.error_reports(reference_code,module,severity,user_message,description,technical_message,context,device_key,user_id)
+  values(p_code,left(coalesce(p_module,'Application'),40),p_severity,p_message,left(coalesce(p_description,''),800),
+    left(coalesce(p_context->>'detail',''),240),
+    jsonb_build_object('page',left(coalesce(p_context->>'page',''),32),
+      'version',left(coalesce(p_context->>'version',''),32),
+      'browser',left(coalesce(p_context->>'browser',''),180),
+      'language',left(coalesce(p_context->>'language',''),16),
+      'online',coalesce((p_context->>'online')::boolean,true)),
+    v_device,auth.uid()) returning id into v_id;
+  return jsonb_build_object('ok',true,'id',v_id);
+end $$;
+revoke all on function public.submit_error_report(text,text,text,text,text,jsonb,text) from public;
+grant execute on function public.submit_error_report(text,text,text,text,text,jsonb,text) to anon, authenticated;
+
+create or replace function public.admin_error_reports(p_status text default 'open', p_limit integer default 100)
+returns table(id bigint,reference_code text,module text,severity text,user_message text,description text,
+  technical_message text,context jsonb,status text,created_at timestamptz,updated_at timestamptz)
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists(select 1 from public.profiles where profiles.id=auth.uid() and profiles.is_admin=true) then
+    raise exception 'not allowed';
+  end if;
+  return query select e.id,e.reference_code,e.module,e.severity,e.user_message,e.description,
+    e.technical_message,e.context,e.status,e.created_at,e.updated_at
+  from public.error_reports e
+  where (p_status='all' or e.status=p_status)
+  order by case e.severity when 'critical' then 1 when 'high' then 2 when 'medium' then 3 else 4 end, e.created_at desc
+  limit greatest(1,least(coalesce(p_limit,100),200));
+end $$;
+revoke all on function public.admin_error_reports(text,integer) from public;
+grant execute on function public.admin_error_reports(text,integer) to authenticated;
+
+create or replace function public.admin_update_error_report(p_id bigint,p_status text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not exists(select 1 from public.profiles where profiles.id=auth.uid() and profiles.is_admin=true) then
+    raise exception 'not allowed';
+  end if;
+  if p_status not in ('open','investigating','resolved','dismissed') then raise exception 'invalid status'; end if;
+  update public.error_reports set status=p_status,updated_at=now() where id=p_id;
+  return found;
+end $$;
+revoke all on function public.admin_update_error_report(bigint,text) from public;
+grant execute on function public.admin_update_error_report(bigint,text) to authenticated;
+
+-- ===== End update 30 =====
+
+
+-- ===== Begin update 31 =====
+-- DxDrill update-31: aggregated admin incident analytics.
+-- Safe to run more than once. Does not alter or delete existing incident data.
+
+create index if not exists error_reports_created_code
+  on public.error_reports (created_at desc, reference_code);
+
+create or replace function public.admin_error_analytics(p_days integer default 30)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_days integer := greatest(7, least(coalesce(p_days, 30), 90));
+  v_since timestamptz;
+  v_totals jsonb;
+  v_trend jsonb;
+  v_codes jsonb;
+  v_modules jsonb;
+begin
+  if not exists (
+    select 1 from public.profiles
+    where profiles.id = auth.uid() and profiles.is_admin = true
+  ) then
+    raise exception 'not allowed';
+  end if;
+
+  v_since := date_trunc('day', now()) - make_interval(days => v_days - 1);
+
+  select jsonb_build_object(
+    'incidents', count(*),
+    'open_incidents', count(*) filter (where status in ('open','investigating')),
+    'critical_incidents', count(*) filter (where severity = 'critical'),
+    'affected_users', count(distinct user_id),
+    'affected_devices', count(distinct device_key)
+  ) into v_totals
+  from public.error_reports where created_at >= v_since;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'day', to_char(day_bucket, 'YYYY-MM-DD'), 'incidents', incident_count
+  ) order by day_bucket), '[]'::jsonb)
+  into v_trend
+  from (
+    select days.day_bucket, count(e.id)::integer as incident_count
+    from generate_series(date_trunc('day', v_since), date_trunc('day', now()), interval '1 day') as days(day_bucket)
+    left join public.error_reports e
+      on e.created_at >= days.day_bucket and e.created_at < days.day_bucket + interval '1 day'
+    group by days.day_bucket
+  ) daily;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'code', code, 'incidents', incidents,
+    'affected_users', affected_users, 'affected_devices', affected_devices
+  ) order by incidents desc, code), '[]'::jsonb)
+  into v_codes
+  from (
+    select reference_code as code, count(*)::integer as incidents,
+      count(distinct user_id)::integer as affected_users,
+      count(distinct device_key)::integer as affected_devices
+    from public.error_reports where created_at >= v_since group by reference_code
+  ) grouped_codes;
+
+  select coalesce(jsonb_agg(jsonb_build_object('module', module, 'incidents', incidents)
+    order by incidents desc, module), '[]'::jsonb)
+  into v_modules
+  from (
+    select module, count(*)::integer as incidents
+    from public.error_reports where created_at >= v_since group by module
+  ) grouped_modules;
+
+  return jsonb_build_object('days', v_days, 'totals', coalesce(v_totals, '{}'::jsonb),
+    'trend', v_trend, 'codes', v_codes, 'modules', v_modules);
+end;
+$$;
+
+revoke all on function public.admin_error_analytics(integer) from public;
+grant execute on function public.admin_error_analytics(integer) to authenticated;
+
+-- ===== End update 31 =====
+
+
+-- ===== Begin update 32 =====
+-- DxDrill update-32: additive institution foundation.
+-- Run in Supabase SQL Editor after the existing setup/update scripts.
+-- This migration deliberately does NOT assign existing users to institutions,
+-- change profiles.class_id, alter the shared curriculum, or activate onboarding.
+-- Safe to re-run: tables/indexes/policies/functions are created or replaced.
+--
+-- Rollback: do not drop these tables after institutions/invitations/memberships
+-- have been created. A safe rollback requires exporting those records first and
+-- confirming that update-33/application code does not depend on this schema.
+
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.institutions (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 2 and 120),
+  slug text not null unique check (slug ~ '^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$'),
+  status text not null default 'active' check (status in ('active','suspended')),
+  settings jsonb not null default '{}'::jsonb check (jsonb_typeof(settings) = 'object'),
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- A person may belong to more than one institution. This is separate from the
+-- legacy profiles.class_id field and does not alter current class assignments.
+create table if not exists public.institution_memberships (
+  id bigint generated always as identity primary key,
+  institution_id uuid not null references public.institutions(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null default 'student' check (role in ('student','admin')),
+  status text not null default 'active' check (status in ('active','suspended')),
+  joined_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  unique (institution_id, user_id)
+);
+create index if not exists institution_memberships_user
+  on public.institution_memberships (user_id, status, institution_id);
+create index if not exists institution_memberships_institution
+  on public.institution_memberships (institution_id, status, role);
+
+-- Cohorts owned by an institution; kept distinct from the existing shared
+-- U20-U26 classes until the application integration phase.
+create table if not exists public.institution_classes (
+  id uuid primary key default gen_random_uuid(),
+  institution_id uuid not null references public.institutions(id) on delete cascade,
+  name text not null check (char_length(trim(name)) between 1 and 80),
+  level text not null default '' check (char_length(level) <= 40),
+  created_at timestamptz not null default now(),
+  unique (institution_id, name)
+);
+create index if not exists institution_classes_institution
+  on public.institution_classes (institution_id);
+
+-- Only a SHA-256 hash is stored. The raw invite code is returned once by the
+-- creation RPC and is never readable from the table.
+create table if not exists public.institution_invites (
+  id uuid primary key default gen_random_uuid(),
+  institution_id uuid not null references public.institutions(id) on delete cascade,
+  code_hash bytea not null unique,
+  role text not null default 'student' check (role in ('student','admin')),
+  created_by uuid references auth.users(id) on delete set null,
+  expires_at timestamptz not null,
+  max_uses integer not null default 1 check (max_uses between 1 and 500),
+  uses_count integer not null default 0 check (uses_count >= 0),
+  revoked_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists institution_invites_institution
+  on public.institution_invites (institution_id, created_at desc);
+
+create or replace function public.institution_is_admin(p_institution_id uuid)
+returns boolean
+language sql security definer stable set search_path = public, auth as $$
+  select coalesce(public.is_admin(), false)
+    or exists (
+      select 1 from public.institution_memberships m
+      where m.institution_id = p_institution_id
+        and m.user_id = auth.uid()
+        and m.role = 'admin'
+        and m.status = 'active'
+    )
+$$;
+
+create or replace function public.institution_is_member(p_institution_id uuid)
+returns boolean
+language sql security definer stable set search_path = public, auth as $$
+  select coalesce(public.is_admin(), false)
+    or exists (
+      select 1 from public.institution_memberships m
+      where m.institution_id = p_institution_id
+        and m.user_id = auth.uid()
+        and m.status = 'active'
+    )
+$$;
+
+alter table public.institutions enable row level security;
+alter table public.institution_memberships enable row level security;
+alter table public.institution_classes enable row level security;
+alter table public.institution_invites enable row level security;
+
+drop policy if exists institutions_read_member on public.institutions;
+create policy institutions_read_member on public.institutions
+  for select to authenticated
+  using (public.institution_is_member(id));
+
+drop policy if exists institution_memberships_read_scoped on public.institution_memberships;
+create policy institution_memberships_read_scoped on public.institution_memberships
+  for select to authenticated
+  using (user_id = auth.uid() or public.institution_is_admin(institution_id));
+
+drop policy if exists institution_classes_read_member on public.institution_classes;
+create policy institution_classes_read_member on public.institution_classes
+  for select to authenticated
+  using (public.institution_is_member(institution_id));
+
+-- No direct client writes to privileged tables. All mutations go through the
+-- authorization-checked RPCs below.
+revoke all on public.institutions, public.institution_memberships,
+  public.institution_classes, public.institution_invites from anon, authenticated;
+grant select on public.institutions, public.institution_memberships,
+  public.institution_classes to authenticated;
+
+create or replace function public.admin_create_institution(
+  p_name text, p_slug text, p_settings jsonb default '{}'::jsonb
+)
+returns uuid
+language plpgsql security definer set search_path = public, auth as $$
+declare v_id uuid;
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  if p_settings is not null and jsonb_typeof(p_settings) <> 'object' then
+    raise exception 'settings must be a JSON object';
+  end if;
+  insert into public.institutions (name, slug, settings, created_by)
+  values (trim(p_name), lower(trim(p_slug)), coalesce(p_settings, '{}'::jsonb), auth.uid())
+  returning id into v_id;
+  return v_id;
+end
+$$;
+
+create or replace function public.admin_set_institution_admin(
+  p_institution_id uuid, p_user_id uuid, p_make_admin boolean default true
+)
+returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  -- Only a platform administrator may appoint or remove institution admins.
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.institutions i
+    where i.id = p_institution_id and i.status = 'active') then
+    raise exception 'institution not found or inactive';
+  end if;
+  if not exists (select 1 from auth.users u where u.id = p_user_id) then
+    raise exception 'user not found';
+  end if;
+  insert into public.institution_memberships (institution_id, user_id, role, status)
+  values (p_institution_id, p_user_id, case when p_make_admin then 'admin' else 'student' end, 'active')
+  on conflict (institution_id, user_id) do update
+    set role = excluded.role, status = 'active';
+end
+$$;
+
+create or replace function public.admin_create_institution_invite(
+  p_institution_id uuid,
+  p_role text default 'student',
+  p_expires_days integer default 7,
+  p_max_uses integer default 1
+)
+returns text
+language plpgsql security definer set search_path = public, auth, extensions as $$
+declare
+  v_code text;
+  v_role text := coalesce(nullif(trim(p_role), ''), 'student');
+begin
+  if auth.uid() is null then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  if v_role not in ('student','admin') then raise exception 'invalid invite role'; end if;
+  if not exists (select 1 from public.institutions i
+    where i.id = p_institution_id and i.status = 'active') then
+    raise exception 'institution not found or inactive';
+  end if;
+  if not public.is_admin() then
+    if not public.institution_is_admin(p_institution_id) then
+      raise exception 'not allowed' using errcode = '42501';
+    end if;
+    if v_role <> 'student' then
+      raise exception 'institution administrators can only invite students' using errcode = '42501';
+    end if;
+  end if;
+  v_code := upper(substr(encode(extensions.gen_random_bytes(24), 'hex'), 1, 24));
+  insert into public.institution_invites
+    (institution_id, code_hash, role, created_by, expires_at, max_uses)
+  values (
+    p_institution_id,
+    extensions.digest(convert_to(v_code, 'UTF8'), 'sha256'),
+    v_role,
+    auth.uid(),
+    now() + make_interval(days => least(greatest(coalesce(p_expires_days, 7), 1), 90)),
+    least(greatest(coalesce(p_max_uses, 1), 1), 500)
+  );
+  return v_code;
+end
+$$;
+
+create or replace function public.redeem_institution_invite(p_code text)
+returns uuid
+language plpgsql security definer set search_path = public, auth, extensions as $$
+declare
+  v_invite public.institution_invites%rowtype;
+  v_institution_status text;
+begin
+  if auth.uid() is null then
+    raise exception 'sign in required' using errcode = '42501';
+  end if;
+  if p_code is null or length(trim(p_code)) <> 24 then
+    raise exception 'invalid or expired invitation';
+  end if;
+  select * into v_invite
+  from public.institution_invites i
+  where i.code_hash = extensions.digest(convert_to(upper(trim(p_code)), 'UTF8'), 'sha256')
+  for update;
+  if not found or v_invite.revoked_at is not null
+     or v_invite.expires_at <= now() or v_invite.uses_count >= v_invite.max_uses then
+    raise exception 'invalid or expired invitation';
+  end if;
+  select i.status into v_institution_status
+  from public.institutions i where i.id = v_invite.institution_id;
+  if v_institution_status is distinct from 'active' then
+    raise exception 'institution is not active';
+  end if;
+  insert into public.institution_memberships (institution_id, user_id, role, status)
+  values (v_invite.institution_id, auth.uid(), v_invite.role, 'active')
+  on conflict (institution_id, user_id) do nothing;
+  if not found then
+    raise exception 'already a member of this institution';
+  end if;
+  update public.institution_invites
+    set uses_count = uses_count + 1
+    where id = v_invite.id;
+  return v_invite.institution_id;
+end
+$$;
+
+-- Public directory metadata is intentionally opt-in per institution.
+create or replace function public.institution_directory()
+returns table (id uuid, name text, slug text, open_registration boolean)
+language sql security definer stable set search_path = public, auth as $institution$
+  select i.id, i.name, i.slug,
+    coalesce(i.settings->'open_registration' = 'true'::jsonb, false) as open_registration
+  from public.institutions i
+  where i.status = 'active'
+    and coalesce(i.settings->'directory_visible' = 'true'::jsonb, false)
+  order by i.name;
+$institution$;
+
+create or replace function public.my_institution_memberships()
+returns table (institution_id uuid, institution_name text, institution_slug text, role text, joined_at timestamptz)
+language sql security definer stable set search_path = public, auth as $institution$
+  select m.institution_id, i.name, i.slug, m.role, m.joined_at
+  from public.institution_memberships m
+  join public.institutions i on i.id = m.institution_id
+  where m.user_id = auth.uid() and m.status = 'active' and i.status = 'active'
+  order by i.name;
+$institution$;
+
+create or replace function public.join_open_institution(p_institution_id uuid)
+returns uuid
+language plpgsql security definer set search_path = public, auth as $institution$
+begin
+  if auth.uid() is null then raise exception 'sign in required' using errcode = '42501'; end if;
+  if not exists (
+    select 1 from public.institutions i
+    where i.id = p_institution_id and i.status = 'active'
+      and coalesce(i.settings->'directory_visible' = 'true'::jsonb, false)
+      and coalesce(i.settings->'open_registration' = 'true'::jsonb, false)
+  ) then raise exception 'institution is not accepting open registrations'; end if;
+  insert into public.institution_memberships (institution_id, user_id, role, status)
+  values (p_institution_id, auth.uid(), 'student', 'active')
+  on conflict (institution_id, user_id) do nothing;
+  if not found then raise exception 'already a member of this institution'; end if;
+  return p_institution_id;
+end
+$institution$;
+
+create or replace function public.institution_admin_members(p_institution_id uuid)
+returns table (
+  user_id uuid, display_name text, role text, status text, joined_at timestamptz
+)
+language plpgsql security definer stable set search_path = public, auth as $$
+begin
+  if auth.uid() is null or not public.institution_is_admin(p_institution_id) then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  return query
+    select m.user_id, p.display_name, m.role, m.status, m.joined_at
+    from public.institution_memberships m
+    join public.profiles p on p.id = m.user_id
+    where m.institution_id = p_institution_id
+    order by m.joined_at desc;
+end
+$$;
+
+revoke all on function public.institution_is_admin(uuid),
+  public.institution_is_member(uuid),
+  public.admin_create_institution(text, text, jsonb),
+  public.admin_set_institution_admin(uuid, uuid, boolean),
+  public.admin_create_institution_invite(uuid, text, integer, integer),
+  public.redeem_institution_invite(text),
+  public.institution_admin_members(uuid),
+  public.institution_directory(),
+  public.my_institution_memberships(),
+  public.join_open_institution(uuid)
+from public, anon;
+
+grant execute on function public.institution_is_admin(uuid),
+  public.institution_is_member(uuid),
+  public.admin_create_institution(text, text, jsonb),
+  public.admin_set_institution_admin(uuid, uuid, boolean),
+  public.admin_create_institution_invite(uuid, text, integer, integer),
+  public.redeem_institution_invite(text),
+  public.institution_admin_members(uuid),
+  public.institution_directory(),
+  public.my_institution_memberships(),
+  public.join_open_institution(uuid)
+to authenticated;
+
+-- Existing profiles, class assignments, scores, answer history, streaks,
+-- competitions, polls, and shared learning content are intentionally untouched.
+
+-- ===== End update 32 =====
+
+
+-- ===== Begin update 33 =====
+-- DxDrill update 33: platform-admin institution controls.
+-- Run once in Supabase SQL Editor. Safe to run again.
+
+create table if not exists public.platform_feature_flags (
+  key text primary key check (key ~ '^[a-z0-9_]{2,80}$'),
+  enabled boolean not null default false,
+  updated_by uuid references auth.users(id) on delete set null,
+  updated_at timestamptz not null default now()
+);
+alter table public.platform_feature_flags enable row level security;
+revoke all on public.platform_feature_flags from anon, authenticated;
+insert into public.platform_feature_flags (key, enabled)
+values ('institutions_ui_enabled', false)
+on conflict (key) do nothing;
+
+create or replace function public.institution_feature_enabled()
+returns boolean
+language sql security definer stable set search_path = public as $feature$
+  select coalesce((select f.enabled from public.platform_feature_flags f
+    where f.key = 'institutions_ui_enabled'), false)
+$feature$;
+
+create or replace function public.platform_institution_admin_data()
+returns jsonb
+language plpgsql security definer stable set search_path = public, auth as $$
+declare result jsonb;
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  select jsonb_build_object(
+    'enabled', coalesce((select f.enabled from public.platform_feature_flags f
+      where f.key = 'institutions_ui_enabled'), false),
+    'institutions', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', i.id, 'name', i.name, 'slug', i.slug, 'status', i.status,
+        'directory_visible', coalesce(i.settings->'directory_visible' = 'true'::jsonb, false),
+        'open_registration', coalesce(i.settings->'open_registration' = 'true'::jsonb, false)
+      ) order by i.name)
+      from public.institutions i
+    ), '[]'::jsonb)
+  ) into result;
+  return result;
+end
+$$;
+
+create or replace function public.admin_set_institutions_enabled(p_enabled boolean)
+returns boolean
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  insert into public.platform_feature_flags(key, enabled, updated_by, updated_at)
+  values ('institutions_ui_enabled', coalesce(p_enabled, false), auth.uid(), now())
+  on conflict (key) do update
+    set enabled = excluded.enabled, updated_by = excluded.updated_by, updated_at = now();
+  return coalesce(p_enabled, false);
+end
+$$;
+
+create or replace function public.admin_update_institution_name(
+  p_institution_id uuid, p_name text
+)
+returns void
+language plpgsql security definer set search_path = public, auth as $$
+declare v_name text := trim(coalesce(p_name, ''));
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  if char_length(v_name) not between 2 and 120 then
+    raise exception 'institution name must be between 2 and 120 characters';
+  end if;
+  update public.institutions
+    set name = v_name, updated_at = now()
+    where id = p_institution_id;
+  if not found then raise exception 'institution not found'; end if;
+end
+$$;
+
+revoke all on function public.institution_feature_enabled(),
+  public.platform_institution_admin_data(),
+  public.admin_set_institutions_enabled(boolean),
+  public.admin_update_institution_name(uuid,text)
+from public, anon;
+grant execute on function public.institution_feature_enabled() to authenticated;
+grant execute on function public.platform_institution_admin_data(),
+  public.admin_set_institutions_enabled(boolean),
+  public.admin_update_institution_name(uuid,text)
+to authenticated;
+
+-- ===== End update 33 =====
+
+
+-- ===== Begin update 34 =====
+-- DxDrill update 34: enforce score-reset safeguards inside the database.
+-- Safe to run more than once. This does not remove accounts or institution memberships.
+
+create or replace function public.admin_clear_points(p_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  target_is_admin boolean;
+begin
+  if not public.is_admin() then
+    raise exception 'not allowed';
+  end if;
+
+  if p_id is null then
+    raise exception 'member not found';
+  end if;
+
+  if p_id = auth.uid() then
+    raise exception 'not allowed';
+  end if;
+
+  -- Lock the target profile while checking its role so a concurrent promotion
+  -- to platform admin cannot race this destructive operation.
+  select p.is_admin into target_is_admin
+  from public.profiles p
+  where p.id = p_id
+  for update;
+
+  if not found then
+    raise exception 'member not found';
+  end if;
+
+  if coalesce(target_is_admin, false) then
+    raise exception 'not allowed';
+  end if;
+
+  delete from public.answers where user_id = p_id;
+  delete from public.tf_attempts where user_id = p_id;
+end;
+$$;
+
+revoke all on function public.admin_clear_points(uuid) from public, anon;
+grant execute on function public.admin_clear_points(uuid) to authenticated;
+
+-- ===== End update 34 =====
+
+
+-- ===== Begin update 35 =====
+-- DxDrill update 35: structured learning library foundation.
+-- Additive only: does not alter the live question bank, profiles, learner progress,
+-- institution memberships, or legacy class assignments.
+-- Run after update-34.sql. Safe to re-run.
+--
+-- Initial release is text-first. No Storage bucket, sample content, user backfill,
+-- or automatic promotion into the live MCQ/True-False bank is created here.
+
+create table if not exists public.library_content_editors (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  assigned_by uuid references auth.users(id) on delete set null,
+  assigned_at timestamptz not null default now(),
+  revoked_at timestamptz
+);
+alter table public.library_content_editors enable row level security;
+revoke all on public.library_content_editors from public, anon, authenticated;
+
+create or replace function public.is_library_editor()
+returns boolean
+language sql
+security definer
+stable
+set search_path = public, auth
+as $$
+  select coalesce(public.is_admin(), false)
+    or exists (
+      select 1
+      from public.library_content_editors e
+      where e.user_id = auth.uid()
+        and e.revoked_at is null
+    )
+$$;
+
+create or replace function public.admin_set_library_content_editor(
+  p_user_id uuid,
+  p_enabled boolean default true
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  if p_user_id is null or not exists (select 1 from auth.users u where u.id = p_user_id) then
+    raise exception 'user not found';
+  end if;
+
+  if coalesce(p_enabled, false) then
+    insert into public.library_content_editors (user_id, assigned_by, assigned_at, revoked_at)
+    values (p_user_id, auth.uid(), now(), null)
+    on conflict (user_id) do update
+      set assigned_by = excluded.assigned_by,
+          assigned_at = now(),
+          revoked_at = null;
+  else
+    update public.library_content_editors
+      set revoked_at = coalesce(revoked_at, now())
+      where user_id = p_user_id;
+  end if;
+end
+$$;
+
+create table if not exists public.library_collections (
+  id uuid primary key default gen_random_uuid(),
+  source_institution_id uuid references public.institutions(id) on delete set null,
+  source_institution_label text,
+  collection_type text not null check (collection_type in ('mb','incourse','other_assessment','pbl')),
+  title text not null check (char_length(trim(title)) between 2 and 240),
+  cohort_label text,
+  academic_year text,
+  session_label text,
+  sitting_date date,
+  subject_id text,
+  source_attribution text,
+  source_reference text,
+  provenance_notes text,
+  rights_status text not null default 'pending'
+    check (rights_status in ('pending','cleared','restricted','denied')),
+  rights_basis text,
+  rights_notes text,
+  rights_reviewed_by uuid references auth.users(id) on delete set null,
+  rights_reviewed_at timestamptz,
+  audience_scope text not null default 'all_authenticated'
+    check (audience_scope in ('all_authenticated','restricted')),
+  status text not null default 'draft'
+    check (status in ('draft','pending_review','published','rejected','archived')),
+  created_by uuid references auth.users(id) on delete set null,
+  updated_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (status <> 'published' or (
+    rights_status = 'cleared'
+    and audience_scope = 'all_authenticated'
+    and nullif(trim(coalesce(rights_basis,'')), '') is not null
+  ))
+);
+alter table public.library_collections
+  add column if not exists source_institution_label text;
+
+create index if not exists library_collections_catalogue
+  on public.library_collections (collection_type, status, academic_year, created_at desc);
+create index if not exists library_collections_origin
+  on public.library_collections (source_institution_id, status);
+
+
+-- Preserve a displayable institution-of-origin label on published resources.
+-- Learners can read the published library across schools without receiving
+-- general read access to the private institution directory.
+create or replace function public.library_capture_source_institution_label()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.source_institution_id is not null then
+    select i.name into new.source_institution_label
+    from public.institutions i where i.id = new.source_institution_id;
+    if not found then
+      raise exception 'source institution not found';
+    end if;
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists library_source_institution_label on public.library_collections;
+create trigger library_source_institution_label
+  before insert or update of source_institution_id on public.library_collections
+  for each row execute function public.library_capture_source_institution_label();
+revoke all on function public.library_capture_source_institution_label() from public, anon, authenticated;
+create table if not exists public.library_items (
+  id uuid primary key default gen_random_uuid(),
+  collection_id uuid not null references public.library_collections(id) on delete cascade,
+  sort_order integer not null default 0,
+  item_format text not null default 'essay'
+    check (item_format in ('essay','short_answer','mcq','true_false','mixed','case','other')),
+  prompt text not null check (char_length(trim(prompt)) > 0),
+  subject_id text,
+  topic_id text,
+  source_item_label text,
+  status text not null default 'draft'
+    check (status in ('draft','pending_review','published','rejected','archived')),
+  created_by uuid references auth.users(id) on delete set null,
+  updated_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (collection_id, sort_order)
+);
+create index if not exists library_items_collection_order
+  on public.library_items (collection_id, sort_order);
+create index if not exists library_items_subject_topic
+  on public.library_items (subject_id, topic_id, status);
+
+create table if not exists public.library_item_parts (
+  id uuid primary key default gen_random_uuid(),
+  item_id uuid not null references public.library_items(id) on delete cascade,
+  sort_order integer not null default 0,
+  part_type text not null
+    check (part_type in ('pbl_stage','prompt','learning_objective','context','instruction','other')),
+  heading text,
+  body text not null check (char_length(trim(body)) > 0),
+  reveal_order integer,
+  status text not null default 'draft'
+    check (status in ('draft','pending_review','published','rejected','archived')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (item_id, sort_order)
+);
+create index if not exists library_item_parts_order
+  on public.library_item_parts (item_id, sort_order);
+
+create table if not exists public.library_answers (
+  id uuid primary key default gen_random_uuid(),
+  item_id uuid not null references public.library_items(id) on delete cascade,
+  answer_kind text not null
+    check (answer_kind in ('proposed_model','official_key','facilitator_notes')),
+  body text not null check (char_length(trim(body)) > 0),
+  source_attribution text,
+  author_label text,
+  status text not null default 'draft'
+    check (status in ('draft','pending_review','published','rejected','archived')),
+  created_by uuid references auth.users(id) on delete set null,
+  updated_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists library_answers_item
+  on public.library_answers (item_id, answer_kind, status);
+
+
+create or replace function public.library_guard_answer_metadata()
+returns trigger
+language plpgsql
+set search_path = public, auth
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := auth.uid();
+  else
+    new.created_by := old.created_by;
+  end if;
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  return new;
+end
+$$;
+drop trigger if exists library_answer_metadata_guard on public.library_answers;
+create trigger library_answer_metadata_guard
+  before insert or update on public.library_answers
+  for each row execute function public.library_guard_answer_metadata();
+create table if not exists public.library_rubric_criteria (
+  id uuid primary key default gen_random_uuid(),
+  item_id uuid not null references public.library_items(id) on delete cascade,
+  sort_order integer not null default 0,
+  criterion text not null check (char_length(trim(criterion)) > 0),
+  descriptor text,
+  marks numeric(8,2) check (marks is null or marks >= 0),
+  status text not null default 'draft'
+    check (status in ('draft','pending_review','published','rejected','archived')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (item_id, sort_order)
+);
+create index if not exists library_rubric_item
+  on public.library_rubric_criteria (item_id, sort_order);
+
+
+create or replace function public.library_touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end
+$$;
+drop trigger if exists library_item_part_touch on public.library_item_parts;
+create trigger library_item_part_touch before update on public.library_item_parts
+  for each row execute function public.library_touch_updated_at();
+drop trigger if exists library_answer_touch on public.library_answers;
+create trigger library_answer_touch before update on public.library_answers
+  for each row execute function public.library_touch_updated_at();
+drop trigger if exists library_rubric_touch on public.library_rubric_criteria;
+create trigger library_rubric_touch before update on public.library_rubric_criteria
+  for each row execute function public.library_touch_updated_at();
+create table if not exists public.library_derivatives (
+  id uuid primary key default gen_random_uuid(),
+  source_item_id uuid not null references public.library_items(id) on delete cascade,
+  derivative_format text not null
+    check (derivative_format in ('mcq','true_false','short_answer','other')),
+  content jsonb not null check (jsonb_typeof(content) = 'object'),
+  generation_method text,
+  provenance_notes text,
+  review_status text not null default 'draft'
+    check (review_status in ('draft','pending_review','approved','rejected','archived')),
+  created_by uuid references auth.users(id) on delete set null,
+  reviewed_by uuid references auth.users(id) on delete set null,
+  reviewed_at timestamptz,
+  approved_live_question_id text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists library_derivatives_source
+  on public.library_derivatives (source_item_id, review_status);
+
+-- Keep creator/reviewer and rights-review metadata trustworthy even when editors
+-- have direct row-level authoring access.
+create or replace function public.library_guard_collection_metadata()
+returns trigger
+language plpgsql
+set search_path = public, auth
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := auth.uid();
+    new.updated_by := auth.uid();
+    if not public.is_admin() and new.rights_status <> 'pending' then
+      raise exception 'only platform admins may set rights status' using errcode = '42501';
+    end if;
+    if new.rights_status = 'cleared'
+       and nullif(trim(coalesce(new.rights_basis,'')), '') is null then
+      raise exception 'rights basis is required before clearance';
+    end if;
+    if new.rights_status <> 'pending' then
+      new.rights_reviewed_by := auth.uid();
+      new.rights_reviewed_at := now();
+    else
+      new.rights_reviewed_by := null;
+      new.rights_reviewed_at := null;
+    end if;
+    return new;
+  end if;
+
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  new.created_by := old.created_by;
+  if new.rights_status is distinct from old.rights_status then
+    if not public.is_admin() then
+      raise exception 'only platform admins may change rights status' using errcode = '42501';
+    end if;
+    if new.rights_status = 'cleared'
+       and nullif(trim(coalesce(new.rights_basis,'')), '') is null then
+      raise exception 'rights basis is required before clearance';
+    end if;
+    new.rights_reviewed_by := auth.uid();
+    new.rights_reviewed_at := now();
+    if new.rights_status <> 'cleared' and new.status = 'published' then
+      new.status := 'draft';
+    end if;
+  else
+    new.rights_reviewed_by := old.rights_reviewed_by;
+    new.rights_reviewed_at := old.rights_reviewed_at;
+    if old.rights_status = 'cleared' and not public.is_admin()
+       and (new.rights_basis is distinct from old.rights_basis
+         or new.rights_notes is distinct from old.rights_notes) then
+      raise exception 'only platform admins may alter cleared rights evidence' using errcode = '42501';
+    end if;
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists library_collection_metadata_guard on public.library_collections;
+create trigger library_collection_metadata_guard
+  before insert or update on public.library_collections
+  for each row execute function public.library_guard_collection_metadata();
+
+create or replace function public.library_guard_item_metadata()
+returns trigger
+language plpgsql
+set search_path = public, auth
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := auth.uid();
+  else
+    new.created_by := old.created_by;
+  end if;
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  return new;
+end
+$$;
+drop trigger if exists library_item_metadata_guard on public.library_items;
+create trigger library_item_metadata_guard
+  before insert or update on public.library_items
+  for each row execute function public.library_guard_item_metadata();
+
+create or replace function public.library_guard_derivative_review()
+returns trigger
+language plpgsql
+set search_path = public, auth
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.created_by := auth.uid();
+    new.reviewed_by := null;
+    new.reviewed_at := null;
+    new.approved_live_question_id := null;
+    if new.review_status = 'approved' then
+      raise exception 'a derivative must be reviewed after creation';
+    end if;
+    return new;
+  end if;
+
+  new.created_by := old.created_by;
+  if old.approved_live_question_id is not null
+     and (new.content is distinct from old.content
+       or new.derivative_format is distinct from old.derivative_format)
+     and not public.is_admin() then
+    raise exception 'a derivative linked to the live bank cannot be edited' using errcode = '42501';
+  end if;
+  if old.review_status = 'approved'
+     and (new.content is distinct from old.content
+       or new.derivative_format is distinct from old.derivative_format
+       or new.generation_method is distinct from old.generation_method
+       or new.provenance_notes is distinct from old.provenance_notes)
+     and new.review_status = old.review_status then
+    new.review_status := 'pending_review';
+  end if;
+  if new.review_status is distinct from old.review_status then
+    if new.review_status = 'approved' then
+      if not public.is_library_editor() then
+        raise exception 'not allowed' using errcode = '42501';
+      end if;
+      if auth.uid() = old.created_by and not public.is_admin() then
+        raise exception 'authors cannot approve their own derivatives' using errcode = '42501';
+      end if;
+      new.reviewed_by := auth.uid();
+      new.reviewed_at := now();
+    else
+      new.reviewed_by := null;
+      new.reviewed_at := null;
+    end if;
+  else
+    new.reviewed_by := old.reviewed_by;
+    new.reviewed_at := old.reviewed_at;
+  end if;
+
+  if new.approved_live_question_id is distinct from old.approved_live_question_id
+     and not public.is_admin() then
+    raise exception 'only platform admins may link a derivative to the live question bank' using errcode = '42501';
+  end if;
+  if new.approved_live_question_id is not null and new.review_status <> 'approved' then
+    raise exception 'only approved derivatives may be linked to a live question';
+  end if;
+  new.updated_at := now();
+  return new;
+end
+$$;
+drop trigger if exists library_derivative_review_guard on public.library_derivatives;
+create trigger library_derivative_review_guard
+  before insert or update on public.library_derivatives
+  for each row execute function public.library_guard_derivative_review();
+
+create or replace function public.library_collection_is_visible(p_collection_id uuid)
+returns boolean
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.library_collections c
+    where c.id = p_collection_id
+      and c.status = 'published'
+      and c.rights_status = 'cleared'
+      and c.audience_scope = 'all_authenticated'
+  )
+$$;
+
+create or replace function public.library_item_is_visible(p_item_id uuid)
+returns boolean
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.library_items i
+    join public.library_collections c on c.id = i.collection_id
+    where i.id = p_item_id
+      and i.status = 'published'
+      and c.status = 'published'
+      and c.rights_status = 'cleared'
+      and c.audience_scope = 'all_authenticated'
+  )
+$$;
+
+alter table public.library_collections enable row level security;
+alter table public.library_items enable row level security;
+alter table public.library_item_parts enable row level security;
+alter table public.library_answers enable row level security;
+alter table public.library_rubric_criteria enable row level security;
+alter table public.library_derivatives enable row level security;
+
+revoke all on public.library_collections, public.library_items,
+  public.library_item_parts, public.library_answers,
+  public.library_rubric_criteria, public.library_derivatives
+from anon, authenticated;
+
+grant select, insert, update, delete on public.library_collections,
+  public.library_items, public.library_item_parts, public.library_answers,
+  public.library_rubric_criteria, public.library_derivatives to authenticated;
+
+-- Collections: learners see only published, cross-institution, rights-cleared rows.
+drop policy if exists library_collections_read on public.library_collections;
+create policy library_collections_read on public.library_collections
+  for select to authenticated
+  using (
+    (status = 'published' and rights_status = 'cleared'
+      and audience_scope = 'all_authenticated')
+    or public.is_library_editor()
+  );
+drop policy if exists library_collections_insert on public.library_collections;
+create policy library_collections_insert on public.library_collections
+  for insert to authenticated
+  with check (public.is_library_editor() and status = 'draft'
+    and rights_status = 'pending');
+drop policy if exists library_collections_update on public.library_collections;
+create policy library_collections_update on public.library_collections
+  for update to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor()
+    and (status <> 'published' or (rights_status = 'cleared'
+      and audience_scope = 'all_authenticated'
+      and nullif(trim(coalesce(rights_basis,'')), '') is not null)));
+drop policy if exists library_collections_delete on public.library_collections;
+create policy library_collections_delete on public.library_collections
+  for delete to authenticated
+  using (public.is_library_editor() and status <> 'published');
+
+-- Source items can be published only inside an already-published collection.
+drop policy if exists library_items_read on public.library_items;
+create policy library_items_read on public.library_items
+  for select to authenticated
+  using (public.library_item_is_visible(id) or public.is_library_editor());
+drop policy if exists library_items_insert on public.library_items;
+create policy library_items_insert on public.library_items
+  for insert to authenticated
+  with check (public.is_library_editor() and status = 'draft'
+    and exists (select 1 from public.library_collections c
+      where c.id = collection_id and c.status <> 'archived'));
+drop policy if exists library_items_update on public.library_items;
+create policy library_items_update on public.library_items
+  for update to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor()
+    and (status <> 'published' or public.library_collection_is_visible(collection_id)));
+drop policy if exists library_items_delete on public.library_items;
+create policy library_items_delete on public.library_items
+  for delete to authenticated
+  using (public.is_library_editor() and status <> 'published');
+
+-- Child content inherits visibility from its source item. Editors retain access
+-- to unpublished material for authoring and moderation.
+drop policy if exists library_item_parts_read on public.library_item_parts;
+create policy library_item_parts_read on public.library_item_parts
+  for select to authenticated
+  using ((status = 'published' and public.library_item_is_visible(item_id))
+    or public.is_library_editor());
+drop policy if exists library_item_parts_write on public.library_item_parts;
+create policy library_item_parts_write on public.library_item_parts
+  for all to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor());
+
+drop policy if exists library_answers_read on public.library_answers;
+create policy library_answers_read on public.library_answers
+  for select to authenticated
+  using ((status = 'published' and public.library_item_is_visible(item_id))
+    or public.is_library_editor());
+drop policy if exists library_answers_write on public.library_answers;
+create policy library_answers_write on public.library_answers
+  for all to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor());
+
+drop policy if exists library_rubric_read on public.library_rubric_criteria;
+create policy library_rubric_read on public.library_rubric_criteria
+  for select to authenticated
+  using ((status = 'published' and public.library_item_is_visible(item_id))
+    or public.is_library_editor());
+drop policy if exists library_rubric_write on public.library_rubric_criteria;
+create policy library_rubric_write on public.library_rubric_criteria
+  for all to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor());
+
+drop policy if exists library_derivatives_read on public.library_derivatives;
+create policy library_derivatives_read on public.library_derivatives
+  for select to authenticated
+  using ((review_status = 'approved' and public.library_item_is_visible(source_item_id))
+    or public.is_library_editor());
+drop policy if exists library_derivatives_insert on public.library_derivatives;
+create policy library_derivatives_insert on public.library_derivatives
+  for insert to authenticated
+  with check (public.is_library_editor() and review_status in ('draft','pending_review'));
+drop policy if exists library_derivatives_update on public.library_derivatives;
+create policy library_derivatives_update on public.library_derivatives
+  for update to authenticated
+  using (public.is_library_editor())
+  with check (public.is_library_editor());
+drop policy if exists library_derivatives_delete on public.library_derivatives;
+create policy library_derivatives_delete on public.library_derivatives
+  for delete to authenticated
+  using (public.is_library_editor() and review_status <> 'approved'
+    and approved_live_question_id is null);
+
+revoke all on function public.is_library_editor(),
+  public.admin_set_library_content_editor(uuid,boolean),
+  public.library_collection_is_visible(uuid),
+  public.library_item_is_visible(uuid)
+from public, anon;
+grant execute on function public.is_library_editor(),
+  public.library_collection_is_visible(uuid),
+  public.library_item_is_visible(uuid)
+to authenticated;
+grant execute on function public.admin_set_library_content_editor(uuid,boolean)
+to authenticated;
+
+comment on table public.library_collections is
+  'Structured source collections. Past Questions comprises MB, incourse and other_assessment; PBL is separate.';
+comment on table public.library_items is
+  'Canonical source questions/cases. Original wording remains separate from practice derivatives.';
+comment on table public.library_derivatives is
+  'Reviewed practice derivatives linked to source items; approval does not automatically insert them into the live question bank.';
+comment on table public.library_content_editors is
+  'Platform-wide content-editor assignments. Only platform admins may assign or revoke editors.';
+
+-- Existing profiles, profiles.class_id, question IDs, answers, TF attempts,
+-- scoring, streaks, analytics, leaderboards and institution memberships are untouched.
+
+-- ===== End update 35 =====
+
+
+-- ===== Begin update 36 =====
+-- DxDrill update 36: admin-only content-editor directory for the structured library.
+-- Additive and safe to re-run. Does not expose the editor assignment table directly.
+
+create or replace function public.admin_list_library_content_editors()
+returns table (
+  user_id uuid,
+  display_name text,
+  email text,
+  assigned_at timestamptz,
+  revoked_at timestamptz
+)
+language plpgsql
+security definer
+stable
+set search_path = public, auth
+as $$
+begin
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+
+  return query
+    select e.user_id,
+      coalesce(p.display_name, '')::text,
+      coalesce(u.email, '')::text,
+      e.assigned_at,
+      e.revoked_at
+    from public.library_content_editors e
+    left join public.profiles p on p.id = e.user_id
+    left join auth.users u on u.id = e.user_id
+    where e.revoked_at is null
+    order by e.assigned_at desc;
+end
+$$;
+
+revoke all on function public.admin_list_library_content_editors()
+  from public, anon;
+grant execute on function public.admin_list_library_content_editors()
+  to authenticated;
+
+-- ===== End update 36 =====
+
+
+-- ===== Begin update 37 =====
+-- DxDrill update 37: keep facilitator-only library content out of learner reads.
+-- Run after update-36.sql. Safe to re-run.
+-- Editors retain access for authoring; ordinary learners cannot read facilitator notes/instructions.
+
+begin;
+
+drop policy if exists library_item_parts_read on public.library_item_parts;
+create policy library_item_parts_read on public.library_item_parts
+  for select to authenticated
+  using (
+    (status = 'published'
+      and part_type <> 'instruction'
+      and public.library_item_is_visible(item_id))
+    or public.is_library_editor()
+  );
+
+drop policy if exists library_answers_read on public.library_answers;
+create policy library_answers_read on public.library_answers
+  for select to authenticated
+  using (
+    (status = 'published'
+      and answer_kind <> 'facilitator_notes'
+      and public.library_item_is_visible(item_id))
+    or public.is_library_editor()
+  );
+
+comment on policy library_item_parts_read on public.library_item_parts is
+  'Learners may read published non-facilitator parts of visible items; editors retain full access.';
+comment on policy library_answers_read on public.library_answers is
+  'Learners may read published proposed/model answers and official keys for visible items, but not facilitator notes; editors retain full access.';
+
+commit;
+
+-- ===== End update 37 =====
+
+
+-- ===== Begin update 38 =====
+-- DxDrill update 38: one-step, permission-safe library publication.
+-- Atomic publication includes learner-safe source content. Facilitator content stays private.
+-- Only independently approved practice derivatives are exposed by the catalogue.
+-- Additive and safe to re-run.
+create or replace function public.library_publish_collection(p_collection_id uuid)
+returns jsonb language plpgsql security definer set search_path = public, auth as $$
+declare v_collection public.library_collections%rowtype; v_items integer; v_answers integer; v_rubrics integer; v_parts integer;
+begin
+  if auth.uid() is null or not public.is_library_editor() then
+    raise exception 'You do not have permission to publish library content.' using errcode = '42501';
+  end if;
+  select * into v_collection from public.library_collections where id=p_collection_id for update;
+  if not found then raise exception 'Collection not found.'; end if;
+  if v_collection.rights_status <> 'cleared' or v_collection.audience_scope <> 'all_authenticated'
+     or nullif(trim(coalesce(v_collection.rights_basis,'')), '') is null then
+    raise exception 'Sharing rights must be cleared by a platform admin before publication.';
+  end if;
+  if v_collection.status='archived' then raise exception 'Archived collections cannot be published.'; end if;
+  select count(*) into v_items from public.library_items
+    where collection_id=p_collection_id and status not in ('archived','rejected');
+  if v_items=0 then raise exception 'Add at least one source item before publishing.'; end if;
+  update public.library_items set status='published'
+    where collection_id=p_collection_id and status in ('draft','pending_review');
+  update public.library_answers a set status='published' from public.library_items i
+    where a.item_id=i.id and i.collection_id=p_collection_id
+      and a.answer_kind <> 'facilitator_notes' and a.status in ('draft','pending_review');
+  update public.library_rubric_criteria r set status='published' from public.library_items i
+    where r.item_id=i.id and i.collection_id=p_collection_id and r.status in ('draft','pending_review');
+  update public.library_item_parts p set status='published' from public.library_items i
+    where p.item_id=i.id and i.collection_id=p_collection_id
+      and p.part_type <> 'instruction' and p.status in ('draft','pending_review');
+  update public.library_collections set status='published', audience_scope='all_authenticated' where id=p_collection_id;
+  select count(*) into v_answers from public.library_answers a join public.library_items i on i.id=a.item_id
+    where i.collection_id=p_collection_id and a.status='published';
+  select count(*) into v_rubrics from public.library_rubric_criteria r join public.library_items i on i.id=r.item_id
+    where i.collection_id=p_collection_id and r.status='published';
+  select count(*) into v_parts from public.library_item_parts p join public.library_items i on i.id=p.item_id
+    where i.collection_id=p_collection_id and p.status='published';
+  return jsonb_build_object('collection_id',p_collection_id,'source_items_published',v_items,
+    'answers_published',v_answers,'rubric_criteria_published',v_rubrics,'case_parts_published',v_parts);
+end $$;
+revoke all on function public.library_publish_collection(uuid) from public, anon;
+grant execute on function public.library_publish_collection(uuid) to authenticated;
+
+-- ===== End update 38 =====
+
+
+-- ===== Begin update 40 =====
+-- DxDrill update 40: Learning Library revision review, audit history and visibility.
+-- Apply after update-39.sql. Additive; preserves all existing content and live bank records.
+
+create table if not exists public.library_audit_log (
+ id uuid primary key default gen_random_uuid(),
+ entity_type text not null check(entity_type in ('collection','item','part','answer','rubric')),
+ entity_id uuid not null, action text not null,
+ actor_id uuid references auth.users(id) on delete set null,
+ before_data jsonb, after_data jsonb, note text,
+ created_at timestamptz not null default now()
+);
+create index if not exists library_audit_entity_time on public.library_audit_log(entity_type,entity_id,created_at desc);
+alter table public.library_audit_log enable row level security;
+revoke all on public.library_audit_log from public,anon,authenticated;
+grant select on public.library_audit_log to authenticated;
+drop policy if exists library_audit_read on public.library_audit_log;
+create policy library_audit_read on public.library_audit_log for select to authenticated using(public.is_library_editor());
+
+create table if not exists public.library_revisions (
+ id uuid primary key default gen_random_uuid(),
+ entity_type text not null check(entity_type in ('collection','item','part','answer','rubric')),
+ entity_id uuid not null, payload jsonb not null check(jsonb_typeof(payload)='object' and payload<>'{}'::jsonb),
+ base_updated_at timestamptz not null,
+ status text not null default 'pending_review' check(status in ('pending_review','approved','rejected','withdrawn')),
+ created_by uuid references auth.users(id) on delete set null,
+ reviewed_by uuid references auth.users(id) on delete set null,
+ created_at timestamptz not null default now(), reviewed_at timestamptz, review_note text
+);
+create index if not exists library_revisions_queue on public.library_revisions(status,created_at desc);
+create index if not exists library_revisions_entity on public.library_revisions(entity_type,entity_id,created_at desc);
+alter table public.library_revisions enable row level security;
+revoke all on public.library_revisions from public,anon,authenticated;
+grant select on public.library_revisions to authenticated;
+drop policy if exists library_revisions_read on public.library_revisions;
+create policy library_revisions_read on public.library_revisions for select to authenticated using(public.is_library_editor());
+
+create or replace function public.library_stage_revision(p_entity_type text,p_entity_id uuid,p_payload jsonb)
+returns jsonb language plpgsql security definer set search_path=public,auth as $$
+declare t text; allowed text[]; current_row jsonb; old_row jsonb; stamp timestamptz; st text;
+ rev_id uuid; k text; set_sql text;
+begin
+ if auth.uid() is null or not public.is_library_editor() then raise exception 'Not authorised' using errcode='42501'; end if;
+ if p_payload is null or jsonb_typeof(p_payload)<>'object' or p_payload='{}'::jsonb then raise exception 'No editable fields supplied'; end if;
+ case p_entity_type
+ when 'collection' then t:='library_collections'; allowed:=array['title','cohort_label','academic_year','session_label','sitting_date','subject_id','source_attribution','provenance_notes'];
+ when 'item' then t:='library_items'; allowed:=array['sort_order','item_format','prompt','subject_id','topic_id','source_item_label'];
+ when 'part' then t:='library_item_parts'; allowed:=array['sort_order','part_type','heading','body','reveal_order'];
+ when 'answer' then t:='library_answers'; allowed:=array['answer_kind','body','source_attribution','author_label'];
+ when 'rubric' then t:='library_rubric_criteria'; allowed:=array['sort_order','criterion','descriptor','marks'];
+ else raise exception 'Unsupported content type'; end case;
+ for k in select jsonb_object_keys(p_payload) loop
+  if not k=any(allowed) then raise exception 'Field % is not editable',k; end if;
+ end loop;
+ execute format('select to_jsonb(x),x.updated_at,x.status from public.%I x where x.id=$1 for update',t) into current_row,stamp,st using p_entity_id;
+ if current_row is null then raise exception 'Content not found'; end if;
+ if st in ('archived','rejected') then raise exception 'Restore content before editing'; end if;
+ if st='published' then
+  insert into public.library_revisions(entity_type,entity_id,payload,base_updated_at,created_by) values(p_entity_type,p_entity_id,p_payload,stamp,auth.uid()) returning id into rev_id;
+  insert into public.library_audit_log(entity_type,entity_id,action,actor_id,before_data,after_data) values(p_entity_type,p_entity_id,'revision_submitted',auth.uid(),current_row,p_payload);
+  return jsonb_build_object('mode','revision','revision_id',rev_id,'status','pending_review');
+ end if;
+ old_row:=current_row;
+ select string_agg(format('%I=(jsonb_populate_record(null::public.%I,$2)).%I',key,t,key),', ') into set_sql from jsonb_object_keys(p_payload) key;
+ execute format('update public.%I set %s where id=$1',t,set_sql) using p_entity_id,p_payload;
+ execute format('select to_jsonb(x) from public.%I x where x.id=$1',t) into current_row using p_entity_id;
+ insert into public.library_audit_log(entity_type,entity_id,action,actor_id,before_data,after_data) values(p_entity_type,p_entity_id,'draft_edited',auth.uid(),old_row,current_row);
+ return jsonb_build_object('mode','saved','status','draft');
+end $$;
+
+create or replace function public.library_review_revision(p_revision_id uuid,p_decision text,p_note text default null)
+returns jsonb language plpgsql security definer set search_path=public,auth as $$
+declare r public.library_revisions%rowtype; t text; before_row jsonb; after_row jsonb; stamp timestamptz; st text; set_sql text;
+begin
+ if auth.uid() is null or not public.is_library_editor() then raise exception 'Not authorised' using errcode='42501'; end if;
+ if p_decision not in ('approve','reject') then raise exception 'Decision must be approve or reject'; end if;
+ select * into r from public.library_revisions where id=p_revision_id for update;
+ if not found or r.status<>'pending_review' then raise exception 'Revision is no longer pending'; end if;
+ if r.created_by=auth.uid() and not public.is_admin() then raise exception 'A different editor must review this revision' using errcode='42501'; end if;
+ t:=case r.entity_type when 'collection' then 'library_collections' when 'item' then 'library_items' when 'part' then 'library_item_parts' when 'answer' then 'library_answers' when 'rubric' then 'library_rubric_criteria' end;
+ execute format('select to_jsonb(x),x.updated_at,x.status from public.%I x where x.id=$1 for update',t) into before_row,stamp,st using r.entity_id;
+ if before_row is null then raise exception 'Original content no longer exists'; end if;
+ if stamp is distinct from r.base_updated_at or st<>'published' then raise exception 'Published content changed; submit a fresh revision'; end if;
+ after_row:=before_row;
+ if p_decision='approve' then
+  select string_agg(format('%I=(jsonb_populate_record(null::public.%I,$2)).%I',key,t,key),', ') into set_sql from jsonb_object_keys(r.payload) key;
+  execute format('update public.%I set %s where id=$1',t,set_sql) using r.entity_id,r.payload;
+  execute format('select to_jsonb(x) from public.%I x where x.id=$1',t) into after_row using r.entity_id;
+ end if;
+ update public.library_revisions set status=case when p_decision='approve' then 'approved' else 'rejected' end, reviewed_by=auth.uid(),reviewed_at=now(),review_note=nullif(trim(coalesce(p_note,'')),'') where id=p_revision_id;
+ insert into public.library_audit_log(entity_type,entity_id,action,actor_id,before_data,after_data,note) values(r.entity_type,r.entity_id,'revision_'||p_decision,auth.uid(),before_row,after_row,p_note);
+ return jsonb_build_object('revision_id',p_revision_id,'status',case when p_decision='approve' then 'approved' else 'rejected' end);
+end $$;
+
+create or replace function public.library_set_content_state(p_entity_type text,p_entity_id uuid,p_action text)
+returns jsonb language plpgsql security definer set search_path=public,auth as $$
+declare t text; before_row jsonb; after_row jsonb; old_status text; new_status text;
+begin
+ if auth.uid() is null or not public.is_library_editor() then raise exception 'Not authorised' using errcode='42501'; end if;
+ if p_action not in ('unpublish','archive','restore') then raise exception 'Unsupported action'; end if;
+ t:=case p_entity_type when 'collection' then 'library_collections' when 'item' then 'library_items' when 'part' then 'library_item_parts' when 'answer' then 'library_answers' when 'rubric' then 'library_rubric_criteria' end;
+ if t is null then raise exception 'Unsupported content type'; end if;
+ execute format('select to_jsonb(x),x.status from public.%I x where x.id=$1 for update',t) into before_row,old_status using p_entity_id;
+ if before_row is null then raise exception 'Content not found'; end if;
+ if p_action='archive' then new_status:='archived';
+ elsif p_action='restore' then if old_status<>'archived' then raise exception 'Only archived content can be restored'; end if; new_status:='draft';
+ else if old_status<>'published' then raise exception 'Only published content can be unpublished'; end if; new_status:='draft'; end if;
+ execute format('update public.%I set status=$2 where id=$1',t) using p_entity_id,new_status;
+ execute format('select to_jsonb(x) from public.%I x where x.id=$1',t) into after_row using p_entity_id;
+ insert into public.library_audit_log(entity_type,entity_id,action,actor_id,before_data,after_data) values(p_entity_type,p_entity_id,p_action,auth.uid(),before_row,after_row);
+ return jsonb_build_object('entity_type',p_entity_type,'entity_id',p_entity_id,'status',new_status);
+end $$;
+
+revoke all on function public.library_stage_revision(text,uuid,jsonb) from public,anon;
+revoke all on function public.library_review_revision(uuid,text,text) from public,anon;
+revoke all on function public.library_set_content_state(text,uuid,text) from public,anon;
+grant execute on function public.library_stage_revision(text,uuid,jsonb) to authenticated;
+grant execute on function public.library_review_revision(uuid,text,text) to authenticated;
+grant execute on function public.library_set_content_state(text,uuid,text) to authenticated;
+
+drop policy if exists library_collections_update on public.library_collections;
+create policy library_collections_update on public.library_collections for update to authenticated using(public.is_library_editor() and status<>'published') with check(public.is_library_editor() and status<>'published');
+drop policy if exists library_items_update on public.library_items;
+create policy library_items_update on public.library_items for update to authenticated using(public.is_library_editor() and status<>'published') with check(public.is_library_editor() and status<>'published');
+
+drop policy if exists library_item_parts_write on public.library_item_parts;
+drop policy if exists library_item_parts_insert on public.library_item_parts;
+drop policy if exists library_item_parts_update on public.library_item_parts;
+drop policy if exists library_item_parts_delete on public.library_item_parts;
+create policy library_item_parts_insert on public.library_item_parts for insert to authenticated with check(public.is_library_editor() and status='draft');
+create policy library_item_parts_update on public.library_item_parts for update to authenticated using(public.is_library_editor() and status<>'published') with check(public.is_library_editor() and status<>'published');
+create policy library_item_parts_delete on public.library_item_parts for delete to authenticated using(public.is_library_editor() and status<>'published');
+
+drop policy if exists library_answers_write on public.library_answers;
+drop policy if exists library_answers_insert on public.library_answers;
+drop policy if exists library_answers_update on public.library_answers;
+drop policy if exists library_answers_delete on public.library_answers;
+create policy library_answers_insert on public.library_answers for insert to authenticated with check(public.is_library_editor() and status='draft');
+create policy library_answers_update on public.library_answers for update to authenticated using(public.is_library_editor() and status<>'published') with check(public.is_library_editor() and status<>'published');
+create policy library_answers_delete on public.library_answers for delete to authenticated using(public.is_library_editor() and status<>'published');
+
+drop policy if exists library_rubric_write on public.library_rubric_criteria;
+drop policy if exists library_rubric_insert on public.library_rubric_criteria;
+drop policy if exists library_rubric_update on public.library_rubric_criteria;
+drop policy if exists library_rubric_delete on public.library_rubric_criteria;
+create policy library_rubric_insert on public.library_rubric_criteria for insert to authenticated with check(public.is_library_editor() and status='draft');
+create policy library_rubric_update on public.library_rubric_criteria for update to authenticated using(public.is_library_editor() and status<>'published') with check(public.is_library_editor() and status<>'published');
+create policy library_rubric_delete on public.library_rubric_criteria for delete to authenticated using(public.is_library_editor() and status<>'published');
+
+-- ===== End update 40 =====
+
+
+-- ===== Begin update 41 =====
+-- DxDrill update 41: write T/F attempts through a narrowly scoped SECURITY DEFINER RPC.
+-- This avoids depending on direct table privileges for PostgREST upsert while
+-- preserving auth.uid() ownership checks, row constraints, the daily-limit trigger,
+-- and duplicate protection. Run once in Supabase SQL Editor; safe to rerun.
+
+begin;
+
+create or replace function public.record_tf_attempts(p_rows jsonb)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  inserted_count integer;
+begin
+  if auth.uid() is null then
+    raise exception 'authentication required' using errcode = '42501';
+  end if;
+
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' then
+    raise exception 'p_rows must be a JSON array' using errcode = '22023';
+  end if;
+
+  if jsonb_array_length(p_rows) > 100 then
+    raise exception 'maximum 100 T/F attempts per request' using errcode = '22023';
+  end if;
+
+  insert into public.tf_attempts (
+    user_id, attempt_id, stem_id, topic_id,
+    answered_count, correct_count, total_count
+  )
+  select
+    auth.uid(), x.attempt_id, x.stem_id, x.topic_id,
+    x.answered_count, x.correct_count, x.total_count
+  from jsonb_to_recordset(p_rows) as x(
+    attempt_id text,
+    stem_id text,
+    topic_id text,
+    answered_count smallint,
+    correct_count smallint,
+    total_count smallint
+  )
+  on conflict (user_id, attempt_id, stem_id) do nothing;
+
+  get diagnostics inserted_count = row_count;
+  return inserted_count;
+end;
+$$;
+
+revoke all on function public.record_tf_attempts(jsonb) from public, anon;
+grant execute on function public.record_tf_attempts(jsonb) to authenticated;
+
+commit;
+
+-- ===== End update 41 =====
