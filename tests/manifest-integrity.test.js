@@ -25,7 +25,7 @@ test("manifest lists every question and term bank file", () => {
   assert.ok(Array.isArray(manifest.terms), "manifest.terms must be an array");
 
   const questionFiles = jsonFiles(path.join(dataDir, "questions"), /\\.json$/);
-  const termFiles = jsonFiles(dataDir, /^terms-.*\\.json$/);
+  const termFiles = jsonFiles(dataDir, /^terms?-.*\\.json$/);
   const expectedQuestions = questionFiles.map(name => name.replace(/\\.json$/, ""));
   const expectedTerms = termFiles.map(name => name.replace(/\\.json$/, ""));
 
@@ -37,7 +37,7 @@ test("manifest lists every question and term bank file", () => {
   assert.deepEqual([...manifest.questions].sort(), expectedQuestions,
     "question manifest is out of sync with data/questions/*.json");
   assert.deepEqual([...manifest.terms].sort(), expectedTerms,
-    "term manifest is out of sync with data/terms-*.json");
+    "term manifest is out of sync with data/terms?-*.json");
 });
 
 test("every manifest entry resolves to valid JSON with the expected bank array", () => {
