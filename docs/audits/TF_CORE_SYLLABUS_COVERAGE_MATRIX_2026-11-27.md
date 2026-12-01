@@ -2,7 +2,7 @@
 
 **Date:** 27 November 2026  
 **Question-bank source:** `data/questions/tf-core-expansion.json`  
-**Source blob SHA:** `d41c6f19acfb27cbd43e3e7e63da8a32a95f9744`  
+**Source blob SHA:** `977b2724895551585ce07563700f7e9b6e4c1c4b`  
 **Bank scope:** 581 stems / 2,384 true-false statements. Counts below include both verified and draft/unverified stems.
 
 ## Scope and source-of-truth note
