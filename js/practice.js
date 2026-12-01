@@ -353,7 +353,7 @@
       DX.qImg(q) + '<h2 class="qtext">' + esc(q.q) + '</h2><div class="opts">' + opts + '</div>' + explain +
       (locked ? '<section class="dx-media-launch"><button class="btn ghost small" data-act="media">Explore visual references for this topic</button><div id="dx-media-results" aria-live="polite"></div></section>' : '') +
       '<div>' + reportHtml(q) + '</div>' +
-      '<div class="actions"><button class="btn ghost" data-act="skip">' + (last ? 'Finish later' : 'Skip question') + '</button>' +
+      '<div class="actions"><button class="btn ghost" data-act="skip">' + (last ? 'Finish session' : 'Skip question') + '</button>' +
       (locked || P.mode === "exam" ? '<button class="btn primary" data-act="next">' + (last ? "See results" : "Next question") + '</button>' : '') + '</div></div>';
   }
   function finish() {
@@ -393,7 +393,7 @@
       var b = by[s], v = DX.pct(b.c, b.n), cls = v < 60 ? "low" : v < 85 ? "mid" : ""; if (!b.n) return "";
       return '<div class="bar ' + cls + '"><div class="meta"><span>' + esc(s) + '</span><span>' + b.c + '/' + b.n + '</span></div><div class="t"><i style="width:' + v + '%"></i></div></div>';
     }).join("");
-    var show = P.showAll ? items : missed;
+    var show = P.showAll ? items : items.filter(function (x) { return x.pick === null || x.pick === undefined || x.pick !== x.q.answer; });
     var rev = show.length ? show.map(function (x) {
       var skipped = x.pick === null || x.pick === undefined, ok = !skipped && x.pick === x.q.answer;
       return '<article><span class="st ' + (ok ? "c" : "m") + '">' + (skipped ? "Skipped" : ok ? "Correct" : "Missed") + ' · ' + esc(subOf(x.q)) + '</span>' + DX.qImg(x.q, "small") + '<p class="q">' + esc(x.q.q) + '</p><p class="ans">' +
