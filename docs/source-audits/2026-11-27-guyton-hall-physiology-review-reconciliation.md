@@ -176,3 +176,27 @@ All four are marked verified:false; they are source-informed additions, not repr
 - No existing answer keys or verification flags were changed.
 - The calculations were independently checked: 15 mM NaCl + 5 mM KCl + 3 mM CaCl₂ gives 49 mOsm/L under ideal complete dissociation; a tenfold fall in extracellular K⁺ shifts E_K about 61 mV more negative at 37 °C; a tenfold extracellular-to-intracellular Cl⁻ ratio gives E_Cl about −61 mV.
 - This checkpoint does not certify all 66 source answer-key entries or the medical accuracy of the existing bank. The remaining Guyton units and full question-by-question reconciliation remain outstanding.
+
+## Unit III — The heart: first reconciliation checkpoint (1 December 2026)
+
+Unit III was inspected directly in the same 433-page Guyton & Hall Physiology Review PDF. It contains 76 printed MCQs on pages 43–58, with answer/explanation material beginning on page 59. The initial crosswalk compared its topic groups with the current DxDrill cardiac-cycle, ECG, cardiac-output, arterial-pressure and cardiovascular-control banks.
+
+### Existing bank coverage located
+
+- Cardiac muscle and cardiac cycle: 47 MCQs in pc-cardiac-muscle-and-the-cardiac-cycle, including pacemaker activity, conduction, cycle timing, valve events, heart sounds, ventricular pressure-volume loops, ejection fraction, contractility and Frank–Starling responses.
+- ECG: 28 MCQs in pc-ecg, including lead orientation, wave/segment interpretation, rate calculation, axis deviation, electrolyte changes, AV blocks, atrial fibrillation, WPW and myocardial infarction patterns.
+- Cardiac output: 29 MCQs in pc-cardiac-output, including Fick principle, thermodilution, determinants of stroke volume, exercise, posture, pregnancy, shock and tamponade.
+- Arterial pressure/peripheral resistance: 39 MCQs in pc-arterial-pressure-and-peripheral-resistance, including pulse pressure, arterial compliance, vascular resistance, coronary endothelial response and baroreceptor reflexes.
+- Cardiovascular control: 36 MCQs in pc-control-of-cardiovascular-function, including medullary integration, baroreceptor sensitivity/resetting, Bezold–Jarisch reflex and exercise responses.
+
+### Reconciliation decision
+
+The main Unit III learning objectives already have broad representation across the five existing banks. No new MCQs were added in this checkpoint because the source items largely revisit those established objectives and the source includes many diagram-dependent ECG interpretations. Avoiding near-duplicates is preferable to inflating counts without adding a distinct learning objective.
+
+### Remaining checks
+
+- Complete item-by-item matching for all 76 source questions, especially the diagram-dependent ECG/axis/rhythm cases and their printed answer explanations.
+- Check whether each source item is an exact match, concept match, partial match, genuinely missing objective or diagram-only interpretation task; do not treat topic-level coverage as proof of exact source reconciliation.
+- Review the existing answer keys and explanations independently before changing any verified flag. The current inventory and this crosswalk do not establish that every existing answer is academically correct.
+
+This is a first-pass coverage checkpoint only. No existing question, answer key, topic assignment or verification status was changed.
