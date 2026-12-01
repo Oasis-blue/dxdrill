@@ -30,7 +30,7 @@ function bootLoader(withFailures = true) {
     return Promise.resolve({ ok: false, status: 404 });
   };
   const context = {
-    window: { DX }, localStorage: { getItem: () => null, setItem() {} },
+    window: { DX }, document: { addEventListener() {}, createElement: () => ({}) }, localStorage: { getItem: () => null, setItem() {} },
     fetch, console: { warn() {}, error() {} }, Promise, Date, Math, JSON,
     setTimeout: () => 1, clearTimeout() {}
   };
