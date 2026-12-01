@@ -1030,6 +1030,66 @@
       "answer": 0,
       "explain": "The NaCl contributes about 280 mOsm/L and is effectively non-penetrating, while added urea initially raises extracellular osmolarity and draws water out. As permeant urea enters the cells, its transmembrane osmotic effect dissipates and water returns, restoring cell volume.",
       "verified": false
+    },
+    {
+      "id": "pg-cell-physiology-and-membrane-transport-048",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osmolarity calculations",
+      "q": "A laboratory solution contains 15 mmol/L NaCl, 5 mmol/L KCl and 3 mmol/L CaCl₂. Assuming complete dissociation and ideal behaviour, what is its calculated osmolarity?",
+      "options": [
+        "39 mOsm/L",
+        "44 mOsm/L",
+        "49 mOsm/L",
+        "54 mOsm/L"
+      ],
+      "answer": 2,
+      "explain": "NaCl contributes 2 particles per formula unit (15 × 2 = 30 mOsm/L), KCl contributes 5 × 2 = 10 mOsm/L, and CaCl₂ contributes 3 particles (3 × 3 = 9 mOsm/L). The total is 30 + 10 + 9 = 49 mOsm/L. This is an ideal calculated value; real solutions may deviate slightly because of non-ideal interactions.",
+      "verified": false,
+      "references": [
+        "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., membrane transport and osmotic pressure."
+      ],
+      "referenceScope": "Original calculation item based on the source unit's learning objective; not copied verbatim."
+    },
+    {
+      "id": "pg-cell-physiology-and-membrane-transport-049",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Nernst potential and extracellular potassium",
+      "q": "A cell is permeable only to K⁺. Its intracellular K⁺ concentration remains 140 mmol/L while extracellular K⁺ falls from 14 to 1.4 mmol/L. At 37 °C, what is the approximate change in its K⁺ equilibrium potential?",
+      "options": [
+        "It becomes about 61 mV more negative",
+        "It becomes about 61 mV more positive",
+        "It becomes about 122 mV more negative",
+        "It does not change"
+      ],
+      "answer": 0,
+      "explain": "For a monovalent cation at 37 °C, E_K is approximately 61 log₁₀([K⁺]outside/[K⁺]inside) mV. A tenfold fall in extracellular K⁺ makes the logarithmic term one unit more negative, shifting E_K by about −61 mV. The cell therefore hyperpolarises by approximately 61 mV.",
+      "verified": false,
+      "references": [
+        "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., membrane potentials and Nernst equation."
+      ],
+      "referenceScope": "Original numerical application of the source unit's Nernst-equation learning objective; not copied verbatim."
+    },
+    {
+      "id": "pg-cell-physiology-and-membrane-transport-050",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Nernst potential for chloride",
+      "q": "A neuron has an intracellular chloride concentration of 12 mmol/L and an extracellular chloride concentration of 120 mmol/L. Using the approximate 61 mV constant at 37 °C, what is the chloride equilibrium potential (ECl)?",
+      "options": [
+        "+61 mV",
+        "−61 mV",
+        "+122 mV",
+        "−122 mV"
+      ],
+      "answer": 1,
+      "explain": "For an anion, the sign is opposite to that for a cation: E_Cl ≈ −61 log₁₀([Cl⁻]outside/[Cl⁻]inside) mV. The outside-to-inside ratio is 10, so E_Cl is approximately −61 mV.",
+      "verified": false,
+      "references": [
+        "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., membrane potentials and Nernst equation."
+      ],
+      "referenceScope": "Original numerical application of the source unit's Nernst-equation learning objective; not copied verbatim."
     }
   ]
 }
