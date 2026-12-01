@@ -341,21 +341,28 @@
       explain = '<div class="explain ' + (ok ? "ok" : "no") + '"><p class="verdict">' + (ok ? "Correct" : "Not quite") + '</p><p>' + esc(q.explain) + '</p></div>';
     }
     var last = r.i === total - 1;
-    var showNext = !(study && !locked);
+    var nav = r.items.map(function (x, i) {
+      var state = x.pick === null ? "unanswered" : "answered";
+      return '<button type="button" class="practice-nav-item ' + state + (i === r.i ? ' current' : '') + '" data-act="goto" data-index="' + i + '" aria-label="Question ' + (i + 1) + ', ' + state + '">' + (i + 1) + '</button>';
+    }).join("");
     return '<div class="wrap ' + (locked ? "locked" : "") + '">' +
       '<div class="top"><span>Question ' + (r.i + 1) + ' of ' + total + (study ? " · " + right + "/" + answered.length + " correct" : "") + '</span><button data-act="quit">Quit</button></div>' +
-      '<div class="track"><i style="width:' + DX.pct(r.i + (locked ? 1 : 0), total) + '%"></i></div>' +
+      '<div class="track"><i style="width:' + DX.pct(r.items.slice(0, r.i + 1).filter(function (x) { return x.pick !== null; }).length, total) + '%"></i></div>' +
+      '<div class="practice-question-nav"><div class="practice-nav-legend"><span>Answered</span><span>Unanswered</span></div><div class="practice-nav-grid">' + nav + '</div></div>' +
       '<div class="chips" style="margin-top:18px"><span class="chip">' + esc(subOf(q)) + '</span><span class="chip">' + (LEVELS[q.level] || "Core") + '</span>' + (q.verified ? '<span class="chip">Verified</span>' : '<span class="chip warn">Unverified</span>') + '</div>' +
       DX.qImg(q) + '<h2 class="qtext">' + esc(q.q) + '</h2><div class="opts">' + opts + '</div>' + explain +
       (locked ? '<section class="dx-media-launch"><button class="btn ghost small" data-act="media">Explore visual references for this topic</button><div id="dx-media-results" aria-live="polite"></div></section>' : '') +
       '<div>' + reportHtml(q) + '</div>' +
-      '<div class="actions">' + (showNext ? '<button class="btn primary" style="width:100%" data-act="next"' + (it.pick === null ? ' aria-disabled="true"' : "") + '>' + (last ? "See results" : "Next question") + '</button>' : "") + '</div></div>';
+      '<div class="actions"><button class="btn ghost" data-act="skip">' + (last ? 'Finish later' : 'Skip question') + '</button>' +
+      (locked || P.mode === "exam" ? '<button class="btn primary" data-act="next">' + (last ? "See results" : "Next question") + '</button>' : '') + '</div></div>';
   }
   function finish() {
     P.run.done = true;
-    var res = P.run.items.map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
-    DX.record(res);
-    if (DX.cloud) DX.cloud.submit(res.filter(function (x, i) { var p = P.run.items[i].pick; return p !== null && p !== undefined; }));
+    var res = P.run.items.filter(function (x) { return x.pick !== null && x.pick !== undefined; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
+    if (res.length) {
+      DX.record(res);
+      if (DX.cloud) DX.cloud.submit(res);
+    }
   }
   /* After a run, offer true/false stems on the same topics, if there are any. */
   function tfOffer(items) {
@@ -370,28 +377,30 @@
 
   function resultsView() {
     var items = P.run.items, n = items.length;
-    var right = items.filter(function (x) { return x.pick === x.q.answer; });
-    var missed = items.filter(function (x) { return x.pick !== x.q.answer; });
-    var p = DX.pct(right.length, n);
+    var attempted = items.filter(function (x) { return x.pick !== null && x.pick !== undefined; });
+    var right = attempted.filter(function (x) { return x.pick === x.q.answer; });
+    var missed = attempted.filter(function (x) { return x.pick !== x.q.answer; });
+    var skipped = n - attempted.length;
+    var p = DX.pct(right.length, attempted.length);
     var verdict = p >= 90 ? "Exam ready." : p >= 75 ? "Solid. Tighten the weak spots." : p >= 60 ? "Getting there. Review what you missed." : "Go back to your notes, then retry.";
     var by = {}, order = [];
     items.forEach(function (x) {
       var s = subOf(x.q);
       if (!by[s]) { by[s] = { c: 0, n: 0 }; order.push(s); }
-      by[s].n++; if (x.pick === x.q.answer) by[s].c++;
+      if (x.pick !== null && x.pick !== undefined) { by[s].n++; if (x.pick === x.q.answer) by[s].c++; }
     });
     var bars = order.map(function (s) {
-      var b = by[s], v = DX.pct(b.c, b.n), cls = v < 60 ? "low" : v < 85 ? "mid" : "";
+      var b = by[s], v = DX.pct(b.c, b.n), cls = v < 60 ? "low" : v < 85 ? "mid" : ""; if (!b.n) return "";
       return '<div class="bar ' + cls + '"><div class="meta"><span>' + esc(s) + '</span><span>' + b.c + '/' + b.n + '</span></div><div class="t"><i style="width:' + v + '%"></i></div></div>';
     }).join("");
     var show = P.showAll ? items : missed;
     var rev = show.length ? show.map(function (x) {
-      var ok = x.pick === x.q.answer;
-      return '<article><span class="st ' + (ok ? "c" : "m") + '">' + (ok ? "Correct" : "Missed") + ' · ' + esc(subOf(x.q)) + '</span>' + DX.qImg(x.q, "small") + '<p class="q">' + esc(x.q.q) + '</p><p class="ans">' +
-        (ok ? "" : '<span class="x">Your answer: ' + esc(x.q.options[x.pick]) + '</span><br>') + '<span class="v">' + (ok ? "Answer: " : "Correct: ") + esc(x.q.options[x.q.answer]) + '</span></p><p class="why">' + esc(x.q.explain) + '</p></article>';
+      var skipped = x.pick === null || x.pick === undefined, ok = !skipped && x.pick === x.q.answer;
+      return '<article><span class="st ' + (ok ? "c" : "m") + '">' + (skipped ? "Skipped" : ok ? "Correct" : "Missed") + ' · ' + esc(subOf(x.q)) + '</span>' + DX.qImg(x.q, "small") + '<p class="q">' + esc(x.q.q) + '</p><p class="ans">' +
+        (skipped ? '<span class="x">You skipped this question.</span><br>' : ok ? "" : '<span class="x">Your answer: ' + esc(x.q.options[x.pick]) + '</span><br>') + '<span class="v">' + (ok ? "Answer: " : "Correct: ") + esc(x.q.options[x.q.answer]) + '</span></p><p class="why">' + esc(x.q.explain) + '</p></article>';
     }).join("") : '<div class="empty-note">No missed questions. Switch to all answers to re-read the explanations.</div>';
     return '<div class="wrap stack"><header><p class="eyebrow">Results · ' + (P.mode === "exam" ? "Exam" : "Study") + ' · ' + esc(scopeName(P.scope)) + '</p>' +
-      '<div class="score" style="margin-top:8px"><span class="big">' + p + '%</span><span class="of">' + right.length + ' of ' + n + ' correct</span></div><p class="lede">' + verdict + '</p></header>' +
+      '<div class="score" style="margin-top:8px"><span class="big">' + p + '%</span><span class="of">' + right.length + ' of ' + attempted.length + ' attempted correct</span></div><p class="lede">' + verdict + '</p><p class="hint">' + skipped + ' skipped · ' + attempted.length + ' attempted of ' + n + '</p></header>' +
       '<section class="section"><p class="label">By section</p><div class="bars">' + bars + '</div></section>' +
       '<section class="row">' + (missed.length ? '<button class="btn primary" data-act="retry">Retry the ' + missed.length + ' missed</button>' : "") +
       '<button class="btn" data-act="again">Same set, new order</button><button class="btn ghost" data-act="topics">Choose another topic</button></section>' +
@@ -461,8 +470,7 @@
     }
   }
   function next() {
-    var r = P.run, it = r.items[r.i];
-    if (it.pick === null) return;
+    var r = P.run;
     if (r.i === r.items.length - 1) finish(); else r.i++;
     render(); window.scrollTo(0, 0);
   }
@@ -570,7 +578,8 @@
       if (P.count !== "all") list = DX.shuffle(list).slice(0, parseInt(P.count, 10));
       startRun(list); render(); window.scrollTo(0, 0);
     } else if (a === "pick") pickAnswer(parseInt(b.getAttribute("data-oi"), 10));
-    else if (a === "next") next();
+    else if (a === "next" || a === "skip") next();
+    else if (a === "goto") { var targetIndex = parseInt(b.getAttribute("data-index"), 10); if (Number.isInteger(targetIndex) && targetIndex >= 0 && targetIndex < P.run.items.length) { P.run.i = targetIndex; render(); window.scrollTo(0, 0); } }
     else if (a === "quit" || a === "topics") { P.run = null; P.view = "pick"; render(); window.scrollTo(0, 0); }
     else if (a === "toggle") { P.showAll = !P.showAll; var y = window.scrollY; render(); window.scrollTo(0, y); }
     else if (a === "retry") { startRun(P.run.items.filter(function (x) { return x.pick !== x.q.answer; }).map(function (x) { return x.q; })); render(); window.scrollTo(0, 0); }
