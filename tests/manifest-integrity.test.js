@@ -26,8 +26,8 @@ test("manifest lists every question and term bank file", () => {
 
   const questionFiles = jsonFiles(path.join(dataDir, "questions"), /\.json$/);
   const termFiles = jsonFiles(dataDir, /^terms?-.*\.json$/);
-  const expectedQuestions = questionFiles.map(name => name.replace(/\.json$/, ""));
-  const expectedTerms = termFiles.map(name => name.replace(/\.json$/, ""));
+  const expectedQuestions = questionFiles.map(name => name.replace(/\.json$/, "")).sort();
+  const expectedTerms = termFiles.map(name => name.replace(/\.json$/, "")).sort();
 
   assert.equal(new Set(manifest.questions).size, manifest.questions.length,
     "manifest.questions contains duplicate entries");
