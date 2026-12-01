@@ -1006,3 +1006,7 @@ body:has(.practice-run-actions) #dx-report-trigger{display:none}
 body:has(.practice-run-actions) #tiphelp{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
 .practice-run-actions{isolation:isolate}
 .practice-run-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Keep global floating utilities clear of the practice reading/navigation area. */
+body:has(.practice-run-actions) #tiphelp,
+body:has(.practice-run-actions) #totop{display:none!important}
