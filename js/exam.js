@@ -283,7 +283,7 @@
       '<div class="exam-actions"><button class="btn ghost" data-exam="flag">' + (x.flagged ? '★ Flagged for review' : '☆ Mark for review') + '</button><span class="muted">' + answered + ' answered · ' + (progressStats.total - answered) + ' unanswered statements / questions</span></div>' +
       '<section class="exam-navpanel"><div class="exam-navhead"><b>Question navigator</b><span class="hint">Tap a number to move</span></div><div class="exam-navgrid">' + nav + '</div><div class="exam-legend"><span><i class="answered"></i> Answered</span><span><i class="flagged"></i> Flagged</span><span><i class="current"></i> Current</span></div></section>' +
       '<p class="exam-shortcuts hint">Keyboard: A–F select an answer · ← / → move between questions</p>' +
-      '<div class="row exam-footer"><button class="btn" data-exam="prev"' + (r.index === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-exam="next"' + (r.index === n - 1 ? ' disabled' : '') + '>Next question</button><button class="btn danger" data-exam="submit">Review &amp; submit</button></div></div>';
+      '<div class="row exam-footer"><button class="btn" data-exam="prev"' + (r.index === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-exam="next"' + (r.index === n - 1 ? ' disabled' : '') + '>' + (isTF(q) ? Object.keys(x.pick || {}).length < q.items.length : x.pick === null ? 'Skip question' : 'Next question') + '</button><button class="btn danger" data-exam="submit">Review &amp; submit</button></div></div>';
   }
   function submitReviewView() {
     var r = E.run, s = summary();
