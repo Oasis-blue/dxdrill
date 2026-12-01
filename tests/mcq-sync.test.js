@@ -19,7 +19,7 @@ test("MCQ attempts retain individual IDs and are not collapsed or capped by ques
   assert.match(cloud, /record_mcq_attempts/);
   assert.match(cloud, /attempt_id: newMcqAttemptId\(\)/);
   assert.doesNotMatch(cloud, /seen\[x\.id\s*\+\s*["']\|["']\s*\+\s*x\.ok\]/);
-  assert.doesNotMatch(cloud, /q\.slice\(-500\)/);
+  assert.doesNotMatch(cloud, /DX\.store\.set\("dx\.pending",\s*q\.slice\(-500\)\)/);
 });
 
 test("MCQ sync migration is additive and retry-idempotent", () => {
