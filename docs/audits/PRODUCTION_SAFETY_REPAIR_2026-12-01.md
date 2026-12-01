@@ -31,6 +31,10 @@ The goal is to improve content availability and attempt-sync integrity without c
 - T/F pending attempts are no longer truncated to the last 500 entries. Both queues report local-storage write failures rather than silently pretending an attempt was saved.
 - The account progress panel now shows pending MCQ sync and offers a retry action, alongside the existing T/F sync status.
 
+### Learning Library practice previews
+
+- Added an explicit note that approved derivative questions in the learner library are quick previews; their answers are not saved to account progress or learning analytics. This avoids implying that these preview interactions are tracked practice sessions.
+
 ### Database migration
 
 `supabase/update-42.sql` is additive and safe to rerun. It:
