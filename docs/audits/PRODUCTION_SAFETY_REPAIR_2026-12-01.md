@@ -55,7 +55,7 @@ Apply update 42 to the live database **before** deploying this branch. Do not ru
 ## Verification
 
 At the time of this report:
-- The full Node test suite passed: 27 tests, 0 failures.
+- The full Node test suite passed: 28 tests, 0 failures, including syntax checks for every application JavaScript file.
 - The visual-intake validation workflow passed.
 - The tests run in GitHub Actions against the repair branch.
 - The live app, live Supabase schema, and live student records have not been inspected or changed as part of this repair. Production smoke testing remains necessary after the migration and release.
