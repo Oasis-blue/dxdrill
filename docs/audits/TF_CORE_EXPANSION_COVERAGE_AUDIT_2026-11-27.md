@@ -1,7 +1,7 @@
 # DxDrill true/false core expansion — coverage and data-quality audit
 
 **Audit date:** 27 November 2026  
-**Source:** `data/questions/tf-core-expansion.json` (blob SHA `d41c6f19acfb27cbd43e3e7e63da8a32a95f9744`)  
+**Source:** `data/questions/tf-core-expansion.json` (blob SHA `977b2724895551585ce07563700f7e9b6e4c1c4b`)  
 **Scope:** structural inventory and broad subject-domain coverage of the 581-stem bank. This is not a full FUHSO/MDCN syllabus mapping or a fresh academic verification of question content.
 
 ## Current inventory
@@ -59,6 +59,8 @@ The 38 additional records are not part of the three core subject totals; they in
 **Medical Biochemistry**
 - `ba`: 59
 - `bc`: 97
+
+Five additional physiology records use descriptive legacy prefixes (`urinary`, `endocrine`, `reproductive`, `general` and `interpretive`) rather than the compact subject prefixes listed above; they are included in the canonical Physiology total.
 
 ## Remediation completed
 
