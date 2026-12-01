@@ -399,7 +399,13 @@
         C.tfSync.syncing = false; repaint();
         return false;
       }
-      DX.store.set("dx.tf.pending", tfQueue().filter(function (x) { return !sent[x.attempt_id + "|" + x.stem_id]; }));
+      var remainingTF = tfQueue().filter(function (x) { return !sent[x.attempt_id + "|" + x.stem_id]; });
+      if (!DX.store.set("dx.tf.pending", remainingTF)) {
+        C.tfSync.error = "The server accepted these T/F attempts, but this device could not clear its local queue. Retry is safe because the server deduplicates attempt IDs.";
+        C.tfSync.lastError = "";
+        C.tfSync.syncing = false; repaint();
+        return false;
+      }
       tfRetryBlocked = false; C.tfSync.error = ""; C.tfSync.lastError = "";
       if (tfQueue().length) return flushTF();
       C.tfSync.syncing = false; C.tfSync.lastSyncedAt = Date.now();
