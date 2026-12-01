@@ -8,7 +8,7 @@ window.DX = window.DX || {};
       try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Reading local device storage", false); } return d; }
     },
     set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); } /* storage may be blocked */ }
+      try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { if (DX.errors && !storageFailureLogged) { storageFailureLogged = true; DX.errors.capture("STORAGE-001", e, "Writing local device storage", false); } return false; }
     }
   };
 
@@ -102,6 +102,7 @@ window.DX = window.DX || {};
   }
 
   DX.load = function () {
+    DX.dataLoad = { questionFilesFailed: [], termFilesFailed: [], questionFilesLoaded: 0, questionFilesTotal: 0, termFilesLoaded: 0, termFilesTotal: 0, complete: false, incomplete: false };
     DX.questions = []; DX.tfStems = []; DX.terms = []; DX.topicById = {}; DX.areaById = {}; DX.subjectById = {};
     var manP = getJSON("data/manifest.json");   /* fetched at the same time as the curriculum */
     manP.catch(function () { });
@@ -123,6 +124,8 @@ window.DX = window.DX || {};
       DX.questionsLoading = true;
       DX.questionFilesLoaded = 0;
       DX.questionFilesTotal = (man.questions || []).length;
+      DX.dataLoad.questionFilesTotal = DX.questionFilesTotal;
+      DX.dataLoad.termFilesTotal = (man.terms || []).length;
       /* Start True/False files first so that mode can become usable before the full bank finishes. */
       var questionFiles = (man.questions || []).slice().sort(function (a, b) {
         return (String(b).indexOf("tf-") === 0 ? 1 : 0) - (String(a).indexOf("tf-") === 0 ? 1 : 0);
@@ -132,7 +135,14 @@ window.DX = window.DX || {};
           /* One topic for the whole file ("topic"), or a "topic" on each question to mix topics in one file. A question's own topic wins. */
           var beforeTf = DX.tfStems.length;
           var fileT = DX.topicById[d.topic], bad = 0;
-          if (!fileT && !d.questions.some(function (q) { return DX.topicById[q.topic]; })) { console.warn("Unknown topic id in " + f + ": " + d.topic); return; }
+          if (!fileT && !d.questions.some(function (q) { return DX.topicById[q.topic]; })) {
+            var topicError = new Error("Question file has no topic mapped to the curriculum: " + f);
+            console.warn(topicError.message);
+            DX.dataLoad.questionFilesFailed.push({ file: f, reason: "unknown-topic" });
+            DX.questionFilesLoaded++; DX.dataLoad.questionFilesLoaded = DX.questionFilesLoaded;
+            if (DX.errors && DX.errors.capture) DX.errors.capture("DATA-LOAD-001", topicError, "Question bank topic mapping: " + f, false);
+            return;
+          }
           d.questions.forEach(function (q) {
             var t = DX.topicById[q.topic] || fileT;
             if (!t) { bad++; return; }
@@ -151,11 +161,17 @@ window.DX = window.DX || {};
           if (DX.tfStems.length > beforeTf && DX.onTfProgress) DX.onTfProgress();
           if (bad) console.warn(bad + " question(s) in " + f + " have no known topic and were skipped");
           DX.questionFilesLoaded++;
+          DX.dataLoad.questionFilesLoaded = DX.questionFilesLoaded;
           if (!DX.questionsReady && DX.questions.length) {
             DX.questionsReady = true;
             if (DX.onQuestionsReady) DX.onQuestionsReady();
           } else if (DX.questionsReady && DX.onQuestionsProgress) DX.onQuestionsProgress();
-        }).catch(function (e) { console.warn("Could not load question file", e.message); }); });
+        }).catch(function (e) {
+          DX.dataLoad.questionFilesFailed.push({ file: f, reason: String(e && e.message || e).slice(0, 180) });
+          DX.questionFilesLoaded++; DX.dataLoad.questionFilesLoaded = DX.questionFilesLoaded;
+          console.warn("Could not load question file", f, e.message);
+          if (DX.errors && DX.errors.capture) DX.errors.capture("DATA-LOAD-001", e, "Loading question bank: " + f, false);
+        }); });
       });
       (man.terms || []).forEach(function (f) {
         jobs.push(function () { return getJSON("data/" + f + ".json").then(function (d) {
@@ -165,7 +181,13 @@ window.DX = window.DX || {};
             x.area = t.area; x.subject = t.subject;
             DX.terms.push(x);
           });
-        }).catch(function (e) { console.warn("Could not load terms file", e.message); }); });
+          DX.dataLoad.termFilesLoaded++;
+        }).catch(function (e) {
+          DX.dataLoad.termFilesFailed.push({ file: f, reason: String(e && e.message || e).slice(0, 180) });
+          DX.dataLoad.termFilesLoaded++;
+          console.warn("Could not load terms file", f, e.message);
+          if (DX.errors && DX.errors.capture) DX.errors.capture("DATA-LOAD-001", e, "Loading term bank: " + f, false);
+        }); });
       });
       /* Let the app shell open as soon as the curriculum and manifest are ready.
          The question and term files continue loading in the background. Pages that
@@ -173,7 +195,9 @@ window.DX = window.DX || {};
       DX.loadingQuestions = true;
       DX.questionsReady = false;
       DX.partial = true;
-      pool(jobs, 6).then(function () {
+      DX.loadComplete = pool(jobs, 6).then(function () {
+        DX.dataLoad.complete = true;
+        DX.dataLoad.incomplete = DX.dataLoad.questionFilesFailed.length > 0 || DX.dataLoad.termFilesFailed.length > 0;
         DX.loadingQuestions = false;
         DX.questionsLoading = false;
         DX.questionsReady = true;

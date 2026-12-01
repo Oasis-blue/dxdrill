@@ -205,7 +205,7 @@
   }
   function derivativesHtml(item) {
     var rows=S.derivatives.filter(function(x){return x.source_item_id===item.id;});
-    return rows.length?'<details class="catalogue-answer"><summary>Practice questions ('+rows.length+')</summary>'+rows.map(derivativeHtml).join("")+'</details>':"";
+    return rows.length?'<details class="catalogue-answer"><summary>Practice questions ('+rows.length+')</summary><p class="hint">Quick practice preview. Answers here are not saved to your account progress or learning analytics.</p>'+rows.map(derivativeHtml).join("")+'</details>':"";
   }
   function itemHtml(item) {
     var parts = S.parts.filter(function (p) { return p.item_id === item.id && p.part_type !== "instruction"; });
