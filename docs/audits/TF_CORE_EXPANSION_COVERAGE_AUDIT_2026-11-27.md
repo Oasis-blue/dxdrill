@@ -1,33 +1,33 @@
 # DxDrill true/false core expansion — coverage and data-quality audit
 
 **Audit date:** 27 November 2026  
-**Source:** `data/questions/tf-core-expansion.json` (blob SHA `33b5caea4f5105f4c75af30f91eb78a01d06ea89`)  
-**Scope:** structural inventory and broad subject-domain coverage of the 493-stem bank. This is not a full FUHSO/MDCN syllabus mapping or a fresh academic verification of question content.
+**Source:** `data/questions/tf-core-expansion.json` (blob SHA `d41c6f19acfb27cbd43e3e7e63da8a32a95f9744`)  
+**Scope:** structural inventory and broad subject-domain coverage of the 581-stem bank. This is not a full FUHSO/MDCN syllabus mapping or a fresh academic verification of question content.
 
 ## Current inventory
 
 | Measure | Result |
 |---|---:|
-| Total stems | 493 |
-| Total statements | 1,972 |
+| Total stems | 581 |
+| Total statements | 2,384 |
 | Statements per stem | 4 throughout |
 | Duplicate IDs | 0 |
-| Duplicate stem-wording groups | 22 (46 records involved) |
-| Records with at least one direct HTTPS URL | 343 |
-| Records with no direct HTTPS URL | 150 |
-| Records with `type: "tf"` | 493 |
-| Records with at least 2 reference entries | 488 |
-| Records with fewer than 2 reference entries | 5 |
+| Duplicate stem-wording groups | 23 (48 records involved) |
+| Records with at least one direct HTTPS URL | 369 |
+| Records with no direct HTTPS URL | 212 |
+| Records with `type: "tf"` | 581 |
+| Records with at least 2 reference entries | 555 |
+| Records with fewer than 2 reference entries | 26 |
 | Marked verified | 172 |
-| Draft/unverified | 321 |
+| Draft/unverified | 406 |
 
 ## Subject allocation
 
 | Subject | Stems |
 |---|---:|
-| Anatomy (gross, histology, embryology, genetics and radiological anatomy) | 147 |
-| Physiology | 157 |
-| Medical Biochemistry | 151 |
+| Anatomy (gross, histology, embryology, genetics and radiological anatomy) | 201 |
+| Physiology | 186 |
+| Medical Biochemistry | 156 |
 | Pathology/pharmacology/other existing material | 38 |
 
 The 38 additional records are not part of the three core subject totals; they include pathology, pharmacology and prescribing-related prefixes. Subject allocation is inferred from ID prefixes and should be checked against the bank's canonical subject taxonomy.
@@ -37,28 +37,28 @@ The 38 additional records are not part of the three core subject totals; they in
 **Anatomy**
 - `emb`: 14
 - `ga`: 27
-- `gen`: 6
+- `gen`: 7
 - `gh`: 15
-- `gr`: 35
-- `ra`: 7
+- `gr`: 84
+- `ra`: 11
 - `se`: 17
 - `sh`: 26
 
 **Physiology**
 - `pb`: 11
-- `pc`: 17
-- `pn`: 2
-- `pe`: 8
-- `pg`: 6
-- `phys`: 64
-- `pi`: 15
-- `pl`: 10
-- `pp`: 8
-- `pr`: 16
+- `pc`: 19
+- `pn`: 3
+- `pe`: 10
+- `pg`: 8
+- `phys`: 66
+- `pi`: 19
+- `pl`: 15
+- `pp`: 13
+- `pr`: 17
 
 **Medical Biochemistry**
-- `ba`: 56
-- `bc`: 95
+- `ba`: 59
+- `bc`: 97
 
 ## Remediation completed
 
@@ -68,7 +68,7 @@ The initial audit identified three metadata/reference issues. All have now been 
 2. **15 reference-free Round 13 records:** supplied with two subject-appropriate textbook references each.
 3. **107 single-reference records:** retained their existing source and received a second subject-appropriate textbook reference.
 
-The current inventory shows that every record has at least one reference entry and 488 have two or more entries. However, 343 records have at least one direct HTTPS source URL; 150 currently list textbook titles without a direct URL. This is a source-link provenance gap, not proof that the questions lack textbooks or are medically incorrect. Separately, 22 stem-wording groups are duplicated (46 records affected; 24 excess occurrences). These duplicates pre-date Round 23; none of the 15 new stems duplicates an existing stem heading. These are textbook-level references, not claim-by-claim citations. Adding references does not establish that every statement is correct and does not itself confer verified status.
+The current inventory shows that every record has at least one reference entry and 555 have two or more entries. However, 369 records have at least one direct HTTPS source URL; 212 currently list textbook titles without a direct URL. This is a source-link provenance gap, not proof that the questions lack textbooks or are medically incorrect. Separately, 23 stem-wording groups are duplicated (48 records affected; 25 excess occurrences). These duplicates pre-date Round 26; none of the 15 Round 26 stems duplicates an existing stem heading. These are textbook-level references, not claim-by-claim citations. Adding references does not establish that every statement is correct and does not itself confer verified status.
 
 ## Round 22 expansion
 
@@ -76,20 +76,20 @@ Round 22 added 15 stems / 60 statements, five per core subject, targeting the sy
 
 ## Verification status
 
-172 records remain marked `verified` and 321 remain `draft-unverified`. Their statuses were not changed as part of metadata/reference cleanup. This audit did not re-check the medical accuracy of the 172 records already marked verified, nor did it promote any draft record.
+172 records remain marked `verified` and 406 remain `draft-unverified`. Their statuses were not changed as part of metadata/reference cleanup. This audit did not re-check the medical accuracy of the 172 records already marked verified, nor did it promote any draft record.
 
 ## Coverage interpretation and priorities
 
-- **Anatomy:** 147 stems span general and regional anatomy, histology, embryology, genetics and radiological anatomy. Counts alone do not prove balanced coverage. Map regional gross anatomy (head and neck, thorax, abdomen, pelvis/perineum, upper and lower limbs), neuroanatomy, organ-system histology, general histology, and early-to-late embryology as separate learning-objective groups.
-- **Physiology:** 157 stems span general, blood/body fluids, cardiovascular, respiratory, renal, gastrointestinal, endocrine, reproductive, neuro-locomotor, skin and temperature domains. Map mechanisms and practical interpretation objectives, especially cardiovascular regulation, renal handling/acid-base, respiratory gas exchange, neurophysiology and reproductive physiology.
-- **Medical Biochemistry:** 151 stems span general and applied biochemistry, including biomolecules, enzymes/bioenergetics, metabolism, amino-acid/protein metabolism, vitamins, nucleotides, haem, molecular biology and clinical applications. Explicitly map pathway integration and regulation, molecular biology/genetics, nutrition/minerals, inborn errors, and laboratory interpretation.
+- **Anatomy:** 201 stems span general and regional anatomy, histology, embryology, genetics and radiological anatomy. Counts alone do not prove balanced coverage. Map regional gross anatomy (head and neck, thorax, abdomen, pelvis/perineum, upper and lower limbs), neuroanatomy, organ-system histology, general histology, and early-to-late embryology as separate learning-objective groups.
+- **Physiology:** 186 stems span general, blood/body fluids, cardiovascular, respiratory, renal, gastrointestinal, endocrine, reproductive, neuro-locomotor, skin and temperature domains. Map mechanisms and practical interpretation objectives, especially cardiovascular regulation, renal handling/acid-base, respiratory gas exchange, neurophysiology and reproductive physiology.
+- **Medical Biochemistry:** 156 stems span general and applied biochemistry, including biomolecules, enzymes/bioenergetics, metabolism, amino-acid/protein metabolism, vitamins, nucleotides, haem, molecular biology and clinical applications. Explicitly map pathway integration and regulation, molecular biology/genetics, nutrition/minerals, inborn errors, and laboratory interpretation.
 - **Additional pathology/pharmacology material:** 38 stems exist in the same file. Keep these outside the three-core-subject denominator and map them to their own syllabus when that expansion is resumed.
 
 See the [syllabus-to-bank coverage matrix](TF_CORE_SYLLABUS_COVERAGE_MATRIX_2026-11-27.md) for NUC CCMAS course mapping, domain counts and remaining priorities.
 
 ## Six-stem topic-depth target
 
-Across the 119 core Anatomy, Physiology and Medical Biochemistry topics, 96 have fewer than six stems and none is currently empty. Anatomy: 47 below six; Physiology: 49 below six; Medical Biochemistry: none below six. Round 25 added the first stem to `gen-basic-genetic-counselling`; the six-stem target remains active.
+Across the 119 core Anatomy, Physiology and Medical Biochemistry topics, 93 have fewer than six stems and none is currently empty. Anatomy: 46 below six; Physiology: 47 below six; Medical Biochemistry: none below six. Round 25 added the first stem to `gen-basic-genetic-counselling`; the six-stem target remains active.
 
 ## Round 23 expansion — 27 November 2026
 
@@ -119,3 +119,8 @@ Build a syllabus matrix at the learning-objective/subtopic level for Anatomy, Ph
 ## Round 25 expansion — 27 November 2026
 
 Fifteen new stems (five each in Anatomy, Physiology and Medical Biochemistry) were added, taking the bank to 493 stems / 1,972 statements. All 15 remain draft/unverified, each has four statements, mixed true/false keys and at least one direct HTTPS reference. The Anatomy batch filled the final empty core topic, basic genetic counselling, and added radiology/genetics depth. Physiology additions target hypoxia, renal testing, micturition, urine concentration and dialysis. Biochemistry additions deepen lipid chemistry, catecholamine metabolism, muscle fuel use, fibrinolysis and membrane organisation. The current core inventory has 96 topics below six stems and no empty topics.
+
+
+## Round 26 expansion — 1 December 2026
+
+Fifteen new stems (five each in Anatomy, Physiology and Medical Biochemistry) were added, taking the bank from 566 to 581 stems / 2,384 statements. All 15 remain draft/unverified, each has four statements, mixed true/false keys and at least one direct HTTPS reference. No new stem heading duplicates an existing heading after a wording correction to the synaptic-transmission item. The batch deepens five low-count Anatomy topics, five underrepresented Physiology topics and five of the lowest-count Medical Biochemistry topics. The updated core inventory covers 119 topics: 93 remain below six stems and none is empty. Anatomy has 46 topics below six, Physiology 47, and Medical Biochemistry none.
