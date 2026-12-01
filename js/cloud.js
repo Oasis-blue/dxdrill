@@ -13,6 +13,7 @@
   C.app = null;
   C.tfStats = { loading: false, loaded: false, data: null, error: "" };
   C.tfSync = { error: "", lastError: "", syncing: false, lastSyncedAt: 0 };
+  C.mcqSync = { error: "", lastError: "", syncing: false, lastSyncedAt: 0 };
   C.reviewMistakes = { loading: false, loaded: false, rows: [], error: "" };
   DX.remoteMissedIds = {};
   C.loadReviewMistakes = function (force) {
@@ -348,8 +349,32 @@
     return got.catch(function () { C.down = true; });
   };
 
-  /* Scores: queued on the device and sent when signed in, so nothing is lost offline. */
-  function queue() { return DX.store.get("dx.pending", []); }
+  /* Scores: attempts are persisted on-device before upload and carry stable IDs for safe retries. */
+  function newMcqAttemptId() {
+    return "mcq-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14);
+  }
+  function queue() {
+    var stored = DX.store.get("dx.pending", []);
+    if (!Array.isArray(stored)) {
+      C.mcqSync.error = "The saved MCQ sync queue could not be read. Your local practice history may still be available; do not clear this device's site data.";
+      return null;
+    }
+    var changed = false, invalid = false;
+    var q = stored.map(function (x) {
+      if (!x || !x.id) { invalid = true; return x; }
+      if (!x.attempt_id) { x = { id: String(x.id), ok: !!x.ok, attempt_id: newMcqAttemptId() }; changed = true; }
+      return { id: String(x.id), ok: !!x.ok, attempt_id: String(x.attempt_id) };
+    });
+    if (invalid) {
+      C.mcqSync.error = "One or more saved MCQ attempts are malformed. They have been retained on this device and need review.";
+      return null;
+    }
+    if (changed && !DX.store.set("dx.pending", q)) {
+      C.mcqSync.error = "DxDrill could not save retry IDs for older MCQ attempts. Free some device storage and retry; no queued attempt has been sent.";
+      return null;
+    }
+    return q;
+  }
   function tfQueue() { return DX.store.get("dx.tf.pending", []); }
   var tfFlushing = false, tfRetryBlocked = false;
   function flushTF() {
@@ -388,32 +413,68 @@
   }
   var mcqFlushing = false, mcqRetryBlocked = false;
   function flush() {
-    if (!C.ok || !C.user || mcqFlushing || mcqRetryBlocked) return Promise.resolve();
+    if (!C.ok || !C.user || mcqFlushing || mcqRetryBlocked) return Promise.resolve(false);
     var q = queue();
+    if (!q) { repaint(); return Promise.resolve(false); }
     if (!q.length) return flushTF();
-    var batch = q.slice(0, 200);
-    mcqFlushing = true;
-    return C.sb.from("answers").insert(batch.map(function (x) { return { question_id: x.id, correct: x.ok }; })).then(function (r) {
-      if (!r.error) {
-        var current = queue();
-        /* Remove only the batch that was actually sent; keep anything queued during the request. */
-        var samePrefix = batch.every(function (x, i) { return current[i] && current[i].id === x.id && current[i].ok === x.ok; });
-        if (samePrefix) DX.store.set("dx.pending", current.slice(batch.length));
-        mcqRetryBlocked = false;
-      } else if (/daily limit/i.test(r.error.message || "")) {
-        /* Do not silently discard pending answers when the server's daily cap is reached. */
-        mcqRetryBlocked = true;
+    var batch = q.slice(0, 200), sent = Object.create(null);
+    batch.forEach(function (x) { sent[x.attempt_id] = true; });
+    mcqFlushing = true; C.mcqSync.syncing = true;
+    return C.sb.rpc("record_mcq_attempts", { p_rows: batch.map(function (x) {
+      return { attempt_id: x.attempt_id, question_id: x.id, correct: x.ok };
+    }) }).then(function (r) {
+      mcqFlushing = false; C.mcqSync.syncing = false;
+      if (r.error) {
+        var msg = String(r.error.message || "Unknown database error").replace(/https?:\/\/\S+/g, "[url]").slice(0, 220);
+        C.mcqSync.error = /daily limit/i.test(msg) ? "The daily MCQ sync limit has been reached. Your attempts are still saved on this device; try again later." :
+          /record_mcq_attempts|schema cache|does not exist/i.test(msg) ? "MCQ sync needs the latest database update (update 42). Your attempts remain saved on this device." :
+          "The server rejected the MCQ sync. Your attempts are still saved on this device.";
+        C.mcqSync.lastError = [r.error.code || "", msg].filter(Boolean).join(" · ");
+        if (/daily limit/i.test(msg)) mcqRetryBlocked = true;
+        repaint();
+        return flushTF();
       }
-      mcqFlushing = false;
-      if (!r.error && queue().length) return flush();
+      var current = queue();
+      if (!current) {
+        C.mcqSync.error = "The server accepted the MCQ attempts, but this device could not read the remaining queue. Retry is safe because the server deduplicates attempt IDs.";
+        repaint(); return flushTF();
+      }
+      var remaining = current.filter(function (x) { return !sent[x.attempt_id]; });
+      if (!DX.store.set("dx.pending", remaining)) {
+        C.mcqSync.error = "The server accepted the MCQ attempts, but this device could not clear its local queue. Retry is safe; the server deduplicates attempt IDs.";
+        repaint(); return flushTF();
+      }
+      mcqRetryBlocked = false; C.mcqSync.error = ""; C.mcqSync.lastError = "";
+      if (remaining.length) return flush();
+      C.mcqSync.lastSyncedAt = Date.now();
+      repaint();
       return flushTF();
-    }).catch(function () { mcqFlushing = false; return flushTF(); });
+    }).catch(function (error) {
+      mcqFlushing = false; C.mcqSync.syncing = false;
+      var msg = String(error && error.message || error || "Network request failed").replace(/https?:\/\/\S+/g, "[url]").slice(0, 220);
+      C.mcqSync.error = "Could not reach the server to sync MCQ attempts. They are still saved on this device.";
+      C.mcqSync.lastError = [error && error.code || "", msg].filter(Boolean).join(" · ");
+      repaint(); return flushTF();
+    });
   }
   C.submit = function (items) {
-    var q = queue().concat(items.map(function (x) { return { id: String(x.id), ok: !!x.ok }; })), seen = Object.create(null);
-    q = q.filter(function (x) { var k = x.id + "|" + x.ok; if (seen[k]) return false; seen[k] = 1; return true; });
-    DX.store.set("dx.pending", q.slice(-500));
+    if (!Array.isArray(items) || !items.length) return false;
+    var existing = queue();
+    if (!existing) { repaint(); return false; }
+    var q = existing.concat(items.map(function (x) {
+      return { id: String(x.id), ok: !!x.ok, attempt_id: newMcqAttemptId() };
+    }));
+    if (!DX.store.set("dx.pending", q)) {
+      C.mcqSync.error = "DxDrill could not save these MCQ sync attempts on this device. Check available storage before closing the page.";
+      repaint(); return false;
+    }
+    C.mcqSync.error = "";
     flush();
+    return true;
+  };
+  C.retryMCQSync = function () {
+    mcqRetryBlocked = false; C.mcqSync.error = ""; C.mcqSync.lastError = "";
+    return flush();
   };
   /* Spaced-repetition reviews sync across signed-in devices. The device copy remains usable offline. */
   C.cardReviews = { loading: false, loaded: false, error: "" };
