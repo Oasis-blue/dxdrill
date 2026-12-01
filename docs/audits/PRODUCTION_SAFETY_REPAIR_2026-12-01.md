@@ -28,7 +28,7 @@ The goal is to improve content availability and attempt-sync integrity without c
 - The MCQ pending queue is no longer deduplicated by question/result or truncated to the last 500 entries.
 - New MCQ uploads use the `record_mcq_attempts` RPC. A unique partial index on `(user_id, attempt_id)` makes a retry safe if the server committed an attempt but the browser did not receive the response.
 - Existing answer rows are retained. The new `attempt_id` column is nullable, so older app versions can continue their existing direct inserts during the transition.
-- T/F pending attempts are no longer truncated to the last 500 entries. Both queues report local-storage write failures rather than silently pretending an attempt was saved.
+- T/F pending attempts are no longer truncated to the last 500 entries. Both queues report local-storage write failures rather than silently pretending an attempt was saved, including failures to clear a queue after the server has accepted its attempts.
 - The account progress panel now shows pending MCQ sync and offers a retry action, alongside the existing T/F sync status.
 
 ### Learning Library practice previews
@@ -55,7 +55,7 @@ Apply update 42 to the live database **before** deploying this branch. Do not ru
 ## Verification
 
 At the time of this report:
-- The full Node test suite passed: 28 tests, 0 failures, including syntax checks for every application JavaScript file.
+- The full Node test suite passed: 29 tests, 0 failures, including syntax checks for every application JavaScript file and a check that fresh-install setup contains the update-42 MCQ sync capability.
 - The visual-intake validation workflow passed.
 - The tests run in GitHub Actions against the repair branch.
 - The live app, live Supabase schema, and live student records have not been inspected or changed as part of this repair. Production smoke testing remains necessary after the migration and release.
