@@ -1000,3 +1000,9 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 /* Compact sticky controls stay available while a practice question is long. */
 .practice-run-actions{position:sticky;bottom:0;z-index:6;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 16px color-mix(in srgb,var(--bg) 88%,transparent)}
 .practice-run-actions button{min-height:44px}
+
+/* Avoid floating utility buttons colliding with the sticky practice controls. */
+body:has(.practice-run-actions) #dx-report-trigger{display:none}
+body:has(.practice-run-actions) #tiphelp{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+.practice-run-actions{isolation:isolate}
+.practice-run-actions button:disabled{opacity:.45;cursor:not-allowed}
