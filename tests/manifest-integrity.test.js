@@ -24,10 +24,10 @@ test("manifest lists every question and term bank file", () => {
   assert.ok(Array.isArray(manifest.questions), "manifest.questions must be an array");
   assert.ok(Array.isArray(manifest.terms), "manifest.terms must be an array");
 
-  const questionFiles = jsonFiles(path.join(dataDir, "questions"), /\\.json$/);
-  const termFiles = jsonFiles(dataDir, /^terms?-.*\\.json$/);
-  const expectedQuestions = questionFiles.map(name => name.replace(/\\.json$/, ""));
-  const expectedTerms = termFiles.map(name => name.replace(/\\.json$/, ""));
+  const questionFiles = jsonFiles(path.join(dataDir, "questions"), /\.json$/);
+  const termFiles = jsonFiles(dataDir, /^terms?-.*\.json$/);
+  const expectedQuestions = questionFiles.map(name => name.replace(/\.json$/, ""));
+  const expectedTerms = termFiles.map(name => name.replace(/\.json$/, ""));
 
   assert.equal(new Set(manifest.questions).size, manifest.questions.length,
     "manifest.questions contains duplicate entries");
