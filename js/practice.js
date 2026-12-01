@@ -486,7 +486,7 @@
   function next() {
     var r = P.run;
     if (r.i === r.items.length - 1) finish(); else r.i++;
-    render(); window.scrollTo(0, 0);
+    render(); scrollToQuestion();
   }
 
   function onClick(e) {
