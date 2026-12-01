@@ -124,7 +124,8 @@ details.acc[open] summary{border-bottom:1px solid var(--line)}
 .top button{background:none; border:none; padding:6px 0; color:var(--muted); text-decoration:underline; text-underline-offset:3px}
 .track{height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:10px}
 .track i{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s ease}
-.qtext{font-family:var(--font-display); font-size:clamp(19px,4.8vw,23px); font-weight:500; line-height:1.35; margin-top:14px; text-wrap:pretty}
+.qtext{font-family:var(--font-body); font-size:clamp(19px,4.8vw,23px); font-weight:500; line-height:1.45; margin-top:14px; text-wrap:pretty; letter-spacing:-.01em}
+.opt,.explain{font-family:var(--font-body)}
 .opts{display:flex; flex-direction:column; gap:10px; margin-top:20px}
 .opt{
   display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%;
@@ -810,6 +811,15 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .exam-tf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .exam-tf-actions .exam-option{justify-content:center;min-height:44px}
 .exam-tf-actions .exam-option.chosen{border-color:var(--accent);background:var(--accent-soft,rgba(20,120,140,.12))}
+
+/* Keep question-reading typography consistent across practice, exams and live rooms. */
+.exam-question,.exam-option,.exam-review,.exam-tf-statement,
+.qbig,.answerbox .e,.lv h3,.lv p{font-family:var(--font-body)}
+.exam-question{line-height:1.5;letter-spacing:-.01em}
+.exam-option{line-height:1.5}
+.exam-review h3,.exam-review p{font-family:var(--font-body)}
+.qbig{line-height:1.4;letter-spacing:-.01em}
+
 
 .exam-options:has(.exam-tf-statement){display:block}
 
