@@ -234,10 +234,12 @@
   }
   function progressHtml() {
     var S = C.tfStats, d = S.data || {}, topics = d.topics || [], recent = d.recent || [];
+    var pendingMCQ = queue() || [];
+    var mcqSyncNote = (pendingMCQ.length || C.mcqSync.error) ? '<div class="note '+(C.mcqSync.error ? 'bad' : '')+'" role="status"><b>' + pendingMCQ.length + ' MCQ attempts waiting to sync</b><p class="hint">These attempts are retained on this device and have not yet been confirmed as synced to your account.</p>' + (C.mcqSync.error ? '<p class="hint">Sync issue: ' + esc(C.mcqSync.error) + '</p>' : '') + '<button class="btn small" data-act="mcq-sync-retry"' + (C.mcqSync.syncing ? ' disabled' : '') + '>' + (C.mcqSync.syncing ? 'Syncing…' : 'Retry MCQ sync') + '</button></div>' : '';
     var pendingTF = tfQueue(), pendingStatements = pendingTF.reduce(function (n, x) { return n + (Number(x.answered_count) || 0); }, 0);
     var tfSyncNote = pendingTF.length ? '<div class="note '+(C.tfSync.error ? 'bad' : '')+'" role="status"><b>' + pendingStatements + ' T/F statements waiting to sync</b><p class="hint">These attempts are retained on this device and have not yet been confirmed as synced to your account.</p>' + (C.tfSync.error ? '<p class="hint">Sync issue: ' + esc(C.tfSync.error) + '</p>' + (C.tfSync.lastError ? '<p class="hint"><b>Technical detail:</b> ' + esc(C.tfSync.lastError) + '</p>' : '') : '') + '<button class="btn small" data-act="tf-sync-retry"' + (C.tfSync.syncing ? ' disabled' : '') + '>' + (C.tfSync.syncing ? 'Syncing…' : 'Retry T/F sync') + '</button></div>' : '';
-    if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2><p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
-    if (S.error) return '<section class="section stack"><h2>Your learning progress</h2><p class="hint">' + esc(S.error) + '</p>' +
+    if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2>' + mcqSyncNote + tfSyncNote + '<p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
+    if (S.error) return '<section class="section stack"><h2>Your learning progress</h2>' + mcqSyncNote + tfSyncNote + '<p class="hint">' + esc(S.error) + '</p>' +
       (S.errorCode ? '<p class="hint">Reference: <b>' + esc(S.errorCode) + '</b></p>' : '') +
       (C.profile && C.profile.is_admin && S.technical ? '<p class="hint"><b>Admin diagnostic:</b> ' + esc(S.technical) + '</p>' : '') +
       '<button class="btn small" data-act="progress-retry"' + (S.loading ? ' disabled' : '') + '>Retry learning progress</button></section>';
@@ -912,6 +914,9 @@
     } else if (a === "tf-sync-retry") {
       tfRetryBlocked = false; C.tfSync.error = ""; C.tfSync.lastError = ""; C.tfSync.syncing = true; repaint();
       flushTF();
+      return;
+    } else if (a === "mcq-sync-retry") {
+      C.retryMCQSync();
       return;
     } else if (a === "progress-drill") {
       var drillTopic = b.getAttribute("data-topic");
