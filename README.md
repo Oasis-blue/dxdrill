@@ -111,9 +111,10 @@ The account page shows combined personal MCQ and True/False progress, strongest 
 
 ## Releasing an update
 
-1. If the update comes with a `supabase/update-N.sql`, open Supabase **SQL Editor**, paste it and click **Run**. Run them in order. A new setup can use `setup.sql` alone, which already contains all of them.
-2. Upload the changed files to the same folders on GitHub (**Add file → Upload files**).
-3. Each release must change `VERSION` in `sw.js`, which tells browsers to fetch the new files. If an installed copy looks old, refresh once or twice.
+1. For an existing database, apply only the numbered migration supplied with the release, after checking its stated prerequisites. Do not rerun the full setup script on a live database.
+2. For a fresh database, run `supabase/setup.sql` first, then apply the later additive migrations in order. The current setup script does **not** include every later migration: updates 35–38 and 40–41 add the Learning Library and T/F sync features. Update 39 is a one-off content correction for the specifically identified U20 Anatomy MB collection; run it only if that exact collection and its five tagged proposed answers exist. Otherwise skip update 39. Update 40 can then be applied after the library schema updates, followed by update 41.
+3. Upload or merge the tested application files to GitHub. Each release must change `VERSION` in `sw.js`, which tells installed browsers to fetch the new files. If an installed copy looks old, refresh once or twice.
+4. Never commit a Supabase service-role key or other secret to this repository.
 
 ## Social learning hub
 
