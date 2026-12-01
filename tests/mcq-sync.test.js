@@ -35,6 +35,6 @@ test("MCQ sync migration is additive and retry-idempotent", () => {
 test("fresh-install setup includes the same MCQ sync capability as update 42", () => {
   assert.match(setup, /add column if not exists attempt_id text/i);
   assert.match(setup, /create unique index if not exists answers_user_attempt_unique/i);
-  assert.match(setup, /create or replace function public\\.record_mcq_attempts\\(p_rows jsonb\\)/i);
-  assert.match(setup, /grant execute on function public\\.record_mcq_attempts\\(jsonb\\) to authenticated/i);
+  assert.match(setup, /create or replace function public\.record_mcq_attempts\(p_rows jsonb\)/i);
+  assert.match(setup, /grant execute on function public\.record_mcq_attempts\(jsonb\) to authenticated/i);
 });
