@@ -377,7 +377,7 @@
     }
     return q;
   }
-  function tfQueue() { return DX.store.get("dx.tf.pending", []); }
+  function tfQueue() { var q = DX.store.get("dx.tf.pending", []); return Array.isArray(q) ? q : []; }
   var tfFlushing = false, tfRetryBlocked = false;
   function flushTF() {
     if (!C.ok || !C.user || tfFlushing || tfRetryBlocked) return Promise.resolve(false);
@@ -528,7 +528,12 @@
     item.correct_count = Math.min(item.correct_count, item.answered_count);
     var q = tfQueue().concat([item]), seen = Object.create(null);
     q = q.filter(function (x) { var k = x.attempt_id + "|" + x.stem_id; if (seen[k]) return false; seen[k] = 1; return true; });
-    DX.store.set("dx.tf.pending", q.slice(-500));
+    if (!DX.store.set("dx.tf.pending", q)) {
+      C.tfSync.error = "DxDrill could not save this T/F attempt on the device. Check available storage before closing the page.";
+      C.tfSync.lastError = "";
+      repaint();
+      return Promise.resolve(false);
+    }
     C.tfSync.error = ""; C.tfSync.lastError = "";
     return flushTF();
   };
