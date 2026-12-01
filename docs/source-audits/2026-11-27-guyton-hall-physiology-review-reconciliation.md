@@ -140,3 +140,39 @@ The Unit III source section (PDF pages 43–71) contains 79 numbered questions. 
 - The source key was checked against the explanations, but the answer key has not been independently validated. Source items are not copied verbatim into DxDrill.
 
 All additions remain unverified/draft-unverified and require academic review. This is a first-pass Unit III reconciliation checkpoint, not academic sign-off.
+
+## Unit II — Membrane physiology, nerve and muscle: first reconciliation checkpoint (1 December 2026)
+
+The 433-page Guyton & Hall Physiology Review, 2nd edition, was inspected directly for Unit II (printed questions 1–66; question pages 15–30, answer/explanation pages 31–42). This is a source-to-bank progress checkpoint, not a claim that every item has been fully adjudicated against every existing question.
+
+### Existing coverage located
+
+- Osmosis, tonicity, membrane transport, diffusion, active transport, Na⁺/K⁺-ATPase, GLUT4 and intestinal/renal Na⁺-glucose cotransport: pg-cell-physiology-and-membrane-transport.
+- Resting membrane potential, Nernst/Goldman equations, action-potential phases, refractory periods, myelination and conduction: pl-excitable-tissues-and-action-potentials and selected pg-cell-physiology-and-membrane-transport items.
+- Sarcomere structure, sliding-filament mechanism, excitation–contraction coupling, muscle twitch/tetanus, fibre types, length–tension/force–velocity relationships and muscle atrophy: phys-muscle.
+- Neuromuscular transmission, myasthenia gravis, Lambert–Eaton syndrome, botulinum toxin and neuromuscular blockers: pl-synapses-and-neurotransmitters.
+- Source items on sarcomere length–tension, diffusion, myasthenia gravis, Lambert–Eaton syndrome, myelination, muscle mechanics and transport were matched to existing concept coverage rather than duplicated as new questions.
+
+### Genuine underrepresented calculations / clinical application added
+
+Four independently worded MCQs have been added to existing topic files:
+
+- pg-cell-physiology-and-membrane-transport-048: calculated osmolarity of a multi-solute solution.
+- pg-cell-physiology-and-membrane-transport-049: effect of a tenfold reduction in extracellular K⁺ on E_K.
+- pg-cell-physiology-and-membrane-transport-050: calculation of chloride equilibrium potential, including the anion sign.
+- mus-094: malignant hyperthermia mechanism through dysregulated sarcoplasmic-reticulum Ca²⁺ release.
+
+All four are marked verified:false; they are source-informed additions, not reproduced source questions, and require independent academic review before any verification status is changed.
+
+### Known matching/overlap notes
+
+- Source question 1 on red-cell volume in NaCl plus permeant urea is closely covered by existing pg-cell-physiology-and-membrane-transport-047; do not add a second near-duplicate.
+- Source questions on simple/facilitated diffusion, GLUT4, Na⁺/K⁺-ATPase, Na⁺-coupled glucose transport, action-potential phases, myasthenia gravis and Lambert–Eaton syndrome have existing topic-level matches.
+- Several source questions rely on diagrams or shared experimental data. A text-only stem match is insufficient to certify those items; diagrams and source answer explanations must be reviewed together before declaring exact item reconciliation complete.
+
+### Validation and limitations
+
+- The additions use existing canonical topic IDs and the established MCQ object shape.
+- No existing answer keys or verification flags were changed.
+- The calculations were independently checked: 15 mM NaCl + 5 mM KCl + 3 mM CaCl₂ gives 49 mOsm/L under ideal complete dissociation; a tenfold fall in extracellular K⁺ shifts E_K about 61 mV more negative at 37 °C; a tenfold extracellular-to-intracellular Cl⁻ ratio gives E_Cl about −61 mV.
+- This checkpoint does not certify all 66 source answer-key entries or the medical accuracy of the existing bank. The remaining Guyton units and full question-by-question reconciliation remain outstanding.
