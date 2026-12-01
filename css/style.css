@@ -996,3 +996,7 @@ details.secs .secbody{padding:12px;display:flex;flex-direction:column;gap:10px}
 .practice-question-nav+.chips{margin-top:12px}
 .practice .actions{display:flex;gap:10px;flex-wrap:wrap}
 .practice .actions button{flex:1}
+
+/* Compact sticky controls stay available while a practice question is long. */
+.practice-run-actions{position:sticky;bottom:0;z-index:6;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 16px color-mix(in srgb,var(--bg) 88%,transparent)}
+.practice-run-actions button{min-height:44px}
