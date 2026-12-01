@@ -311,6 +311,15 @@
       '<button class="btn ghost small" data-act="rep-cancel"' + (busy ? " disabled" : "") + '>Cancel</button></div></div>';
   }
   function keepScroll() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  // Keep the active question in view below the sticky site header; don't jump to document top.
+  function scrollToQuestion() {
+    var target = document.querySelector("#app .practice .top");
+    if (!target) return;
+    var bar = document.querySelector(".bar");
+    var offset = bar ? bar.getBoundingClientRect().height : 0;
+    var y = window.pageYOffset + target.getBoundingClientRect().top - offset - 8;
+    window.scrollTo(0, Math.max(0, y));
+  }
 
   /* ---------- run ---------- */
   function startRun(list) {
@@ -353,8 +362,7 @@
       DX.qImg(q) + '<h2 class="qtext">' + esc(q.q) + '</h2><div class="opts">' + opts + '</div>' + explain +
       (locked ? '<section class="dx-media-launch"><button class="btn ghost small" data-act="media">Explore visual references for this topic</button><div id="dx-media-results" aria-live="polite"></div></section>' : '') +
       '<div>' + reportHtml(q) + '</div>' +
-      '<div class="actions practice-run-actions"><button class="btn ghost" data-act="previous"' + (r.i === 0 ? ' disabled' : '') + '>Previous</button><button class="btn ghost" data-act="skip">' + (last ? 'Finish session' : 'Skip question') + '</button>' +
-      (locked || P.mode === "exam" ? '<button class="btn primary" data-act="next">' + (last ? "See results" : "Next question") + '</button>' : '') + '</div></div>';
+      '<div class="actions practice-run-actions"><button class="btn ghost" data-act="previous"' + (r.i === 0 ? ' disabled' : '') + '>Previous</button><button class="btn primary" data-act="advance">' + (it.pick !== null ? (last ? "See results" : "Next question") : (last ? "Finish session" : "Skip question")) + '</button></div></div>';
   }
   function finish() {
     P.run.done = true;
@@ -462,7 +470,7 @@
     var it = P.run.items[P.run.i];
     if (P.mode === "study" && it.pick !== null) return;
     it.pick = oi;
-    var y = window.scrollY; render(); window.scrollTo(0, P.mode === "study" ? y : 0);
+    var y = window.scrollY; render(); if (P.mode === "study") window.scrollTo(0, y); else scrollToQuestion();
     if (P.mode === "study" && DX.fx) {   /* a quick tick or shake, and a short sound */
       var ok = oi === it.q.answer;
       DX.fx.add(document.querySelector(ok ? ".opt.correct" : ".opt.wrong"), ok ? "fx-pop" : "fx-shake");
@@ -576,19 +584,19 @@
     else if (a === "start") {
       var list = filtered();
       if (P.count !== "all") list = DX.shuffle(list).slice(0, parseInt(P.count, 10));
-      startRun(list); render(); window.scrollTo(0, 0);
+      startRun(list); render(); scrollToQuestion();
     } else if (a === "pick") pickAnswer(parseInt(b.getAttribute("data-oi"), 10));
-    else if (a === "next" || a === "skip") next();
-    else if (a === "previous") { if (P.run && P.run.i > 0) { P.run.i--; render(); window.scrollTo(0, 0); } }
-    else if (a === "goto") { var targetIndex = parseInt(b.getAttribute("data-index"), 10); if (Number.isInteger(targetIndex) && targetIndex >= 0 && targetIndex < P.run.items.length) { P.run.i = targetIndex; render(); window.scrollTo(0, 0); } }
+    else if (a === "next" || a === "skip" || a === "advance") next();
+    else if (a === "previous") { if (P.run && P.run.i > 0) { P.run.i--; render(); scrollToQuestion(); } }
+    else if (a === "goto") { var targetIndex = parseInt(b.getAttribute("data-index"), 10); if (Number.isInteger(targetIndex) && targetIndex >= 0 && targetIndex < P.run.items.length) { P.run.i = targetIndex; render(); scrollToQuestion(); } }
     else if (a === "quit" || a === "topics") { P.run = null; P.view = "pick"; render(); window.scrollTo(0, 0); }
     else if (a === "toggle") { P.showAll = !P.showAll; var y = window.scrollY; render(); window.scrollTo(0, y); }
-    else if (a === "retry") { startRun(P.run.items.filter(function (x) { return x.pick !== x.q.answer; }).map(function (x) { return x.q; })); render(); window.scrollTo(0, 0); }
+    else if (a === "retry") { startRun(P.run.items.filter(function (x) { return x.pick !== x.q.answer; }).map(function (x) { return x.q; })); render(); scrollToQuestion(); }
     else if (a === "totf") {
       var seen = {}; P.run.items.forEach(function (x) { seen[x.q.topic] = 1; });
       DX.tfPreselect = Object.keys(seen); location.hash = "#truefalse";
     }
-    else if (a === "again") { startRun(P.run.items.map(function (x) { return x.q; })); render(); window.scrollTo(0, 0); }
+    else if (a === "again") { startRun(P.run.items.map(function (x) { return x.q; })); render(); scrollToQuestion(); }
   }
   function onKey(e) {
     if (P.view !== "run" || !P.run || P.run.done) return;
