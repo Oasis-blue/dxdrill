@@ -313,11 +313,17 @@
   function keepScroll() { var y = window.scrollY; render(); window.scrollTo(0, y); }
   // Keep the active question in view below the sticky site header; don't jump to document top.
   function scrollToQuestion() {
-    var target = document.querySelector("#app .practice .top");
+    // Align the actual question stem, not the progress row above the navigator.
+    var target = document.querySelector("#app .practice .qtext");
     if (!target) return;
     var bar = document.querySelector(".bar");
-    var offset = bar ? bar.getBoundingClientRect().height : 0;
-    var y = window.pageYOffset + target.getBoundingClientRect().top - offset - 8;
+    var offset = 0;
+    // On mobile the site header is static and should scroll away; only offset
+    // for it when CSS actually makes it sticky (e.g. wider layouts).
+    if (bar && window.getComputedStyle(bar).position === "sticky") {
+      offset = bar.getBoundingClientRect().height;
+    }
+    var y = window.pageYOffset + target.getBoundingClientRect().top - offset - 12;
     window.scrollTo(0, Math.max(0, y));
   }
 
