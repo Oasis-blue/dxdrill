@@ -73,7 +73,7 @@
     var ageComment = academicAge >= 27 ? "At this point, the textbooks should be asking YOU questions. 😂" : academicAge >= 21 ? "Are you sure you aren't one of the founding professors? 😂" : academicAge >= 11 ? "That revision experience is showing. The textbooks are getting nervous." : academicAge >= 6 ? "You've put in serious academic hours. The ward knows your name." : academicAge >= 3 ? "No longer a stranger to the question bank. Look at you grow!" : academicAge >= 1 ? "Your learning muscles are developing. Keep the questions coming." : tenureDays <= 7 ? "Fresh out of the incubator. Welcome to the ward! 🍼" : tenureDays <= 30 ? "Still finding your feet, but already asking questions. Keep growing! 👶" : "Every great academic journey starts with curiosity. Your story is underway.";
     var academicAgeLabel = academicAge >= 1 ? academicAge + (academicAge === 1 ? " year" : " years") : (tenureDays < 30 ? tenureDays + (tenureDays === 1 ? " day" : " days") : "Less than 1 year");
     function monthLabel(value) {
-      var match = /^(\\d{4})-(\\d{2})$/.exec(String(value || ""));
+      var match = /^(\d{4})-(\d{2})$/.exec(String(value || ""));
       return match ? new Date(Number(match[1]), Number(match[2])-1, 1).toLocaleDateString(undefined,{month:"long",year:"numeric"}) : String(value || "Unknown month");
     }
     var topic = best ? topicDetails(best.topic_id) : null;
