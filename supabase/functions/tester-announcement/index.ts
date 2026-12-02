@@ -70,7 +70,31 @@ Deno.serve(async (req: Request) => {
         .insert({ campaign_id: campaignId, email, user_id: user.id, status: "queued" })
         .select("id").maybeSingle();
 
-      if (claimError || !claim) { skipped++; continue; }
+      if (claimError) {
+        if (claimError.code === "23505") {
+          skipped++;
+          continue;
+        }
+        console.error("Tester announcement claim failed", claimError.code, claimError.message);
+        return reply({
+          error: "Could not create delivery claim; no email was sent to this account",
+          code: claimError.code,
+          detail: claimError.message,
+          eligibleConfirmedAccounts: eligible,
+          sent,
+          skippedAlreadyClaimedOrDuplicate: skipped,
+          failed,
+        }, 500);
+      }
+      if (!claim) {
+        return reply({
+          error: "Delivery claim returned no row; stopping to prevent an untracked email",
+          eligibleConfirmedAccounts: eligible,
+          sent,
+          skippedAlreadyClaimedOrDuplicate: skipped,
+          failed,
+        }, 500);
+      }
 
       try {
         const message = "We've enabled daily study reminder emails to help you stay consistent with your preparation. You'll now receive a study reminder at 9:00 AM WAT every day. You can change your reminder preferences or turn email reminders off at any time by visiting Account → Study reminders and saving your preferences.";
