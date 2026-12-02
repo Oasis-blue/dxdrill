@@ -27,7 +27,7 @@
       (DX.reminders ? DX.reminders.homeHtml() : '<article class="card"><h2>Study reminders</h2><p>Set a daily nudge in Account settings.</p><a class="btn" href="#account" style="text-decoration:none">Set a reminder</a></article>') +
       '</section>' +
       (DX.streakHtml ? DX.streakHtml() : '') +
-      '<section class="section"><h2>Curriculum coverage</h2><p class="muted">' + (DX.loadingQuestions ? 'Loading question coverage…' : doneTopics + ' of ' + totalTopics + ' MDCN topics have questions so far. The rest are waiting to be filled as you study.') + '</p><div class="cov" data-home-coverage-bars>' + cov + '</div></section>' +
+      '<section class="section"><h2>Curriculum coverage</h2><p class="muted" data-home-coverage-summary>' + (DX.loadingQuestions ? 'Loading question coverage…' : doneTopics + ' of ' + totalTopics + ' MDCN topics have questions so far. The rest are waiting to be filled as you study.') + '</p><div class="cov" data-home-coverage-bars>' + cov + '</div></section>' +
       '</div>';
     if (DX.mountStreakPanel) DX.mountStreakPanel();
     if (DX.comps && DX.comps.loadHomeCard) DX.comps.loadHomeCard();
@@ -394,6 +394,8 @@
       var h = (location.hash || "#home").slice(1);
       if (h === "home" || h === "") {
         refreshHomeQuestionData();
+      } else if (h === "account" && DX.account && DX.account.refreshProgress) {
+        DX.account.refreshProgress();
       } else if (h === "practice" && DX.practice && DX.practice.refreshProgress) {
         DX.practice.refreshProgress();
       } else if (h === "exam" && DX.exam && DX.exam.refreshProgress) {
