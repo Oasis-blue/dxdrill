@@ -5,8 +5,9 @@
   var current = null, activeRoute = "home";
 
   function home() {
-    var subs = DX.curriculum.subjects;
-    var totalQ = DX.questions.length;
+    var subs = DX.curriculum && Array.isArray(DX.curriculum.subjects) ? DX.curriculum.subjects : [];
+    var questions = Array.isArray(DX.questions) ? DX.questions : [];
+    var totalQ = questions.length;
     var totalTopics = 0, doneTopics = 0;
     subs.forEach(function (s) { s.areas.forEach(function (a) { a.topics.forEach(function (t) { totalTopics++; if (t.count) doneTopics++; }); }); });
     var cov = subs.map(function (s) {
