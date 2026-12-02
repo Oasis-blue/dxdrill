@@ -3,7 +3,61 @@
   var DX = window.DX, esc = DX.esc, app = null;
   var K = { loaded: false, loading: false, comps: [], mine: {}, bank: [], view: "list", cur: null, st: null, res: null, review: null,
             err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, deadline: 0, sent: false };
-  DX.comps = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave };
+
+  /* Home-page Daily Challenge: a curated competition named "Daily Challenge: …".
+     It reuses the existing server-marked competition engine and never exposes questions or scores. */
+  DX.comps = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave,
+    homeHtml: function () {
+      var cloud = C();
+      if (!cloud || !cloud.ok || !cloud.user || !cloud.sb) return "";
+      return '<section class="section daily-challenge" id="daily-challenge"><p class="eyebrow">Daily challenge</p><p class="muted">Checking today’s challenge…</p></section>';
+    },
+    loadHomeCard: function () {
+      var cloud = C(), host = document.getElementById("daily-challenge");
+      if (!host || !cloud || !cloud.ok || !cloud.user || !cloud.sb) return;
+      var now = new Date().toISOString();
+      cloud.sb.from("competitions")
+        .select("id,name,opens_at,closes_at,n_questions,seconds_per_q")
+        .ilike("name", "Daily Challenge:%")
+        .gte("closes_at", now)
+        .order("opens_at", { ascending: true })
+        .limit(5)
+        .then(function (r) {
+          if (!host.isConnected || r.error) return;
+          var rows = r.data || [];
+          if (!rows.length) {
+            host.innerHTML = '<p class="eyebrow">Daily challenge</p><h2>Nothing scheduled yet</h2><p class="muted">The next daily challenge will appear here when it is published.</p><a class="btn" href="#competitions" style="text-decoration:none">View competitions</a>';
+            return;
+          }
+          var c = rows.filter(function (x) { return new Date(x.closes_at).getTime() > Date.now(); })[0];
+          if (!c) return;
+          cloud.sb.from("competition_entries").select("competition_id,finished_at,current_idx")
+            .eq("user_id", cloud.user.id).eq("competition_id", c.id).maybeSingle()
+            .then(function (entryResult) {
+              if (!host.isConnected || entryResult.error) return;
+              var entry = entryResult.data, opens = new Date(c.opens_at).getTime(), closes = new Date(c.closes_at).getTime();
+              var state = Date.now() < opens ? "upcoming" : Date.now() >= closes ? "closed" : "open";
+              var statusText = entry && entry.finished_at ? "Completed" : entry ? "In progress" : state === "upcoming" ? "Coming up" : "Ready when you are";
+              var action = state === "upcoming" ? "Opens soon" : entry && entry.finished_at ? "View challenge" : entry ? "Resume challenge" : "Take daily challenge";
+              host.innerHTML = '<div class="daily-challenge-head"><p class="eyebrow">Daily challenge</p><span class="daily-challenge-state">' + esc(statusText) + '</span></div>' +
+                '<h2>' + esc(c.name.replace(/^Daily Challenge:\\s*/i, "")) + '</h2>' +
+                '<p class="muted">' + Number(c.n_questions) + ' questions · ' + Number(c.seconds_per_q) + ' seconds each · one attempt</p>' +
+                '<p class="daily-challenge-time" data-daily-countdown="' + (state === "upcoming" ? opens : closes) + '">' + (state === "upcoming" ? "Opens " : "Closes ") + when(state === "upcoming" ? c.opens_at : c.closes_at) + '</p>' +
+                '<a class="btn primary" href="#competitions" style="text-decoration:none">' + action + '</a>';
+              var timer = setInterval(function () {
+                if (!host.isConnected) { clearInterval(timer); return; }
+                var node = host.querySelector("[data-daily-countdown]");
+                if (!node) { clearInterval(timer); return; }
+                var left = Number(node.getAttribute("data-daily-countdown")) - Date.now();
+                if (left <= 0) { clearInterval(timer); node.textContent = "Updating challenge status…"; return; }
+                var mins = Math.floor(left / 60000), days = Math.floor(mins / 1440), hours = Math.floor((mins % 1440) / 60);
+                node.textContent = (state === "upcoming" ? "Opens in " : "Closes in ") + (days ? days + "d " : "") + (hours ? hours + "h " : "") + (mins % 60) + "m";
+              }, 30000);
+            });
+        });
+    }
+  };
+
 
   var css = document.createElement("style");
   css.textContent =
