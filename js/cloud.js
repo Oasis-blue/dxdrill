@@ -1079,7 +1079,19 @@
     });
     return institutionAccountLoad;
   }
-  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && DX.library) DX.library.load(); if (C.user) loadAccountInstitutionData(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
+  function refreshAccountProgress() {
+    if (!app || location.hash !== "#account") return;
+    var y = window.scrollY, focused = document.activeElement, focusId = focused && focused.id;
+    var open = [];
+    Array.prototype.forEach.call(app.querySelectorAll("details"), function (d, i) { if (d.open) open.push(i); });
+    /* render() restores account form values from F; keep disclosure state and focus too. */
+    DX.account.render(app);
+    var details = app.querySelectorAll("details");
+    Array.prototype.forEach.call(details, function (d, i) { d.open = open.indexOf(i) > -1; });
+    if (focusId) { var next = document.getElementById(focusId); if (next) next.focus(); }
+    window.scrollTo(0, y);
+  }
+  DX.account = { render: function (a) { app = a; C.app = a; a.innerHTML = accountView(); restoreForm(); if (C.user && DX.library) DX.library.load(); if (C.user) loadAccountInstitutionData(); if (C.ok && C.user) { if (DX.reminders) DX.reminders.load(); loadMyTFStats(); loadMyAnalytics(); } if (C.ok && C.user && C.profile && C.profile.is_admin) { if (!C.reports.loaded) loadReports(); if (!C.members.loaded && !C.members.loading) { C.members.loading = true; loadMembers(); } if (!C.errorReports.loaded) loadErrorReports(); if (!C.errorAnalytics.loaded && !C.errorAnalytics.loading) loadErrorAnalytics(); } }, refreshProgress: refreshAccountProgress, onClick: accountClick, onKey: function () { }, onInput: function (e) { var id = e.target && e.target.id; if (id && FIELDS.indexOf(id) >= 0) F[id] = e.target.value; }, leave: function () { C.reports.loaded = false; C.members.loaded = false; if (C.mode === "forgot") C.mode = "in"; } };
 
   /* ---------- leaderboards ---------- */
   function loadBoard() {
