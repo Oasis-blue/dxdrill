@@ -52,6 +52,10 @@
     var mcq = Number(d.mcq_responses)||0, tf = Number(d.tf_responses)||0, total = mcq+tf;
     var topics = (d.topics||[]).filter(function(x){return x.topic_id!=="Unmapped";});
     var best = topics[0], days = Number(d.active_days)||0;
+    var areaTotals = {}, subjectTotals = {};
+    topics.forEach(function(row){ var x=topicDetails(row.topic_id), n=Number(row.responses)||0; if(x.area) areaTotals[x.area]=(areaTotals[x.area]||0)+n; if(x.subject) subjectTotals[x.subject]=(subjectTotals[x.subject]||0)+n; });
+    function topEntry(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a];});return k.length?{name:k[0],responses:o[k[0]]}:null;}
+    var topArea=topEntry(areaTotals), topSubject=topEntry(subjectTotals);
     var first = d.first_day ? new Date(d.first_day+"T12:00:00") : null;
     var last = d.last_day ? new Date(d.last_day+"T12:00:00") : null;
     var range = first ? first.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+last.toLocaleDateString(undefined,{day:"numeric",month:"short"}) : "No recorded activity yet";
@@ -67,8 +71,11 @@
       {emoji:"🧠",k:"YOUR LEARNING FOOTPRINT",n:number(unique),h:"different MCQs answered",p:number(topics.length)+" curriculum topics with recorded activity. "+breadth,tone:"footprint"},
       {emoji:"⚖️",k:"YOUR PRACTICE MIX",n:number(mcq),h:"MCQ responses",p:number(tf)+" True / False statements answered across "+number(d.tf_stems)+" recorded T/F stem attempts.",tone:"mix"},
       {emoji:"🏆",k:"YOUR TOPIC SPOTLIGHT",h:topic ? topic.name : "Your next chapter starts here",p:best ? number(best.responses)+" responses in "+topic.name+". Area: "+topic.area+". Subject: "+topic.subject+". "+topicPun(topic.subject,topic.area,topic.name) : "Your account has no mapped topic activity yet.",tone:"topic"},
+      {emoji:"🗺️",k:"YOUR TOP AREA",n:topArea ? number(topArea.responses) : "",h:topArea ? topArea.name : "Your curriculum map is taking shape",p:topArea ? "Your most-practised curriculum area. A solid patch of the map covered. 🧭" : "More mapped activity will reveal your leading area.",tone:"area"},
+      {emoji:"🎓",k:"YOUR TOP SUBJECT",n:topSubject ? number(topSubject.responses) : "",h:topSubject ? topSubject.name : "Your subject story is beginning",p:topSubject ? (topSubject.name==="Physiology" ? "Your heart was clearly in physiology. The body's systems kept you coming back. ⚡" : topSubject.name==="Anatomy" ? "You really got under the skin of this subject. 🦴" : topSubject.name==="Biochemistry" ? "You were in your element. Chemistry was clearly happening. 🧪" : topSubject.name==="Pharmacology" ? "A dose of dedication, with a significant response. 💊" : "This subject got a healthy dose of your attention. ✨") : "Your subject highlights will appear as activity syncs.",tone:"subject"},
       {emoji:"📈",k:"YOUR PEAK MONTH",n:peak ? number(peak.responses) : "—",h:peak ? peak.month+" was your busiest month" : "Your story is just beginning",p:peak ? "That's when your practice activity reached its highest monthly total." : "Keep practising and your monthly story will appear here.",tone:"peak"},
       {emoji:"🎯",k:"ACCURACY CHECK",n:total ? accuracy+"%" : "—",h:"overall recorded accuracy",p:total ? "You got "+number(Number(d.mcq_correct)+Number(d.tf_correct))+" responses correct out of "+number(total)+". Every attempt is part of the learning process." : "No scored responses were recorded yet.",tone:"accuracy"},
+      {emoji:"🪪",k:"YOUR LEARNING PERSONALITY",h:days>=100 ? "The Consistency Champion" : days>=40 ? "The Steady Driller" : unique>=100 ? "The Question Collector" : topics.length>=8 ? "The Curriculum Explorer" : total>=50 ? "The Determined Returner" : "The Learning Starter",p:days>=100 ? "100+ active days: showing up became part of your routine. That's earned, not luck." : days>=40 ? "40+ active days: you kept returning to the work. Quiet consistency deserves applause." : unique>=100 ? "100+ different MCQs: curiosity kept moving you from one question to the next." : topics.length>=8 ? "You practised across "+topics.length+" topics. You explored the curriculum widely." : total>=50 ? "You recorded "+number(total)+" responses. Every return to practice built momentum." : "Every expert starts somewhere. Keep practising and this title can evolve with you.",tone:"personality"},
       {emoji:"✨",k:"THAT'S A WRAP",h:"Keep becoming the doctor you set out to be.",p:"Your 2026 story is still being written. See you in the next question.",tone:"closing"}
     ];
   }
