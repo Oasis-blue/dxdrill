@@ -108,7 +108,9 @@ async function sendDueReminders() {
   let email = { sent: 0, skipped: 0, failed: 0 };
   try { email = await sendEmailReminders(db, prefs || [], now); }
   catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
-  let competitionEmail = { sent: 0, skipped: 0, failed: 0 };\n  try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }\n  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }\n  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
+  let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
+  try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
+  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }\n  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
 }
 
 
