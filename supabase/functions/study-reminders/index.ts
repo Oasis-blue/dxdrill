@@ -46,7 +46,7 @@ async function sendDueReminders() {
   if (!vapidPublic || !vapidPrivate || !vapidSubject) return reply({ error: "VAPID keys or contact subject missing" }, 503);
   const db = createClient(url, service, { auth: { persistSession: false } });
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
-    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders");
+    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders,email_enabled");
   if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
@@ -105,9 +105,74 @@ async function sendDueReminders() {
   let competition = { sent: 0, skipped: 0 };
   try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }
   catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }
-  return reply({ ok: true, checked, sent, skipped, failed, competition });
+  let email = { sent: 0, skipped: 0, failed: 0 };
+  try { email = await sendEmailReminders(db, prefs || [], now); }
+  catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
+  return reply({ ok: true, checked, sent, skipped, failed, competition, email });
 }
 
+
+
+async function sendEmailReminders(db: any, prefs: any[], now: Date) {
+  const apiKey = Deno.env.get("BREVO_API_KEY") || "";
+  const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL") || "";
+  const senderName = Deno.env.get("BREVO_SENDER_NAME") || "DxDrill Study Team";
+  if (!apiKey || !senderEmail) return { sent: 0, skipped: 0, failed: 0 };
+  const appUrl = Deno.env.get("DXDRILL_APP_URL") || "https://oasis-blue.github.io/dxdrill/#practice";
+  let sent = 0, skipped = 0, failed = 0;
+  for (const pref of prefs) {
+    if (pref.email_enabled !== true) continue;
+    let local;
+    try { local = localParts(now, pref.timezone); } catch { skipped++; continue; }
+    if (!withinScheduleWindow(local.time, String(pref.local_time))) continue;
+    if (!(pref.days_of_week || []).includes(local.day)) continue;
+    if (inQuiet(local.time, pref.quiet_start, pref.quiet_end)) continue;
+
+    const { data: claimed, error: claimError } = await db.from("study_email_reminder_deliveries")
+      .insert({ user_id: pref.user_id, local_date: local.date, status: "queued" })
+      .select("id").maybeSingle();
+    if (claimError || !claimed) { skipped++; continue; }
+
+    try {
+      const { data: authResult, error: authError } = await db.auth.admin.getUserById(pref.user_id);
+      const account = authResult?.user;
+      if (authError || !account?.email || !account.email_confirmed_at) {
+        await db.from("study_email_reminder_deliveries")
+          .update({ status: "skipped", error_code: "no_verified_email" }).eq("id", claimed.id);
+        skipped++;
+        continue;
+      }
+      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+        body: JSON.stringify({
+          sender: { name: senderName, email: senderEmail },
+          to: [{ email: account.email }],
+          subject: "A little DxDrill study reminder",
+          textContent: "It's your scheduled study time. Take a few minutes to practise on DxDrill: " + appUrl + "\n\nYou can change or turn off email reminders in DxDrill → Account → Study reminders.",
+          htmlContent: '<p>It’s your scheduled study time. Take a few minutes to practise on DxDrill.</p><p><a href="' + appUrl + '">Start practising</a></p><p style="color:#666;font-size:13px">You can change or turn off email reminders in DxDrill → Account → Study reminders.</p>',
+        }),
+      });
+      if (!response.ok) {
+        const detail = (await response.text()).slice(0, 300);
+        console.error("Brevo rejected study reminder", response.status, detail);
+        await db.from("study_email_reminder_deliveries")
+          .update({ status: "failed", error_code: "brevo_http_" + response.status }).eq("id", claimed.id);
+        failed++;
+        continue;
+      }
+      await db.from("study_email_reminder_deliveries")
+        .update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", claimed.id);
+      sent++;
+    } catch (e) {
+      console.error("Email reminder delivery failed", String(e).slice(0, 200));
+      await db.from("study_email_reminder_deliveries")
+        .update({ status: "failed", error_code: "email_send_failed" }).eq("id", claimed.id);
+      failed++;
+    }
+  }
+  return { sent, skipped, failed };
+}
 
 async function sendCompetitionReminders(db: any, prefs: any[], vapid: { publicKey: string; privateKey: string; subject: string }) {
   const now = Date.now();
