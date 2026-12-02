@@ -9,7 +9,7 @@ The streak uses the Lagos calendar day and requires five completed practice/Spot
 ## Repository implementation
 - `supabase/update-24.sql`: account preferences, per-device Web Push subscriptions, RLS and daily-practice duplicate-delivery log.
 - `supabase/update-29.sql`: includes the idempotent Daily Challenge reminder preference and per-user/per-competition delivery log additions at the end of the existing study-group migration.
-- `supabase/update-32.sql` (SQL below): adds an independent email opt-in and private per-account/per-local-day email delivery log.
+- the appended email-reminder section at the end of `supabase/update-31.sql` (or the SQL block below): adds an independent email opt-in and private per-account/per-local-day email delivery log.
 - `js/reminders.js`: Home-page discovery card and Account page controls; permission is requested only after the user presses Enable. Signed-in users can send a real test push from Account.
 - `sw.js`: visible notification display and click-through into the app.
 - `supabase/functions/study-reminders/index.ts`: authenticated subscription endpoint and test-push action, plus the secret-protected scheduled sender for daily-practice and opt-in Daily Challenge push reminders and Brevo email reminders. Email reminders are independent of push subscriptions and disabled by default. It uses `@mmmike/web-push` (Web Crypto, RFC 8291/8292) rather than Node-only crypto.
@@ -34,7 +34,7 @@ The streak uses the Lagos calendar day and requires five completed practice/Spot
    - `BREVO_SENDER_EMAIL` — `study@alexokoh.com.ng`
    - `BREVO_SENDER_NAME` — `DxDrill Study Team`
    - Optional: `DXDRILL_APP_URL` — defaults to the DxDrill practice page
-11. Run the following SQL in Supabase → SQL Editor to add the email preference and delivery log:
+11. Run the appended email-reminder section at the end of `supabase/update-31.sql` (or the equivalent SQL below) in Supabase → SQL Editor to add the email preference and delivery log:
    ```sql
    alter table public.study_reminder_preferences
      add column if not exists email_enabled boolean not null default false;
