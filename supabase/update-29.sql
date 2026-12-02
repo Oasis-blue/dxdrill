@@ -161,3 +161,30 @@ grant execute on function public.join_study_group(text) to authenticated;
 grant execute on function public.set_study_group_goal(uuid,text,text[],integer) to authenticated;
 grant execute on function public.study_group_dashboard() to authenticated;
 grant execute on function public.study_group_detail(uuid) to authenticated;
+
+-- Daily Challenge Web Push reminders (added after the study-group migration).
+-- Safe to run again; existing reminder preferences remain unchanged and alerts default off.
+alter table public.study_reminder_preferences
+  add column if not exists competition_reminders boolean not null default false;
+
+create table if not exists public.competition_reminder_deliveries (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  competition_id bigint not null references public.competitions(id) on delete cascade,
+  reminder_type text not null check (reminder_type in ('competition_opening','competition_closing')),
+  status text not null default 'queued' check (status in ('queued','sent','skipped','failed')),
+  created_at timestamptz not null default now(),
+  sent_at timestamptz,
+  error_code text,
+  unique (user_id, competition_id, reminder_type)
+);
+create index if not exists competition_reminder_deliveries_comp
+  on public.competition_reminder_deliveries (competition_id, reminder_type);
+alter table public.competition_reminder_deliveries enable row level security;
+revoke all on public.competition_reminder_deliveries from public, anon, authenticated;
+grant select, insert, update, delete on public.competition_reminder_deliveries to service_role;
+grant usage, select on sequence public.competition_reminder_deliveries_id_seq to service_role;
+comment on column public.study_reminder_preferences.competition_reminders is
+  'Independent opt-in for Daily Challenge opening and closing Web Push alerts.';
+comment on table public.competition_reminder_deliveries is
+  'Server-managed per-user, per-competition reminder deduplication log.';
