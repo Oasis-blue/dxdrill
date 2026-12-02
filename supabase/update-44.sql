@@ -12,7 +12,7 @@ begin
     quiet_start, quiet_end, email_enabled, reminder_type
   )
   select
-    u.id, true, '09:00'::time, 'Africa/Lagos', array[1,2,3,4,5,6,7],
+    u.id, true, '09:00'::time, 'Africa/Lagos', array[1,2,3,4,5,6,7]::smallint[],
     null, null, true, 'daily_practice'
   from auth.users u
   where u.deleted_at is null
@@ -21,7 +21,7 @@ begin
     enabled = true,
     local_time = '09:00'::time,
     timezone = 'Africa/Lagos',
-    days_of_week = array[1,2,3,4,5,6,7],
+    days_of_week = array[1,2,3,4,5,6,7]::smallint[],
     email_enabled = true,
     reminder_type = 'daily_practice';
 
