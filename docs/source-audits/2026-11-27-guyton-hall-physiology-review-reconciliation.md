@@ -200,3 +200,37 @@ The main Unit III learning objectives already have broad representation across t
 - Review the existing answer keys and explanations independently before changing any verified flag. The current inventory and this crosswalk do not establish that every existing answer is academically correct.
 
 This is a first-pass coverage checkpoint only. No existing question, answer key, topic assignment or verification status was changed.
+
+
+## Unit IV item-level reconciliation checkpoint — 2 December 2026
+
+The Unit IV source section, The circulation, was inspected directly (PDF pages 72–102 for the 144 question stems and pages 102–122 for the answer explanations). The item set spans orthostatic/baroreceptor responses, local and humoral vascular control, microvascular exchange, pressure/flow relationships, venous return and cardiac function curves, coronary flow, heart failure, valvular disease, and shock.
+
+### Existing DxDrill coverage mapped
+
+The source was cross-checked against the existing cardiovascular banks before additions:
+
+- **Arterial pressure, resistance and microcirculation:** pc-arterial-pressure-and-peripheral-resistance already covers Poiseuille relationships, resistance vessels, vascular parallel/series arrangements, pulse pressure/compliance, local metabolic control, myogenic autoregulation, endothelial mediators, baroreflexes, RAAS/ANP, renal pressure-natriuresis, renovascular hypertension, capillary Starling forces and permeability. This maps the main concepts in source questions 1–34, 37–69 and 130–144 where they concern vascular pressure, exchange or shock physiology.
+- **Regional circulations:** pc-special-circulations covers coronary and cerebral flow, renal autoregulation, pulmonary circulation, splanchnic reservoirs, cutaneous and skeletal-muscle flow, fetal shunts, and clinical coronary/PDA/Cushing correlations. This maps source questions 10, 18, 34, 36, 39, and 84–98, among related items.
+- **Cardiac output and venous return:** pc-cardiac-output covers Fick measurement, determinants of stroke volume, Guyton venous-return equations and curves, mean systemic filling pressure, venous return, exercise, posture, and pathological output states. This maps source questions 29, 50, 69–83 and 99–114.
+- **Cardiovascular reflexes and shock:** pc-control-of-cardiovascular-function covers medullary control, baroreceptor and chemoreceptor reflexes, orthostasis, exercise, hemorrhage, anaphylaxis, septic shock and neurogenic hypotension. This maps source questions 1–4, 21–24, 27–30, 32, 53, 61–68, 82–84 and 130–144.
+
+The mappings above are concept-family routing, not a claim that every source stem has a unique equivalent question in DxDrill. Diagram-dependent and multi-part source items still require a final one-by-one coverage judgement. No existing verified flags were changed.
+
+### Targeted reinforcement additions
+
+Two independently worded MCQs were added after the cross-check exposed narrower practice gaps:
+
+- pc-arterial-pressure-and-peripheral-resistance-040: calculation combining Starling net filtration pressure and the capillary filtration coefficient.
+- pc-cardiac-output-030: effect of opening the thorax on the cardiac function curve.
+
+Both are verified:false and require academic review. Existing topic IDs were retained; no new curriculum topics were created.
+
+### Source answer-key inconsistencies flagged
+
+The printed source key/explanations contain at least two internal inconsistencies that must not be copied into DxDrill as authoritative answers:
+
+1. **Question 17:** the stem doubles the pressure gradient (50 to 100 mmHg) and increases vessel diameter by 50%. The printed explanation calculates only the radius/diameter fourth-power factor (1.5^4 × 100 ≈ 506 mL/min) and ignores the doubled pressure gradient. Applying the full stated conditions gives approximately 1,013 mL/min, which is absent from the options. The source item is internally defective; no answer should be inferred from the printed key without correction.
+2. **Question 107:** the printed key selects increased right atrial pressure, but its explanation says right atrial pressure decreases in acute unilateral right heart failure. The explanation contradicts the key and standard haemodynamics; the explanation should be flagged, not propagated.
+
+The source answer key was used for reconciliation, not treated as independent academic verification. The full Unit IV source-to-bank review remains a first-pass audit checkpoint; it is not academic sign-off, and diagram-based items and every individual bank match still require final review.
