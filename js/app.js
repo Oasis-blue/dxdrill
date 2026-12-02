@@ -323,7 +323,17 @@
     var h = (location.hash || "#home").slice(1);
     if (h === "play" || h === "features" || GATE[h]) route();
   };
-  window.addEventListener("hashchange", route);
+  var pendingSignInReturn = "";
+  window.addEventListener("hashchange", function () {
+    var next = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
+    if (next === "account" && activeRoute && activeRoute !== "account") pendingSignInReturn = activeRoute;
+    route();
+  });
+  DX.getSignInReturnRoute = function () {
+    var destination = pendingSignInReturn || "home";
+    pendingSignInReturn = "";
+    return destination;
+  };
   var loaded = false, nTimer = null;
   function nuggetHtml() { return DX.nugget ? '<p class="nugget"><b>Did you know?</b> <span id="nugtext">' + esc(DX.nugget()) + '</span></p>' : ""; }
   app.innerHTML = '<div class="wrap stack"><p class="muted" role="status"><i class="spin"></i>Loading questions…</p>' + nuggetHtml() + '</div>';
