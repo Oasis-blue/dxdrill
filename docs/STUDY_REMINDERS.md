@@ -7,10 +7,10 @@ Opt-in Web Push study reminders that can arrive while DxDrill is closed, subject
 The streak uses the Lagos calendar day and requires five completed practice/Spotter questions. It remains available locally offline and syncs qualifying dates to the signed-in account when online. The account merges dates idempotently across devices; the local copy remains the offline cache. The first reminder release is a scheduled practice nudge, not a claim that a cloud streak is at risk.
 
 ## Repository implementation
-- `supabase/update-24.sql`: account preferences, per-device Web Push subscriptions, RLS and duplicate-delivery log.
+- `supabase/update-24.sql`: account preferences, per-device Web Push subscriptions, RLS and daily-practice duplicate-delivery log.\n- `supabase/update-29.sql`: includes the idempotent Daily Challenge reminder preference and per-user/per-competition delivery log additions at the end of the existing study-group migration.
 - `js/reminders.js`: Home-page discovery card and Account page controls; permission is requested only after the user presses Enable. Signed-in users can send a real test push from Account.
 - `sw.js`: visible notification display and click-through into the app.
-- `supabase/functions/study-reminders/index.ts`: authenticated subscription endpoint and test-push action, plus secret-protected scheduled sender. It uses `@mmmike/web-push` (Web Crypto, RFC 8291/8292) rather than Node-only crypto.
+- `supabase/functions/study-reminders/index.ts`: authenticated subscription endpoint and test-push action, plus secret-protected scheduled sender for daily-practice and opt-in Daily Challenge reminders. It uses `@mmmike/web-push` (Web Crypto, RFC 8291/8292) rather than Node-only crypto.
 - `tools/vapid-keygen.html`: creates a VAPID key pair locally in the browser. It does not upload the keys.
 
 ## Supabase setup (dashboard only; no terminal)
@@ -25,14 +25,14 @@ The streak uses the Lagos calendar day and requires five completed practice/Spot
 5. Run `supabase/update-25.sql` in SQL Editor. It enables the scheduler extensions, creates a random shared scheduler secret in Vault, and schedules the function once per minute.
 6. Run `supabase/update-26.sql` in SQL Editor. It installs the atomic delivery-claim function used to retry failed/skipped reminders without duplicating reminders already queued or sent.
 7. Run `supabase/update-27.sql` in SQL Editor. It creates the account streak tables and authenticated merge function.
-8. Run this query in SQL Editor and copy the returned value directly into the Edge Function secret named `REMINDER_CRON_SECRET`:
+10. Run this query in SQL Editor and copy the returned value directly into the Edge Function secret named `REMINDER_CRON_SECRET`:
    ```sql
    select decrypted_secret
    from vault.decrypted_secrets
    where name = 'dxdrill_reminder_cron_secret';
    ``
    Do not put that value in GitHub or send it in chat. Supabase's built-in `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` environment variables are used by the function; do not expose the service-role key.
-9. Sign in to DxDrill → Account → Study reminders, choose a time and days, then press **Enable notifications on this device**. The browser will ask for permission.
+11. Sign in to DxDrill → Account → Study reminders. Tick **Daily Challenge alerts** and press **Save schedule**. Then enable notifications on the device if it is not already subscribed. The competition toggle is independent of the daily-practice schedule.
 
 If the function was deployed before the secrets were added, redeploy/restart it if the Dashboard requires that for new secrets to take effect. Check Edge Function logs and Cron job run history if delivery does not work.
 
@@ -41,7 +41,7 @@ If the function was deployed before the secrets were added, redeploy/restart it 
 - Student requests are authenticated against Supabase Auth before subscription data is written.
 - Scheduler requests are accepted only with the shared random secret.
 - Students can access only their own preferences and subscriptions through RLS; delivery logs are server-managed.
-- Each account can receive at most one successful daily-practice reminder per local calendar day, even with multiple devices. Failed/skipped attempts can be reclaimed during the five-minute schedule window; queued/sent attempts remain deduplicated.
+- Each account can receive at most one successful daily-practice reminder per local calendar day, even with multiple devices. Failed/skipped attempts can be reclaimed during the five-minute schedule window; queued/sent attempts remain deduplicated.\n- Daily Challenge alerts are opt-in separately. Subscribers are notified approximately 30 minutes before a challenge opens if they have not entered, and approximately 30 minutes before it closes if they have an unfinished attempt. Each alert is deduplicated per user, competition and alert type. Quiet hours suppress alerts; a suppressed alert is not sent later.
 - Expired subscriptions (push service HTTP 404/410) are deleted.
 - Quiet hours and weekday preferences are evaluated in the saved IANA time zone.
 - Streak dates are merged by account and Lagos calendar date, so practice on multiple devices cannot count the same day twice. Offline qualifying dates sync after the account reconnects.
