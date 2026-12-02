@@ -4688,7 +4688,7 @@ comment on column public.study_reminder_preferences.competition_email_enabled is
 comment on table public.competition_email_reminder_deliveries is
   'Service-role-only deduplication log for Daily Challenge email reminders.';
 
--- ===== Begin update 46 =====
+-- ===== Begin update 47 =====
 -- Service-role-only latest meaningful MCQ/T-F activity for adaptive reminders.
 create or replace function public.reminder_latest_study_activity()
 returns table (user_id uuid, last_activity_at timestamptz)
@@ -4711,4 +4711,4 @@ revoke all on function public.reminder_latest_study_activity() from public, anon
 grant execute on function public.reminder_latest_study_activity() to service_role;
 comment on function public.reminder_latest_study_activity() is
   'Service-role-only latest completed MCQ/T-F activity aggregate for adaptive study reminders.';
--- ===== End update 46 =====
+-- ===== End update 47 =====
