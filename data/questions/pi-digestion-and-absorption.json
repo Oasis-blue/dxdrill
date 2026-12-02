@@ -1,294 +1,332 @@
 {
-  "topic": "pi-digestion-and-absorption",
-  "questions": [
-    {
-      "id": "pi-digestion-and-absorption-001",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Carbohydrate absorption",
-      "q": "A patient has damage to the intestinal brush border but preserved pancreatic amylase secretion. Which step of carbohydrate digestion is most directly impaired?",
-      "options": [
-        "Initial hydrolysis of starch in the intestinal lumen",
-        "Final hydrolysis of disaccharides to absorbable monosaccharides",
-        "Transport of glucose from the intestinal lumen into enterocytes by SGLT1",
-        "Delivery of glucose from enterocytes into portal blood"
-      ],
-      "answer": 1,
-      "explain": "Pancreatic amylase produces oligosaccharides and disaccharides, but brush-border enzymes such as maltase, sucrase-isomaltase and lactase complete hydrolysis to monosaccharides. Brush-border injury therefore impairs this final digestive step."
-    },
-    {
-      "id": "pi-digestion-and-absorption-002",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Fat absorption",
-      "q": "A patient with obstructed bile flow develops steatorrhoea despite adequate pancreatic lipase secretion. Which process is most directly impaired?",
-      "options": [
-        "Emulsification and formation of mixed micelles that deliver lipid digestion products to the brush border",
-        "Hydrolysis of triglycerides by pancreatic lipase",
-        "Absorption of short-chain fatty acids directly into portal blood",
-        "Synthesis of chylomicrons within enterocytes"
-      ],
-      "answer": 0,
-      "explain": "Bile salts emulsify dietary fat and form mixed micelles that keep fatty acids and monoglycerides soluble in the intestinal lumen and deliver them to the brush border. Reduced bile delivery impairs lipid absorption and can cause steatorrhoea even when pancreatic lipase is present."
-    },
-    {
-      "id": "pi-digestion-and-absorption-003",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Carbohydrate absorption",
-      "q": "A patient with brush-border damage has reduced absorption of glucose and galactose but relatively preserved fructose absorption. Which transporter is most likely impaired?",
-      "options": [
-        "SGLT1",
-        "GLUT5",
-        "GLUT2",
-        "Na+/K+-ATPase"
-      ],
-      "answer": 0,
-      "explain": "Glucose and galactose enter enterocytes apically through sodium-dependent SGLT1. Fructose uses GLUT5; monosaccharides leave basolaterally mainly through GLUT2.",
-      "verified": false,
-      "open": {
-        "q": "Which apical transporter mediates sodium-dependent uptake of glucose and galactose?",
-        "accept": [
-          "SGLT1",
-          "Sodium-glucose linked transporter 1"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-004",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Protein digestion",
-      "q": "Which pancreatic zymogen is activated in the duodenal lumen by enteropeptidase?",
-      "options": [
-        "Trypsinogen",
-        "Pepsinogen",
-        "Aminopeptidase",
-        "Dipeptidase"
-      ],
-      "answer": 0,
-      "explain": "Enteropeptidase on the duodenal brush border converts trypsinogen to trypsin. Trypsin then activates several other pancreatic zymogens.",
-      "verified": false,
-      "open": {
-        "q": "Which pancreatic zymogen is activated by enteropeptidase?",
-        "accept": [
-          "Trypsinogen"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-005",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Intestinal absorption of proteins",
-      "q": "Most dietary dipeptides and tripeptides enter small-intestinal enterocytes across the apical membrane through which transporter?",
-      "options": [
-        "SGLT1, coupled to sodium",
-        "PEPT1, coupled to the proton gradient",
-        "GLUT5, by facilitated diffusion",
-        "NPC1L1, by cholesterol-dependent uptake"
-      ],
-      "answer": 1,
-      "explain": "PEPT1 is a proton-coupled oligopeptide transporter on the apical membrane of small-intestinal enterocytes. It absorbs many dipeptides and tripeptides, which are then hydrolysed intracellularly to amino acids. Free amino acids use several distinct sodium-dependent or sodium-independent transport systems.",
-      "open": {
-        "q": "Which apical transporter absorbs most dietary dipeptides and tripeptides into small-intestinal enterocytes?",
-        "accept": [
-          "PEPT1",
-          "proton-coupled oligopeptide transporter",
-          "H+-dependent PEPT1"
-        ]
-      },
-      "verified": false
-    },
-    {
-      "id": "pi-digestion-and-absorption-006",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Carbohydrate absorption",
-      "q": "A patient with a rare defect in intestinal fructose transport develops diarrhoea after consuming fruit juice, while glucose absorption remains intact. Which apical transporter is most likely defective?",
-      "options": [
-        "SGLT1",
-        "GLUT5",
-        "GLUT2",
-        "PEPT1"
-      ],
-      "answer": 1,
-      "explain": "Fructose enters small-intestinal enterocytes across the apical membrane by facilitated diffusion through GLUT5. Glucose and galactose use the sodium-dependent cotransporter SGLT1. GLUT2 normally mediates basolateral exit of monosaccharides.",
-      "verified": false,
-      "open": {
-        "q": "Which apical transporter mediates fructose uptake by small-intestinal enterocytes?",
-        "accept": [
-          "GLUT5"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-007",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Carbohydrate absorption",
-      "q": "After glucose and galactose enter an enterocyte from the intestinal lumen, through which transporter do they normally leave across the basolateral membrane to enter portal blood?",
-      "options": [
-        "SGLT1",
-        "GLUT5",
-        "GLUT2",
-        "Na+/K+-ATPase"
-      ],
-      "answer": 2,
-      "explain": "Glucose, galactose and fructose leave enterocytes across the basolateral membrane mainly through GLUT2 by facilitated diffusion. The Na+/K+-ATPase maintains the sodium gradient that drives apical SGLT1-mediated glucose and galactose uptake.",
-      "verified": false,
-      "open": {
-        "q": "Which transporter mediates basolateral exit of absorbed monosaccharides from enterocytes?",
-        "accept": [
-          "GLUT2"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-008",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Vitamin B12 absorption",
-      "q": "A patient undergoes surgical resection of the terminal ileum and later develops vitamin B12 deficiency. Which complex is normally taken up by specific receptors in this region?",
-      "options": [
-        "Vitamin B12 bound to intrinsic factor",
-        "Vitamin B12 bound to transcobalamin II",
-        "Free vitamin B12 bound to albumin",
-        "Vitamin B12 bound to haptocorrin in the stomach"
-      ],
-      "answer": 0,
-      "explain": "In the stomach, vitamin B12 is released from food and ultimately binds intrinsic factor secreted by parietal cells. The intrinsic factor–B12 complex binds cubilin-related receptors in the terminal ileum and is taken up by receptor-mediated endocytosis.",
-      "verified": false,
-      "open": {
-        "q": "In which form is vitamin B12 absorbed by receptor-mediated uptake in the terminal ileum?",
-        "accept": [
-          "Vitamin B12 bound to intrinsic factor",
-          "Intrinsic factor-vitamin B12 complex",
-          "IF-B12 complex"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-009",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bile salt absorption",
-      "q": "A patient with disease affecting the terminal ileum loses large quantities of bile salts in faeces. Which normal transport process is most directly impaired?",
-      "options": [
-        "Passive diffusion of bile salts throughout the stomach",
-        "Active sodium-dependent reabsorption of bile acids in the terminal ileum",
-        "SGLT1-mediated uptake of bile salts in the jejunum",
-        "Intrinsic factor-mediated uptake of bile salts in the colon"
-      ],
-      "answer": 1,
-      "explain": "Conjugated bile acids are efficiently reclaimed in the terminal ileum by the apical sodium-dependent bile acid transporter (ASBT). Ileal disease or resection disrupts enterohepatic circulation, reducing the bile salt pool and potentially causing fat malabsorption.",
-      "verified": false,
-      "open": {
-        "q": "Which transporter is responsible for active reabsorption of conjugated bile acids in the terminal ileum?",
-        "accept": [
-          "ASBT",
-          "Apical sodium-dependent bile acid transporter",
-          "Sodium-dependent bile acid transporter"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-010",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Iron absorption",
-      "q": "A patient with iron deficiency has reduced absorption of non-haem iron from the duodenal lumen. Which apical transporter normally carries ferrous iron (Fe2+) into enterocytes?",
-      "options": [
-        "Ferroportin",
-        "Divalent metal transporter 1 (DMT1)",
-        "Transferrin receptor",
-        "Hepcidin"
-      ],
-      "answer": 1,
-      "explain": "Dietary non-haem ferric iron (Fe3+) is reduced to ferrous iron (Fe2+) at the brush border and enters duodenal enterocytes through DMT1. Ferroportin exports iron across the basolateral membrane, while hepcidin regulates ferroportin availability.",
-      "verified": false,
-      "open": {
-        "q": "Which apical transporter takes up ferrous iron into duodenal enterocytes?",
-        "accept": [
-          "DMT1",
-          "Divalent metal transporter 1"
-        ]
-      }
-    },
-    {
-      "id": "pi-digestion-and-absorption-011",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Intestinal lipid transport",
-      "q": "A patient has normal digestion of dietary triglycerides but impaired formation of chylomicrons in enterocytes. Which process is most directly reduced?",
-      "options": [
-        "Export of long-chain dietary lipids into intestinal lymph",
-        "Absorption of glucose through SGLT1",
-        "Transport of short-chain fatty acids directly into portal blood",
-        "Hydrolysis of triglycerides by pancreatic lipase"
-      ],
-      "answer": 0,
-      "explain": "Long-chain fatty acids and monoacylglycerols are re-esterified within enterocytes and packaged with apolipoproteins into chylomicrons. Chylomicrons enter lacteals and travel through lymph before reaching the systemic circulation.",
-      "verified": false
-    },
-    {
-      "id": "pi-digestion-and-absorption-012",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Glucose absorption",
-      "q": "Which transporter is responsible for sodium-dependent uptake of glucose across the apical membrane of small-intestinal enterocytes?",
-      "options": [
-        "GLUT2",
-        "SGLT1",
-        "GLUT5",
-        "Na+/K+ ATPase"
-      ],
-      "answer": 1,
-      "explain": "SGLT1 couples glucose or galactose uptake to the inward sodium gradient at the apical membrane. GLUT2 supports basolateral exit into portal blood; GLUT5 transports fructose.",
-      "verified": false
-    },
-    {
-      "id": "pi-digestion-and-absorption-013",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Iron absorption",
-      "q": "A patient with iron deficiency has increased intestinal iron absorption. Which regulatory change most directly facilitates release of stored iron from enterocytes into plasma?",
-      "options": [
-        "Increased hepcidin activity",
-        "Reduced ferroportin activity",
-        "Reduced hepcidin activity",
-        "Increased ferritin sequestration with no export"
-      ],
-      "answer": 2,
-      "explain": "Hepcidin from the liver promotes internalisation and degradation of ferroportin. Low hepcidin permits ferroportin-mediated iron export from enterocytes and macrophages into plasma.",
-      "verified": false
-    },
-    {
-      "id": "pi-digestion-and-absorption-014",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Calcium absorption",
-      "q": "A patient with vitamin D deficiency develops reduced intestinal calcium absorption. At which site does most active dietary calcium absorption normally occur?",
-      "options": [
-        "Duodenum",
-        "Terminal ileum",
-        "Colon",
-        "Stomach"
-      ],
-      "answer": 0,
-      "explain": "The duodenum is the principal site for active, vitamin D-regulated calcium absorption. Vitamin D increases the expression of transport proteins involved in transcellular calcium uptake. Some calcium is also absorbed passively along the small intestine.",
-      "verified": false,
-      "open": {
-        "q": "What is the principal site of active, vitamin D-dependent calcium absorption in the gastrointestinal tract?",
-        "accept": [
-          "Duodenum",
-          "Proximal small intestine, especially the duodenum"
-        ]
-      },
-      "references": [
-        "Roddie IC, Wallace WFM. MCQs and EMQs in Human Physiology, 6th ed., Alimentary System. Alimentary system, MCQ 221."
-      ],
-      "referenceScope": "Original independently worded question based on the regional physiology of mineral absorption."
-    }
-  ]
+ "topic": "pi-digestion-and-absorption",
+ "questions": [
+  {
+   "id": "pi-digestion-and-absorption-001",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Carbohydrate absorption",
+   "q": "A patient has damage to the intestinal brush border but preserved pancreatic amylase secretion. Which step of carbohydrate digestion is most directly impaired?",
+   "options": [
+    "Initial hydrolysis of starch in the intestinal lumen",
+    "Final hydrolysis of disaccharides to absorbable monosaccharides",
+    "Transport of glucose from the intestinal lumen into enterocytes by SGLT1",
+    "Delivery of glucose from enterocytes into portal blood"
+   ],
+   "answer": 1,
+   "explain": "Pancreatic amylase produces oligosaccharides and disaccharides, but brush-border enzymes such as maltase, sucrase-isomaltase and lactase complete hydrolysis to monosaccharides. Brush-border injury therefore impairs this final digestive step."
+  },
+  {
+   "id": "pi-digestion-and-absorption-002",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Fat absorption",
+   "q": "A patient with obstructed bile flow develops steatorrhoea despite adequate pancreatic lipase secretion. Which process is most directly impaired?",
+   "options": [
+    "Emulsification and formation of mixed micelles that deliver lipid digestion products to the brush border",
+    "Hydrolysis of triglycerides by pancreatic lipase",
+    "Absorption of short-chain fatty acids directly into portal blood",
+    "Synthesis of chylomicrons within enterocytes"
+   ],
+   "answer": 0,
+   "explain": "Bile salts emulsify dietary fat and form mixed micelles that keep fatty acids and monoglycerides soluble in the intestinal lumen and deliver them to the brush border. Reduced bile delivery impairs lipid absorption and can cause steatorrhoea even when pancreatic lipase is present."
+  },
+  {
+   "id": "pi-digestion-and-absorption-003",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Carbohydrate absorption",
+   "q": "A patient with brush-border damage has reduced absorption of glucose and galactose but relatively preserved fructose absorption. Which transporter is most likely impaired?",
+   "options": [
+    "SGLT1",
+    "GLUT5",
+    "GLUT2",
+    "Na+/K+-ATPase"
+   ],
+   "answer": 0,
+   "explain": "Glucose and galactose enter enterocytes apically through sodium-dependent SGLT1. Fructose uses GLUT5; monosaccharides leave basolaterally mainly through GLUT2.",
+   "verified": false,
+   "open": {
+    "q": "Which apical transporter mediates sodium-dependent uptake of glucose and galactose?",
+    "accept": [
+     "SGLT1",
+     "Sodium-glucose linked transporter 1"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-004",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Protein digestion",
+   "q": "Which pancreatic zymogen is activated in the duodenal lumen by enteropeptidase?",
+   "options": [
+    "Trypsinogen",
+    "Pepsinogen",
+    "Aminopeptidase",
+    "Dipeptidase"
+   ],
+   "answer": 0,
+   "explain": "Enteropeptidase on the duodenal brush border converts trypsinogen to trypsin. Trypsin then activates several other pancreatic zymogens.",
+   "verified": false,
+   "open": {
+    "q": "Which pancreatic zymogen is activated by enteropeptidase?",
+    "accept": [
+     "Trypsinogen"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-005",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Intestinal absorption of proteins",
+   "q": "Most dietary dipeptides and tripeptides enter small-intestinal enterocytes across the apical membrane through which transporter?",
+   "options": [
+    "SGLT1, coupled to sodium",
+    "PEPT1, coupled to the proton gradient",
+    "GLUT5, by facilitated diffusion",
+    "NPC1L1, by cholesterol-dependent uptake"
+   ],
+   "answer": 1,
+   "explain": "PEPT1 is a proton-coupled oligopeptide transporter on the apical membrane of small-intestinal enterocytes. It absorbs many dipeptides and tripeptides, which are then hydrolysed intracellularly to amino acids. Free amino acids use several distinct sodium-dependent or sodium-independent transport systems.",
+   "open": {
+    "q": "Which apical transporter absorbs most dietary dipeptides and tripeptides into small-intestinal enterocytes?",
+    "accept": [
+     "PEPT1",
+     "proton-coupled oligopeptide transporter",
+     "H+-dependent PEPT1"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "pi-digestion-and-absorption-006",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Carbohydrate absorption",
+   "q": "A patient with a rare defect in intestinal fructose transport develops diarrhoea after consuming fruit juice, while glucose absorption remains intact. Which apical transporter is most likely defective?",
+   "options": [
+    "SGLT1",
+    "GLUT5",
+    "GLUT2",
+    "PEPT1"
+   ],
+   "answer": 1,
+   "explain": "Fructose enters small-intestinal enterocytes across the apical membrane by facilitated diffusion through GLUT5. Glucose and galactose use the sodium-dependent cotransporter SGLT1. GLUT2 normally mediates basolateral exit of monosaccharides.",
+   "verified": false,
+   "open": {
+    "q": "Which apical transporter mediates fructose uptake by small-intestinal enterocytes?",
+    "accept": [
+     "GLUT5"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-007",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Carbohydrate absorption",
+   "q": "After glucose and galactose enter an enterocyte from the intestinal lumen, through which transporter do they normally leave across the basolateral membrane to enter portal blood?",
+   "options": [
+    "SGLT1",
+    "GLUT5",
+    "GLUT2",
+    "Na+/K+-ATPase"
+   ],
+   "answer": 2,
+   "explain": "Glucose, galactose and fructose leave enterocytes across the basolateral membrane mainly through GLUT2 by facilitated diffusion. The Na+/K+-ATPase maintains the sodium gradient that drives apical SGLT1-mediated glucose and galactose uptake.",
+   "verified": false,
+   "open": {
+    "q": "Which transporter mediates basolateral exit of absorbed monosaccharides from enterocytes?",
+    "accept": [
+     "GLUT2"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-008",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Vitamin B12 absorption",
+   "q": "A patient undergoes surgical resection of the terminal ileum and later develops vitamin B12 deficiency. Which complex is normally taken up by specific receptors in this region?",
+   "options": [
+    "Vitamin B12 bound to intrinsic factor",
+    "Vitamin B12 bound to transcobalamin II",
+    "Free vitamin B12 bound to albumin",
+    "Vitamin B12 bound to haptocorrin in the stomach"
+   ],
+   "answer": 0,
+   "explain": "In the stomach, vitamin B12 is released from food and ultimately binds intrinsic factor secreted by parietal cells. The intrinsic factor–B12 complex binds cubilin-related receptors in the terminal ileum and is taken up by receptor-mediated endocytosis.",
+   "verified": false,
+   "open": {
+    "q": "In which form is vitamin B12 absorbed by receptor-mediated uptake in the terminal ileum?",
+    "accept": [
+     "Vitamin B12 bound to intrinsic factor",
+     "Intrinsic factor-vitamin B12 complex",
+     "IF-B12 complex"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-009",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bile salt absorption",
+   "q": "A patient with disease affecting the terminal ileum loses large quantities of bile salts in faeces. Which normal transport process is most directly impaired?",
+   "options": [
+    "Passive diffusion of bile salts throughout the stomach",
+    "Active sodium-dependent reabsorption of bile acids in the terminal ileum",
+    "SGLT1-mediated uptake of bile salts in the jejunum",
+    "Intrinsic factor-mediated uptake of bile salts in the colon"
+   ],
+   "answer": 1,
+   "explain": "Conjugated bile acids are efficiently reclaimed in the terminal ileum by the apical sodium-dependent bile acid transporter (ASBT). Ileal disease or resection disrupts enterohepatic circulation, reducing the bile salt pool and potentially causing fat malabsorption.",
+   "verified": false,
+   "open": {
+    "q": "Which transporter is responsible for active reabsorption of conjugated bile acids in the terminal ileum?",
+    "accept": [
+     "ASBT",
+     "Apical sodium-dependent bile acid transporter",
+     "Sodium-dependent bile acid transporter"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-010",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Iron absorption",
+   "q": "A patient with iron deficiency has reduced absorption of non-haem iron from the duodenal lumen. Which apical transporter normally carries ferrous iron (Fe2+) into enterocytes?",
+   "options": [
+    "Ferroportin",
+    "Divalent metal transporter 1 (DMT1)",
+    "Transferrin receptor",
+    "Hepcidin"
+   ],
+   "answer": 1,
+   "explain": "Dietary non-haem ferric iron (Fe3+) is reduced to ferrous iron (Fe2+) at the brush border and enters duodenal enterocytes through DMT1. Ferroportin exports iron across the basolateral membrane, while hepcidin regulates ferroportin availability.",
+   "verified": false,
+   "open": {
+    "q": "Which apical transporter takes up ferrous iron into duodenal enterocytes?",
+    "accept": [
+     "DMT1",
+     "Divalent metal transporter 1"
+    ]
+   }
+  },
+  {
+   "id": "pi-digestion-and-absorption-011",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Intestinal lipid transport",
+   "q": "A patient has normal digestion of dietary triglycerides but impaired formation of chylomicrons in enterocytes. Which process is most directly reduced?",
+   "options": [
+    "Export of long-chain dietary lipids into intestinal lymph",
+    "Absorption of glucose through SGLT1",
+    "Transport of short-chain fatty acids directly into portal blood",
+    "Hydrolysis of triglycerides by pancreatic lipase"
+   ],
+   "answer": 0,
+   "explain": "Long-chain fatty acids and monoacylglycerols are re-esterified within enterocytes and packaged with apolipoproteins into chylomicrons. Chylomicrons enter lacteals and travel through lymph before reaching the systemic circulation.",
+   "verified": false
+  },
+  {
+   "id": "pi-digestion-and-absorption-012",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Glucose absorption",
+   "q": "Which transporter is responsible for sodium-dependent uptake of glucose across the apical membrane of small-intestinal enterocytes?",
+   "options": [
+    "GLUT2",
+    "SGLT1",
+    "GLUT5",
+    "Na+/K+ ATPase"
+   ],
+   "answer": 1,
+   "explain": "SGLT1 couples glucose or galactose uptake to the inward sodium gradient at the apical membrane. GLUT2 supports basolateral exit into portal blood; GLUT5 transports fructose.",
+   "verified": false
+  },
+  {
+   "id": "pi-digestion-and-absorption-013",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Iron absorption",
+   "q": "A patient with iron deficiency has increased intestinal iron absorption. Which regulatory change most directly facilitates release of stored iron from enterocytes into plasma?",
+   "options": [
+    "Increased hepcidin activity",
+    "Reduced ferroportin activity",
+    "Reduced hepcidin activity",
+    "Increased ferritin sequestration with no export"
+   ],
+   "answer": 2,
+   "explain": "Hepcidin from the liver promotes internalisation and degradation of ferroportin. Low hepcidin permits ferroportin-mediated iron export from enterocytes and macrophages into plasma.",
+   "verified": false
+  },
+  {
+   "id": "pi-digestion-and-absorption-014",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Calcium absorption",
+   "q": "A patient with vitamin D deficiency develops reduced intestinal calcium absorption. At which site does most active dietary calcium absorption normally occur?",
+   "options": [
+    "Duodenum",
+    "Terminal ileum",
+    "Colon",
+    "Stomach"
+   ],
+   "answer": 0,
+   "explain": "The duodenum is the principal site for active, vitamin D-regulated calcium absorption. Vitamin D increases the expression of transport proteins involved in transcellular calcium uptake. Some calcium is also absorbed passively along the small intestine.",
+   "verified": false,
+   "open": {
+    "q": "What is the principal site of active, vitamin D-dependent calcium absorption in the gastrointestinal tract?",
+    "accept": [
+     "Duodenum",
+     "Proximal small intestine, especially the duodenum"
+    ]
+   },
+   "references": [
+    "Roddie IC, Wallace WFM. MCQs and EMQs in Human Physiology, 6th ed., Alimentary System. Alimentary system, MCQ 221."
+   ],
+   "referenceScope": "Original independently worded question based on the regional physiology of mineral absorption."
+  },
+  {
+   "id": "pi-digestion-and-absorption-015",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Carbohydrate digestion and malabsorption",
+   "q": "A patient develops bloating, flatulence and watery diarrhoea after drinking milk. Following an oral lactose load, breath hydrogen rises substantially above baseline. Which mechanism best explains this finding?",
+   "options": [
+    "Unabsorbed lactose reaches colonic bacteria and is fermented, producing hydrogen",
+    "Pancreatic amylase converts lactose directly into hydrogen gas",
+    "Excess gastric acid causes hydrogen to diffuse into the alveoli",
+    "The liver converts absorbed lactose into hydrogen"
+   ],
+   "answer": 0,
+   "explain": "With brush-border lactase deficiency, lactose is not adequately hydrolysed into glucose and galactose. It remains in the intestinal lumen, where colonic bacteria ferment it and generate hydrogen (and other gases); some hydrogen is absorbed and exhaled.",
+   "verified": false,
+   "references": [
+    "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 65; original reworded practice item."
+   ]
+  },
+  {
+   "id": "pi-digestion-and-absorption-016",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Gastric digestion",
+   "q": "A patient with achlorhydria has markedly reduced gastric hydrochloric acid secretion. Which digestive process is most directly impaired?",
+   "options": [
+    "Pepsinogen activation and pepsin activity in the stomach",
+    "Pancreatic lipase secretion into the duodenum",
+    "Brush-border digestion of lactose",
+    "Bile salt synthesis by hepatocytes"
+   ],
+   "answer": 0,
+   "explain": "Hydrochloric acid provides the acidic environment needed to convert pepsinogen to pepsin and for pepsin to function. Protein digestion in the stomach is therefore impaired in achlorhydria.",
+   "verified": false,
+   "references": [
+    "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 65; original reworded practice item."
+   ]
+  }
+ ]
 }
