@@ -101,8 +101,22 @@
     if (W.error) { app.innerHTML='<div class="wrap stack"><header><p class="eyebrow">DxDrill Wrapped 2026</p><h1>Your year in learning</h1><p class="lede">'+DX.esc(W.error)+'</p></header><div class="row"><button class="btn primary" data-wrapped="retry">Try again</button>'+(W.error.indexOf("Sign in")===0?'<a class="btn" href="#account">Sign in</a>':'')+'</div></div>'; return; }
     if (!W.data) return;
     var list=slides(W.data), s=list[W.slide]||list[0];
-    app.innerHTML='<div class="wrap stack wrapped-page"><header class="wrapped-heading"><p class="eyebrow">🌯 DxDrill Wrapped · 2026</p><h1>Your year in learning</h1><p class="lede">A personal recap of the activity synced to your account.</p></header><section class="wrapped-story wrapped-'+s.tone+'" aria-live="polite" aria-label="Story '+(W.slide+1)+' of '+list.length+'"><div class="wrapped-progress">'+list.map(function(_,i){return '<i class="'+(i<=W.slide?'done':'')+'"></i>';}).join('')+'</div><div class="wrapped-slide" key="'+W.slide+'"><div class="wrapped-emoji" aria-hidden="true">'+s.emoji+'</div><p class="eyebrow">'+DX.esc(s.k)+'</p>'+(s.n?'<div class="wrapped-number">'+DX.esc(s.n)+'</div>':'')+'<h2>'+DX.esc(s.h)+'</h2><p class="wrapped-copy">'+DX.esc(s.p)+'</p></div><div class="row wrapped-controls"><button class="btn" data-wrapped="prev" '+(W.slide===0?'disabled':'')+'>← Back</button><button class="btn primary" data-wrapped="next">'+(W.slide===list.length-1?'Replay ↻':'Next →')+'</button></div><p class="wrapped-hint">Swipe or use the buttons</p></section><div class="row wrapped-actions"><button class="btn primary" data-wrapped="share">Share my Wrapped</button><a class="btn" href="#practice">Keep practising</a></div><p class="muted wrapped-note">Your recap uses account-synced activity only. Device-only practice that has not synced is not included. Response totals include repeat attempts; unique MCQ questions are counted separately.</p></div>';
+    app.innerHTML='<div class="wrap stack wrapped-page"><header class="wrapped-heading"><p class="eyebrow">🌯 DxDrill Wrapped · 2026</p><h1>Your year in learning</h1><p class="lede">A personal recap of the activity synced to your account.</p></header><section class="wrapped-story wrapped-'+s.tone+'" aria-live="polite" aria-label="Story '+(W.slide+1)+' of '+list.length+'"><div class="wrapped-progress">'+list.map(function(_,i){return '<i class="'+(i<=W.slide?'done':'')+'"></i>';}).join('')+'</div><div class="wrapped-slide" key="'+W.slide+'"><div class="wrapped-emoji" aria-hidden="true">'+s.emoji+'</div><p class="eyebrow">'+DX.esc(s.k)+'</p>'+(s.n?'<div class="wrapped-number">'+DX.esc(s.n)+'</div>':'')+'<h2>'+DX.esc(s.h)+'</h2><p class="wrapped-copy">'+DX.esc(s.p)+'</p></div><div class="row wrapped-controls"><button class="btn" data-wrapped="prev" '+(W.slide===0?'disabled':'')+'>← Back</button><button class="btn primary" data-wrapped="next">'+(W.slide===list.length-1?'Replay ↻':'Next →')+'</button></div><p class="wrapped-hint">Swipe or use the buttons</p></section><div class="row wrapped-actions"><button class="btn primary" data-wrapped="share-image">Share this card as an image</button><button class="btn" data-wrapped="download-image">Download this card</button><button class="btn" data-wrapped="download-recap">Download full recap</button><button class="btn" data-wrapped="download-age">Download Academic Age</button><button class="btn" data-wrapped="share">Share text</button><a class="btn" href="#practice">Keep practising</a></div><p class="muted wrapped-note">Your recap uses account-synced activity only. Device-only practice that has not synced is not included. Response totals include repeat attempts; unique MCQ questions are counted separately.</p></div>';
   }
+  function renderShareImage(card,done){
+    var canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");canvas.width=1080;canvas.height=1350;
+    var g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#071f2b");g.addColorStop(.55,"#123e50");g.addColorStop(1,"#087f70");ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+    ctx.fillStyle="rgba(255,255,255,.08)";ctx.beginPath();ctx.arc(930,170,280,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#a7f3d0";ctx.font="700 34px Arial";ctx.fillText("DXDRILL WRAPPED · 2026",86,125);
+    ctx.fillStyle="#fff";ctx.font="700 76px Arial";var words=String(card.h||"Your year in learning").split(/\\s+/),line="",y=440;
+    words.forEach(function(word){var test=line?line+" "+word:word;if(ctx.measureText(test).width>900){ctx.fillText(line,86,y);y+=92;line=word;}else line=test;});if(line){ctx.fillText(line,86,y);y+=120;}
+    if(card.n){ctx.fillStyle="#6ee7b7";ctx.font="700 112px Arial";ctx.fillText(String(card.n).slice(0,24),86,y+30);y+=155;}
+    ctx.fillStyle="#d8f3ec";ctx.font="36px Arial";var copy=String(card.p||""),lines=[],cur="";
+    copy.split(/\\s+/).forEach(function(word){var test=cur?cur+" "+word:word;if(ctx.measureText(test).width>900){lines.push(cur);cur=word;}else cur=test;});if(cur)lines.push(cur);lines.slice(0,6).forEach(function(v,i){ctx.fillText(v,86,y+i*58);});
+    ctx.fillStyle="rgba(255,255,255,.72)";ctx.font="600 28px Arial";ctx.fillText("KEEP DRILLING. KEEP GROWING.",86,1210);ctx.fillStyle="rgba(255,255,255,.55)";ctx.font="24px Arial";ctx.fillText("oasis-blue.github.io/dxdrill",86,1260);
+    canvas.toBlob(function(blob){if(blob)done(new File([blob],"dxdrill-wrapped-2026.png",{type:"image/png"}));else if(DX.toast)DX.toast("Could not create the image in this browser.","warning");},"image/png");
+  }
+  function downloadBlob(file){var url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);if(DX.toast)DX.toast("Your Wrapped image is ready.","success");}
   function move(delta) { W.slide=Math.max(0,Math.min(slides(W.data).length-1,W.slide+delta)); paint(); }
   DX.wrapped = { render:function(a){app=a; W.slide=0; W.data=null; load();}, leave:function(){} };
   document.addEventListener("click",function(e){
@@ -111,12 +125,12 @@
     if(act==="retry"){load();return;}
     if(act==="prev"){move(-1);return;}
     if(act==="next"){W.slide=W.slide===slides(W.data).length-1?0:W.slide+1;paint();return;}
-    if(act==="share" && W.data){
-      var d=W.data, total=(Number(d.mcq_responses)||0)+(Number(d.tf_responses)||0);
+    if((act==="share" || act==="share-image" || act==="download-image" || act==="download-recap" || act==="download-age") && W.data){
+      var d=W.data, list=slides(d), total=(Number(d.mcq_responses)||0)+(Number(d.tf_responses)||0);
       var msg="My DxDrill Wrapped 2026 🌯: "+number(total)+" learning responses, "+number(d.unique_questions)+" different MCQs and "+number(d.active_days)+" active days. Keep drilling! https://oasis-blue.github.io/dxdrill/#wrapped";
-      if(navigator.share){navigator.share({title:"My DxDrill Wrapped 2026",text:msg}).catch(function(){});}
-      else if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){if(DX.toast)DX.toast("Your Wrapped summary was copied. Share the link with friends!","success");});}
-      else if(DX.toast)DX.toast("Sharing is not available in this browser.","warning");
+      if(act==="share"){if(navigator.share)navigator.share({title:"My DxDrill Wrapped 2026",text:msg}).catch(function(){});else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg);return;}
+      var card=act==="download-recap"?{k:"MY DXDRILL WRAPPED · 2026",h:"A year of showing up.",p:number(total)+" learning responses · "+number(d.unique_questions)+" different MCQs · "+number(d.active_days)+" active days",n:"2026"}:act==="download-age"?list.filter(function(x){return x.tone==="age";})[0]:list[W.slide];
+      renderShareImage(card,function(file){if(act==="share-image"&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({title:"My DxDrill Wrapped 2026",text:msg,files:[file]}).catch(function(){downloadBlob(file);});else downloadBlob(file);});
     }
   });
   document.addEventListener("pointerdown",function(e){if(e.target.closest(".wrapped-story") && !e.target.closest("button")) W.touchX=e.clientX;});
