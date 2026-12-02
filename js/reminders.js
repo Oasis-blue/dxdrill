@@ -19,7 +19,7 @@
   function defaults() {
     var zone = "Africa/Lagos";
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || zone; } catch (e) {}
-    return { enabled: false, local_time: "19:00", timezone: zone, days_of_week: [1,2,3,4,5,6,7], quiet_start: null, quiet_end: null, reminder_type: "daily_practice" };
+    return { enabled: false, local_time: "19:00", timezone: zone, days_of_week: [1,2,3,4,5,6,7], quiet_start: null, quiet_end: null, competition_reminders: false, reminder_type: "daily_practice" };
   }
   R.load = function (force) {
     var sb = client();
@@ -65,7 +65,7 @@
     if (!days.length) return Promise.reject(new Error("Choose at least one day."));
     var p = R.prefs || defaults();
     var row = { user_id: DX.cloud.user.id, enabled: !!p.enabled, local_time: time && time.value ? time.value : normalizeTime(p.local_time),
-      timezone: zone ? zone.value.trim() : p.timezone, days_of_week: days, reminder_type: "daily_practice" };
+      timezone: zone ? zone.value.trim() : p.timezone, days_of_week: days, competition_reminders: !!document.getElementById("rem-competitions")?.checked, reminder_type: "daily_practice" };
     if (!row.local_time || !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.local_time)) return Promise.reject(new Error("Choose a valid reminder time."));
     if (!row.timezone || row.timezone.length > 80) return Promise.reject(new Error("Enter a valid time zone."));
     try { new Intl.DateTimeFormat("en", { timeZone: row.timezone }).format(new Date()); } catch (e) { return Promise.reject(new Error("Use a valid IANA time zone, such as Africa/Lagos.")); }
@@ -203,7 +203,7 @@
          browser/device still has a subscription; only turn it off when none remain. */
       if (R.otherSubscriptions > 0) { repaint(); return null; }
       var off = R.prefs || defaults(); off.enabled = false; R.prefs = off;
-      return sb.from("study_reminder_preferences").upsert({ user_id: DX.cloud.user.id, enabled: false, local_time: off.local_time, timezone: off.timezone, days_of_week: off.days_of_week, reminder_type: "daily_practice" }, { onConflict: "user_id" }).then(function (saved) {
+      return sb.from("study_reminder_preferences").upsert({ user_id: DX.cloud.user.id, enabled: false, local_time: off.local_time, timezone: off.timezone, days_of_week: off.days_of_week, competition_reminders: !!off.competition_reminders, reminder_type: "daily_practice" }, { onConflict: "user_id" }).then(function (saved) {
         if (saved.error) throw saved.error;
         repaint();
       });
@@ -231,7 +231,7 @@
       '<p class="hint">' + DX.esc(status) + '</p>' +
       '<div class="field"><label class="label" for="rem-time">Reminder time</label><input id="rem-time" type="time" value="' + displayTime + '"></div>' +
       '<div class="field"><label class="label" for="rem-zone">Time zone (IANA)</label><input id="rem-zone" type="text" maxlength="80" value="' + DX.esc(p.timezone) + '" placeholder="Africa/Lagos"></div>' +
-      '<div class="field"><span class="label">Days</span><div class="rem-days">' + checks + '</div></div>' +
+      '<div class="field"><span class="label">Days</span><div class="rem-days">' + checks + '</div></div>' +\n      '<label class="rem-day" style="display:flex;gap:10px;align-items:flex-start"><input id="rem-competitions" type="checkbox"' + (p.competition_reminders ? " checked" : "") + '> <span><strong>Daily Challenge alerts</strong><br><span class="hint">Notify me 30 minutes before a challenge opens and, if I have not finished, 30 minutes before it closes.</span></span></label>' +
       '<div class="row tight"><button class="btn small" data-act="remsave"' + (R.busy ? " disabled" : "") + '>Save schedule</button>' +
       (R.subscription ? '<button class="btn small ghost" data-act="remoff"' + (R.busy ? " disabled" : "") + '>Turn off reminders on this browser</button><button class="btn small" data-act="remtest"' + (R.busy ? " disabled" : "") + '>Send remote test notification</button>' : '<button class="btn small primary" data-act="remon"' + (R.busy ? " disabled" : "") + '>Enable notifications in this browser</button>') +
       '<button class="btn small" data-act="remlocaltest"' + (R.busy ? " disabled" : "") + '>Test notification on this browser</button></div>' +
