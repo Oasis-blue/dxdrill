@@ -384,7 +384,7 @@ The Unit XII source section, Gastrointestinal physiology, was inspected directly
 
 ### Targeted reinforcement additions
 
-Seven independently worded, unverified MCQs were added to address gaps in applied practice:
+Eight independently worded, unverified MCQs were added to address gaps in applied practice:
 
 - pi-digestion-and-absorption-015: lactose malabsorption and breath hydrogen.
 - pi-digestion-and-absorption-016: achlorhydria and pepsin-dependent protein digestion.
