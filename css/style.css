@@ -1056,3 +1056,17 @@ body:has(.practice-run-actions) #totop{display:none!important}
  .foot{padding-bottom:112px}.hero{border-radius:16px}.wrap.wide>.cards{grid-template-columns:1fr}.wrap.wide>.cards .card{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.wrap.wide>.cards .card{transition:none}}
+
+
+/* Keep persistent controls and feedback clear of the mobile navigation. */
+@media(max-width:700px){
+  main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+  #dx-report-trigger{
+    bottom:calc(88px + env(safe-area-inset-bottom,0px));
+    z-index:29;
+  }
+  .dxtoast-region{
+    bottom:calc(148px + env(safe-area-inset-bottom,0px));
+    z-index:10000;
+  }
+}
