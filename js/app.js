@@ -175,7 +175,8 @@
     screen: DX.screen,
     remote: DX.remote,
     spotter: DX.spotter,
-    truefalse: DX.truefalse
+    truefalse: DX.truefalse,
+    wrapped: DX.wrapped
   };
 
   /* A small "back" link above pages that sit one level down. It lives outside #app, so live pages that repaint do not remove it. */
