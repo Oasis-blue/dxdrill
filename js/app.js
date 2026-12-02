@@ -369,8 +369,18 @@
       }
       if (DX.refreshStreakPanel) DX.refreshStreakPanel();
       var h = (location.hash || "#home").slice(1);
-      if (h === "home" || h === "") route();
-      else if (DATA_PAGES[h]) route();
+      if (h === "home" || h === "") {
+        route();
+      } else if (h === "practice" && DX.practice && DX.practice.refreshProgress) {
+        DX.practice.refreshProgress();
+      } else if (h === "exam" && DX.exam && DX.exam.refreshProgress) {
+        DX.exam.refreshProgress();
+      } else if (h === "truefalse" && DX.truefalse && DX.truefalse.refreshProgress) {
+        DX.truefalse.refreshProgress();
+      }
+      /* Other active data pages are left untouched. Newly loaded content is
+         available the next time the user opens them; never tear down a live
+         session just because a background file finished downloading. */
     };
     /* Pages that need the account check wait for it; everything else shows at once. */
     var CLOUDY = { screen: 1, remote: 1, board: 1, account: 1, polls: 1, feedback: 1, live: 1, debates: 1, competitions: 1, features: 1 };
