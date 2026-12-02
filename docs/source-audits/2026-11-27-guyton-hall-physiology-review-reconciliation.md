@@ -354,6 +354,23 @@ The source objectives are already strongly represented; no new questions were ad
 Question 1's wording about the 'greatest EMF' is potentially imprecise because it conflates ionic concentration gradients with electrochemical driving force at a specified membrane potential. The intended answer (sodium, given the stated resting potential) is understandable, but the term should be clarified in any adapted question. The remaining source explanations were reviewed for consistency at a first-pass level; this does not constitute independent academic sign-off.
 
 
+## Unit X item-level reconciliation checkpoint — 2 December 2026
+
+The Unit X source section, The nervous system: the special senses, was inspected directly (PDF pages 272–285 for 75 numbered questions and pages 285–292 for the printed answer explanations). The questions span visual optics/refraction, retinal anatomy and phototransduction, visual pathways, eye movements and pupillary reflexes, hearing and cochlear mechanics, auditory pathways, vestibular function, taste and olfaction.
+
+### Existing DxDrill coverage mapped
+
+The existing pl-special-senses bank contains 154 questions and already covers the full range of source objectives: ocular optics and refractive errors, lens accommodation and presbyopia, aqueous humour/glaucoma, retinal layers/rods/cones/phototransduction, visual field pathways, LGN and visual cortex, pupillary reflexes and extraocular muscles, middle-ear ossicles and acoustic reflexes, cochlear fluids/hair-cell transduction/tonotopy, central auditory pathways and hearing tests, vestibular receptors/reflexes, gustatory receptors and pathways, and olfactory transduction/pathways. The bank also includes clinical applications such as cataract, glaucoma, retinal vascular disease, optic neuropathy, hearing loss, vestibular disorders and cranial neuropathies.
+
+The source's 75 questions are therefore already strongly represented. No additional question was added because it would mainly duplicate the existing 154-item bank. No existing IDs, answer keys or verification flags were changed. This is a topic-family crosswalk; exact diagram-to-item equivalence still requires visual matching.
+
+### Source answer-key inconsistency flagged
+
+**Question 46:** the stem asks for the cause of hyperopia and option C states that the eyeball is shorter than normal; option D states that it is longer. The printed answer key selects D, but the explanation itself says hyperopia is usually caused by an eyeball that is too short in the anteroposterior direction. The explanation supports C, not the keyed option D. This is a clear source key error and must not be copied into DxDrill.
+
+Other sampled answer explanations were broadly consistent with the intended physiology. A small number of statements (for example, the single-ion description of olfactory receptor depolarisation) are simplified and should be updated when adapting content to contemporary teaching. No academic sign-off is claimed.
+
+
 ## Unit XI item-level reconciliation checkpoint — 2 December 2026
 
 The Unit XI source section, The nervous system: motor and integrative neurophysiology, was inspected directly (PDF pages 297–318 for 122 numbered questions and pages 318–330 for the printed answer explanations). It spans cortical layers and association areas, motor cortex and descending tracts, spinal motor units/reflexes, reticular formation and arousal, cerebellar regions/peduncles/circuitry, basal ganglia, limbic and hypothalamic functions, autonomic physiology, sleep, memory, CSF/brain barriers and vestibular integration.
