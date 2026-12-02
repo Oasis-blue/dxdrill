@@ -313,8 +313,10 @@
   function keepScroll() { var y = window.scrollY; render(); window.scrollTo(0, y); }
   // Keep the active question in view below the sticky site header; don't jump to document top.
   function scrollToQuestion() {
-    // Align the actual question stem, not the progress row above the navigator.
-    var target = document.querySelector("#app .practice .qtext");
+    // The question view is rendered directly into #app; it has no .practice
+    // wrapper. Target the live stem so Next/Skip never preserve the old scroll.
+    if (!P.run || P.run.done) return;
+    var target = document.querySelector("#app .qtext");
     if (!target) return;
     var bar = document.querySelector(".bar");
     var offset = 0;
