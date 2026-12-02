@@ -476,3 +476,25 @@ All additions are verified:false and require academic review. Existing topic IDs
 2. **Question 126:** the explanation says estrogen production in women falls to zero after menopause. Ovarian estrogen production falls sharply, but peripheral aromatisation and adrenal-derived precursors continue to contribute circulating estrogens; this should be presented as a marked decline rather than literal zero.
 
 Question 10 uses the outdated term 'hermaphroditism'; adapted clinical content should use a specific 46,XX testicular/ovotesticular difference of sex development diagnosis where appropriate. The source-to-bank mapping remains a concept-family crosswalk, not academic sign-off or proof of exact item equivalence.
+
+## Unit XV item-level reconciliation checkpoint — 2 December 2026
+
+The Unit XV source section, Sports physiology, was inspected directly (PDF pages 430–433; 10 numbered questions and answer explanations). It covers immediate and sustained energy systems, sex-related muscle mass, muscle strength versus power, slow- and fast-twitch fibre properties, endurance-athlete cardiac output and oxygen uptake, nutritional glycogen loading, resistance-training adaptation, smoking effects on pulmonary function and anabolic-steroid risks.
+
+### Existing DxDrill coverage mapped
+
+- **Skeletal muscle fibres, strength, power and training adaptation:** phys-muscle (94 items) already covers fibre types, contractile mechanics, energy systems, hypertrophy and exercise physiology. This maps source questions 1–4 and 8.
+- **Cardiovascular adaptation to endurance exercise:** pc-cardiac-output covers stroke volume, cardiac output, heart-rate responses and exercise physiology. This maps source question 5.
+- **Respiratory adaptation and oxygen transport:** pr-transport-of-respiratory-gases and pr-mechanics-of-breathing cover exercise oxygen consumption/diffusing capacity, ventilation and the pulmonary effects of smoking. This maps source questions 6 and 9.
+- **Nutrition and fuel availability:** pi-diets-bmr-and-malnutrition and bc-metabolism-of-biomolecules cover carbohydrate loading, glycogen storage, substrate oxidation and energy balance. This maps source question 7.
+- **Androgen and anabolic-steroid effects:** pe-gonadal-hormones and ba-hormones-special-organs-and-neurochemistry cover testosterone actions, feedback and reproductive suppression. This maps source questions 2 and 10.
+
+The existing question banks already cover the main learning objectives; no new questions were added to avoid duplication. No existing IDs, answer keys or verified flags were changed.
+
+### Source wording and answer-quality issues flagged
+
+1. **Question 1:** options B (phosphagen system) and D (phosphocreatine system) substantially overlap; the phosphagen system includes stored ATP and phosphocreatine. The item does not provide a clean single-best distinction.
+2. **Question 4:** the explanation contains an obvious wording error, stating that fast-twitch fibres depend more on anaerobic systems than fast-twitch fibres. The intended comparison is fast-twitch versus slow-twitch fibres.
+3. **Question 6:** the explanation's claim that training increases maximal oxygen consumption by only about 10% is too categorical. Training response varies with baseline fitness, programme, duration and individual biology; it should not be presented as a universal ceiling.
+
+The unit is small and well represented in existing banks. This checkpoint completes the source-unit inventory but does not constitute independent academic sign-off for every item in the 433-page source.
