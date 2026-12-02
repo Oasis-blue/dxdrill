@@ -957,7 +957,12 @@
     if (a === "swap") { C.mode = C.mode === "up" ? "in" : "up"; C.err = ""; C.msg = ""; F = { "ac-email": F["ac-email"] }; repaint(); }
     else if (a === "signin") {
       if (!val("ac-email") || !val("ac-pw")) { C.err = "Enter your email and password."; return repaint(); }
-      run(C.sb.auth.signInWithPassword({ email: val("ac-email"), password: val("ac-pw") }));
+      run(C.sb.auth.signInWithPassword({ email: val("ac-email"), password: val("ac-pw") }), function (r) {
+        if (r && r.data && r.data.session) {
+          F = {};
+          location.hash = "#home";
+        }
+      });
     } else if (a === "signup") {
       if (val("ac-name").length < 2) { C.err = "Enter the name to show on the leaderboard."; return repaint(); }
       if (!val("ac-class")) { C.err = "Choose your class."; return repaint(); }
