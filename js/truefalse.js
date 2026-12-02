@@ -279,6 +279,22 @@
     if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
     e.preventDefault(); if (it.checked) next(); else check();
   }
-  function refreshProgress() { if (T.sel !== null) DX.tfStems.forEach(function (s) { if (!Object.prototype.hasOwnProperty.call(T.sel, s.topic)) T.sel[s.topic] = T.pre ? T.pre.indexOf(s.topic) > -1 : true; }); if (app && T.view === "pick") paint(); }
+  function refreshProgress() {
+    if (T.sel !== null) DX.tfStems.forEach(function (stem) {
+      if (!Object.prototype.hasOwnProperty.call(T.sel, stem.topic)) T.sel[stem.topic] = T.pre ? T.pre.indexOf(stem.topic) > -1 : true;
+    });
+    /* New stems update the picker only. Never replace an active run or results. */
+    if (!app || T.view !== "pick") return;
+    var y = window.scrollY, focused = document.activeElement, focusId = focused && focused.id;
+    var open = {};
+    Array.prototype.forEach.call(app.querySelectorAll("details.subj"), function (d) {
+      var label = d.querySelector("summary span");
+      if (d.open && label) open[subjectIdByName(label.textContent)] = true;
+    });
+    T.openSubj = Object.assign({}, T.openSubj || {}, open);
+    paint();
+    if (focusId) { var next = document.getElementById(focusId); if (next) next.focus(); }
+    window.scrollTo(0, y);
+  }
   DX.truefalse = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, refreshProgress: refreshProgress };
 })();
