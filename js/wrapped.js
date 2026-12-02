@@ -23,6 +23,17 @@
     });
     return found;
   }
+  function topicPun(subject, area, topic) {
+    var s=String(subject||"").toLowerCase(), a=String(area||"").toLowerCase(), t=String(topic||"").toLowerCase();
+    if(s.indexOf("physiology")>=0 && (a.indexOf("cardiovascular")>=0 || t.indexOf("cardiac")>=0 || t.indexOf("cardiovascular")>=0)) return "Looks like your heart was really in CVS this year. 💓";
+    if(s.indexOf("physiology")>=0 && (a.indexOf("renal")>=0 || t.indexOf("kidney")>=0 || t.indexOf("urine")>=0)) return "You really filtered out the distractions and concentrated on renal physiology. 💧";
+    if(s.indexOf("anatomy")>=0 && (a.indexOf("gross")>=0 || t.indexOf("limb")>=0)) return "You clearly know your way around the body. No directions needed. 🦴";
+    if(s.indexOf("biochemistry")>=0) return "You were in your element. Chemistry was clearly happening. 🧪";
+    if(s.indexOf("pharmacology")>=0) return "You had a dose of dedication — and the response was significant. 💊";
+    if(s.indexOf("physiology")>=0) return "You kept the systems thinking and the learning flowing. ⚡";
+    if(s.indexOf("behavioural")>=0) return "You really got into the minds behind medicine. 🧠";
+    return "This topic had your attention — and you gave it a healthy dose of practice. ✨";
+  }
   function number(n) { return (Number(n) || 0).toLocaleString(); }
   function pct(a,b) { return b ? Math.round(100*a/b) : 0; }
   function load() {
@@ -55,7 +66,7 @@
       {emoji:"🔥",k:"YOU SHOWED UP",n:number(total),h:"learning responses recorded",p:number(days)+" active days · "+range+". "+consistency+".",tone:"activity"},
       {emoji:"🧠",k:"YOUR LEARNING FOOTPRINT",n:number(unique),h:"different MCQs answered",p:number(topics.length)+" curriculum topics with recorded activity. "+breadth,tone:"footprint"},
       {emoji:"⚖️",k:"YOUR PRACTICE MIX",n:number(mcq),h:"MCQ responses",p:number(tf)+" True / False statements answered across "+number(d.tf_stems)+" recorded T/F stem attempts.",tone:"mix"},
-      {emoji:"🏆",k:"YOUR TOPIC SPOTLIGHT",h:topic ? topic.name : "Your next chapter starts here",p:best ? number(best.responses)+" responses · "+topic.area+" · "+topic.subject+". This was your most-practised topic.",tone:"topic"},
+      {emoji:"🏆",k:"YOUR TOPIC SPOTLIGHT",h:topic ? topic.name : "Your next chapter starts here",p:best ? number(best.responses)+" responses in "+topic.name+". Area: "+topic.area+". Subject: "+topic.subject+". "+topicPun(topic.subject,topic.area,topic.name) : "Your account has no mapped topic activity yet.",tone:"topic"},
       {emoji:"📈",k:"YOUR PEAK MONTH",n:peak ? number(peak.responses) : "—",h:peak ? peak.month+" was your busiest month" : "Your story is just beginning",p:peak ? "That's when your practice activity reached its highest monthly total." : "Keep practising and your monthly story will appear here.",tone:"peak"},
       {emoji:"🎯",k:"ACCURACY CHECK",n:total ? accuracy+"%" : "—",h:"overall recorded accuracy",p:total ? "You got "+number(Number(d.mcq_correct)+Number(d.tf_correct))+" responses correct out of "+number(total)+". Every attempt is part of the learning process." : "No scored responses were recorded yet.",tone:"accuracy"},
       {emoji:"✨",k:"THAT'S A WRAP",h:"Keep becoming the doctor you set out to be.",p:"Your 2026 story is still being written. See you in the next question.",tone:"closing"}
