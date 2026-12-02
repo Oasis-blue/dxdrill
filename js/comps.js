@@ -202,10 +202,21 @@
     else line = "Closed " + when(c.closes_at);
     if (st === "open") btn = mine ? (mine.finished ? '<span class="tag">Finished. Results open when it closes.</span>' : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Resume</button>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Start</button>';
     if (st === "closed" || admin()) btn += (btn ? " " : "") + '<button class="btn' + (st === "closed" ? " primary" : " ghost small") + '" data-act="results" data-id="' + c.id + '">' + (st === "closed" ? "Results" : "Results (admin)") + '</button>';
+    var detailsOpen = K.details === c.id;
+    var details = detailsOpen ? '<section class="cdetails"><dl>' +
+      '<dt>Status</dt><dd>' + (st === "soon" ? "Upcoming" : st === "open" ? "Open" : "Closed") + '</dd>' +
+      '<dt>Opens</dt><dd>' + esc(when(c.opens_at)) + '</dd>' +
+      '<dt>Closes</dt><dd>' + esc(when(c.closes_at)) + '</dd>' +
+      '<dt>Questions</dt><dd>' + Number(c.n_questions) + '</dd>' +
+      '<dt>Time per question</dt><dd>' + Number(c.seconds_per_q) + ' seconds</dd>' +
+      '<dt>Attempts</dt><dd>One per student</dd>' +
+      '<dt>Results</dt><dd>' + (st === "closed" ? "Available" : "Available after closing") + '</dd>' +
+      (admin() ? '<dt>Question pool</dt><dd>' + esc(c.pool || "Whole bank") + '</dd>' : '') +
+      '</dl></section>' : "";
     var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
       '<button class="btn ghost small" data-act="cdel" data-id="' + c.id + '">Delete</button></div>' +
       (K.confirm === c.id ? '<p class="note bad">Delete this competition and every result? This cannot be undone.</p><div class="row tight"><button class="btn small primary" data-act="cdelyes" data-id="' + c.id + '">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "");
-    return '<article class="cmp"><p class="tag">' + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p><div class="row tight">' + btn + '</div>' + adm + '</article>';
+    return '<article class="cmp"><p class="tag">' + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p><div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button></div>' + details + adm + '</article>';
   }
   function fv(id, d) { return K.form[id] !== undefined ? K.form[id] : d; }
   function localDT(ms) { var d = new Date(ms - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
@@ -266,7 +277,8 @@
     var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
     var a = b.getAttribute("data-act"), sb = C().sb, id = parseInt(b.getAttribute("data-id"), 10);
     var comp = function () { return K.comps.filter(function (x) { return x.id === id; })[0]; };
-    if (a === "start") { var c1 = comp(); if (c1) begin(c1);
+    if (a === "details") { K.details = K.details === id ? null : id; repaint();
+    } else if (a === "start") { var c1 = comp(); if (c1) begin(c1);
     } else if (a === "resume") { K.retry = false; K.err = ""; act(sb.rpc("comp_state", { p_comp: K.cur.id }), function (r) { setState(r); });
     } else if (a === "pick") { send(parseInt(b.getAttribute("data-i"), 10));
     } else if (a === "back") { stopTimer(); K.view = "list"; K.err = ""; K.retry = false; K.loaded = false; K.loading = false; repaint();
