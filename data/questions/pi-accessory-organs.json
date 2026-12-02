@@ -1,235 +1,273 @@
 {
-  "topic": "pi-accessory-organs",
-  "questions": [
-    {
-      "id": "pi-accessory-organs-001",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pancreatic secretion",
-      "q": "Acidic chyme enters the duodenum. Which hormone most directly stimulates pancreatic duct cells to secrete bicarbonate-rich fluid?",
-      "options": [
-        "Secretin",
-        "Cholecystokinin",
-        "Gastrin",
-        "Motilin"
-      ],
-      "answer": 0,
-      "explain": "Acid in the duodenum stimulates S cells to release secretin. Secretin acts mainly on pancreatic ductal cells to increase bicarbonate-rich fluid secretion, helping neutralise gastric acid."
-    },
-    {
-      "id": "pi-accessory-organs-002",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Gallbladder contraction",
-      "q": "A fatty meal reaches the duodenum. Which hormone causes gallbladder contraction and promotes enzyme-rich pancreatic secretion?",
-      "options": [
-        "Secretin",
-        "Cholecystokinin",
-        "Somatostatin",
-        "GIP"
-      ],
-      "answer": 1,
-      "explain": "Fatty acids and amino acids in the duodenum stimulate I cells to release cholecystokinin (CCK). CCK contracts the gallbladder and stimulates pancreatic acinar enzyme secretion; secretin primarily promotes bicarbonate-rich ductal secretion."
-    },
-    {
-      "id": "pi-accessory-organs-003",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Gallbladder function",
-      "q": "During storage of bile between meals, which process increases its concentration within the gallbladder?",
-      "options": [
-        "Absorption of water and electrolytes across the gallbladder mucosa",
-        "Active secretion of large amounts of bicarbonate into the bile",
-        "Conversion of bile salts into pancreatic enzymes",
-        "Continuous addition of water by the gallbladder epithelium"
-      ],
-      "answer": 0,
-      "explain": "The gallbladder concentrates stored bile by absorbing water and electrolytes through its mucosa. The bile salts, bile pigments, cholesterol and phospholipids therefore become more concentrated before bile is released into the duodenum.",
-      "verified": false,
-      "open": {
-        "q": "How does the gallbladder concentrate bile during storage?",
-        "accept": [
-          "By absorbing water and electrolytes",
-          "Absorption of water and electrolytes from bile"
-        ]
-      }
-    },
-    {
-      "id": "pi-accessory-organs-004",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bile secretion",
-      "q": "A patient with terminal ileal disease develops impaired enterohepatic circulation of bile salts. Which consequence is most likely?",
-      "options": [
-        "Reduced bile salt pool and impaired micelle formation",
-        "Increased recycling of bile salts to the liver",
-        "Increased absorption of fat-soluble vitamins",
-        "Increased conversion of bilirubin to urobilinogen in the ileum"
-      ],
-      "answer": 0,
-      "explain": "Bile salts are actively reabsorbed mainly in the terminal ileum and returned to the liver through portal blood. Ileal disease reduces the bile salt pool, impairing micelle formation and absorption of dietary lipids and fat-soluble vitamins.",
-      "verified": false,
-      "open": {
-        "q": "Where are bile salts actively reabsorbed for enterohepatic circulation?",
-        "accept": [
-          "Terminal ileum"
-        ]
-      }
-    },
-    {
-      "id": "pi-accessory-organs-005",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pancreatic enzyme activation",
-      "q": "A patient has markedly reduced activation of pancreatic proteolytic zymogens in the duodenum despite normal pancreatic secretion. Which brush-border enzyme is most likely deficient?",
-      "options": [
-        "Enteropeptidase",
-        "Pancreatic amylase",
-        "Gastric pepsin",
-        "Bile salt hydrolase"
-      ],
-      "answer": 0,
-      "explain": "Enteropeptidase on the duodenal brush border converts trypsinogen to trypsin. Trypsin then activates other pancreatic zymogens, including chymotrypsinogen and procarboxypeptidases.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-006",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pancreatic enzyme secretion",
-      "q": "A patient with pancreatic exocrine insufficiency has steatorrhoea. Which enzyme normally accounts for most enzymatic hydrolysis of dietary triacylglycerol in the small intestine?",
-      "options": [
-        "Pancreatic lipase",
-        "Salivary amylase",
-        "Pepsin",
-        "Lactase"
-      ],
-      "answer": 0,
-      "explain": "Pancreatic lipase, assisted by colipase, hydrolyses dietary triacylglycerols mainly to 2-monoacylglycerol and free fatty acids. Deficiency impairs fat digestion and can cause steatorrhoea.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-007",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bile salts and lipid digestion",
-      "q": "A patient with obstructive jaundice has reduced delivery of bile salts into the intestinal lumen. Which step in lipid digestion and absorption is most directly impaired?",
-      "options": [
-        "Formation of mixed micelles that carry lipid digestion products to the enterocyte surface",
-        "Hydrolysis of peptide bonds by brush-border peptidases",
-        "Conversion of glucose to glucose-6-phosphate in enterocytes",
-        "Active uptake of amino acids by sodium-coupled transporters"
-      ],
-      "answer": 0,
-      "explain": "Bile salts emulsify dietary fat and form mixed micelles with products of lipid digestion. Micelles facilitate delivery of fatty acids, monoacylglycerols, cholesterol and fat-soluble vitamins to the intestinal brush border.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-008",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Salivary gland secretion",
-      "q": "A patient with dry mouth has difficulty initiating starch digestion. Which enzyme normally begins the hydrolysis of dietary starch in the oral cavity?",
-      "options": [
-        "Salivary alpha-amylase",
-        "Pancreatic lipase",
-        "Pepsin",
-        "Trypsin"
-      ],
-      "answer": 0,
-      "explain": "Salivary alpha-amylase begins starch digestion by hydrolysing internal alpha-1,4 glycosidic bonds, producing smaller oligosaccharides and maltose. Its activity is limited when gastric acidity inactivates it.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-009",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Hepatic bile production",
-      "q": "A patient with chronic liver disease has reduced synthesis of bile acids. Which precursor is used by hepatocytes to produce the primary bile acids?",
-      "options": [
-        "Cholesterol",
-        "Triacylglycerol",
-        "Glycogen",
-        "Lactate"
-      ],
-      "answer": 0,
-      "explain": "Hepatocytes synthesise the primary bile acids, cholic acid and chenodeoxycholic acid, from cholesterol. Bile acids are conjugated with glycine or taurine before secretion into bile.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-010",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pancreatic bicarbonate secretion",
-      "q": "A patient has impaired secretin signalling. Which pancreatic response is most directly reduced after acidic chyme enters the duodenum?",
-      "options": [
-        "Bicarbonate-rich fluid secretion by duct cells",
-        "Trypsinogen synthesis by acinar cells",
-        "Gallbladder relaxation",
-        "Gastric pepsin activation"
-      ],
-      "answer": 0,
-      "explain": "Secretin released from duodenal S cells stimulates pancreatic ductal bicarbonate and water secretion, helping neutralise gastric acid.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-011",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bile acid synthesis",
-      "q": "Which enzyme catalyses the rate-limiting step in the classical pathway of hepatic bile-acid synthesis from cholesterol?",
-      "options": [
-        "HMG-CoA reductase",
-        "Cholesterol 7-alpha-hydroxylase (CYP7A1)",
-        "Pancreatic lipase",
-        "Lecithin-cholesterol acyltransferase"
-      ],
-      "answer": 1,
-      "explain": "CYP7A1 catalyses cholesterol 7-alpha-hydroxylation and is the key rate-limiting enzyme in the classical pathway of bile-acid synthesis.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-012",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pancreatic enzyme activation",
-      "q": "Why does trypsin normally not digest pancreatic proteins while they are stored within acinar-cell zymogen granules?",
-      "options": [
-        "Trypsin is secreted as inactive trypsinogen and activation is spatially restricted to the intestine",
-        "Trypsin is permanently inhibited by bile salts",
-        "Pancreatic acinar cells contain no proteins",
-        "Trypsinogen is activated by gastric acid within the pancreas"
-      ],
-      "answer": 0,
-      "explain": "Proteolytic enzymes are stored mainly as inactive zymogens. Enteropeptidase initiates trypsinogen activation in the duodenum, limiting autodigestion of the pancreas.",
-      "verified": false
-    },
-    {
-      "id": "pi-accessory-organs-013",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Hepatic nitrogen metabolism",
-      "q": "A patient with severe hepatic failure develops confusion after a gastrointestinal bleed. Which impaired hepatic process contributes directly to the accumulation of neurotoxic ammonia?",
-      "options": [
-        "Conversion of ammonia to urea through the urea cycle",
-        "Conversion of urea back to ammonia in hepatocytes",
-        "Conjugation of bilirubin with glucuronic acid",
-        "Synthesis of bile salts from cholesterol"
-      ],
-      "answer": 0,
-      "explain": "The liver normally detoxifies ammonia generated by amino-acid metabolism and intestinal bacteria by converting it to urea through the urea cycle. In significant hepatic dysfunction or portosystemic shunting, ammonia and other gut-derived neurotoxins can accumulate and contribute to hepatic encephalopathy. A gastrointestinal bleed increases the intestinal nitrogen load.",
-      "verified": false,
-      "open": {
-        "q": "Which hepatic metabolic pathway converts toxic ammonia into urea for excretion?",
-        "accept": [
-          "The urea cycle",
-          "Urea synthesis via the hepatic urea cycle"
-        ]
-      },
-      "references": [
-        "Roddie IC, Wallace WFM. MCQs and EMQs in Human Physiology, 6th ed., Alimentary System. Alimentary system, MCQ 244."
-      ],
-      "referenceScope": "Original independently worded question based on hepatic nitrogen handling and portal-systemic shunting."
-    }
-  ]
+ "topic": "pi-accessory-organs",
+ "questions": [
+  {
+   "id": "pi-accessory-organs-001",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pancreatic secretion",
+   "q": "Acidic chyme enters the duodenum. Which hormone most directly stimulates pancreatic duct cells to secrete bicarbonate-rich fluid?",
+   "options": [
+    "Secretin",
+    "Cholecystokinin",
+    "Gastrin",
+    "Motilin"
+   ],
+   "answer": 0,
+   "explain": "Acid in the duodenum stimulates S cells to release secretin. Secretin acts mainly on pancreatic ductal cells to increase bicarbonate-rich fluid secretion, helping neutralise gastric acid."
+  },
+  {
+   "id": "pi-accessory-organs-002",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Gallbladder contraction",
+   "q": "A fatty meal reaches the duodenum. Which hormone causes gallbladder contraction and promotes enzyme-rich pancreatic secretion?",
+   "options": [
+    "Secretin",
+    "Cholecystokinin",
+    "Somatostatin",
+    "GIP"
+   ],
+   "answer": 1,
+   "explain": "Fatty acids and amino acids in the duodenum stimulate I cells to release cholecystokinin (CCK). CCK contracts the gallbladder and stimulates pancreatic acinar enzyme secretion; secretin primarily promotes bicarbonate-rich ductal secretion."
+  },
+  {
+   "id": "pi-accessory-organs-003",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Gallbladder function",
+   "q": "During storage of bile between meals, which process increases its concentration within the gallbladder?",
+   "options": [
+    "Absorption of water and electrolytes across the gallbladder mucosa",
+    "Active secretion of large amounts of bicarbonate into the bile",
+    "Conversion of bile salts into pancreatic enzymes",
+    "Continuous addition of water by the gallbladder epithelium"
+   ],
+   "answer": 0,
+   "explain": "The gallbladder concentrates stored bile by absorbing water and electrolytes through its mucosa. The bile salts, bile pigments, cholesterol and phospholipids therefore become more concentrated before bile is released into the duodenum.",
+   "verified": false,
+   "open": {
+    "q": "How does the gallbladder concentrate bile during storage?",
+    "accept": [
+     "By absorbing water and electrolytes",
+     "Absorption of water and electrolytes from bile"
+    ]
+   }
+  },
+  {
+   "id": "pi-accessory-organs-004",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bile secretion",
+   "q": "A patient with terminal ileal disease develops impaired enterohepatic circulation of bile salts. Which consequence is most likely?",
+   "options": [
+    "Reduced bile salt pool and impaired micelle formation",
+    "Increased recycling of bile salts to the liver",
+    "Increased absorption of fat-soluble vitamins",
+    "Increased conversion of bilirubin to urobilinogen in the ileum"
+   ],
+   "answer": 0,
+   "explain": "Bile salts are actively reabsorbed mainly in the terminal ileum and returned to the liver through portal blood. Ileal disease reduces the bile salt pool, impairing micelle formation and absorption of dietary lipids and fat-soluble vitamins.",
+   "verified": false,
+   "open": {
+    "q": "Where are bile salts actively reabsorbed for enterohepatic circulation?",
+    "accept": [
+     "Terminal ileum"
+    ]
+   }
+  },
+  {
+   "id": "pi-accessory-organs-005",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pancreatic enzyme activation",
+   "q": "A patient has markedly reduced activation of pancreatic proteolytic zymogens in the duodenum despite normal pancreatic secretion. Which brush-border enzyme is most likely deficient?",
+   "options": [
+    "Enteropeptidase",
+    "Pancreatic amylase",
+    "Gastric pepsin",
+    "Bile salt hydrolase"
+   ],
+   "answer": 0,
+   "explain": "Enteropeptidase on the duodenal brush border converts trypsinogen to trypsin. Trypsin then activates other pancreatic zymogens, including chymotrypsinogen and procarboxypeptidases.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-006",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pancreatic enzyme secretion",
+   "q": "A patient with pancreatic exocrine insufficiency has steatorrhoea. Which enzyme normally accounts for most enzymatic hydrolysis of dietary triacylglycerol in the small intestine?",
+   "options": [
+    "Pancreatic lipase",
+    "Salivary amylase",
+    "Pepsin",
+    "Lactase"
+   ],
+   "answer": 0,
+   "explain": "Pancreatic lipase, assisted by colipase, hydrolyses dietary triacylglycerols mainly to 2-monoacylglycerol and free fatty acids. Deficiency impairs fat digestion and can cause steatorrhoea.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-007",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bile salts and lipid digestion",
+   "q": "A patient with obstructive jaundice has reduced delivery of bile salts into the intestinal lumen. Which step in lipid digestion and absorption is most directly impaired?",
+   "options": [
+    "Formation of mixed micelles that carry lipid digestion products to the enterocyte surface",
+    "Hydrolysis of peptide bonds by brush-border peptidases",
+    "Conversion of glucose to glucose-6-phosphate in enterocytes",
+    "Active uptake of amino acids by sodium-coupled transporters"
+   ],
+   "answer": 0,
+   "explain": "Bile salts emulsify dietary fat and form mixed micelles with products of lipid digestion. Micelles facilitate delivery of fatty acids, monoacylglycerols, cholesterol and fat-soluble vitamins to the intestinal brush border.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-008",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Salivary gland secretion",
+   "q": "A patient with dry mouth has difficulty initiating starch digestion. Which enzyme normally begins the hydrolysis of dietary starch in the oral cavity?",
+   "options": [
+    "Salivary alpha-amylase",
+    "Pancreatic lipase",
+    "Pepsin",
+    "Trypsin"
+   ],
+   "answer": 0,
+   "explain": "Salivary alpha-amylase begins starch digestion by hydrolysing internal alpha-1,4 glycosidic bonds, producing smaller oligosaccharides and maltose. Its activity is limited when gastric acidity inactivates it.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-009",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Hepatic bile production",
+   "q": "A patient with chronic liver disease has reduced synthesis of bile acids. Which precursor is used by hepatocytes to produce the primary bile acids?",
+   "options": [
+    "Cholesterol",
+    "Triacylglycerol",
+    "Glycogen",
+    "Lactate"
+   ],
+   "answer": 0,
+   "explain": "Hepatocytes synthesise the primary bile acids, cholic acid and chenodeoxycholic acid, from cholesterol. Bile acids are conjugated with glycine or taurine before secretion into bile.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-010",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pancreatic bicarbonate secretion",
+   "q": "A patient has impaired secretin signalling. Which pancreatic response is most directly reduced after acidic chyme enters the duodenum?",
+   "options": [
+    "Bicarbonate-rich fluid secretion by duct cells",
+    "Trypsinogen synthesis by acinar cells",
+    "Gallbladder relaxation",
+    "Gastric pepsin activation"
+   ],
+   "answer": 0,
+   "explain": "Secretin released from duodenal S cells stimulates pancreatic ductal bicarbonate and water secretion, helping neutralise gastric acid.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-011",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bile acid synthesis",
+   "q": "Which enzyme catalyses the rate-limiting step in the classical pathway of hepatic bile-acid synthesis from cholesterol?",
+   "options": [
+    "HMG-CoA reductase",
+    "Cholesterol 7-alpha-hydroxylase (CYP7A1)",
+    "Pancreatic lipase",
+    "Lecithin-cholesterol acyltransferase"
+   ],
+   "answer": 1,
+   "explain": "CYP7A1 catalyses cholesterol 7-alpha-hydroxylation and is the key rate-limiting enzyme in the classical pathway of bile-acid synthesis.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-012",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pancreatic enzyme activation",
+   "q": "Why does trypsin normally not digest pancreatic proteins while they are stored within acinar-cell zymogen granules?",
+   "options": [
+    "Trypsin is secreted as inactive trypsinogen and activation is spatially restricted to the intestine",
+    "Trypsin is permanently inhibited by bile salts",
+    "Pancreatic acinar cells contain no proteins",
+    "Trypsinogen is activated by gastric acid within the pancreas"
+   ],
+   "answer": 0,
+   "explain": "Proteolytic enzymes are stored mainly as inactive zymogens. Enteropeptidase initiates trypsinogen activation in the duodenum, limiting autodigestion of the pancreas.",
+   "verified": false
+  },
+  {
+   "id": "pi-accessory-organs-013",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Hepatic nitrogen metabolism",
+   "q": "A patient with severe hepatic failure develops confusion after a gastrointestinal bleed. Which impaired hepatic process contributes directly to the accumulation of neurotoxic ammonia?",
+   "options": [
+    "Conversion of ammonia to urea through the urea cycle",
+    "Conversion of urea back to ammonia in hepatocytes",
+    "Conjugation of bilirubin with glucuronic acid",
+    "Synthesis of bile salts from cholesterol"
+   ],
+   "answer": 0,
+   "explain": "The liver normally detoxifies ammonia generated by amino-acid metabolism and intestinal bacteria by converting it to urea through the urea cycle. In significant hepatic dysfunction or portosystemic shunting, ammonia and other gut-derived neurotoxins can accumulate and contribute to hepatic encephalopathy. A gastrointestinal bleed increases the intestinal nitrogen load.",
+   "verified": false,
+   "open": {
+    "q": "Which hepatic metabolic pathway converts toxic ammonia into urea for excretion?",
+    "accept": [
+     "The urea cycle",
+     "Urea synthesis via the hepatic urea cycle"
+    ]
+   },
+   "references": [
+    "Roddie IC, Wallace WFM. MCQs and EMQs in Human Physiology, 6th ed., Alimentary System. Alimentary system, MCQ 244."
+   ],
+   "referenceScope": "Original independently worded question based on hepatic nitrogen handling and portal-systemic shunting."
+  },
+  {
+   "id": "pi-accessory-organs-014",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Intestinal secretion and diarrhoeal disease",
+   "q": "A patient develops profuse watery diarrhoea after ingesting food contaminated with Vibrio cholerae. Which intracellular change drives the excessive intestinal fluid secretion?",
+   "options": [
+    "Persistent activation of Gs increases adenylate cyclase activity and cAMP, stimulating apical CFTR-mediated chloride secretion",
+    "Inhibition of adenylate cyclase lowers cAMP and closes apical chloride channels",
+    "Destruction of villous lactase prevents sodium absorption",
+    "Inhibition of pancreatic lipase causes osmotic retention of triglycerides"
+   ],
+   "answer": 0,
+   "explain": "Cholera toxin ADP-ribosylates Gs alpha, preventing its normal inactivation. Persistent adenylate cyclase activation raises intracellular cAMP, stimulating CFTR-mediated chloride secretion; sodium and water follow into the intestinal lumen.",
+   "verified": false,
+   "references": [
+    "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 66; original reworded practice item."
+   ]
+  },
+  {
+   "id": "pi-accessory-organs-015",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bile secretion and bilirubin handling",
+   "q": "A patient with an obstructing common bile duct stone develops jaundice, pale stools and dark urine. Which plasma bilirubin pattern is most likely?",
+   "options": [
+    "Predominantly increased conjugated (direct) bilirubin",
+    "Predominantly increased unconjugated (indirect) bilirubin",
+    "Both fractions are absent from plasma",
+    "Normal bilirubin with isolated elevation of urobilinogen"
+   ],
+   "answer": 0,
+   "explain": "Conjugated bilirubin is water-soluble and normally enters bile. Extrahepatic obstruction causes conjugated bilirubin to reflux into plasma and be excreted in urine, while less bilirubin reaches the intestine to form stool pigments.",
+   "verified": false,
+   "references": [
+    "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 70; original reworded practice item."
+   ]
+  }
+ ]
 }
