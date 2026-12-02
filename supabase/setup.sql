@@ -4687,3 +4687,28 @@ comment on column public.study_reminder_preferences.competition_email_enabled is
   'Independent opt-in for Daily Challenge opening and unfinished closing email reminders.';
 comment on table public.competition_email_reminder_deliveries is
   'Service-role-only deduplication log for Daily Challenge email reminders.';
+
+-- ===== Begin update 46 =====
+-- Service-role-only latest meaningful MCQ/T-F activity for adaptive reminders.
+create or replace function public.reminder_latest_study_activity()
+returns table (user_id uuid, last_activity_at timestamptz)
+language sql
+security definer
+stable
+set search_path = public, pg_temp
+as $$
+  select activity.user_id, max(activity.created_at) as last_activity_at
+  from (
+    select a.user_id, a.created_at from public.answers a
+    where a.created_at >= now() - interval '90 days'
+    union all
+    select t.user_id, t.created_at from public.tf_attempts t
+    where t.created_at >= now() - interval '90 days'
+  ) activity
+  group by activity.user_id;
+$$;
+revoke all on function public.reminder_latest_study_activity() from public, anon, authenticated;
+grant execute on function public.reminder_latest_study_activity() to service_role;
+comment on function public.reminder_latest_study_activity() is
+  'Service-role-only latest completed MCQ/T-F activity aggregate for adaptive study reminders.';
+-- ===== End update 46 =====
