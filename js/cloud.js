@@ -5,7 +5,7 @@
     url: "https://dkullruinrnwjmhlxlpl.supabase.co",
     key: "sb_publishable_azxnKz5UEbn3yuZjyqTZWQ_oYaOs92Z"   /* publishable key: safe to be public */
   };
-  var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", adminTab: "library", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "" } };
+  var C = { sb: null, user: null, profile: null, ok: false, msg: "", err: "", busy: false, mode: "in", adminTab: "library", board: { days: 7, cls: "", loaded: false, students: [], classes: [], error: "", mode: "points", academicLoaded: false, academic: [], academicError: "" } };
   DX.cloud = C;
   var INSTITUTIONS_UI_ENABLED = false; /* Controlled by platform admin setting from update-33.sql. */
   C.institutionAdmin = { loaded: false, loading: false, enabled: false, institutions: [], error: "" };
@@ -1102,10 +1102,19 @@
       B.students = r[0].data || []; B.classes = r[1].data || []; B.loaded = true; repaint();
     }).catch(function () { B.error = DOWN; B.down = true; B.loaded = true; repaint(); });
   }
+  function loadAcademicAgeBoard() {
+    var B=C.board; B.academicError="";
+    C.sb.rpc("academic_age_leaderboard").then(function(r){B.academicLoaded=true;if(r.error)B.academicError="Run supabase/update-51.sql in Supabase.";else B.academic=r.data||[];repaint();}).catch(function(){B.academicLoaded=true;B.academicError="Could not reach the server.";repaint();});
+  }
   function boardView() {
     var B = C.board;
     if (!C.ok) return '<div class="wrap stack"><h1>Leaderboards</h1><p class="lede">Leaderboards could not load. Check your connection and refresh.</p></div>';
     if (!C.user) return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Sign in to see the leaderboards</h1><p class="lede">Create a free account, pick your class, and your practice counts for it.</p></header><a class="btn primary" href="#account" style="text-decoration:none;align-self:flex-start">Sign in or create an account</a></div>';
+    var tabs='<div class="row tight"><button class="btn small" data-act="board-mode" data-v="points">Practice points</button><button class="btn small" data-act="board-mode" data-v="age">Academic Age</button></div>';
+    if(B.mode==="age"){
+      var ar=B.academic.map(function(x,i){return '<div class="r'+(i===0?' first':'')+'"><span class="pos">'+(i+1)+'</span><span class="nm">'+esc(x.display_name)+' <span class="muted">· '+esc(classLabel(x.class_id))+' · '+esc(x.age_title)+'</span></span><span class="pt">'+Number(x.academic_age)+(Number(x.academic_age)===1?' yr':' yrs')+'</span></div>';}).join("");
+      return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Academic Age</h1><p class="lede">A separate 2026 ranking based on account tenure and learning activity. It does not change practice points or competition results.</p></header>'+tabs+(B.academicError?'<p class="note bad">'+esc(B.academicError)+'</p>':'')+'<section class="section"><h2>Students</h2><div class="rank">'+(B.academicLoaded?(ar||'<p class="muted">No rankings yet.</p>'):'<p class="muted">Loading Academic Age…</p>')+'</div></section></div>';
+    }
     var periods = [[-1, "Today"], [7, "This week"], [30, "This month"], [0, "All time"]].map(function (p) {
       return '<button class="btn small' + (B.days === p[0] ? " primary" : "") + '" data-act="days" data-v="' + p[0] + '">' + p[1] + '</button>';
     }).join("");
@@ -1120,13 +1129,14 @@
       return '<div class="r' + (i === 0 ? " first" : "") + '"><span class="pos">' + (i + 1) + '</span><span class="nm">' + esc(x.display_name) + ' <span class="muted">· ' + esc(classLabel(x.class_id)) + '</span></span><span class="pt">' + x.points + '</span></div>';
     });
     return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Who is drilling</h1><p class="lede">Each different MCQ answered correctly or True/False stem completed with at least 60% correct earns one point. Repeating a question or stem does not add points.</p></header>' +
-      '<div class="row tight">' + periods + '</div>' + (B.error ? '<p class="note bad">' + esc(B.error) + '</p>' + (B.down ? '<div class="row tight"><button class="btn small" data-act="retry">Try again</button></div>' : "") : "") +
+      tabs + '<div class="row tight">' + periods + '</div>' + (B.error ? '<p class="note bad">' + esc(B.error) + '</p>' + (B.down ? '<div class="row tight"><button class="btn small" data-act="retry">Try again</button></div>' : "") : "") +
       '<section class="section"><h2>Classes</h2><p class="hint">Average points per player, so a bigger class has no advantage.</p><div class="rank">' + (B.loaded ? cl : '<p class="muted">Loading…</p>') + '</div></section>' +
       '<section class="section"><h2>Students</h2><div class="field">' + cls + '</div><div class="rank">' + (B.loaded ? st : '<p class="muted">Loading…</p>') + '</div></section></div>';
   }
   DX.board = {
     render: function (a) { app = a; a.innerHTML = boardView(); if (C.ok && C.user && !C.board.loaded) loadBoard(); },
     onClick: function (e) {
+      var mt=e.target.closest('[data-act="board-mode"]'); if(mt){C.board.mode=mt.getAttribute("data-v");repaint();if(C.board.mode==="age"&&!C.board.academicLoaded)loadAcademicAgeBoard();return;}
       var rt = e.target.closest('[data-act="retry"]'); if (rt) { C.board.loaded = false; C.board.error = ""; repaint(); loadBoard(); return; }
       var b = e.target.closest('[data-act="days"]'); if (!b) return;
       C.board.days = parseInt(b.getAttribute("data-v"), 10); C.board.loaded = false; repaint(); loadBoard();
