@@ -325,3 +325,30 @@ Both are verified:false and require academic review.
 2. **Question 66:** the options contain a duplicated letter label (two options labelled B), creating a formatting defect even though the explanation identifies low arterial PCO2 as the cause of post-hyperventilation apnoea.
 
 Question 1's diaphragm-only answer is retained as the source's simplified teaching model; external intercostals can also contribute to quiet inspiration, so this should not be treated as an absolute statement in teaching materials. The source answer explanations have not been independently certified. Several diagram-based questions (including compliance curves, spirograms, V/Q diagrams and oxygen dissociation curves) still require visual item-level review.
+
+
+## Unit VIII item-level reconciliation checkpoint — 2 December 2026
+
+The Unit VIII source section, Aviation, space, and deep-sea diving physiology, was inspected directly (PDF pages 250–253; 8 numbered questions and answer explanations). It tests high-altitude alveolar gas calculations and acclimatisation, acetazolamide before ascent, microgravity, Boyle's law at depth, compressed-gas alveolar oxygen, scuba gas partial pressures and decompression.
+
+The existing pr-hypoxia-and-special-environments bank (50 questions) already covers high-altitude physiology/acclimatisation, inspired and alveolar gas pressures, acetazolamide, spaceflight/microgravity, Boyle's law, compressed-gas diving, nitrogen narcosis, decompression sickness and clinical diving emergencies. The Unit VIII objectives are therefore represented without adding near-duplicate questions. No existing keys or verified flags were changed. The source's worked calculations for questions 1, 5 and 6 were checked and are internally consistent; no definite answer-key contradiction was identified in this short unit.
+
+## Unit IX item-level reconciliation checkpoint — 2 December 2026
+
+The Unit IX source section, The nervous system: general principles and sensory physiology, was inspected directly (PDF pages 254–263 for 60 numbered questions and pages 263–271 for the answer explanations). It covers neuronal membrane potentials and excitability, synaptic transmission, sensory receptor types and transduction, pain/temperature, ascending somatosensory pathways, cortical representation, referred pain, and selected clinical sensory syndromes.
+
+### Existing DxDrill coverage mapped
+
+- **Membrane potentials and neuronal excitability:** pl-excitable-tissues-and-action-potentials (115 items) covers ionic gradients, Nernst/Goldman potentials, resting membrane potential, excitability and action potential principles. This maps source questions 1–2, 7, 26, 36, 44, 54 and related items.
+- **Synaptic transmission and integration:** pl-synapses-and-neurotransmitters (40 items) and the synaptic sections of pl-excitable-tissues-and-action-potentials cover presynaptic calcium-dependent release, receptor-mediated excitation/inhibition, second messengers, facilitation, summation, convergence and divergence. This maps source questions 3, 12, 17, 25, 38, 49–50 and 59–60.
+- **Sensory receptors, transduction and pain:** pl-receptors-and-reflexes (42 items) covers cutaneous mechanoreceptors, nociceptors, thermoreceptors, receptor potentials, adaptation, referred pain and descending pain modulation. This maps source questions 4–6, 8–11, 16, 23, 30, 32–34, 37, 39–40, 46–48, 51, 55–58.
+- **Ascending pathways and neurological localization:** pl-spinal-cord-brain-stem-cerebellum-and-basal-gang (111 items) and pl-cerebrum-eeg-sleep-and-higher-functions (98 items) cover dorsal column–medial lemniscal and anterolateral pathways, thalamic/cortical relays, somatosensory cortex, brainstem pain modulation and clinical tract syndromes. This maps source questions 13–15, 18–22, 24, 27–29, 31, 35, 41–43 and 45.
+
+The source objectives are already strongly represented; no new questions were added to avoid duplication. This is a concept-family crosswalk, not a claim that every source stem has an identical practice equivalent. Existing verified flags were not changed.
+
+### Source answer-key and teaching issues flagged
+
+1. **Question 29:** the stem asks for a pain-suppression pathway neuron group that uses enkephalin, but the printed key selects the nucleus raphe magnus and its explanation says those neurons release serotonin. Enkephalin is associated with inhibitory interneurons in the dorsal horn; the item/options and key need correction before reuse.
+2. **Question 53:** the printed explanation attributes migraine prodromal symptoms to vasospasm and cortical ischemia. This is an older explanatory model; contemporary teaching should foreground cortical spreading depolarization for migraine aura and avoid presenting vasospasm as the established general mechanism.
+
+Question 1's wording about the 'greatest EMF' is potentially imprecise because it conflates ionic concentration gradients with electrochemical driving force at a specified membrane potential. The intended answer (sodium, given the stated resting potential) is understandable, but the term should be clarified in any adapted question. The remaining source explanations were reviewed for consistency at a first-pass level; this does not constitute independent academic sign-off.
