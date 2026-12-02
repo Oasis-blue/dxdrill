@@ -21,18 +21,41 @@
       '<p class="lede">Practice questions with explanations, and live quiz rounds for the hall. Topics follow the MDCN curriculum, and every question you study here can be added to the bank.</p></header>' +
       (DX.comps && DX.comps.homeHtml ? DX.comps.homeHtml() : '') +
       '<section class="cards">' +
-      '<article class="card"><h2>Practice</h2><p>' + (DX.loadingQuestions ? 'Loading the question bank…' : totalQ + ' questions across ' + doneTopics + ' topics.') + ' Study mode explains each answer as you go. Exam mode saves the marks for the end.</p><a class="btn primary" href="#practice" style="text-decoration:none">Start practising</a></article>' +
+      '<article class="card"><h2>Practice</h2><p data-home-practice-summary>' + (DX.loadingQuestions ? 'Loading the question bank…' : totalQ + ' questions across ' + doneTopics + ' topics.') + ' Study mode explains each answer as you go. Exam mode saves the marks for the end.</p><a class="btn primary" href="#practice" style="text-decoration:none">Start practising</a></article>' +
       ((DX.tfStems && DX.tfStems.length) || DX.loadingQuestions ? '<article class="card tf-feature"><p class="eyebrow">A second way to learn</p><h2>True / False</h2><p><b>' + (DX.tfStems && DX.tfStems.length ? DX.tfStems.length + ' exam-style stems. ' : '') + '</b>Test the details that multiple-choice questions can miss. Mark four or five statements True or False, then learn from every explanation.</p><div class="row"><a class="btn primary" href="#truefalse" style="text-decoration:none">Start True / False</a></div></article>' : '') +
       '<article class="card"><h2>Hall mode</h2><p>One screen, a quizmaster and teams. Rapid fire, a question board, everyone-answers rounds, describe-it and explain-it.</p><a class="btn" href="#hall" style="text-decoration:none">Open hall mode</a></article>' +
       (DX.reminders ? DX.reminders.homeHtml() : '<article class="card"><h2>Study reminders</h2><p>Set a daily nudge in Account settings.</p><a class="btn" href="#account" style="text-decoration:none">Set a reminder</a></article>') +
       '</section>' +
       (DX.streakHtml ? DX.streakHtml() : '') +
-      '<section class="section"><h2>Curriculum coverage</h2><p class="muted">' + (DX.loadingQuestions ? 'Loading question coverage…' : doneTopics + ' of ' + totalTopics + ' MDCN topics have questions so far. The rest are waiting to be filled as you study.') + '</p><div class="cov">' + cov + '</div></section>' +
+      '<section class="section"><h2>Curriculum coverage</h2><p class="muted">' + (DX.loadingQuestions ? 'Loading question coverage…' : doneTopics + ' of ' + totalTopics + ' MDCN topics have questions so far. The rest are waiting to be filled as you study.') + '</p><div class="cov" data-home-coverage-bars>' + cov + '</div></section>' +
       '</div>';
     if (DX.mountStreakPanel) DX.mountStreakPanel();
     if (DX.comps && DX.comps.loadHomeCard) DX.comps.loadHomeCard();
     homeExtras();
     if (DX.cloud && DX.cloud.user && DX.reminders) DX.reminders.load();
+  }
+
+  function refreshHomeQuestionData() {
+    if (!app.querySelector(".hero")) return;
+    var totalTopics = 0, doneTopics = 0;
+    (DX.curriculum.subjects || []).forEach(function (subject) {
+      subject.areas.forEach(function (area) { area.topics.forEach(function (topic) { totalTopics++; if (topic.count) doneTopics++; }); });
+    });
+    var practice = app.querySelector("[data-home-practice-summary]");
+    if (practice) practice.firstChild.textContent = DX.questions.length + " questions across " + doneTopics + " topics. ";
+    var summary = app.querySelector("[data-home-coverage-summary]");
+    if (summary) summary.textContent = doneTopics + " of " + totalTopics + " MDCN topics have questions so far. The rest are waiting to be filled as you study.";
+    var bars = app.querySelector("[data-home-coverage-bars]");
+    if (bars) (DX.curriculum.subjects || []).forEach(function (subject, i) {
+      var row = bars.children[i]; if (!row) return;
+      var n = 0, d = 0;
+      subject.areas.forEach(function (area) { area.topics.forEach(function (topic) { n++; if (topic.count) d++; }); });
+      var meta = row.querySelector(".meta span:last-child"), meter = row.querySelector(".meter i");
+      if (meta) meta.textContent = d + " of " + n + " topics · " + DX.subjectCount(subject.id) + " questions";
+      if (meter) meter.style.width = DX.pct(d, n) + "%";
+    });
+    var tf = app.querySelector(".tf-feature"), count = tf && tf.querySelector("p b");
+    if (count) count.textContent = DX.tfStems.length ? DX.tfStems.length + " exam-style stems. " : "";
   }
 
   /* Home extras: a sign-in card for visitors without an account, and real counts. Both appear only when the online part has answered. */
@@ -370,7 +393,7 @@
       if (DX.refreshStreakPanel) DX.refreshStreakPanel();
       var h = (location.hash || "#home").slice(1);
       if (h === "home" || h === "") {
-        route();
+        refreshHomeQuestionData();
       } else if (h === "practice" && DX.practice && DX.practice.refreshProgress) {
         DX.practice.refreshProgress();
       } else if (h === "exam" && DX.exam && DX.exam.refreshProgress) {
