@@ -24,11 +24,11 @@ with mcq as (
 ), topic_totals as (
  select topic_id,sum(responses)::integer responses,sum(correct)::integer correct from topic_rows group by topic_id
 ), monthly as (
- select to_char(date_trunc('month',created_at),'YYYY-MM') month,count(*)::integer responses from mcq group by 1
+ select to_char(date_trunc('month',created_at),'YYYY-MM') as month_key,count(*)::integer as responses from mcq group by 1
  union all
- select to_char(date_trunc('month',created_at),'YYYY-MM'),sum(answered_count)::integer from tf group by 1
+ select to_char(date_trunc('month',created_at),'YYYY-MM') as month_key,sum(answered_count)::integer as responses from tf group by 1
 ), month_totals as (
- select month,sum(responses)::integer responses from monthly group by month
+ select month_key,sum(responses)::integer as responses from monthly group by month_key
 )
 select jsonb_build_object(
  'year',2026,'mcq_responses',(select count(*) from mcq),
