@@ -40,10 +40,11 @@ function inQuiet(now: string, start: string | null, end: string | null) {
 
 
 function adaptiveReminder(lastActivityAt: string | undefined, now: Date) {
-  // Recent study means the reminder has already served its purpose.
+  // Suppress only when the user studied within two hours before their scheduled reminder.
+  // Activity from the previous day should not cancel today's reminder.
   if (lastActivityAt) {
     const elapsed = Math.max(0, now.getTime() - new Date(lastActivityAt).getTime());
-    if (elapsed < 24 * 60 * 60 * 1000) return { suppress: true, title: "", body: "", subject: "" };
+    if (elapsed < 2 * 60 * 60 * 1000) return { suppress: true, title: "", body: "", subject: "" };
     const inactiveDays = Math.floor(elapsed / (24 * 60 * 60 * 1000));
     if (inactiveDays <= 2) return {
       suppress: false, title: "A little DxDrill revision?",
