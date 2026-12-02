@@ -16,7 +16,7 @@ with mcq as (
  and t.created_at >= timestamptz '2026-01-01 00:00:00+00'
  and t.created_at < timestamptz '2027-01-01 00:00:00+00'
 ), activity as (
- select created_at::date day from mcq union select created_at::date from tf
+ select created_at::date as activity_day from mcq union select created_at::date from tf
 ), topic_rows as (
  select topic_id,count(*)::integer responses,count(*) filter(where correct)::integer correct from mcq group by topic_id
  union all
@@ -37,7 +37,7 @@ select jsonb_build_object(
  'tf_responses',coalesce((select sum(answered_count) from tf),0),
  'tf_correct',coalesce((select sum(correct_count) from tf),0),
  'tf_stems',(select count(*) from tf),'active_days',(select count(*) from activity),
- 'first_day',(select min(day)::text from activity),'last_day',(select max(day)::text from activity),
+ 'first_day',(select min(activity_day)::text from activity),'last_day',(select max(activity_day)::text from activity),
  'topics',coalesce((select jsonb_agg(jsonb_build_object('topic_id',topic_id,'responses',responses,'correct',correct) order by responses desc) from topic_totals),'[]'::jsonb),
  'months',coalesce((select jsonb_agg(jsonb_build_object('month',month,'responses',responses) order by month) from month_totals),'[]'::jsonb)
 );
