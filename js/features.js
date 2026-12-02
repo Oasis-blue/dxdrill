@@ -2,14 +2,15 @@
 (function () {
   var DX = window.DX, esc = DX.esc;
   /* What to show if the switches cannot be loaded (first visit while offline, or the online part is paused). */
-  var FALLBACK = { cards: true, polls: true, competitions: false, live: false, debates: false, friends: false };
+  var FALLBACK = { cards: true, polls: true, competitions: false, live: false, debates: false, friends: false, wrapped: true };
   var LIST = [
     ["cards", "Flashcards", "Recall mode inside Play."],
     ["polls", "Polls", "The Polls page in the menu."],
     ["competitions", "Challenges", "Ranked quizzes that stay open for a few days."],
     ["live", "Quizmaster-led Live Rooms", "A host runs a shared quiz for students joining with a room code. Separate from student-led peer challenges."],
     ["debates", "Debates", "Claims with sides, reasons and reactions."],
-    ["friends", "Peer challenges", "Students create their own topic-based live challenges and invite friends. Uses the Live Rooms page but has its own student-hosted flow."]
+    ["friends", "Peer challenges", "Students create their own topic-based live challenges and invite friends. Uses the Live Rooms page but has its own student-hosted flow."],
+    ["wrapped", "Annual Wrapped", "The yearly student learning recap, including the Academic Age story."]
   ];
   var SETTINGS = [["friend_max_players", "Players per friend room", 150], ["friend_active_rooms", "Friend rooms in play at once", 500], ["friend_rooms_per_day", "Rooms one student can make per day", 500]];
   var F = { settings: null, saved: "", map: DX.store.get("dx.features", null) || FALLBACK, loaded: false, err: "", busy: false, reviewId: null, tab: "features" };

@@ -37,6 +37,7 @@
   function number(n) { return (Number(n) || 0).toLocaleString(); }
   function pct(a,b) { return b ? Math.round(100*a/b) : 0; }
   function load() {
+    if (DX.features && !DX.features.on("wrapped")) { W.error = "The annual Wrapped experience is currently switched off by the DxDrill admin."; paint(); return; }
     if (!DX.cloud || !DX.cloud.ok || !DX.cloud.user) { W.error = "Sign in to see the learning activity saved to your DxDrill account."; paint(); return; }
     W.loading = true; W.error = ""; paint();
     DX.cloud.sb.rpc("my_wrapped_2026", { p_map: topicMap() }).then(function (r) {
