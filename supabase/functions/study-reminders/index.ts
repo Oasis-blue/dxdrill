@@ -37,6 +37,38 @@ function inQuiet(now: string, start: string | null, end: string | null) {
   if (a === b) return true;
   return a < b ? n >= a && n < b : n >= a || n < b;
 }
+
+
+function adaptiveReminder(lastActivityAt: string | undefined, now: Date) {
+  // Recent study means the reminder has already served its purpose.
+  if (lastActivityAt) {
+    const elapsed = Math.max(0, now.getTime() - new Date(lastActivityAt).getTime());
+    if (elapsed < 24 * 60 * 60 * 1000) return { suppress: true, title: "", body: "", subject: "" };
+    const inactiveDays = Math.floor(elapsed / (24 * 60 * 60 * 1000));
+    if (inactiveDays <= 2) return {
+      suppress: false, title: "A little DxDrill revision?",
+      body: "Ready for a little revision today? A few questions can help keep things fresh.",
+      subject: "A little DxDrill revision?"
+    };
+    if (inactiveDays <= 6) return {
+      suppress: false, title: "Let's get back to it",
+      body: "It's been a few days. A short DxDrill session is a simple way to get your study rhythm going again.",
+      subject: "Your next DxDrill session is waiting"
+    };
+    return {
+      suppress: false, title: "Your DxDrill study space is ready",
+      body: "Whenever you're ready, DxDrill is here. Start with a few questions and build from there—no pressure.",
+      subject: "Ready when you are — DxDrill"
+    };
+  }
+  // No recorded activity in the 90-day lookback (or no history): use a gentle welcome-back message.
+  return {
+    suppress: false, title: "Your DxDrill study space is ready",
+    body: "Ready to practise today? A few questions are a good place to start.",
+    subject: "A little DxDrill study reminder"
+  };
+}
+
 async function sendDueReminders() {
   const url = Deno.env.get("SUPABASE_URL")!;
   const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -48,6 +80,12 @@ async function sendDueReminders() {
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
     .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders,email_enabled,competition_email_enabled");
   if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
+  // Use completed MCQ answers and T/F attempts as the signal for meaningful study.
+  // If the activity RPC is unavailable, fail open and preserve the existing reminder behaviour.
+  const { data: activityRows, error: activityError } = await db.rpc("reminder_latest_study_activity");
+  const activityByUser = new Map<string, string>();
+  if (activityError) console.error("Adaptive reminder activity lookup failed; using standard reminders", activityError.message);
+  else for (const row of (activityRows || [])) activityByUser.set(row.user_id, row.last_activity_at);
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
   for (const pref of (prefs || [])) {
@@ -58,6 +96,8 @@ async function sendDueReminders() {
     if (!withinScheduleWindow(local.time, String(pref.local_time))) continue;
     if (!(pref.days_of_week || []).includes(local.day)) continue;
     if (inQuiet(local.time, pref.quiet_start, pref.quiet_end)) continue;
+    const adaptive = adaptiveReminder(activityByUser.get(pref.user_id), now);
+    if (adaptive.suppress) { skipped++; continue; }
     // Atomically create today's delivery or reclaim a previous failed/skipped attempt.
     // Existing queued/sent rows remain protected against duplicate sends.
     const { data: deliveryId, error: claimError } = await db.rpc("claim_study_reminder_delivery", {
@@ -82,7 +122,7 @@ async function sendDueReminders() {
       try {
         const ok = await sendPushNotification(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
-          { title: "Time for a little DxDrill", body: "A few practice questions today can keep your learning moving.", url: "./#practice" },
+          { title: adaptive.title, body: adaptive.body, url: "./#practice" },
           { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject, ttl: 3600, urgency: "normal" },
         );
         if (ok) {
@@ -106,7 +146,7 @@ async function sendDueReminders() {
   try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }
   catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }
   let email = { sent: 0, skipped: 0, failed: 0 };
-  try { email = await sendEmailReminders(db, prefs || [], now); }
+  try { email = await sendEmailReminders(db, prefs || [], now, activityByUser); }
   catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
   let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
   try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
@@ -116,7 +156,7 @@ async function sendDueReminders() {
 
 
 
-async function sendEmailReminders(db: any, prefs: any[], now: Date) {
+async function sendEmailReminders(db: any, prefs: any[], now: Date, activityByUser: Map<string, string>) {
   const apiKey = Deno.env.get("BREVO_API_KEY") || "";
   const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL") || "";
   const senderName = Deno.env.get("BREVO_SENDER_NAME") || "DxDrill Study Team";
@@ -130,6 +170,8 @@ async function sendEmailReminders(db: any, prefs: any[], now: Date) {
     if (!withinScheduleWindow(local.time, String(pref.local_time))) continue;
     if (!(pref.days_of_week || []).includes(local.day)) continue;
     if (inQuiet(local.time, pref.quiet_start, pref.quiet_end)) continue;
+    const adaptive = adaptiveReminder(activityByUser.get(pref.user_id), now);
+    if (adaptive.suppress) { skipped++; continue; }
 
     const { data: claimed, error: claimError } = await db.from("study_email_reminder_deliveries")
       .insert({ user_id: pref.user_id, local_date: local.date, status: "queued" })
@@ -151,9 +193,9 @@ async function sendEmailReminders(db: any, prefs: any[], now: Date) {
         body: JSON.stringify({
           sender: { name: senderName, email: senderEmail },
           to: [{ email: account.email }],
-          subject: "A little DxDrill study reminder",
-          textContent: "It's your scheduled study time. Take a few minutes to practise on DxDrill: " + appUrl + "\n\nYou can change or turn off email reminders in DxDrill → Account → Study reminders.",
-          htmlContent: '<p>It’s your scheduled study time. Take a few minutes to practise on DxDrill.</p><p><a href="' + appUrl + '">Start practising</a></p><p style="color:#666;font-size:13px">You can change or turn off email reminders in DxDrill → Account → Study reminders.</p>',
+          subject: adaptive.subject,
+          textContent: adaptive.body + "\n\nStart practising on DxDrill: " + appUrl + "\n\nYou can change or turn off email reminders in DxDrill → Account → Study reminders.",
+          htmlContent: '<p>' + adaptive.body + '</p><p><a href="' + appUrl + '">Start practising</a></p><p style="color:#666;font-size:13px">You can change or turn off email reminders in DxDrill → Account → Study reminders.</p>',
         }),
       });
       if (!response.ok) {
