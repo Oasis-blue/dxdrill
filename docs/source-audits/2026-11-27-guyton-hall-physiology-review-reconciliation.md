@@ -234,3 +234,33 @@ The printed source key/explanations contain at least two internal inconsistencie
 2. **Question 107:** the printed key selects increased right atrial pressure, but its explanation says right atrial pressure decreases in acute unilateral right heart failure. The explanation contradicts the key and standard haemodynamics; the explanation should be flagged, not propagated.
 
 The source answer key was used for reconciliation, not treated as independent academic verification. The full Unit IV source-to-bank review remains a first-pass audit checkpoint; it is not academic sign-off, and diagram-based items and every individual bank match still require final review.
+
+
+## Unit V item-level reconciliation checkpoint — 2 December 2026
+
+The Unit V source section, The body fluids and kidneys, was inspected directly (PDF pages 123–151 for 118 numbered questions and pages 151–171 for the printed answer explanations). The section includes shared-stem calculations, body-fluid compartment diagrams, nephron diagrams, renal clearance and transport calculations, potassium handling, renal endocrine control, acid-base interpretation, and renal disease scenarios.
+
+### Existing DxDrill coverage mapped
+
+The source was compared with the existing fluid and renal question banks before additions:
+
+- **Body-fluid compartments and shifts:** pb-fluid-compartments and pn-fluid-and-electrolyte-balance cover total body water, ICF/ECF distribution, ionic composition, osmolality, isotonic/hypotonic/hypertonic fluid changes, Darrow-Yannet shifts, capillary Starling forces, edema, sodium balance, water balance, and clinical electrolyte disturbances. This covers the main concepts in source questions 3, 7–9, 17, 34–35, 39, 44, 57–58, 63, 72–74, 87, 102, and 110–111.
+- **Renal structure, blood flow and filtration:** phys-renal-structure and phys-urine-formation cover nephron/JGA anatomy, renal circulation, autoregulation, GFR, Starling forces, afferent/efferent arteriolar effects, filtration fraction, and renal blood flow. This maps source questions 10, 14–18, 21, 23, 29–30, 37, 54, 65, 91, 97, 113 and 117–118.
+- **Tubular transport, clearance and concentration:** phys-urine-formation and phys-urine-concentration cover filtered load, transport maximum, glucose handling, tubular reabsorption/secretion, urea, potassium, concentrating/diluting segments, countercurrent mechanisms, ADH, and diabetes insipidus. This maps source questions 1–2, 6, 11–13, 19, 22, 24–26, 32, 40–41, 45–50, 59–62, 68–71, 75, 77–78, 88–89, 95–96, 98, 100–101, 103–105, 109, 114 and 116.
+- **Renal acid-base physiology:** phys-renal-acidbase covers buffers, renal H+ secretion, bicarbonate handling, ammonium and titratable acid, anion gap, and renal compensation. This maps source questions 4–5, 20, 31, 33, 52, 79–84, 106–108 and 112.
+- **Renal hormones, failure and drugs:** phys-renal-endocrine, phys-renal-tests-failure, phys-dialysis-diuretics and pn-fluid-and-electrolyte-balance cover RAAS/aldosterone/ADH/ANP, renal function tests, renal failure, potassium and sodium disorders, and diuretic mechanisms. These support the clinical and integrated questions across the unit, including 14–16, 27–28, 36, 42–43, 46–49, 51, 53–56, 64, 76, 85–86, 90–94 and 115–118.
+
+The mappings are concept-family crosswalks, not a claim that every source stem has a unique equivalent in DxDrill. Diagram-dependent questions 7–9, 59–62 and 110–111, as well as grouped laboratory and acid-base items, need a final visual/item-level check. No existing verified flags were changed.
+
+### Targeted reinforcement additions
+
+Two independently worded calculation questions were added for narrower applied practice:
+
+- phys-urine-formation-073: calculate net renal tubular potassium reabsorption from filtered load and urinary excretion.
+- phys-urine-concentration-049: calculate free-water clearance from urine flow and urine/plasma osmolality.
+
+Both are verified:false and require academic review. Existing curriculum topic IDs were retained.
+
+### Source answer-key review
+
+The printed answer explanations for the numerical and clinical items sampled across the section were checked against their stated calculations and physiological mechanisms. No additional definite key-versus-explanation contradiction was confirmed in this first pass. This is not independent academic sign-off: diagram interpretation, source item quality and the remaining item-by-item answer audit still require review.
