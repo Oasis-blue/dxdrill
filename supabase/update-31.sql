@@ -75,3 +75,31 @@ $$;
 
 revoke all on function public.admin_error_analytics(integer) from public;
 grant execute on function public.admin_error_analytics(integer) to authenticated;
+
+
+-- Opt-in Brevo email study reminders (appended after update-31 was already released).
+-- Safe to rerun independently; email remains disabled for every account by default.
+alter table public.study_reminder_preferences
+  add column if not exists email_enabled boolean not null default false;
+
+create table if not exists public.study_email_reminder_deliveries (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  local_date date not null,
+  status text not null default 'queued'
+    check (status in ('queued','sent','skipped','failed')),
+  created_at timestamptz not null default now(),
+  sent_at timestamptz,
+  error_code text,
+  unique (user_id, local_date)
+);
+create index if not exists study_email_reminder_deliveries_status
+  on public.study_email_reminder_deliveries(status, created_at);
+alter table public.study_email_reminder_deliveries enable row level security;
+revoke all on public.study_email_reminder_deliveries from public, anon, authenticated;
+grant select, insert, update, delete on public.study_email_reminder_deliveries to service_role;
+grant usage, select on sequence public.study_email_reminder_deliveries_id_seq to service_role;
+comment on column public.study_reminder_preferences.email_enabled is
+  'Independent opt-in for a daily practice reminder email, using the saved schedule and quiet hours.';
+comment on table public.study_email_reminder_deliveries is
+  'Private server-managed deduplication log: one email reminder attempt per account and local calendar day.';
