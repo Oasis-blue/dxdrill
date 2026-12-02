@@ -46,7 +46,7 @@ async function sendDueReminders() {
   if (!vapidPublic || !vapidPrivate || !vapidSubject) return reply({ error: "VAPID keys or contact subject missing" }, 503);
   const db = createClient(url, service, { auth: { persistSession: false } });
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
-    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled").eq("enabled", true);
+    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders");
   if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
@@ -101,7 +101,7 @@ async function sendDueReminders() {
       failed++;
     }
   }
-  return reply({ ok: true, checked, sent, skipped, failed });
+  let competition = { sent: 0, skipped: 0 };\n  try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }\n  catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }\n  return reply({ ok: true, checked, sent, skipped, failed, competition });
 }
 
 Deno.serve(async (req: Request) => {
