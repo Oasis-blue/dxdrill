@@ -399,5 +399,14 @@
   }
   function leave() { save(); clearTimer(); }
   function reset() { if (E.run && !E.run.done) return; E.run = null; clearTimer(); }
-  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset };
+  function refreshProgress() {
+    /* New question files can expand the setup pool, but must never rebuild an
+       active paper, its timer, answer state, review screen or history view. */
+    if (!app || E.run || E.historyMode) return;
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+
+  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress };
 })();
