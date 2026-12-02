@@ -39,7 +39,7 @@ select jsonb_build_object(
  'tf_stems',(select count(*) from tf),'active_days',(select count(*) from activity),
  'first_day',(select min(activity_day)::text from activity),'last_day',(select max(activity_day)::text from activity),
  'topics',coalesce((select jsonb_agg(jsonb_build_object('topic_id',topic_id,'responses',responses,'correct',correct) order by responses desc) from topic_totals),'[]'::jsonb),
- 'months',coalesce((select jsonb_agg(jsonb_build_object('month',month,'responses',responses) order by month) from month_totals),'[]'::jsonb)
+ 'months',coalesce((select jsonb_agg(jsonb_build_object('month',month_key,'responses',responses) order by month_key) from month_totals),'[]'::jsonb)
 );
 $$;
 revoke all on function public.my_wrapped_2026(jsonb) from public,anon;
