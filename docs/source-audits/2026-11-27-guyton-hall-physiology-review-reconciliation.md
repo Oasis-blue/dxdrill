@@ -294,3 +294,34 @@ Both are verified:false and require academic review. Existing curriculum topics 
 4. **Question 47:** the stem specifies an Rh-positive mother, but the explanation incorrectly describes an Rh-negative mother. The keyed conclusion that Rh-mediated HDN is not expected from this pairing is consistent with the stem; the explanation is not.
 
 These are source-level flags, not silent corrections to DxDrill. The source answer explanations were reviewed for internal consistency but have not been independently certified. Figure-dependent questions 3–6, 9, 14, 42–43 and the complete question-to-bank matching still need final review.
+
+
+## Unit VII item-level reconciliation checkpoint — 2 December 2026
+
+The Unit VII source section, Respiration, was inspected directly (PDF pages 193–234 for 87 numbered questions and pages 234–247 for the printed answer explanations). It spans respiratory mechanics, lung compliance and surfactant, volumes/capacities, ventilation and dead space, pulmonary circulation, diffusion and V/Q relationships, oxygen and carbon dioxide transport, respiratory control, and spirometric patterns.
+
+### Existing DxDrill coverage mapped
+
+- **Respiratory mechanics:** pr-mechanics-of-breathing (38 items) covers respiratory muscles, pleural/alveolar pressures, compliance, hysteresis, surfactant, airway resistance, lung volumes, dead space, pneumothorax and obstructive/restrictive mechanics. This maps source questions 1–21, 30, 71–75 and 79–87.
+- **Pulmonary circulation:** pc-special-circulations covers pulmonary pressures/resistance, hypoxic pulmonary vasoconstriction, lung-volume effects and exercise-related reduction in pulmonary vascular resistance. This maps source questions 22–30 and 35, with related clinical items.
+- **Gas diffusion, V/Q and gas transport:** pr-transport-of-respiratory-gases (30 items before this batch) covers inspired/alveolar gas equations, Fick diffusion, perfusion- versus diffusion-limited transfer, oxygen content and dissociation curves, CO2 transport, chloride shift, shunt and V/Q extremes, anemia, CO poisoning and exertional gas exchange. This maps source questions 32–58 and 63, with related items.
+- **Respiratory control:** pr-control-of-respiration (61 items) covers medullary/pontine centres, central/peripheral chemoreceptors, pulmonary reflexes, exercise ventilation, abnormal breathing patterns and clinical respiratory depression. This maps source questions 59–70 and 62–68.
+- **Pulmonary function testing:** pr-pulmonary-function-tests (31 items) covers static volumes, measurement methods, spirometry, flow-volume loops, DLCO, obstructive/restrictive patterns and clinical interpretation. This maps source questions 10–14 and 71–87.
+
+These are concept-family routes; diagram-based source questions and exact individual item matches still require a final one-by-one review. No existing verified flags were changed.
+
+### Targeted reinforcement additions
+
+Two independently worded MCQs were added to pr-transport-of-respiratory-gases:
+
+- pr-transport-of-respiratory-gases-031: pulmonary capillary recruitment/distension and increased diffusing capacity during exercise.
+- pr-transport-of-respiratory-gases-032: pulmonary artery wedge pressure as an estimate of left atrial pressure.
+
+Both are verified:false and require academic review.
+
+### Source answer-key inconsistencies flagged
+
+1. **Question 7:** the printed key selects the more-compliant liquid-ventilated lung, but the explanation states that compliance is decreased after noting the loss of surface-tension forces. These statements conflict; removal of the air-liquid surface tension component should increase compliance. The keyed option is consistent with the physiology, but the explanation is not.
+2. **Question 66:** the options contain a duplicated letter label (two options labelled B), creating a formatting defect even though the explanation identifies low arterial PCO2 as the cause of post-hyperventilation apnoea.
+
+Question 1's diaphragm-only answer is retained as the source's simplified teaching model; external intercostals can also contribute to quiet inspiration, so this should not be treated as an absolute statement in teaching materials. The source answer explanations have not been independently certified. Several diagram-based questions (including compliance curves, spirograms, V/Q diagrams and oxygen dissociation curves) still require visual item-level review.
