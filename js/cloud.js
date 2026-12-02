@@ -960,7 +960,8 @@
       run(C.sb.auth.signInWithPassword({ email: val("ac-email"), password: val("ac-pw") }), function (r) {
         if (r && r.data && r.data.session) {
           F = {};
-          location.hash = "#home";
+          var destination = DX.getSignInReturnRoute ? DX.getSignInReturnRoute() : "home";
+          location.hash = "#" + (destination || "home");
         }
       });
     } else if (a === "signup") {
