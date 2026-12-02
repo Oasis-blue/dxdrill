@@ -369,3 +369,35 @@ The source's 75 questions are therefore already strongly represented. No additio
 **Question 46:** the stem asks for the cause of hyperopia and option C states that the eyeball is shorter than normal; option D states that it is longer. The printed answer key selects D, but the explanation itself says hyperopia is usually caused by an eyeball that is too short in the anteroposterior direction. The explanation supports C, not the keyed option D. This is a clear source key error and must not be copied into DxDrill.
 
 Other sampled answer explanations were broadly consistent with the intended physiology. A small number of statements (for example, the single-ion description of olfactory receptor depolarisation) are simplified and should be updated when adapting content to contemporary teaching. No academic sign-off is claimed.
+
+
+## Unit XII item-level reconciliation checkpoint — 2 December 2026
+
+The Unit XII source section, Gastrointestinal physiology, was inspected directly (PDF pages 331–349 for 67 numbered questions and pages 349–362 for the printed answer explanations). It spans mastication and digestion, intestinal absorption, salivary and gastric secretion, gastrointestinal hormones, esophageal and gastric motility, intestinal slow waves and reflexes, defecation, pancreatic and biliary physiology, mucosal protection, diarrhoeal disease and selected GI pathology.
+
+### Existing DxDrill coverage mapped
+
+- **Digestion and absorption:** pi-digestion-and-absorption (14 items) covers carbohydrate, fat and protein digestion/absorption, lactase-related transport, bile salts, B12, iron, glucose and calcium absorption. pi-accessory-organs (13 items) adds pancreatic enzymes, bile secretion, bile acid synthesis and hepatic nitrogen handling. These cover source questions 1–6, 29, 32, 46, 51 and related items.
+- **GI motility, enteric control and hormones:** pi-motor-functions-of-the-gi-tract (24 items) covers myenteric/submucosal plexuses, slow-wave motility, gastric emptying, CCK/GIP/secretin, swallowing, mastication, salivary control, MMCs and defecation. This maps source questions 7–28, 30, 34, 37–39, 42–44 and 63–66.
+- **Accessory organ and pancreatic function:** pi-accessory-organs covers secretin/CCK actions, pancreatic bicarbonate and enzyme secretion, zymogen activation, bile salt recycling, gallbladder storage and contraction, and liver metabolism. This maps source questions 3, 11–13, 29, 32, 41, 51 and 64.
+- **Gastric mucosal disease and secretion:** the existing gastric secretion/hormone questions cover acid regulation, gastrin, somatostatin, parietal-cell stimulation and ulcer physiology, but source items identify a need for more clinical application of achlorhydria, NSAID mucosal injury, gastrinoma testing and H. pylori-related injury.
+
+### Targeted reinforcement additions
+
+Seven independently worded, unverified MCQs were added to address gaps in applied practice:
+
+- pi-digestion-and-absorption-015: lactose malabsorption and breath hydrogen.
+- pi-digestion-and-absorption-016: achlorhydria and pepsin-dependent protein digestion.
+- pi-motor-functions-of-the-gi-tract-025: direct parietal-cell secretagogues and synergistic acid secretion.
+- pi-motor-functions-of-the-gi-tract-026: Hirschsprung disease and distal enteric aganglionosis.
+- pi-motor-functions-of-the-gi-tract-027: secretin stimulation test in gastrinoma.
+- pi-motor-functions-of-the-gi-tract-028: NSAID-related weakening of the gastric mucosal barrier.
+- pi-accessory-organs-014 and -015: cholera toxin-mediated CFTR secretion and conjugated hyperbilirubinaemia from biliary obstruction.
+
+All additions are verified:false and require academic review. Existing IDs and verified flags were preserved.
+
+### Source explanation issue flagged
+
+**Question 40:** the source explanation correctly identifies cholera toxin-mediated persistent Gs/adenylate cyclase activation and increased cAMP, but describes the chloride channels as being irreversibly opened. The channel itself is not irreversibly opened; the toxin causes persistent signalling that increases CFTR activity. DxDrill's new item uses the more accurate signalling mechanism.
+
+The source crosswalk is by concept family and not a claim of exact one-to-one question equivalence. Diagram-based hormone/pressure traces and the remaining individual answer explanations still require final visual and academic review.
