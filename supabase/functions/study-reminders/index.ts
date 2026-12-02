@@ -146,7 +146,7 @@ async function sendDueReminders() {
   try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }
   catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }
   let email = { sent: 0, skipped: 0, failed: 0 };
-  try { email = await sendEmailReminders(db, prefs || [], now); }
+  try { email = await sendEmailReminders(db, prefs || [], now, activityByUser); }
   catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
   let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
   try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
@@ -156,7 +156,7 @@ async function sendDueReminders() {
 
 
 
-async function sendEmailReminders(db: any, prefs: any[], now: Date) {
+async function sendEmailReminders(db: any, prefs: any[], now: Date, activityByUser: Map<string, string>) {
   const apiKey = Deno.env.get("BREVO_API_KEY") || "";
   const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL") || "";
   const senderName = Deno.env.get("BREVO_SENDER_NAME") || "DxDrill Study Team";
