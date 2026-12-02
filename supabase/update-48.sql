@@ -24,11 +24,11 @@ with mcq as (
 ), topic_totals as (
  select topic_id,sum(responses)::integer responses,sum(correct)::integer correct from topic_rows group by topic_id
 ), monthly as (
- select to_char(date_trunc('month',created_at),'YYYY-MM') month,count(*)::integer responses from mcq group by 1
+ select to_char(date_trunc('month',created_at),'YYYY-MM') as month_key,count(*)::integer as responses from mcq group by 1
  union all
- select to_char(date_trunc('month',created_at),'YYYY-MM'),sum(answered_count)::integer from tf group by 1
+ select to_char(date_trunc('month',created_at),'YYYY-MM') as month_key,sum(answered_count)::integer as responses from tf group by 1
 ), month_totals as (
- select month,sum(responses)::integer responses from monthly group by month
+ select month_key,sum(responses)::integer as responses from monthly group by month_key
 )
 select jsonb_build_object(
  'year',2026,'mcq_responses',(select count(*) from mcq),
@@ -39,7 +39,7 @@ select jsonb_build_object(
  'tf_stems',(select count(*) from tf),'active_days',(select count(*) from activity),
  'first_day',(select min(activity_day)::text from activity),'last_day',(select max(activity_day)::text from activity),
  'topics',coalesce((select jsonb_agg(jsonb_build_object('topic_id',topic_id,'responses',responses,'correct',correct) order by responses desc) from topic_totals),'[]'::jsonb),
- 'months',coalesce((select jsonb_agg(jsonb_build_object('month',month,'responses',responses) order by month) from month_totals),'[]'::jsonb)
+ 'months',coalesce((select jsonb_agg(jsonb_build_object('month',month_key,'responses',responses) order by month_key) from month_totals),'[]'::jsonb)
 );
 $$;
 revoke all on function public.my_wrapped_2026(jsonb) from public,anon;
