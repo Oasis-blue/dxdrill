@@ -110,7 +110,8 @@ async function sendDueReminders() {
   catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
   let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
   try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
-  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }\n  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
+  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }
+  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
 }
 
 
@@ -215,7 +216,7 @@ async function sendCompetitionEmailReminders(db: any, prefs: any[], now: Date) {
           headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
           body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email: account.email }],
             subject: opening ? "A DxDrill Daily Challenge is opening soon" : "Your DxDrill Daily Challenge closes soon",
-            textContent: message + "\\n\\nOpen DxDrill: " + appUrl + "\\n\\nManage challenge email reminders in Account → Study reminders.",
+            textContent: message + "\n\nOpen DxDrill: " + appUrl + "\\n\\nManage challenge email reminders in Account → Study reminders.",
             htmlContent: '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#172033"><h2 style="color:#2457c5">DxDrill Daily Challenge</h2><p>' + message + '</p><p><a href="' + appUrl + '">Open Daily Challenge</a></p><p style="font-size:13px;color:#667085">Manage or turn off challenge emails in Account → Study reminders.</p></div>'
           }) });
         if (!response.ok) {
