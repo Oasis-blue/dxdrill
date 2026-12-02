@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DxDrill</title>
 <meta name="theme-color" content="#0d161c">
-<meta name="dx-version" content="15.18">
+<meta name="dx-version" content="15.19">
 <meta name="description" content="Practice questions and live quiz rounds for medical students.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -65,6 +65,13 @@
 </header>
 <div id="toast-region" class="dxtoast-region" aria-live="polite"></div>
 <main class="gutter"><div id="backbar" hidden><a href="#play" id="backlink">← Play</a></div><div id="app"></div></main>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Primary navigation">
+  <a href="#home" data-nav="home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a href="#practice" data-nav="practice"><span aria-hidden="true">▤</span><small>Practice</small></a>
+  <a href="#play" data-nav="play"><span aria-hidden="true">▶</span><small>Play</small></a>
+  <a href="#board" data-nav="board"><span aria-hidden="true">☷</span><small>Boards</small></a>
+  <a href="#account" data-nav="account"><span aria-hidden="true">♙</span><small>Account</small></a>
+</nav>
 <footer class="foot gutter">Questions are drafted from textbooks and lecture notes. Unless a question is marked verified, check it against your own notes, and use Report a problem if something looks wrong. Topic list follows the MDCN curriculum guidelines.<br><br><a href="#start">How to start</a> &middot; <a href="#feedback">Send feedback</a> &middot; <a href="#about">About DxDrill</a> &middot; <a href="help.html">Trouble loading?</a> &middot; <a href="https://campuspal-ai.vercel.app/" target="_blank" rel="noopener">CampusPal AI (study planner)</a><br><br><small><i>Built by Alex &ldquo;Mantra&#129496;&rdquo; Okoh, a medical student at FUHSO.</i></small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/errors.js"></script>
