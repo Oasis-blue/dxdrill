@@ -385,3 +385,30 @@ The Unit XI source section, The nervous system: motor and integrative neurophysi
 - **Sleep, EEG, CSF and cerebral metabolism:** pl-cerebrum-eeg-sleep-and-higher-functions and the relevant brainstem/CSF sections cover EEG rhythms, REM/NREM, sleep regulation, ventricular CSF pathways, CSF barriers, raised intracranial pressure and cerebral metabolism. This maps source questions 14, 21, 38, 41, 51, 64–65, 69, 78, 88, 95, 106 and 118.
 
 The existing banks are already broad and no new questions were added in this checkpoint, avoiding unnecessary duplication. No existing IDs, keys or verified flags were changed. The crosswalk is by concept family; the source's multi-part and diagram-based items still require final one-by-one matching. The answer explanations sampled across the unit were internally consistent at first pass; this is not independent academic sign-off.
+
+## Unit XIII item-level reconciliation checkpoint — 2 December 2026
+
+The Unit XIII source section, Metabolism and temperature regulation, was inspected directly (PDF pages 363–372 for 41 numbered questions and pages 372–378 for the printed answer explanations). It covers lipid oxidation and triglyceride mobilisation, glycolytic regulation and energy production, glucose transport, amino-acid catabolism and urea formation, nitrogen balance/protein turnover, bilirubin and gallstones, hepatic circulation/portal hypertension/ascites, appetite and obesity signals, respiratory quotient, basal metabolic rate, thermoregulation, fever, heat loss and heatstroke.
+
+### Existing DxDrill coverage mapped
+
+- **Carbohydrate, lipid and amino-acid metabolism:** bc-metabolism-of-biomolecules (168 items) and bc-enzymes-and-bioenergetics (50 items) cover beta-oxidation, glycolysis/PFK regulation, oxidative phosphorylation, transamination, amino-acid catabolism, urea cycle and metabolic fuel selection. This maps source questions 1, 5, 10–12, 17–19, 24, 27–30 and related items.
+- **Nutrition, vitamins, appetite and obesity:** ba-nutrition-vitamin-and-mineral-metabolism (68 items), ba-hormones-special-organs-and-neurochemistry (90 items) and pi-diets-bmr-and-malnutrition (7 items) cover micronutrients, leptin/ghrelin and appetite signalling, energy balance, RQ, BMR, starvation and nitrogen balance. This maps source questions 22–23, 26, 33–41.
+- **Temperature regulation:** phys-temperature (27 items) covers hypothalamic set-point, pyrogens, antipyretics, heat gain/loss, sweating, heatstroke, acclimatisation and non-shivering thermogenesis. This maps source questions 2, 6, 13, 15, 21–23 and 25.
+- **Hepatic, bilirubin and fluid consequences:** ba-haemoproteins-and-haemoglobin-metabolism (45 items), ba-hormones-special-organs-and-neurochemistry and existing fluid/vascular banks cover heme breakdown, bilirubin conjugation, gallstones, albumin, portal hypertension, ascites and edema. This maps source questions 3–9, 14, 16, 20, 28–29 and 31–32.
+
+### Targeted reinforcement additions
+
+Two independently worded calculation/application MCQs were added to pi-diets-bmr-and-malnutrition:
+
+- pi-diets-bmr-and-malnutrition-008: estimate protein catabolism from 24-hour urinary nitrogen, accounting for non-urinary nitrogen loss.
+- pi-diets-bmr-and-malnutrition-009: interpret a low respiratory quotient in untreated type 1 diabetes with predominant fat oxidation.
+
+Both are verified:false and require academic review. Existing topic IDs and verified flags were preserved.
+
+### Source answer-key/wording issues flagged
+
+1. **Question 40:** the answer explanation identifies niacin, but the printed option list labels niacin as E while the answer key says F. The keyed letter is invalid for the displayed options; the intended content answer is niacin (option E).
+2. **Question 19:** the exception is correctly identified as the statement that pyruvate combines with NAD+ to form lactate and NADH. The accompanying explanation describes the redox direction imprecisely. The physiologically correct reaction is pyruvate reduction by NADH to lactate, regenerating NAD+ so glycolysis can continue.
+
+The source crosswalk is by concept family; diagram-based items and all individual source-to-bank matches still require final review. No claim of independent academic sign-off is made.
