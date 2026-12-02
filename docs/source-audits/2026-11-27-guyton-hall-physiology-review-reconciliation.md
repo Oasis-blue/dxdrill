@@ -385,3 +385,36 @@ The Unit XI source section, The nervous system: motor and integrative neurophysi
 - **Sleep, EEG, CSF and cerebral metabolism:** pl-cerebrum-eeg-sleep-and-higher-functions and the relevant brainstem/CSF sections cover EEG rhythms, REM/NREM, sleep regulation, ventricular CSF pathways, CSF barriers, raised intracranial pressure and cerebral metabolism. This maps source questions 14, 21, 38, 41, 51, 64–65, 69, 78, 88, 95, 106 and 118.
 
 The existing banks are already broad and no new questions were added in this checkpoint, avoiding unnecessary duplication. No existing IDs, keys or verified flags were changed. The crosswalk is by concept family; the source's multi-part and diagram-based items still require final one-by-one matching. The answer explanations sampled across the unit were internally consistent at first pass; this is not independent academic sign-off.
+
+## Unit XIV item-level reconciliation checkpoint — 2 December 2026
+
+The Unit XIV source section, Endocrinology and reproduction, was inspected directly (PDF pages 379–411 for 149 numbered questions and pages 411–429 for the printed answer explanations). It covers pituitary and hypothalamic regulation, thyroid and adrenal disease, insulin/glucose regulation, calcium and bone, ovarian and testicular function, pregnancy/placenta/parturition/lactation, fetal circulation, puberty, reproductive endocrinology and hormone signalling.
+
+### Existing DxDrill coverage mapped
+
+- **Pituitary, hypothalamus, thyroid and adrenal physiology:** pe-hypothalamus-and-pituitary, pe-other-hormones and pe-adrenal-glands cover the principal axes, feedback, thyroid hormone, ADH, GH, ACTH/cortisol, aldosterone and calcium regulation. ba-hormones-special-organs-and-neurochemistry adds broad hormone synthesis, transport and receptor coverage. These map source questions 2–4, 13, 15, 24–29, 32–33, 35, 38, 40–44, 46, 52, 56, 61, 68, 74, 82, 84, 86–88, 90–91, 93, 98–103, 107, 111, 114–115, 120, 124, 127–128, 130–133, 139, 141–145, 147–149.
+- **Pancreatic/endocrine metabolic regulation:** pe-pancreas and the biochemical hormone/metabolism banks cover insulin and glucagon, beta-cell secretion, diabetes, growth hormone and cortisol effects, and metabolic responses. This maps source questions 6–8, 30, 42, 49–50, 79–80, 85, 95, 97, 100–101, 106, 109 and 113.
+- **Female and male reproductive physiology:** pp-female-reproductive-system-and-ovarian-cycle, pp-male-reproductive-system and pe-gonadal-hormones cover follicular development, LH surge, luteal hormones, menstrual feedback, spermatogenesis, Sertoli/Leydig cells, inhibin, erection and ejaculation. This maps source questions 1, 9–12, 16–18, 21–22, 34, 37, 39, 45, 48, 77–78, 94, 96, 104, 108, 116, 119 and 121.
+- **Pregnancy, placenta, fetal transition and lactation:** pp-pregnancy-and-parturition covers placental hormones, early pregnancy, fetal circulation, labour and lactation. This maps source questions 5, 14, 23, 31, 47, 51, 83, 89, 92, 110, 112, 122–123, 125–126, 129, 134–137, 140, 142–143 and 146.
+- **Calcium/bone and renal-endocrine integration:** pe-other-hormones, phys-renal-endocrine and ba-nutrition-vitamin-and-mineral-metabolism cover PTH, vitamin D activation, bone turnover and calcium/phosphate balance. This maps source questions 4, 13, 29, 33, 41, 86, 91, 98, 105, 117, 126, 132 and 141.
+
+### Targeted reinforcement additions
+
+Seven independently worded, unverified MCQs were added to reinforce areas where the small dedicated physiology banks were thin:
+
+- pe-adrenal-glands-007: 11β-HSD2 deficiency and apparent mineralocorticoid excess.
+- pe-hypothalamus-and-pituitary-007: pituitary stalk interruption and loss of dopamine inhibition of prolactin.
+- pe-other-hormones-006: PTH stimulation of renal 1α-hydroxylase and active vitamin D formation.
+- pe-gonadal-hormones-006: mid-luteal progesterone production by the corpus luteum.
+- pp-female-reproductive-system-and-ovarian-cycle-006: sustained estradiol positive feedback and the preovulatory LH surge.
+- pp-pregnancy-and-parturition-008: oxytocin-mediated milk ejection.
+- pe-pancreas-009: combined glucose and amino-acid stimulation of insulin secretion.
+
+All additions are verified:false and require academic review. Existing topic IDs and verified flags were preserved.
+
+### Source teaching/key issues flagged
+
+1. **Question 13:** the source describes UV light as directly converting cholesterol to 25-hydroxycholecalciferol. The correct cutaneous step is UVB conversion of 7-dehydrocholesterol to previtamin D3, which isomerises to cholecalciferol; 25-hydroxylation occurs later in the liver. The source wording is inaccurate.
+2. **Question 126:** the explanation says estrogen production in women falls to zero after menopause. Ovarian estrogen production falls sharply, but peripheral aromatisation and adrenal-derived precursors continue to contribute circulating estrogens; this should be presented as a marked decline rather than literal zero.
+
+Question 10 uses the outdated term 'hermaphroditism'; adapted clinical content should use a specific 46,XX testicular/ovotesticular difference of sex development diagnosis where appropriate. The source-to-bank mapping remains a concept-family crosswalk, not academic sign-off or proof of exact item equivalence.
