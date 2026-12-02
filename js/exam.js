@@ -400,11 +400,27 @@
   function leave() { save(); clearTimer(); }
   function reset() { if (E.run && !E.run.done) return; E.run = null; clearTimer(); }
   function refreshProgress() {
-    /* New question files can expand the setup pool, but must never rebuild an
-       active paper, its timer, answer state, review screen or history view. */
+    /* Only the setup view depends on newly downloaded questions. Preserve the
+       user's position, expanded subjects, and any focused control. */
     if (!app || E.run || E.historyMode) return;
-    var y = window.scrollY;
+    var y = window.scrollY, focused = document.activeElement;
+    var focusId = focused && focused.id, value = focused && "value" in focused ? focused.value : null;
+    var start = focused && typeof focused.selectionStart === "number" ? focused.selectionStart : null;
+    var end = focused && typeof focused.selectionEnd === "number" ? focused.selectionEnd : null;
+    var opened = [];
+    Array.prototype.forEach.call(app.querySelectorAll(".exam-topic-details"), function (d) {
+      if (d.open) opened.push(d.getAttribute("data-subject"));
+    });
+    E.openSubjects = opened;
     render();
+    if (focusId) {
+      var next = document.getElementById(focusId);
+      if (next) {
+        if (value !== null) next.value = value;
+        next.focus();
+        if (start !== null && end !== null && next.setSelectionRange) next.setSelectionRange(start, end);
+      }
+    }
     window.scrollTo(0, y);
   }
 
