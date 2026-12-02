@@ -46,11 +46,12 @@ async function sendDueReminders() {
   if (!vapidPublic || !vapidPrivate || !vapidSubject) return reply({ error: "VAPID keys or contact subject missing" }, 503);
   const db = createClient(url, service, { auth: { persistSession: false } });
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
-    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled").eq("enabled", true);
+    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders");
   if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
   for (const pref of (prefs || [])) {
+    if (!pref.enabled) continue;
     let local;
     try { local = localParts(now, pref.timezone); } catch { failed++; continue; }
     checked++;
@@ -101,7 +102,68 @@ async function sendDueReminders() {
       failed++;
     }
   }
-  return reply({ ok: true, checked, sent, skipped, failed });
+  let competition = { sent: 0, skipped: 0 };
+  try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }
+  catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }
+  return reply({ ok: true, checked, sent, skipped, failed, competition });
+}
+
+
+async function sendCompetitionReminders(db: any, prefs: any[], vapid: { publicKey: string; privateKey: string; subject: string }) {
+  const now = Date.now();
+  const from = new Date(now + 30 * 60 * 1000).toISOString();
+  const to = new Date(now + 35 * 60 * 1000).toISOString();
+  const { data: comps, error } = await db.from("competitions")
+    .select("id,name,opens_at,closes_at")
+    .or("and(opens_at.gte." + from + ",opens_at.lt." + to + "),and(closes_at.gte." + from + ",closes_at.lt." + to + ")");
+  if (error) throw error;
+  let sent = 0, skipped = 0;
+  for (const comp of (comps || [])) {
+    const opensSoon = new Date(comp.opens_at).getTime() > now;
+    const kind = opensSoon ? "competition_opening" : "competition_closing";
+    const { data: entries, error: entryError } = await db.from("competition_entries")
+      .select("user_id,finished_at").eq("competition_id", comp.id);
+    if (entryError) { skipped++; continue; }
+    const entryByUser = new Map((entries || []).map((entry: any) => [entry.user_id, entry]));
+    const targets = (prefs || []).filter((pref: any) => pref.competition_reminders === true &&
+      (opensSoon ? !entryByUser.has(pref.user_id) : entryByUser.has(pref.user_id) && !entryByUser.get(pref.user_id)?.finished_at));
+    for (const pref of targets) {
+      let local;
+      try { local = localParts(new Date(), pref.timezone); } catch { skipped++; continue; }
+      if (inQuiet(local.time, pref.quiet_start, pref.quiet_end)) { skipped++; continue; }
+      const { data: claimed, error: claimError } = await db.from("competition_reminder_deliveries")
+        .insert({ user_id: pref.user_id, competition_id: comp.id, reminder_type: kind, status: "queued" })
+        .select("id").maybeSingle();
+      if (claimError || !claimed) { skipped++; continue; }
+      const { data: subs, error: subError } = await db.from("study_push_subscriptions")
+        .select("id,endpoint,p256dh,auth").eq("user_id", pref.user_id);
+      if (subError || !subs?.length) {
+        await db.from("competition_reminder_deliveries").update({ status: "skipped", error_code: "no_subscription" }).eq("id", claimed.id);
+        skipped++; continue;
+      }
+      let delivered = 0;
+      for (const sub of subs) {
+        try {
+          const ok = await sendPushNotification(
+            { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+            { title: opensSoon ? "Daily Challenge opens soon" : "Daily Challenge closes soon",
+              body: opensSoon ? comp.name + " opens in about 30 minutes. Get ready!" : comp.name + " closes in about 30 minutes. Finish your attempt if you have not already.",
+              url: "./#competitions" },
+            { ...vapid, ttl: 3600, urgency: "normal" },
+          );
+          if (ok) { delivered++; await db.from("study_push_subscriptions").update({ last_success_at: new Date().toISOString() }).eq("id", sub.id); }
+          else await db.from("study_push_subscriptions").delete().eq("id", sub.id);
+        } catch (err) { console.error("Competition reminder push failed", String(err).slice(0, 160)); }
+      }
+      await db.from("competition_reminder_deliveries").update({
+        status: delivered ? "sent" : "failed",
+        sent_at: delivered ? new Date().toISOString() : null,
+        error_code: delivered ? null : "push_failed",
+      }).eq("id", claimed.id);
+      if (delivered) sent++; else skipped++;
+    }
+  }
+  return { sent, skipped };
 }
 
 Deno.serve(async (req: Request) => {
