@@ -9,6 +9,19 @@ const cors = {
 function reply(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 }
+function errorDetails(error: unknown) {
+  if (error && typeof error === "object") {
+    const value = error as Record<string, unknown>;
+    return {
+      message: typeof value.message === "string" ? value.message : "Unknown error",
+      code: typeof value.code === "string" ? value.code : undefined,
+      details: typeof value.details === "string" ? value.details : undefined,
+      hint: typeof value.hint === "string" ? value.hint : undefined,
+      name: typeof value.name === "string" ? value.name : undefined,
+    };
+  }
+  return { message: String(error) };
+}
 function localParts(date: Date, zone: string) {
   const values = new Intl.DateTimeFormat("en-GB", {
     timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
@@ -80,7 +93,10 @@ async function sendDueReminders() {
   const db = createClient(url, service, { auth: { persistSession: false } });
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
     .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders,email_enabled,competition_email_enabled");
-  if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
+  if (prefError) {
+    console.error("Reminder preference scan failed", errorDetails(prefError));
+    return reply({ error: "Could not load reminder schedules" }, 500);
+  }
   // Use completed MCQ answers and T/F attempts as the signal for meaningful study.
   // If the activity RPC is unavailable, fail open and preserve the existing reminder behaviour.
   const { data: activityRows, error: activityError } = await db.rpc("reminder_latest_study_activity");
@@ -145,14 +161,16 @@ async function sendDueReminders() {
   }
   let competition = { sent: 0, skipped: 0 };
   try { competition = await sendCompetitionReminders(db, prefs || [], { publicKey: vapidPublic, privateKey: vapidPrivate, subject: vapidSubject }); }
-  catch (e) { console.error("Competition reminder scan failed", String(e).slice(0, 200)); failed++; }
+  catch (e) { console.error("Competition reminder scan failed", errorDetails(e)); failed++; }
   let email = { sent: 0, skipped: 0, failed: 0 };
   try { email = await sendEmailReminders(db, prefs || [], now, activityByUser); }
-  catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
+  catch (e) { console.error("Email reminder scan failed", errorDetails(e)); email.failed++; }
   let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
   try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
-  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }
-  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
+  catch (e) { console.error("Competition email scan failed", errorDetails(e)); competitionEmail.failed++; }
+  const summary = { ok: true, checked, sent, skipped, failed, competition, competitionEmail, email };
+  console.log("Study reminder run completed", summary);
+  return reply(summary);
 }
 
 
@@ -230,13 +248,24 @@ async function sendCompetitionEmailReminders(db: any, prefs: any[], now: Date) {
   const to = new Date(now.getTime() + 35 * 60 * 1000).toISOString();
   const { data: comps, error } = await db.from("competitions").select("id,name,opens_at,closes_at")
     .or("and(opens_at.gte." + from + ",opens_at.lt." + to + "),and(closes_at.gte." + from + ",closes_at.lt." + to + ")");
-  if (error) throw error;
+  if (error) {
+    console.error("Competition email schedule query failed", {
+      ...errorDetails(error), from, to, table: "competitions",
+    });
+    throw error;
+  }
   let sent = 0, skipped = 0, failed = 0;
   for (const comp of (comps || [])) {
     const opening = new Date(comp.opens_at).getTime() > now.getTime();
     const kind = opening ? "competition_opening" : "competition_closing";
     const { data: entries, error: entryError } = await db.from("competition_entries").select("user_id,finished_at").eq("competition_id", comp.id);
-    if (entryError) { skipped++; continue; }
+    if (entryError) {
+      console.error("Competition email entry query failed", {
+        ...errorDetails(entryError), competitionId: comp.id, table: "competition_entries",
+      });
+      skipped++;
+      continue;
+    }
     const entryMap = new Map((entries || []).map((e: any) => [e.user_id, e]));
     const targets = prefs.filter((p: any) => p.competition_email_enabled === true &&
       (opening ? !entryMap.has(p.user_id) : entryMap.has(p.user_id) && !entryMap.get(p.user_id)?.finished_at));
@@ -285,14 +314,25 @@ async function sendCompetitionReminders(db: any, prefs: any[], vapid: { publicKe
   const { data: comps, error } = await db.from("competitions")
     .select("id,name,opens_at,closes_at")
     .or("and(opens_at.gte." + from + ",opens_at.lt." + to + "),and(closes_at.gte." + from + ",closes_at.lt." + to + ")");
-  if (error) throw error;
+  if (error) {
+    console.error("Competition push schedule query failed", {
+      ...errorDetails(error), from, to, table: "competitions",
+    });
+    throw error;
+  }
   let sent = 0, skipped = 0;
   for (const comp of (comps || [])) {
     const opensSoon = new Date(comp.opens_at).getTime() > now;
     const kind = opensSoon ? "competition_opening" : "competition_closing";
     const { data: entries, error: entryError } = await db.from("competition_entries")
       .select("user_id,finished_at").eq("competition_id", comp.id);
-    if (entryError) { skipped++; continue; }
+    if (entryError) {
+      console.error("Competition push entry query failed", {
+        ...errorDetails(entryError), competitionId: comp.id, table: "competition_entries",
+      });
+      skipped++;
+      continue;
+    }
     const entryByUser = new Map((entries || []).map((entry: any) => [entry.user_id, entry]));
     const targets = (prefs || []).filter((pref: any) => pref.competition_reminders === true &&
       (opensSoon ? !entryByUser.has(pref.user_id) : entryByUser.has(pref.user_id) && !entryByUser.get(pref.user_id)?.finished_at));
