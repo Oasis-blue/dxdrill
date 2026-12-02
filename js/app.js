@@ -173,24 +173,18 @@
       c.sb.rpc("page_ping", { p_device: dev, p_page: h }).then(function () { }, function () { });
     } catch (e) { }
   }
-  var moreToggle = document.getElementById("mobile-more-toggle");
+  var moreDisclosure = document.getElementById("mobile-more");
+  var moreToggle = moreDisclosure && moreDisclosure.querySelector("summary");
   var moreMenu = document.getElementById("mobile-more-menu");
   function closeMobileMore() {
-    if (!moreToggle || !moreMenu) return;
-    moreMenu.hidden = true;
-    moreToggle.setAttribute("aria-expanded", "false");
+    if (moreDisclosure) moreDisclosure.open = false;
   }
-  if (moreToggle && moreMenu) {
-    moreToggle.addEventListener("click", function () {
-      var opening = moreMenu.hidden;
-      moreMenu.hidden = !opening;
-      moreToggle.setAttribute("aria-expanded", opening ? "true" : "false");
-    });
+  if (moreDisclosure && moreMenu) {
     document.addEventListener("click", function (e) {
-      if (!moreMenu.hidden && !moreMenu.contains(e.target) && !moreToggle.contains(e.target)) closeMobileMore();
+      if (moreDisclosure.open && !moreDisclosure.contains(e.target)) closeMobileMore();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !moreMenu.hidden) { closeMobileMore(); moreToggle.focus(); }
+      if (e.key === "Escape" && moreDisclosure.open) { closeMobileMore(); moreToggle.focus(); }
     });
     moreMenu.addEventListener("click", function (e) {
       if (e.target.closest("a[data-nav]")) closeMobileMore();
@@ -239,7 +233,7 @@
     }
     if (moreToggle) {
       var moreRoutes = { play: 1, hall: 1, board: 1, polls: 1, account: 1 };
-      moreToggle.classList.toggle("is-active", !!moreRoutes[h]);
+      moreDisclosure.classList.toggle("is-active", !!moreRoutes[h]);
     }
     window.scrollTo(0, 0);
     if (DX.tips) DX.tips.page(h);
