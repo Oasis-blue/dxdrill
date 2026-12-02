@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var K = { loaded: false, loading: false, comps: [], mine: {}, bank: [], view: "list", cur: null, st: null, res: null, review: null,
-            err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, deadline: 0, sent: false };
+            err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, cardTicker: null, deadline: 0, sent: false };
 
   /* Home-page Daily Challenge: a curated competition named "Daily Challenge: …".
      It reuses the existing server-marked competition engine and never exposes questions or scores. */
@@ -200,6 +200,9 @@
     if (st === "soon") line = "Opens " + when(c.opens_at);
     else if (st === "open") line = "Open until " + when(c.closes_at);
     else line = "Closed " + when(c.closes_at);
+    var countdownTarget = st === "soon" ? new Date(c.opens_at).getTime() : st === "open" ? new Date(c.closes_at).getTime() : 0;
+    var countdown = st === "closed" ? '<div class="cmp-countdown closed"><span class="cmp-countdown-label">Challenge ended</span></div>' :
+      '<div class="cmp-countdown"><span class="cmp-countdown-label">' + (st === "soon" ? "Opens in" : "Closes in") + '</span><span class="cmp-countdown-time" data-countdown data-target="' + countdownTarget + '" data-mode="' + st + '">…</span></div>';
     if (st === "open") btn = mine ? (mine.finished ? '<span class="tag">Finished. Results open when it closes.</span>' : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Resume</button>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Start</button>';
     if (st === "closed" || admin()) btn += (btn ? " " : "") + '<button class="btn' + (st === "closed" ? " primary" : " ghost small") + '" data-act="results" data-id="' + c.id + '">' + (st === "closed" ? "Results" : "Results (admin)") + '</button>';
     var detailsOpen = K.details === c.id;
@@ -216,7 +219,7 @@
     var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
       '<button class="btn ghost small" data-act="cdel" data-id="' + c.id + '">Delete</button></div>' +
       (K.confirm === c.id ? '<p class="note bad">Delete this competition and every result? This cannot be undone.</p><div class="row tight"><button class="btn small primary" data-act="cdelyes" data-id="' + c.id + '">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "");
-    return '<article class="cmp"><p class="tag">' + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p><div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button></div>' + details + adm + '</article>';
+    return '<article class="cmp"><p class="tag">' + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p>' + countdown + '<div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button></div>' + details + adm + '</article>';
   }
   function fv(id, d) { return K.form[id] !== undefined ? K.form[id] : d; }
   function localDT(ms) { var d = new Date(ms - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
@@ -243,6 +246,36 @@
     return bank + create;
   }
 
+  function updateCardCountdowns() {
+    if (!app || K.view !== "list") return;
+    var nodes = app.querySelectorAll("[data-countdown]"), now = Date.now(), expired = false;
+    Array.prototype.forEach.call(nodes, function (node) {
+      var left = Number(node.getAttribute("data-target")) - now;
+      if (left <= 0) {
+        node.textContent = node.getAttribute("data-mode") === "soon" ? "Starting now" : "Closing now";
+        expired = true;
+        return;
+      }
+      var total = Math.floor(left / 1000), days = Math.floor(total / 86400), hours = Math.floor((total % 86400) / 3600);
+      var mins = Math.floor((total % 3600) / 60), secs = total % 60, parts = [];
+      if (days) parts.push(days + "d");
+      if (hours || days) parts.push(hours + "h");
+      parts.push(mins + "m");
+      parts.push(String(secs).padStart(2, "0") + "s");
+      node.textContent = parts.join(" ");
+    });
+    if (expired && !K.countdownRefresh) {
+      K.countdownRefresh = true;
+      setTimeout(function () { K.countdownRefresh = false; K.loaded = false; K.loading = false; load(); }, 1200);
+    }
+  }
+  function syncCardTicker() {
+    if (K.view === "list" && K.loaded) {
+      updateCardCountdowns();
+      if (!K.cardTicker) K.cardTicker = setInterval(updateCardCountdowns, 1000);
+    } else if (K.cardTicker) { clearInterval(K.cardTicker); K.cardTicker = null; }
+  }
+
   function render(a) {
     app = a; var c = C();
     if (!c || !c.ok) { a.innerHTML = '<div class="wrap stack"><h1>Challenges</h1><p class="lede">Challenges could not load. Check your connection and refresh.</p></div>'; return; }
@@ -257,6 +290,7 @@
     a.innerHTML = '<div class="wrap stack">' + head + note + body + '</div>';
     ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
     if (K.view === "play" && K.st && K.st.state === "question") tick();
+    syncCardTicker();
   }
 
   function onInput(e) { var id = e.target && e.target.id; if (id && /^c[if]-/.test(id)) K.form[id] = e.target.value; }
