@@ -40,7 +40,7 @@
               var statusText = entry && entry.finished_at ? "Completed" : entry ? "In progress" : state === "upcoming" ? "Coming up" : "Ready when you are";
               var action = state === "upcoming" ? "Opens soon" : entry && entry.finished_at ? "View challenge" : entry ? "Resume challenge" : "Take daily challenge";
               host.innerHTML = '<div class="daily-challenge-head"><p class="eyebrow">Daily challenge</p><span class="daily-challenge-state">' + esc(statusText) + '</span></div>' +
-                '<h2>' + esc(c.name.replace(/^Daily Challenge:\\s*/i, "")) + '</h2>' +
+                '<h2>' + esc(c.name.replace(/^Daily Challenge:\s*/i, "")) + '</h2>' +
                 '<p class="muted">' + Number(c.n_questions) + ' questions · ' + Number(c.seconds_per_q) + ' seconds each · one attempt</p>' +
                 '<p class="daily-challenge-time" data-daily-countdown="' + (state === "upcoming" ? opens : closes) + '">' + (state === "upcoming" ? "Opens " : "Closes ") + when(state === "upcoming" ? c.opens_at : c.closes_at) + '</p>' +
                 '<a class="btn primary" href="#competitions" style="text-decoration:none">' + action + '</a>';
@@ -71,7 +71,10 @@
     ".cform input[type=text],.cform input[type=number],.cform input[type=datetime-local],.cform select,.cform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}" +
     ".cform textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:13px}" +
     ".ctable{width:100%;border-collapse:collapse;font-size:14px}.ctable th,.ctable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.ctable td.n,.ctable th.n{text-align:right;font-variant-numeric:tabular-nums}" +
-    ".cscroll{overflow-x:auto}";
+    ".cscroll{overflow-x:auto}" +
+    ".daily-challenge{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface));border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}" +
+    ".daily-challenge h2{font-size:clamp(20px,4vw,26px);margin:0}.daily-challenge .eyebrow{margin:0}.daily-challenge-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.daily-challenge-state{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--accent)}" +
+    ".daily-challenge-time{font-weight:700;font-variant-numeric:tabular-nums;margin:0}";
   document.head.appendChild(css);
 
   function C() { return DX.cloud; }
