@@ -1116,3 +1116,27 @@ body:has(.practice-run-actions) #totop{display:none!important}
 .wrapped-story h2{font-size:clamp(27px,6vw,44px);line-height:1.08;max-width:16ch;margin:0}.wrapped-story>p:last-of-type{max-width:48ch;color:var(--muted);line-height:1.6}
 .wrapped-number{font:700 clamp(48px,12vw,82px)/1 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--accent)}
 .wrapped-controls{justify-content:space-between;margin-top:auto;padding-top:20px}.wrapped-note{font-size:12px;line-height:1.55;max-width:75ch}
+
+
+/* Wrapped 2026 story polish: motion, swipe-friendly cards and playful editorial details. */
+.wrapped-page{padding-bottom:28px}
+.wrapped-heading{text-align:center;max-width:680px;margin-inline:auto}
+.wrapped-story{position:relative;overflow:hidden;min-height:390px;padding:clamp(22px,5vw,44px);border:1px solid var(--line);border-radius:26px;background:radial-gradient(circle at 90% 8%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%);display:flex;flex-direction:column;justify-content:space-between;gap:18px;touch-action:pan-y}
+.wrapped-progress{display:flex;gap:5px;margin-bottom:4px}
+.wrapped-progress i{height:4px;flex:1;border-radius:8px;background:var(--line);transition:background .35s ease,transform .35s ease}
+.wrapped-progress i.done{background:var(--accent)}
+.wrapped-slide{animation:wrapped-enter .48s cubic-bezier(.2,.75,.25,1) both;min-height:230px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px}
+.wrapped-emoji{font-size:clamp(38px,9vw,62px);line-height:1;filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--accent) 25%,transparent));animation:wrapped-float 3s ease-in-out infinite}
+.wrapped-story h2{font-size:clamp(29px,6vw,48px);line-height:1.08;max-width:17ch;margin:0;overflow-wrap:anywhere}
+.wrapped-story .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em}
+.wrapped-copy{max-width:48ch;color:var(--muted);line-height:1.65;margin:0}
+.wrapped-number{font:700 clamp(52px,13vw,88px)/1 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--accent);animation:wrapped-pop .55s .08s both}
+.wrapped-controls{justify-content:space-between;margin-top:auto;padding-top:8px}
+.wrapped-hint{text-align:center;font-size:11px;color:var(--muted);margin:0}
+.wrapped-note{font-size:12px;line-height:1.55;max-width:75ch;margin-inline:auto;text-align:center}
+.wrapped-actions{justify-content:center}
+.wrapped-cover,.wrapped-closing{background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 42%),linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),var(--surface))}
+@keyframes wrapped-enter{from{opacity:0;transform:translateX(24px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes wrapped-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes wrapped-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.wrapped-slide,.wrapped-number,.wrapped-emoji{animation:none!important}.wrapped-progress i{transition:none}}
