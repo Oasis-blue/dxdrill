@@ -46,7 +46,7 @@ async function sendDueReminders() {
   if (!vapidPublic || !vapidPrivate || !vapidSubject) return reply({ error: "VAPID keys or contact subject missing" }, 503);
   const db = createClient(url, service, { auth: { persistSession: false } });
   const { data: prefs, error: prefError } = await db.from("study_reminder_preferences")
-    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders,email_enabled");
+    .select("user_id,local_time,timezone,days_of_week,quiet_start,quiet_end,enabled,competition_reminders,email_enabled,competition_email_enabled");
   if (prefError) return reply({ error: "Could not load reminder schedules" }, 500);
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
@@ -108,7 +108,9 @@ async function sendDueReminders() {
   let email = { sent: 0, skipped: 0, failed: 0 };
   try { email = await sendEmailReminders(db, prefs || [], now); }
   catch (e) { console.error("Email reminder scan failed", String(e).slice(0, 200)); email.failed++; }
-  return reply({ ok: true, checked, sent, skipped, failed, competition, email });
+  let competitionEmail = { sent: 0, skipped: 0, failed: 0 };
+  try { competitionEmail = await sendCompetitionEmailReminders(db, prefs || [], now); }
+  catch (e) { console.error("Competition email scan failed", String(e).slice(0, 200)); competitionEmail.failed++; }\n  return reply({ ok: true, checked, sent, skipped, failed, competition, competitionEmail, email });
 }
 
 
@@ -169,6 +171,64 @@ async function sendEmailReminders(db: any, prefs: any[], now: Date) {
       await db.from("study_email_reminder_deliveries")
         .update({ status: "failed", error_code: "email_send_failed" }).eq("id", claimed.id);
       failed++;
+    }
+  }
+  return { sent, skipped, failed };
+}
+
+
+async function sendCompetitionEmailReminders(db: any, prefs: any[], now: Date) {
+  const apiKey = Deno.env.get("BREVO_API_KEY") || "";
+  const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL") || "";
+  if (!apiKey || !senderEmail) return { sent: 0, skipped: 0, failed: 0 };
+  const senderName = Deno.env.get("BREVO_SENDER_NAME") || "DxDrill Study Team";
+  const from = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
+  const to = new Date(now.getTime() + 35 * 60 * 1000).toISOString();
+  const { data: comps, error } = await db.from("competitions").select("id,name,opens_at,closes_at")
+    .or("and(opens_at.gte." + from + ",opens_at.lt." + to + "),and(closes_at.gte." + from + ",closes_at.lt." + to + ")");
+  if (error) throw error;
+  let sent = 0, skipped = 0, failed = 0;
+  for (const comp of (comps || [])) {
+    const opening = new Date(comp.opens_at).getTime() > now.getTime();
+    const kind = opening ? "competition_opening" : "competition_closing";
+    const { data: entries, error: entryError } = await db.from("competition_entries").select("user_id,finished_at").eq("competition_id", comp.id);
+    if (entryError) { skipped++; continue; }
+    const entryMap = new Map((entries || []).map((e: any) => [e.user_id, e]));
+    const targets = prefs.filter((p: any) => p.competition_email_enabled === true &&
+      (opening ? !entryMap.has(p.user_id) : entryMap.has(p.user_id) && !entryMap.get(p.user_id)?.finished_at));
+    for (const pref of targets) {
+      let local; try { local = localParts(now, pref.timezone); } catch { skipped++; continue; }
+      if (inQuiet(local.time, pref.quiet_start, pref.quiet_end)) { skipped++; continue; }
+      const { data: claim, error: claimError } = await db.from("competition_email_reminder_deliveries")
+        .insert({ user_id: pref.user_id, competition_id: comp.id, reminder_type: kind, status: "queued" }).select("id").maybeSingle();
+      if (claimError || !claim) { skipped++; continue; }
+      try {
+        const { data: authData, error: authError } = await db.auth.admin.getUserById(pref.user_id);
+        const account = authData?.user;
+        if (authError || !account?.email || !account.email_confirmed_at) {
+          await db.from("competition_email_reminder_deliveries").update({ status: "skipped", error_code: "no_verified_email" }).eq("id", claim.id);
+          skipped++; continue;
+        }
+        const appUrl = (Deno.env.get("DXDRILL_APP_URL") || "https://oasis-blue.github.io/dxdrill/#competitions").replace(/#.*$/, "#competitions");
+        const message = opening ? comp.name + " opens in about 30 minutes. Get ready to take part." : comp.name + " closes in about 30 minutes. You have not finished your attempt yet.";
+        const response = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST",
+          headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+          body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email: account.email }],
+            subject: opening ? "A DxDrill Daily Challenge is opening soon" : "Your DxDrill Daily Challenge closes soon",
+            textContent: message + "\\n\\nOpen DxDrill: " + appUrl + "\\n\\nManage challenge email reminders in Account → Study reminders.",
+            htmlContent: '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#172033"><h2 style="color:#2457c5">DxDrill Daily Challenge</h2><p>' + message + '</p><p><a href="' + appUrl + '">Open Daily Challenge</a></p><p style="font-size:13px;color:#667085">Manage or turn off challenge emails in Account → Study reminders.</p></div>'
+          }) });
+        if (!response.ok) {
+          await db.from("competition_email_reminder_deliveries").update({ status: "failed", error_code: "brevo_http_" + response.status }).eq("id", claim.id);
+          failed++; continue;
+        }
+        await db.from("competition_email_reminder_deliveries").update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", claim.id);
+        sent++;
+      } catch (e) {
+        console.error("Competition email delivery failed", String(e).slice(0, 180));
+        await db.from("competition_email_reminder_deliveries").update({ status: "failed", error_code: "email_send_failed" }).eq("id", claim.id);
+        failed++;
+      }
     }
   }
   return { sent, skipped, failed };
