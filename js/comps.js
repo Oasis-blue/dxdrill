@@ -44,15 +44,26 @@
                 '<p class="daily-challenge-time">' + esc(detail) + '</p>' +
                 '<a class="btn primary" href="#competitions" style="text-decoration:none">' + action + '</a>';
               if (state !== "closed") {
-                var timer = setInterval(function () {
+                var timer;
+                function updateDailyCountdown() {
                   if (!host.isConnected) { clearInterval(timer); return; }
                   var node = host.querySelector(".daily-challenge-time");
                   if (!node) { clearInterval(timer); return; }
                   var left = (state === "upcoming" ? opens : closes) - Date.now();
-                  if (left <= 0) { clearInterval(timer); node.textContent = "Challenge status updating…"; return; }
-                  var mins = Math.floor(left / 60000), days = Math.floor(mins / 1440), hours = Math.floor((mins % 1440) / 60);
-                  node.textContent = (state === "upcoming" ? "Opens in " : "Closes in ") + (days ? days + "d " : "") + (hours ? hours + "h " : "") + (mins % 60) + "m";
-                }, 30000);
+                  if (left <= 0) {
+                    clearInterval(timer);
+                    node.textContent = "Updating challenge status…";
+                    setTimeout(function () { if (host.isConnected) DX.comps.loadHomeCard(); }, 500);
+                    return;
+                  }
+                  var total = Math.floor(left / 1000), days = Math.floor(total / 86400);
+                  var hours = Math.floor((total % 86400) / 3600), mins = Math.floor((total % 3600) / 60), secs = total % 60;
+                  node.textContent = (state === "upcoming" ? "Opens in " : "Closes in ") +
+                    (days ? days + "d " : "") + (hours || days ? hours + "h " : "") +
+                    mins + "m " + String(secs).padStart(2, "0") + "s";
+                }
+                updateDailyCountdown();
+                timer = setInterval(updateDailyCountdown, 1000);
               }
             });
         });
