@@ -264,3 +264,33 @@ Both are verified:false and require academic review. Existing curriculum topic I
 ### Source answer-key review
 
 The printed answer explanations for the numerical and clinical items sampled across the section were checked against their stated calculations and physiological mechanisms. No additional definite key-versus-explanation contradiction was confirmed in this first pass. This is not independent academic sign-off: diagram interpretation, source item quality and the remaining item-by-item answer audit still require review.
+
+
+## Unit VI item-level reconciliation checkpoint — 2 December 2026
+
+The Unit VI source section, Blood cells, immunity, and blood coagulation, was inspected directly (PDF pages 172–185 for 61 numbered questions and pages 185–192 for the printed answer explanations). It includes erythropoiesis and red-cell disorders, leukocyte trafficking and inflammation, innate/adaptive immunity, ABO/Rh compatibility, platelet transfusion, coagulation pathways, haemostatic tests and anticoagulant/thrombolytic drugs.
+
+### Existing DxDrill coverage mapped
+
+- **Red cells and erythropoiesis:** pb-red-blood-cells (38 items) already covers erythropoiesis/EPO, reticulocytes, red-cell indices, iron/B12/folate, haemoglobin, hemolysis, anemia and polycythemia. This maps the major concepts in source questions 1–17.
+- **Leukocytes, inflammation and immunity:** pb-white-blood-cells-and-immunity (60 items) covers leukocyte classes, neutrophil adhesion/extravasation, phagocytosis, eosinophils, basophils/mast cells, macrophages, complement, MHC, T/B cells, antibodies, hypersensitivity and immunodeficiency. This maps source questions 18–39.
+- **Blood groups and transfusion:** pb-blood-groups (5 items) covers ABO compatibility, Rh prophylaxis, inheritance, transfusion reactions and antigen systems. This covers the central concepts in source questions 40–49, although figure-based typing and platelet-product compatibility need separate review.
+- **Platelets and coagulation:** pb-platelets-and-haemostasis (5 items before this batch) covers primary haemostasis, aspirin, vitamin K-dependent factors, mixing studies and fibrinolysis. Source questions 50–61 exposed narrower practice gaps in fibrin stabilisation and interpretation of routine coagulation screens.
+
+### Targeted reinforcement additions
+
+Two independently worded MCQs were added to pb-platelets-and-haemostasis:
+
+- pb-platelets-and-haemostasis-006: factor XIII deficiency and unstable fibrin clot formation.
+- pb-platelets-and-haemostasis-007: interpretation of prolonged aPTT with normal PT/bleeding time and correction on mixing.
+
+Both are verified:false and require academic review. Existing curriculum topics and previously verified flags were not changed.
+
+### Source answer-key inconsistencies flagged
+
+1. **Question 27:** the printed key selects agranulocytosis, while the explanation concludes acute leukaemia. The stated differential count and total WBC also require clinical re-evaluation; neither the key nor explanation should be treated as definitive.
+2. **Question 43:** the explanation repeats the anti-B reaction statement in both the positive and negative directions. The blood-typing figure and original assay need visual verification before relying on the rationale.
+3. **Question 44:** the stem asks about platelet donor compatibility, but the explanation switches to compatibility of donor plasma. The rationale therefore does not directly support the selected option.
+4. **Question 47:** the stem specifies an Rh-positive mother, but the explanation incorrectly describes an Rh-negative mother. The keyed conclusion that Rh-mediated HDN is not expected from this pairing is consistent with the stem; the explanation is not.
+
+These are source-level flags, not silent corrections to DxDrill. The source answer explanations were reviewed for internal consistency but have not been independently certified. Figure-dependent questions 3–6, 9, 14, 42–43 and the complete question-to-bank matching still need final review.
