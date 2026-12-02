@@ -1,4 +1,5 @@
 -- DxDrill update-43: independent Daily Challenge email reminders.
+-- Run after update-42.sql. This migration is additive and safe to rerun.
 alter table public.study_reminder_preferences add column if not exists competition_email_enabled boolean not null default false;
 create table if not exists public.competition_email_reminder_deliveries (
  id bigint generated always as identity primary key,
