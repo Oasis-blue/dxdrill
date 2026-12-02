@@ -51,6 +51,7 @@ async function sendDueReminders() {
   const now = new Date();
   let checked = 0, sent = 0, skipped = 0, failed = 0;
   for (const pref of (prefs || [])) {
+    if (!pref.enabled) continue;
     let local;
     try { local = localParts(now, pref.timezone); } catch { failed++; continue; }
     checked++;
