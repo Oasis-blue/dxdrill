@@ -124,8 +124,8 @@
   var GATE = { cards: "cards", competitions: "competitions", live: "live", debates: "debates", polls: "polls" };
   var DATA_PAGES = { practice: 1, exam: 1, hall: 1, cards: 1, spotter: 1, truefalse: 1, studygroups: 1 };
   function navVisibility() {
-    var F = DX.features, polls = document.querySelector('[data-nav="polls"]'), play = document.querySelector('[data-nav="play"]');
-    if (polls) polls.hidden = !F.on("polls");
+    var F = DX.features, polls = document.querySelectorAll('[data-nav="polls"]'), play = document.querySelector('[data-nav="play"]');
+    polls.forEach(function (a) { a.hidden = !F.on("polls"); });
     if (play) play.hidden = false;
   }
   var routes = {
@@ -173,7 +173,32 @@
       c.sb.rpc("page_ping", { p_device: dev, p_page: h }).then(function () { }, function () { });
     } catch (e) { }
   }
+  var moreToggle = document.getElementById("mobile-more-toggle");
+  var moreMenu = document.getElementById("mobile-more-menu");
+  function closeMobileMore() {
+    if (!moreToggle || !moreMenu) return;
+    moreMenu.hidden = true;
+    moreToggle.setAttribute("aria-expanded", "false");
+  }
+  if (moreToggle && moreMenu) {
+    moreToggle.addEventListener("click", function () {
+      var opening = moreMenu.hidden;
+      moreMenu.hidden = !opening;
+      moreToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!moreMenu.hidden && !moreMenu.contains(e.target) && !moreToggle.contains(e.target)) closeMobileMore();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !moreMenu.hidden) { closeMobileMore(); moreToggle.focus(); }
+    });
+    moreMenu.addEventListener("click", function (e) {
+      if (e.target.closest("a[data-nav]")) closeMobileMore();
+    });
+  }
+
   function route() {
+    closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
     var bb = document.getElementById("backbar"); if (bb) bb.hidden = true;
     if (!routes[h]) {
@@ -211,6 +236,10 @@
       var incident = DX.errors ? DX.errors.capture(h === "exam" ? "EXAM-LOAD-001" : "APP-JS-001", err, "Module render: " + h, false) : null;
       app.innerHTML = '<div class="wrap stack dx-error-page"><p class="eyebrow">Something went wrong</p><h1>We couldn’t open this page.</h1><p class="lede">Your other DxDrill pages should remain available. Try again, or report this problem.</p>' +
         (incident ? '<p class="dx-error-code"><b>' + incident.code + '</b><button class="btn small" data-dx-copy="' + incident.code + '">Copy code</button><button class="btn small primary" data-dx-report="' + incident.code + '">Report problem</button></p>' : '') + '</div>';
+    }
+    if (moreToggle) {
+      var moreRoutes = { play: 1, hall: 1, board: 1, polls: 1, account: 1 };
+      moreToggle.classList.toggle("is-active", !!moreRoutes[h]);
     }
     window.scrollTo(0, 0);
     if (DX.tips) DX.tips.page(h);
