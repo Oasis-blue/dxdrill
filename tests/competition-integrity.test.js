@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, "..");
 const setup = fs.readFileSync(path.join(root, "supabase/setup.sql"), "utf8");
 const migration = fs.readFileSync(path.join(root, "supabase/update-52.sql"), "utf8");
 const migration53 = fs.readFileSync(path.join(root, "supabase/update-53.sql"), "utf8");
+const migration55 = fs.readFileSync(path.join(root, "supabase/update-55.sql"), "utf8");
 const comps = fs.readFileSync(path.join(root, "js/comps.js"), "utf8");
 const rooms = fs.readFileSync(path.join(root, "js/rooms.js"), "utf8");
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
@@ -18,6 +19,8 @@ test("fresh setup contains the exact competition-integrity migration", () => {
   assert.match(setup, /Begin update 52/);
   assert.ok(setup.includes(migration53.trim()));
   assert.match(setup, /Begin update 53/);
+  assert.ok(setup.includes(migration55.trim()));
+  assert.match(setup, /Begin update 55/);
   assert.match(readme, /update 52 \(competition question-bank integrity and input validation\)/);
 });
 
@@ -45,11 +48,17 @@ test("question pools and used question IDs are protected from destructive edits"
   assert.match(migration, /pg_advisory_xact_lock\(62026, 52\)/i);
 });
 
-test("student results and answer review remain closed until the competition closes", () => {
+test("answer review defaults to close-only and can be enabled per challenge without opening the leaderboard", () => {
+  assert.match(migration55, /review_while_open boolean not null default false/i);
+  assert.match(migration55, /c\.review_while_open[\s\S]*?e\.finished_at is not null/i);
+  assert.match(migration55, /drop function if exists public\.admin_create_competition/i);
+  assert.match(migration55, /p_review_while_open boolean default false/i);
+  assert.match(migration55, /admin_daily_challenge_analytics/i);
+  assert.match(comps, /p_review_while_open: f\["cf-review-open"\] === "true"/i);
+  assert.match(comps, /Allow students to review their own answers immediately after finishing/i);
+  assert.match(comps, /Review my answers/i);
   assert.match(setup, /results not open/i);
   assert.match(setup, /closes_at <= now\(\)/i);
-  assert.match(comps, /Question IDs used in past attempts are preserved for review/i);
-  assert.match(comps, /Results open when the competition closes/i);
 });
 
 test("Live Room answers are membership-checked, timed and server-marked", () => {
