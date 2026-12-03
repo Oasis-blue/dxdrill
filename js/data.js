@@ -199,7 +199,12 @@ window.DX = window.DX || {};
       DX.loadingQuestions = true;
       DX.questionsReady = false;
       DX.partial = true;
-      DX.loadComplete = pool(jobs, 4).then(function () {
+      /* Avoid saturating slow mobile connections. */
+      var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var concurrentLoads = 4;
+      if (connection && (connection.saveData || connection.effectiveType === "2g" || (Number(connection.downlink) > 0 && Number(connection.downlink) <= 0.5))) concurrentLoads = 1;
+      else if (connection && (connection.effectiveType === "3g" || (Number(connection.downlink) > 0 && Number(connection.downlink) < 1))) concurrentLoads = 2;
+      DX.loadComplete = pool(jobs, concurrentLoads).then(function () {
         DX.dataLoad.complete = true;
         DX.dataLoad.incomplete = DX.dataLoad.questionFilesFailed.length > 0 || DX.dataLoad.termFilesFailed.length > 0;
         DX.loadingQuestions = false;
