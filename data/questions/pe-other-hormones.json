@@ -23,12 +23,12 @@
       "sub": "Thyroid hormone",
       "q": "A child with untreated congenital hypothyroidism has impaired growth and neurodevelopment. Which thyroid hormone action is especially important for normal early brain development?",
       "options": [
-        "Promotion of neuronal differentiation and maturation",
         "Suppression of all synaptic activity",
+        "Promotion of neuronal differentiation and maturation",
         "Inhibition of myelination",
         "Prevention of skeletal growth-plate activity"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Thyroid hormone is essential for normal brain development, including neuronal differentiation, synapse formation and myelination. Severe deficiency during early life can cause permanent neurodevelopmental impairment if not treated promptly."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Calcitonin",
       "q": "Which cell type secretes calcitonin in response to elevated plasma calcium?",
       "options": [
-        "Thyroid parafollicular C cells",
         "Thyroid follicular cells",
         "Parathyroid chief cells",
+        "Thyroid parafollicular C cells",
         "Adrenal zona glomerulosa cells"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Thyroid parafollicular C cells release calcitonin when plasma calcium rises. Its role in normal adult calcium homeostasis is relatively modest compared with PTH and vitamin D.",
       "verified": false
     },
@@ -54,12 +54,12 @@
       "sub": "Vitamin D activation",
       "q": "Which enzyme in the proximal renal tubule converts 25-hydroxyvitamin D to active 1,25-dihydroxyvitamin D?",
       "options": [
-        "1-alpha-hydroxylase",
         "24-hydroxylase",
         "Thyroid peroxidase",
-        "Aromatase"
+        "Aromatase",
+        "1-alpha-hydroxylase"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Renal 1-alpha-hydroxylase converts 25-hydroxyvitamin D to calcitriol. Its activity is stimulated by PTH and regulated by phosphate and FGF23.",
       "verified": false
     },
@@ -70,12 +70,12 @@
       "sub": "Thyroid hormone transport",
       "q": "Which thyroid hormone is secreted in the greatest quantity by the thyroid gland and is converted in peripheral tissues to the more biologically active T3?",
       "options": [
-        "T3",
         "T4",
+        "T3",
         "Reverse T3",
         "Calcitonin"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The thyroid secretes predominantly thyroxine (T4). Peripheral deiodinases convert T4 to T3, which has greater activity at thyroid hormone receptors.",
       "verified": false
     },
@@ -97,6 +97,424 @@
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 80; original reworded practice item."
       ]
+    },
+    {
+      "id": "pe-other-hormones-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Parathyroid hormone",
+      "q": "Parathyroid hormone increases plasma calcium mainly by:",
+      "options": [
+        "Increasing urinary calcium loss",
+        "Inhibiting intestinal calcium absorption",
+        "Increasing bone resorption and renal calcium reabsorption while promoting calcitriol formation",
+        "Suppressing renal 1-alpha-hydroxylase"
+      ],
+      "answer": 2,
+      "explain": "PTH raises plasma calcium through bone and renal effects and stimulates renal 1-alpha-hydroxylase, increasing calcitriol and intestinal calcium absorption.",
+      "verified": false,
+      "open": {
+        "q": "Parathyroid hormone increases plasma calcium mainly by:",
+        "accept": [
+          "increasing bone resorption and renal calcium reabsorption while promoting calcitriol formation"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Calcitonin",
+      "q": "Calcitonin is secreted by thyroid parafollicular cells and acts mainly to:",
+      "options": [
+        "Increase renal calcium reabsorption",
+        "Stimulate parathyroid hormone secretion",
+        "Increase intestinal phosphate absorption",
+        "Inhibit osteoclastic bone resorption"
+      ],
+      "answer": 3,
+      "explain": "Calcitonin can inhibit osteoclast activity and lower plasma calcium, although its role in day-to-day adult calcium regulation is relatively modest.",
+      "verified": false,
+      "open": {
+        "q": "Calcitonin is secreted by thyroid parafollicular cells and acts mainly to:",
+        "accept": [
+          "inhibit osteoclastic bone resorption"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vitamin D activation",
+      "q": "The final activation step of vitamin D to calcitriol occurs mainly in the:",
+      "options": [
+        "Kidney",
+        "Skin",
+        "Liver",
+        "Intestinal mucosa"
+      ],
+      "answer": 0,
+      "explain": "Renal 1-alpha-hydroxylase converts 25-hydroxyvitamin D to active 1,25-dihydroxyvitamin D (calcitriol), under regulation by PTH, calcium and phosphate.",
+      "verified": false,
+      "open": {
+        "q": "The final activation step of vitamin D to calcitriol occurs mainly in the:",
+        "accept": [
+          "kidney"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Calcitriol",
+      "q": "Calcitriol increases plasma calcium partly by:",
+      "options": [
+        "Blocking intestinal calcium transport",
+        "Increasing intestinal absorption of calcium and phosphate",
+        "Increasing renal calcium excretion",
+        "Inhibiting bone mineralisation in all circumstances"
+      ],
+      "answer": 1,
+      "explain": "Calcitriol increases intestinal absorption of calcium and phosphate and supports normal bone mineralisation when mineral supply is adequate.",
+      "verified": false,
+      "open": {
+        "q": "Calcitriol increases plasma calcium partly by:",
+        "accept": [
+          "increasing intestinal absorption of calcium and phosphate"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Calcium homeostasis",
+      "q": "A fall in plasma ionised calcium stimulates secretion of:",
+      "options": [
+        "Calcitonin",
+        "Insulin",
+        "Parathyroid hormone",
+        "Aldosterone"
+      ],
+      "answer": 2,
+      "explain": "Calcium-sensing receptors on parathyroid cells detect low ionised calcium and increase PTH secretion.",
+      "verified": false,
+      "open": {
+        "q": "A fall in plasma ionised calcium stimulates secretion of:",
+        "accept": [
+          "parathyroid hormone"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Phosphate regulation",
+      "q": "PTH generally causes renal phosphate handling to shift toward:",
+      "options": [
+        "Increased phosphate reabsorption",
+        "Complete cessation of filtration",
+        "Increased phosphate secretion into the gut",
+        "Increased phosphate excretion"
+      ],
+      "answer": 3,
+      "explain": "PTH reduces proximal tubular phosphate reabsorption by downregulating sodium-phosphate cotransporters, increasing urinary phosphate excretion.",
+      "verified": false,
+      "open": {
+        "q": "PTH generally causes renal phosphate handling to shift toward:",
+        "accept": [
+          "increased phosphate excretion"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Growth hormone",
+      "q": "Growth hormone secretion is increased by:",
+      "options": [
+        "Hypoglycaemia and deep sleep",
+        "Hyperglycaemia after a meal",
+        "High circulating IGF-1",
+        "Somatostatin"
+      ],
+      "answer": 0,
+      "explain": "GH secretion is stimulated by GHRH, ghrelin, sleep and hypoglycaemia, and inhibited by somatostatin and IGF-1 feedback.",
+      "verified": false,
+      "open": {
+        "q": "Growth hormone secretion is increased by:",
+        "accept": [
+          "hypoglycaemia and deep sleep"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "IGF-1",
+      "q": "Insulin-like growth factor 1 is produced predominantly by the liver in response to:",
+      "options": [
+        "ACTH",
+        "Growth hormone",
+        "TSH",
+        "Prolactin"
+      ],
+      "answer": 1,
+      "explain": "GH stimulates hepatic IGF-1 production, which mediates many growth-promoting effects on cartilage, bone and soft tissues.",
+      "verified": false,
+      "open": {
+        "q": "Insulin-like growth factor 1 is produced predominantly by the liver in response to:",
+        "accept": [
+          "growth hormone"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prolactin inhibition",
+      "q": "A dopamine D2 receptor antagonist can cause hyperprolactinaemia because it:",
+      "options": [
+        "Stimulates dopamine release",
+        "Blocks prolactin receptors",
+        "Removes tonic inhibition of lactotrophs",
+        "Increases prolactin clearance"
+      ],
+      "answer": 2,
+      "explain": "Dopamine acting at D2 receptors inhibits prolactin release. D2 antagonists remove this inhibition and may increase serum prolactin.",
+      "verified": false,
+      "open": {
+        "q": "A dopamine D2 receptor antagonist can cause hyperprolactinaemia because it:",
+        "accept": [
+          "removes tonic inhibition of lactotrophs"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Melatonin",
+      "q": "Melatonin is secreted by the pineal gland and helps regulate:",
+      "options": [
+        "Plasma calcium",
+        "Blood glucose after meals",
+        "Renal sodium excretion",
+        "Circadian timing and sleep-wake rhythms"
+      ],
+      "answer": 3,
+      "explain": "Pineal melatonin secretion rises in darkness and signals biological night, helping synchronise circadian rhythms.",
+      "verified": false,
+      "open": {
+        "q": "Melatonin is secreted by the pineal gland and helps regulate:",
+        "accept": [
+          "circadian timing and sleep-wake rhythms"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Erythropoietin",
+      "q": "Erythropoietin is produced mainly by the adult:",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Spleen",
+        "Bone marrow erythroblasts"
+      ],
+      "answer": 0,
+      "explain": "Renal interstitial fibroblast-like cells produce erythropoietin in response to tissue hypoxia, stimulating erythroid progenitors in bone marrow.",
+      "verified": false,
+      "open": {
+        "q": "Erythropoietin is produced mainly by the adult:",
+        "accept": [
+          "kidney"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renin",
+      "q": "Renin is released from juxtaglomerular cells in response to:",
+      "options": [
+        "Raised renal perfusion pressure alone",
+        "Reduced renal perfusion pressure, reduced macula densa NaCl or sympathetic beta-1 stimulation",
+        "High plasma potassium alone",
+        "Increased atrial stretch"
+      ],
+      "answer": 1,
+      "explain": "Renin release is stimulated by reduced afferent arteriolar pressure, low macula densa sodium chloride delivery and sympathetic beta-1 activation.",
+      "verified": false,
+      "open": {
+        "q": "Renin is released from juxtaglomerular cells in response to:",
+        "accept": [
+          "reduced renal perfusion pressure, reduced macula densa nacl or sympathetic beta-1 stimulation"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Atrial natriuretic peptide",
+      "q": "Atrial natriuretic peptide is released in response to:",
+      "options": [
+        "Low atrial pressure",
+        "Hypoglycaemia",
+        "Atrial stretch from increased blood volume",
+        "Low plasma calcium"
+      ],
+      "answer": 2,
+      "explain": "Atrial stretch stimulates ANP release, promoting natriuresis and vasodilation and opposing renin-angiotensin-aldosterone activity.",
+      "verified": false,
+      "open": {
+        "q": "Atrial natriuretic peptide is released in response to:",
+        "accept": [
+          "atrial stretch from increased blood volume"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ANP action",
+      "q": "A major renal effect of ANP is:",
+      "options": [
+        "Increasing aldosterone secretion",
+        "Increasing collecting-duct water reabsorption",
+        "Stimulating renin release",
+        "Increasing sodium and water excretion"
+      ],
+      "answer": 3,
+      "explain": "ANP promotes natriuresis and diuresis through renal haemodynamic and tubular effects and suppresses renin and aldosterone.",
+      "verified": false,
+      "open": {
+        "q": "A major renal effect of ANP is:",
+        "accept": [
+          "increasing sodium and water excretion"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thymosin",
+      "q": "Thymic hormones such as thymosin are associated with maturation of:",
+      "options": [
+        "T lymphocytes",
+        "Erythrocytes",
+        "Platelets",
+        "Hepatocytes"
+      ],
+      "answer": 0,
+      "explain": "The thymus provides a specialised environment and thymic factors supporting T-cell differentiation and maturation.",
+      "verified": false,
+      "open": {
+        "q": "Thymic hormones such as thymosin are associated with maturation of:",
+        "accept": [
+          "t lymphocytes"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Leptin",
+      "q": "Leptin is secreted mainly by adipocytes and signals:",
+      "options": [
+        "Low plasma oxygen",
+        "Adequacy of energy stores to hypothalamic appetite-regulating pathways",
+        "Increased plasma calcium",
+        "Renal sodium depletion"
+      ],
+      "answer": 1,
+      "explain": "Leptin reflects adipose energy stores and acts on hypothalamic circuits to reduce appetite and influence energy expenditure.",
+      "verified": false,
+      "open": {
+        "q": "Leptin is secreted mainly by adipocytes and signals:",
+        "accept": [
+          "adequacy of energy stores to hypothalamic appetite-regulating pathways"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ghrelin",
+      "q": "Ghrelin is produced mainly by the stomach and tends to:",
+      "options": [
+        "Suppress appetite",
+        "Increase insulin sensitivity directly",
+        "Stimulate appetite and GH release",
+        "Inhibit gastric motility completely"
+      ],
+      "answer": 2,
+      "explain": "Ghrelin rises before meals and stimulates hunger through hypothalamic pathways; it also stimulates GH secretion.",
+      "verified": false,
+      "open": {
+        "q": "Ghrelin is produced mainly by the stomach and tends to:",
+        "accept": [
+          "stimulate appetite and gh release"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adiponectin",
+      "q": "Adiponectin is an adipokine that generally:",
+      "options": [
+        "Promotes severe insulin resistance",
+        "Raises circulating LDL by inhibiting clearance",
+        "Suppresses fatty-acid oxidation",
+        "Improves insulin sensitivity"
+      ],
+      "answer": 3,
+      "explain": "Adiponectin is associated with improved insulin sensitivity and fatty-acid oxidation; levels are often reduced in obesity.",
+      "verified": false,
+      "open": {
+        "q": "Adiponectin is an adipokine that generally:",
+        "accept": [
+          "improves insulin sensitivity"
+        ]
+      }
+    },
+    {
+      "id": "pe-other-hormones-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Gastrin",
+      "q": "Gastrin is secreted by gastric G cells and stimulates:",
+      "options": [
+        "Gastric acid secretion and mucosal growth",
+        "Pancreatic bicarbonate secretion only",
+        "Gallbladder relaxation",
+        "Colonic water secretion"
+      ],
+      "answer": 0,
+      "explain": "Gastrin stimulates parietal-cell acid secretion indirectly and promotes growth of the gastric mucosa.",
+      "verified": false,
+      "open": {
+        "q": "Gastrin is secreted by gastric G cells and stimulates:",
+        "accept": [
+          "gastric acid secretion and mucosal growth"
+        ]
+      }
     }
   ]
 }
