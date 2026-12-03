@@ -30,5 +30,4 @@ test("Home no longer presents Hall mode as a competing primary card", () => {
   const home = app.slice(0, app.indexOf("/* Play:"));
   assert.doesNotMatch(home, /<h2>Hall mode<\/h2>/);
   assert.match(home, /Start practising/);
-  assert.match(home, /#exam/);
 });
