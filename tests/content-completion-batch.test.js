@@ -34,6 +34,11 @@ test("systemic histology MCQ and term banks are registered and structurally comp
     assert.equal(mcq.topic, topic);
     assert.equal(mcq.questions.length, 8);
 
+    const answerDistribution = [0, 1, 2, 3].map(index =>
+      mcq.questions.filter(q => q.answer === index).length);
+    assert.deepEqual(answerDistribution, [2, 2, 2, 2],
+      "answer keys should be balanced across the four option positions: " + topic);
+
     for (const q of mcq.questions) {
       assert.equal(q.type, "mcq");
       assert.ok(q.id && q.q && q.explain);
