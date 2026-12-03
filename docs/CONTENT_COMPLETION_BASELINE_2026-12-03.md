@@ -501,3 +501,30 @@ The urinary-system topic already had T/F coverage, so it was not duplicated. MCQ
 | Terms files listed in manifest | 172 |
 
 Pathology now has 31 remaining MCQ/terms topic gaps and 35 remaining T/F gaps.
+
+
+## Batch 16 — third Pathology content batch
+
+Added five more Pathology topics:
+
+- 40 MCQs and 25 terminology prompts across head and neck pathology, urinalysis/CSF examination, fluid-electrolyte and acid-base disorders, glucose homeostasis/diabetes, and proteins/enzymes/lipids in diagnosis.
+- 12 source-linked T/F stems (48 statements) for the four topics that previously lacked T/F coverage: head and neck, urinalysis/CSF, fluid-electrolyte/acid-base, and diagnostic proteins/enzymes/lipids.
+
+The glucose/diabetes topic already had T/F coverage, so it was not duplicated. MCQ answer positions are balanced, open-answer synonyms are present, and terminology clues were checked for answer leakage. New material remains unverified.
+
+### Current coverage after batch 16
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 168 |
+| Topics still missing an MCQ file | 190 |
+| Terms topic files | 168 |
+| Topics still missing a terms file | 190 |
+| T/F stems in the banks | 665 |
+| Curriculum topics represented in T/F | 170 |
+| Topics still missing T/F coverage | 188 |
+| MCQ files listed in manifest | 194 |
+| Terms files listed in manifest | 177 |
+
+Pathology now has 26 remaining MCQ/terms topic gaps and 31 remaining T/F gaps.
