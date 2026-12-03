@@ -528,3 +528,30 @@ The glucose/diabetes topic already had T/F coverage, so it was not duplicated. M
 | Terms files listed in manifest | 177 |
 
 Pathology now has 26 remaining MCQ/terms topic gaps and 31 remaining T/F gaps.
+
+
+## Batch 17 — fourth Pathology content batch
+
+Added five Chemical Pathology topics:
+
+- 40 MCQs and 25 terminology prompts across calcium/phosphate and metabolic bone disease, liver/renal/GI function tests, endocrine chemical pathology, vitamins/trace elements/nutritional disorders, and tumour markers.
+- 15 source-linked T/F stems (60 statements) across the same five topics.
+
+The new material includes interpretation limits for common tests, not just memorised reference values. MCQ answer positions are balanced, open-answer synonyms are present, and terminology clues were checked for answer leakage. Generated content remains unverified.
+
+### Current coverage after batch 17
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 173 |
+| Topics still missing an MCQ file | 185 |
+| Terms topic files | 173 |
+| Topics still missing a terms file | 185 |
+| T/F stems in the banks | 680 |
+| Curriculum topics represented in T/F | 175 |
+| Topics still missing T/F coverage | 183 |
+| MCQ files listed in manifest | 200 |
+| Terms files listed in manifest | 182 |
+
+Pathology now has 21 remaining MCQ/terms topic gaps and 26 remaining T/F gaps.
