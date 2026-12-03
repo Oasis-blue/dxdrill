@@ -44,6 +44,7 @@ test("question pools and used question IDs are protected from destructive edits"
 test("student results and answer review remain closed until the competition closes", () => {
   assert.match(setup, /results not open/i);
   assert.match(setup, /closes_at <= now\(\)/i);
+  assert.match(comps, /Question IDs used in past attempts are preserved for review/i);
   assert.match(comps, /Results open when the competition closes/i);
 });
 
