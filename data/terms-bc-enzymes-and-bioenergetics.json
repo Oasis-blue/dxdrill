@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "bc-enzymes-and-bioenergetics",
+      "sub": "Enzyme kinetics",
+      "term": "Michaelis constant",
+      "clues": [
+        "The substrate concentration at which an enzyme-catalysed reaction reaches half its maximum velocity in the simple Michaelis-Menten model",
+        "It is often used as an indicator of apparent substrate affinity",
+        "Its value is affected by enzyme-substrate kinetic properties"
+      ],
+      "forbidden": [
+        "Km",
+        "Vmax",
+        "substrate",
+        "velocity",
+        "enzyme"
+      ]
+    },
+    {
+      "topic": "bc-enzymes-and-bioenergetics",
+      "sub": "Enzyme kinetics",
+      "term": "Maximum reaction velocity",
+      "clues": [
+        "The limiting rate approached when an enzyme is saturated with substrate",
+        "It is proportional to the concentration of active enzyme under fixed conditions",
+        "It is reduced by inhibitors that decrease the amount of functional enzyme"
+      ],
+      "forbidden": [
+        "Vmax",
+        "Km",
+        "substrate",
+        "enzyme",
+        "velocity"
+      ]
+    },
+    {
+      "topic": "bc-enzymes-and-bioenergetics",
+      "sub": "Enzyme inhibition",
+      "term": "Competitive inhibition",
+      "clues": [
+        "A reversible inhibition pattern in which an inhibitor competes with substrate for the active site",
+        "It increases the apparent Michaelis constant without changing maximum velocity in the simple model",
+        "Its effect can be overcome by increasing substrate concentration"
+      ],
+      "forbidden": [
+        "noncompetitive",
+        "active site",
+        "Km",
+        "Vmax",
+        "inhibitor"
+      ]
+    },
+    {
+      "topic": "bc-enzymes-and-bioenergetics",
+      "sub": "Mitochondrial bioenergetics",
+      "term": "Oxidative phosphorylation",
+      "clues": [
+        "The process by which electron transport is coupled to ATP synthesis across the inner mitochondrial membrane",
+        "It depends on a proton electrochemical gradient",
+        "Oxygen serves as the final electron acceptor in the respiratory chain"
+      ],
+      "forbidden": [
+        "glycolysis",
+        "ATP synthase",
+        "oxygen",
+        "electron transport",
+        "mitochondria"
+      ]
+    },
+    {
+      "topic": "bc-enzymes-and-bioenergetics",
+      "sub": "Bioenergetics",
+      "term": "Substrate-level phosphorylation",
+      "clues": [
+        "Direct formation of ATP or GTP by transfer of a phosphate group from a high-energy intermediate",
+        "It occurs in glycolysis and the citric acid cycle",
+        "It does not require an intact respiratory chain or proton gradient"
+      ],
+      "forbidden": [
+        "oxidative",
+        "ATP",
+        "phosphate",
+        "mitochondria",
+        "electron"
+      ]
+    }
+  ]
+}
