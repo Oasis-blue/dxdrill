@@ -8,12 +8,12 @@
       "sub": "Insulin secretion",
       "q": "A rise in blood glucose enters pancreatic beta cells and is metabolised. Which event links this metabolism to insulin granule exocytosis?",
       "options": [
-        "Opening of ATP-sensitive K+ channels and membrane hyperpolarisation",
         "Closure of ATP-sensitive K+ channels, membrane depolarisation and opening of voltage-gated Ca2+ channels",
+        "Opening of ATP-sensitive K+ channels and membrane hyperpolarisation",
         "Inhibition of Ca2+ entry and reduced intracellular calcium",
         "Activation of alpha-cell glucagon receptors on beta cells"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Glucose metabolism raises the ATP/ADP ratio in beta cells. ATP-sensitive K+ channels close, depolarising the membrane; voltage-gated Ca2+ channels then open and Ca2+ entry triggers insulin granule exocytosis."
     },
     {
@@ -23,12 +23,12 @@
       "sub": "Glucagon",
       "q": "During an overnight fast, plasma glucose is maintained partly by glucagon. Which hepatic process is stimulated early by this hormone?",
       "options": [
-        "Glycogenolysis",
         "Glycogen synthesis",
+        "Glycogenolysis",
         "Conversion of glucose to fatty acids",
         "Suppression of gluconeogenesis"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Glucagon acts on hepatocytes through cAMP-dependent signalling to stimulate glycogenolysis and gluconeogenesis while inhibiting glycogen synthesis. Glycogenolysis is an important early source of glucose during fasting."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Insulin secretion",
       "q": "A rise in blood glucose stimulates insulin release from pancreatic beta cells. Which event directly triggers voltage-gated calcium-channel opening?",
       "options": [
-        "Closure of ATP-sensitive potassium channels and membrane depolarisation",
         "Opening of ATP-sensitive potassium channels and hyperpolarisation",
         "Inhibition of glucose metabolism and reduced ATP production",
+        "Closure of ATP-sensitive potassium channels and membrane depolarisation",
         "Activation of chloride secretion into the islets"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Glucose metabolism raises the ATP/ADP ratio, closing ATP-sensitive K+ channels. Reduced K+ efflux depolarises the beta-cell membrane, opening voltage-gated Ca2+ channels and promoting insulin exocytosis.",
       "verified": false,
       "open": {
@@ -60,12 +60,12 @@
       "sub": "Glucagon",
       "q": "A fasting patient has increased hepatic glucose output. Which intracellular second messenger is primarily increased when glucagon binds its hepatocyte receptor?",
       "options": [
-        "cAMP",
         "cGMP",
         "IP3 alone",
-        "Intracellular chloride"
+        "Intracellular chloride",
+        "cAMP"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The hepatic glucagon receptor is Gs-coupled. Activation stimulates adenylyl cyclase, raises cAMP and activates protein kinase A, promoting glycogenolysis and gluconeogenesis.",
       "verified": false,
       "open": {
@@ -100,11 +100,11 @@
       "q": "Which pancreatic islet cell type secretes somatostatin?",
       "options": [
         "Alpha cell",
-        "Beta cell",
         "Delta cell",
+        "Beta cell",
         "PP cell"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Delta cells secrete somatostatin, which locally inhibits secretion of insulin and glucagon.",
       "verified": false
     },
@@ -116,11 +116,11 @@
       "q": "During prolonged fasting, which hormonal change helps preserve plasma glucose while reducing peripheral glucose utilisation?",
       "options": [
         "Increased insulin and decreased glucagon",
-        "Decreased insulin and increased glucagon",
         "Increased insulin and increased somatostatin",
+        "Decreased insulin and increased glucagon",
         "Decreased glucagon and increased incretin secretion"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Fasting lowers insulin and raises the glucagon-to-insulin ratio, promoting hepatic glycogenolysis and gluconeogenesis.",
       "verified": false
     },
@@ -132,11 +132,11 @@
       "q": "A patient with severe hyperkalaemia is given intravenous insulin with glucose. Which immediate effect of insulin helps lower the plasma potassium concentration?",
       "options": [
         "Increased potassium secretion by pancreatic alpha cells",
-        "Increased movement of potassium from extracellular fluid into cells",
         "Inhibition of Na+/K+-ATPase in skeletal muscle",
-        "Increased potassium release from hepatocytes"
+        "Increased potassium release from hepatocytes",
+        "Increased movement of potassium from extracellular fluid into cells"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Insulin stimulates cellular Na+/K+-ATPase activity and shifts potassium into cells, particularly skeletal muscle, lowering extracellular potassium. Glucose is co-administered to reduce the risk of hypoglycaemia.",
       "verified": false,
       "references": [
@@ -151,17 +151,369 @@
       "sub": "Regulation of insulin secretion",
       "q": "A person eats a meal containing both carbohydrate and protein. Which combination most strongly promotes pancreatic beta-cell insulin secretion?",
       "options": [
-        "Glucose alone is inhibitory and amino acids suppress insulin release",
         "Glucose and insulinotropic amino acids act together to enhance insulin secretion",
+        "Glucose alone is inhibitory and amino acids suppress insulin release",
         "Somatostatin and amino acids stimulate insulin secretion",
         "Glucagon directly blocks glucose-stimulated insulin secretion"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Glucose is the principal physiological stimulus for insulin secretion. Several amino acids, especially arginine and leucine, also stimulate beta cells; when glucose and insulinotropic amino acids are present together, insulin secretion is enhanced.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 78; original reworded practice item."
       ]
+    },
+    {
+      "id": "pe-pancreas-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Insulin source",
+      "q": "Insulin is secreted by which pancreatic islet cell? ",
+      "options": [
+        "Alpha cell",
+        "Beta cell",
+        "Delta cell",
+        "PP cell"
+      ],
+      "answer": 1,
+      "explain": "Beta cells of the pancreatic islets synthesise and secrete insulin in response to increased blood glucose and other nutrient signals.",
+      "verified": false,
+      "open": {
+        "q": "Insulin is secreted by which pancreatic islet cell?",
+        "accept": [
+          "beta cell"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Glucagon source",
+      "q": "Glucagon is secreted by:",
+      "options": [
+        "Beta cells",
+        "Delta cells",
+        "Alpha cells",
+        "Acinar cells"
+      ],
+      "answer": 2,
+      "explain": "Alpha cells secrete glucagon, which raises blood glucose by stimulating hepatic glycogenolysis and gluconeogenesis.",
+      "verified": false,
+      "open": {
+        "q": "Glucagon is secreted by:",
+        "accept": [
+          "alpha cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Insulin receptor",
+      "q": "The insulin receptor belongs to which receptor class? ",
+      "options": [
+        "G-protein-coupled receptor",
+        "Ligand-gated ion channel",
+        "Nuclear steroid receptor",
+        "Receptor tyrosine kinase"
+      ],
+      "answer": 3,
+      "explain": "The insulin receptor is a transmembrane receptor tyrosine kinase. Ligand binding triggers autophosphorylation and downstream signalling.",
+      "verified": false,
+      "open": {
+        "q": "The insulin receptor belongs to which receptor class?",
+        "accept": [
+          "receptor tyrosine kinase"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "GLUT4",
+      "q": "Insulin stimulates glucose uptake into skeletal muscle and adipose tissue mainly by promoting translocation of:",
+      "options": [
+        "GLUT4",
+        "GLUT2",
+        "GLUT5",
+        "SGLT1"
+      ],
+      "answer": 0,
+      "explain": "Insulin signalling promotes movement of GLUT4-containing vesicles to the cell membrane in skeletal muscle and adipose tissue, increasing glucose uptake.",
+      "verified": false,
+      "open": {
+        "q": "Insulin stimulates glucose uptake into skeletal muscle and adipose tissue mainly by promoting translocation of:",
+        "accept": [
+          "glut4"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Insulin action",
+      "q": "Which hepatic process is inhibited by insulin? ",
+      "options": [
+        "Glycogen synthesis",
+        "Gluconeogenesis",
+        "Lipogenesis",
+        "Protein synthesis"
+      ],
+      "answer": 1,
+      "explain": "Insulin suppresses hepatic gluconeogenesis and glycogenolysis while promoting glycogen synthesis, glycolysis and lipogenesis.",
+      "verified": false,
+      "open": {
+        "q": "Which hepatic process is inhibited by insulin?",
+        "accept": [
+          "gluconeogenesis"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Glucagon action",
+      "q": "Glucagon acts most strongly on the liver to stimulate:",
+      "options": [
+        "Glycogen synthesis",
+        "Glucose uptake through GLUT4",
+        "Glycogenolysis and gluconeogenesis",
+        "Fatty-acid synthesis"
+      ],
+      "answer": 2,
+      "explain": "Glucagon binds hepatic Gs-coupled receptors, raising cAMP and activating pathways that increase hepatic glucose output.",
+      "verified": false,
+      "open": {
+        "q": "Glucagon acts most strongly on the liver to stimulate:",
+        "accept": [
+          "glycogenolysis and gluconeogenesis"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Somatostatin",
+      "q": "Pancreatic delta cells secrete somatostatin, which generally:",
+      "options": [
+        "Stimulates insulin and glucagon equally",
+        "Activates pancreatic acinar enzymes",
+        "Increases intestinal glucose absorption",
+        "Inhibits insulin and glucagon secretion"
+      ],
+      "answer": 3,
+      "explain": "Somatostatin acts locally within islets to inhibit both insulin and glucagon release and also suppresses gastrointestinal secretions.",
+      "verified": false,
+      "open": {
+        "q": "Pancreatic delta cells secrete somatostatin, which generally:",
+        "accept": [
+          "inhibits insulin and glucagon secretion"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Incretins",
+      "q": "GLP-1 increases glucose-dependent insulin secretion and is released mainly from:",
+      "options": [
+        "Intestinal L cells",
+        "Gastric parietal cells",
+        "Pancreatic alpha cells",
+        "Hepatic stellate cells"
+      ],
+      "answer": 0,
+      "explain": "GLP-1 is an incretin released by intestinal L cells after nutrient ingestion. It enhances glucose-dependent insulin secretion and suppresses glucagon.",
+      "verified": false,
+      "open": {
+        "q": "GLP-1 increases glucose-dependent insulin secretion and is released mainly from:",
+        "accept": [
+          "intestinal l cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "GIP",
+      "q": "Glucose-dependent insulinotropic polypeptide (GIP) is secreted mainly by:",
+      "options": [
+        "I cells of the distal ileum",
+        "K cells of the proximal small intestine",
+        "Chief cells of the stomach",
+        "Pancreatic beta cells"
+      ],
+      "answer": 1,
+      "explain": "GIP is released by K cells, mainly in the duodenum and jejunum, in response to oral nutrients and contributes to the incretin effect.",
+      "verified": false,
+      "open": {
+        "q": "Glucose-dependent insulinotropic polypeptide (GIP) is secreted mainly by:",
+        "accept": [
+          "k cells of the proximal small intestine"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Diabetes mellitus",
+      "q": "Type 1 diabetes mellitus results primarily from:",
+      "options": [
+        "Insulin resistance alone",
+        "Excess glucagon secretion only",
+        "Autoimmune destruction of pancreatic beta cells",
+        "Deficiency of pancreatic amylase"
+      ],
+      "answer": 2,
+      "explain": "Type 1 diabetes is caused by immune-mediated beta-cell destruction, resulting in absolute insulin deficiency.",
+      "verified": false,
+      "open": {
+        "q": "Type 1 diabetes mellitus results primarily from:",
+        "accept": [
+          "autoimmune destruction of pancreatic beta cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Type 2 diabetes",
+      "q": "The central metabolic defect in early type 2 diabetes is usually:",
+      "options": [
+        "Absolute absence of glucagon",
+        "Autoimmune destruction of alpha cells",
+        "Excess insulin sensitivity",
+        "Insulin resistance with progressive beta-cell dysfunction"
+      ],
+      "answer": 3,
+      "explain": "Type 2 diabetes typically begins with insulin resistance; beta cells initially compensate but may progressively fail to maintain adequate insulin secretion.",
+      "verified": false,
+      "open": {
+        "q": "The central metabolic defect in early type 2 diabetes is usually:",
+        "accept": [
+          "insulin resistance with progressive beta-cell dysfunction"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "C-peptide",
+      "q": "C-peptide measurement is useful because it reflects:",
+      "options": [
+        "Endogenous insulin secretion",
+        "Injected insulin concentration",
+        "Glucagon secretion",
+        "Renal glucose threshold"
+      ],
+      "answer": 0,
+      "explain": "C-peptide is cleaved from proinsulin when endogenous insulin is produced and is not present in injected insulin preparations, making it a marker of endogenous secretion.",
+      "verified": false,
+      "open": {
+        "q": "C-peptide measurement is useful because it reflects:",
+        "accept": [
+          "endogenous insulin secretion"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hypoglycaemia",
+      "q": "During hypoglycaemia, which pancreatic hormone rises to promote hepatic glucose output? ",
+      "options": [
+        "Insulin",
+        "Glucagon",
+        "Somatostatin",
+        "Amylin"
+      ],
+      "answer": 1,
+      "explain": "Falling plasma glucose suppresses insulin and stimulates glucagon, which promotes hepatic glycogenolysis and gluconeogenesis.",
+      "verified": false,
+      "open": {
+        "q": "During hypoglycaemia, which pancreatic hormone rises to promote hepatic glucose output?",
+        "accept": [
+          "glucagon"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amylin",
+      "q": "Amylin is co-secreted with insulin by pancreatic beta cells and helps:",
+      "options": [
+        "Stimulate hepatic glycogenolysis",
+        "Increase appetite",
+        "Slow gastric emptying and suppress postprandial glucagon",
+        "Stimulate gastric acid secretion"
+      ],
+      "answer": 2,
+      "explain": "Amylin is released with insulin and contributes to postprandial glucose control by slowing gastric emptying, suppressing glucagon and promoting satiety.",
+      "verified": false,
+      "open": {
+        "q": "Amylin is co-secreted with insulin by pancreatic beta cells and helps:",
+        "accept": [
+          "slow gastric emptying and suppress postprandial glucagon"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pancreatic polypeptide",
+      "q": "Pancreatic polypeptide is secreted by:",
+      "options": [
+        "Alpha cells",
+        "Beta cells",
+        "Delta cells",
+        "PP (F) cells"
+      ],
+      "answer": 3,
+      "explain": "PP cells, also called F cells, secrete pancreatic polypeptide, which influences pancreatic exocrine secretion and gastrointestinal function.",
+      "verified": false,
+      "open": {
+        "q": "Pancreatic polypeptide is secreted by:",
+        "accept": [
+          "pp (f) cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-pancreas-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Insulin deficiency",
+      "q": "In severe insulin deficiency, increased lipolysis and hepatic ketogenesis can lead to:",
+      "options": [
+        "Diabetic ketoacidosis",
+        "Respiratory alkalosis only",
+        "Hypercalcaemia",
+        "Primary metabolic alkalosis"
+      ],
+      "answer": 0,
+      "explain": "Insulin deficiency increases hormone-sensitive lipase activity and fatty-acid delivery to the liver, promoting ketone production and potentially diabetic ketoacidosis.",
+      "verified": false,
+      "open": {
+        "q": "In severe insulin deficiency, increased lipolysis and hepatic ketogenesis can lead to:",
+        "accept": [
+          "diabetic ketoacidosis"
+        ]
+      }
     }
   ]
 }
