@@ -8,20 +8,21 @@
       "sub": "Body Fluid Compartments and Electrolytes",
       "q": "In a healthy 70-kg adult male, total body water accounts for approximately 60% of body weight (42 L), with two-thirds located in the intracellular fluid. Which cation is the principal osmotic determinant of intracellular fluid?",
       "options": [
-        "Potassium",
         "Sodium",
         "Calcium",
-        "Magnesium"
+        "Magnesium",
+        "Potassium"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Potassium (K+, ~140-150 mEq/L) is the major intracellular cation maintained by Na+/K+-ATPase, whereas sodium (Na+, ~140 mEq/L) is the principal extracellular cation.",
       "verified": false,
       "open": {
-        "q": "Name the predominant intracellular cation that determines intracellular fluid osmolality.",
+        "q": "In a healthy 70-kg adult male, total body water accounts for approximately 60% of body weight (42 L), with two-thirds located in the intracellular fluid. Which cation is the principal osmotic determinant of intracellular fluid?",
         "accept": [
           "Potassium",
           "K+",
-          "Potassium ions"
+          "Potassium ions",
+          "potassium"
         ]
       }
     },
@@ -41,10 +42,11 @@
       "explain": "Albumin is the most abundant plasma protein (~3.5-5.0 g/dL) and has a relatively low molecular weight (~66.5 kDa) with a high net negative charge, making it the primary contributor to plasma oncotic pressure.",
       "verified": false,
       "open": {
-        "q": "Name the plasma protein responsible for generating approximately 80% of plasma colloid oncotic pressure.",
+        "q": "Which protein accounts for nearly 80% of the colloid oncotic pressure of blood plasma, retaining fluid within the intravascular compartment?",
         "accept": [
           "Albumin",
-          "Serum albumin"
+          "Serum albumin",
+          "albumin"
         ]
       }
     },
@@ -55,21 +57,18 @@
       "sub": "Body Fluid Compartments and Electrolytes",
       "q": "How does cerebrospinal fluid (CSF) composition normally differ from blood plasma?",
       "options": [
+        "Low protein; relatively high chloride",
         "CSF has much higher protein and glucose than plasma",
         "CSF has lower chloride and magnesium than plasma",
-        "CSF has low protein and glucose, with relatively high chloride and magnesium",
         "CSF contains high concentrations of fibrinogen and bilirubin"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "The blood-CSF barrier restricts large plasma proteins (leaving CSF protein very low), and active choroid plexus transport maintains higher Cl- and Mg2+ in CSF, while glucose is roughly two-thirds of simultaneous blood glucose.",
       "verified": false,
       "open": {
-        "q": "What is the normal approximate ratio of cerebrospinal fluid glucose to simultaneous blood glucose?",
+        "q": "How does cerebrospinal fluid (CSF) composition normally differ from blood plasma?",
         "accept": [
-          "0.6",
-          "60%",
-          "Two-thirds",
-          "0.6 to 0.7"
+          "low protein; relatively high chloride"
         ]
       }
     },
@@ -81,19 +80,17 @@
       "q": "Which buffer system is the most important extracellular chemical buffer in blood plasma, largely because its components can be independently regulated by the lungs and kidneys?",
       "options": [
         "Hemoglobin buffer system",
+        "Bicarbonate buffer",
         "Phosphate buffer system",
-        "Plasma protein buffer system",
-        "Bicarbonate-carbonic acid buffer system"
+        "Plasma protein buffer system"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Although its pKa (6.1) is slightly below blood pH (7.4), the HCO3-/H2CO3 system is the primary physiological extracellular buffer because PaCO2 is rapidly adjusted by alveolar ventilation and HCO3- by renal tubules.",
       "verified": false,
       "open": {
-        "q": "Name the primary physiological extracellular buffer system of blood plasma regulated by the lungs and kidneys.",
+        "q": "Which buffer system is the most important extracellular chemical buffer in blood plasma, largely because its components can be independently regulated by the lungs and kidneys?",
         "accept": [
-          "Bicarbonate buffer system",
-          "Bicarbonate-carbonic acid buffer system",
-          "Bicarbonate"
+          "bicarbonate buffer"
         ]
       }
     },
@@ -104,16 +101,16 @@
       "sub": "Acid-Base Balance and Blood Buffers",
       "q": "According to the Henderson-Hasselbalch equation for the bicarbonate buffer system (pH = 6.1 + log([HCO3-] / 0.03 x PaCO2)), what molar ratio of bicarbonate to dissolved carbon dioxide maintains a normal arterial blood pH of 7.40?",
       "options": [
-        "20:1",
         "10:1",
         "4:1",
-        "1:20"
+        "1:20",
+        "20:1"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "At normal values ([HCO3-] = 24 mEq/L and 0.03 x 40 mmHg = 1.2 mmol/L), the ratio is 24 / 1.2 = 20:1, and 6.1 + log10(20) = 6.1 + 1.3 = 7.40.",
       "verified": false,
       "open": {
-        "q": "What ratio of plasma bicarbonate concentration to dissolved carbon dioxide maintains a normal blood pH of 7.40?",
+        "q": "According to the Henderson-Hasselbalch equation for the bicarbonate buffer system (pH = 6.1 + log([HCO3-] / 0.03 x PaCO2)), what molar ratio of bicarbonate to dissolved carbon dioxide maintains a normal arterial blood pH of 7.40?",
         "accept": [
           "20:1",
           "20 to 1",
@@ -129,17 +126,18 @@
       "q": "Which amino acid side chain on hemoglobin provides the majority of its physiological intracellular buffering capacity in red blood cells?",
       "options": [
         "Cysteine thiol groups",
-        "Histidine imidazole groups",
         "Lysine epsilon-amino groups",
+        "Histidine imidazole groups",
         "Glutamate gamma-carboxyl groups"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The imidazole side chain of histidine has a pKa near physiological pH (~6.8), allowing hemoglobin's numerous histidine residues to buffer H+ ions generated from tissue CO2 hydration (Haldane effect).",
       "verified": false,
       "open": {
-        "q": "Name the amino acid residue whose imidazole side chain accounts for hemoglobin's strong intracellular buffering capacity.",
+        "q": "Which amino acid side chain on hemoglobin provides the majority of its physiological intracellular buffering capacity in red blood cells?",
         "accept": [
-          "Histidine"
+          "Histidine",
+          "histidine imidazole groups"
         ]
       }
     },
@@ -151,18 +149,17 @@
       "q": "Which multimeric glycoprotein synthesized by endothelial cells and megakaryocytes bridges subendothelial collagen to platelet glycoprotein Ib (GpIb) receptors during primary hemostasis?",
       "options": [
         "Fibrinogen",
-        "Fibronectin",
         "von Willebrand factor",
+        "Fibronectin",
         "Thrombospondin"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "von Willebrand factor (vWF) binds exposed subendothelial collagen and platelet GpIb-IX-V receptors under high shear stress, while also stabilizing Factor VIII in plasma.",
       "verified": false,
       "open": {
-        "q": "Name the multimeric adhesive glycoprotein that links subendothelial collagen to platelet GpIb receptors and stabilizes Factor VIII.",
+        "q": "Which multimeric glycoprotein synthesized by endothelial cells and megakaryocytes bridges subendothelial collagen to platelet glycoprotein Ib (GpIb) receptors during primary hemostasis?",
         "accept": [
-          "von Willebrand factor",
-          "vWF"
+          "von willebrand factor"
         ]
       }
     },
@@ -176,17 +173,15 @@
         "GpIb-IX-V",
         "P2Y12",
         "PAR-1",
-        "GpIIb/IIIa (integrin alpha-IIb beta-3)"
+        "GpIIb/IIIa integrin"
       ],
       "answer": 3,
       "explain": "Activation of platelets induces a conformational change in GpIIb/IIIa, allowing bivalent fibrinogen molecules to bridge adjacent platelets; its deficiency causes Glanzmann thrombasthenia.",
       "verified": false,
       "open": {
-        "q": "Name the platelet fibrinogen receptor required for platelet aggregation that is defective in Glanzmann thrombasthenia.",
+        "q": "Which platelet surface integrin receptor binds fibrinogen to crosslink adjacent platelets during platelet aggregation, and is deficient in Glanzmann thrombasthenia?",
         "accept": [
-          "GpIIb/IIIa",
-          "Glycoprotein IIb/IIIa",
-          "Integrin alpha-IIb beta-3"
+          "gpiib/iiia integrin"
         ]
       }
     },
@@ -206,10 +201,11 @@
       "explain": "Platelet COX-1 generates TXA2 (vasoconstrictor and platelet aggregator via Gq/Gi), whereas endothelial COX-2/prostacyclin synthase generates PGI2 (vasodilator and platelet inhibitor via Gs-mediated cAMP elevation).",
       "verified": false,
       "open": {
-        "q": "Name the prothrombotic eicosanoid synthesized by platelets via COX-1 that promotes vasoconstriction and platelet aggregation.",
+        "q": "How do endothelial prostacyclin (PGI2) and platelet thromboxane A2 (TXA2) exert opposing biochemical effects on platelet aggregation?",
         "accept": [
           "Thromboxane A2",
-          "TXA2"
+          "TXA2",
+          "txa2 promotes aggregation; pgi2 raises camp and inhibits it"
         ]
       }
     },
@@ -221,19 +217,20 @@
       "q": "Which four procoagulant clotting factors require vitamin K-dependent gamma-carboxylation of N-terminal glutamate residues?",
       "options": [
         "Factors I, V, VIII, and XIII",
-        "Factors II, VII, IX, and X",
         "Factors XI, XII, prekallikrein, and HMWK",
+        "Factors II, VII, IX, and X",
         "Factors III, IV, VIII, and vWF"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Factors II (prothrombin), VII, IX, and X (plus anticoagulant proteins C and S) undergo gamma-glutamyl carboxylation so they can chelate Ca2+ and bind negatively charged platelet phospholipids.",
       "verified": false,
       "open": {
-        "q": "List the four procoagulant clotting factors that depend on vitamin K for gamma-carboxylation.",
+        "q": "Which four procoagulant clotting factors require vitamin K-dependent gamma-carboxylation of N-terminal glutamate residues?",
         "accept": [
           "Factors II, VII, IX, and X",
           "2, 7, 9, and 10",
-          "II, VII, IX, X"
+          "II, VII, IX, X",
+          "factors ii, vii, ix, and x"
         ]
       }
     },
@@ -245,19 +242,17 @@
       "q": "How does warfarin exert its anticoagulant effect at the enzymatic level?",
       "options": [
         "Directly inhibits thrombin and factor Xa active sites",
+        "Inhibits vitamin K epoxide reductase",
         "Activates antithrombin III",
-        "Inhibits vitamin K epoxide reductase, limiting reduced vitamin K regeneration",
         "Chelates plasma calcium ions"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Warfarin blocks vitamin K epoxide reductase, halting the recycling of oxidized vitamin K epoxide back to the active reduced hydroquinone cofactor needed by gamma-glutamyl carboxylase.",
       "verified": false,
       "open": {
-        "q": "Name the enzyme inhibited by warfarin to block recycling of vitamin K.",
+        "q": "How does warfarin exert its anticoagulant effect at the enzymatic level?",
         "accept": [
-          "Vitamin K epoxide reductase",
-          "VKORC1",
-          "VKOR"
+          "inhibits vitamin k epoxide reductase"
         ]
       }
     },
@@ -270,18 +265,19 @@
       "options": [
         "Magnesium",
         "Zinc",
-        "Ferrous iron",
-        "Calcium"
+        "Calcium",
+        "Ferrous iron"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Calcium ions (Ca2+) form coordination bridges between negatively charged gamma-carboxyglutamate residues on Factors II, VII, IX, and X and exposed phosphatidylserine on activated platelet membranes.",
       "verified": false,
       "open": {
-        "q": "Name the divalent cation essential as a cofactor in multiple steps of the coagulation cascade.",
+        "q": "Which divalent cation (historically designated Factor IV) is essential for bridging gamma-carboxyglutamate (Gla) domains of clotting factors to negatively charged phosphatidylserine on activated platelets?",
         "accept": [
           "Calcium",
           "Ca2+",
-          "Calcium ions"
+          "Calcium ions",
+          "calcium"
         ]
       }
     },
@@ -292,20 +288,21 @@
       "sub": "Coagulation Cascade and Vitamin K-Dependent Factors",
       "q": "A 6-year-old boy presents with recurrent hemarthroses and prolonged bleeding after dental extraction. Laboratory tests show a normal PT, normal bleeding time, and markedly prolonged aPTT that corrects on a 1:1 mixing study. Deficiency of which factor is most common in this X-linked disorder?",
       "options": [
-        "Factor VIII",
         "Factor VII",
         "Factor XII",
+        "Factor VIII",
         "Factor XIII"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Hemophilia A is an X-linked recessive deficiency of Factor VIII (intrinsic pathway cofactor for Factor IXa), causing deep tissue/joint bleeding and an isolated prolonged aPTT.",
       "verified": false,
       "open": {
-        "q": "Deficiency of which coagulation factor causes X-linked hemophilia A?",
+        "q": "A 6-year-old boy presents with recurrent hemarthroses and prolonged bleeding after dental extraction. Laboratory tests show a normal PT, normal bleeding time, and markedly prolonged aPTT that corrects on a 1:1 mixing study. Deficiency of which factor is most common in this X-linked disorder?",
         "accept": [
           "Factor VIII",
           "Factor 8",
-          "Antihemophilic factor"
+          "Antihemophilic factor",
+          "factor viii"
         ]
       }
     },
@@ -325,11 +322,9 @@
       "explain": "Factor XIIIa (fibrin-stabilizing factor) forms covalent amide crosslinks between glutamine and lysine side chains of fibrin polymers, making the clot mechanically stable and resistant to plasmin.",
       "verified": false,
       "open": {
-        "q": "Name the transglutaminase clotting factor that covalently crosslinks fibrin polymers to stabilize the blood clot.",
+        "q": "Which coagulation factor is a transglutaminase activated by thrombin that crosslinks adjacent fibrin strands via covalent epsilon-(gamma-glutamyl)lysine isopeptide bonds to stabilize the fibrin clot?",
         "accept": [
-          "Factor XIII",
-          "Factor 13",
-          "Fibrin-stabilizing factor"
+          "factor xiii"
         ]
       }
     },
@@ -340,21 +335,22 @@
       "sub": "Coagulation Cascade and Vitamin K-Dependent Factors",
       "q": "Which coagulation complex initiates the extrinsic pathway in vivo upon vascular injury, and which laboratory test evaluates this pathway?",
       "options": [
+        "Tissue factor–VIIa complex; assessed by PT/INR",
         "Factor XIIa-HMWK complex; activated partial thromboplastin time (aPTT)",
         "Factor IXa-VIIIa complex; thrombin time (TT)",
-        "Tissue factor–VIIa complex; assessed by PT/INR",
         "Fibrinogen-thrombin complex; bleeding time"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Subendothelial tissue factor (Factor III) binds and activates Factor VII to Factor VIIa, activating Factor X and Factor IX; the extrinsic and common pathways are assessed clinically by the prothrombin time (PT/INR).",
       "verified": false,
       "open": {
-        "q": "Name the coagulation test used clinically to monitor warfarin therapy and assess the extrinsic and common coagulation pathways.",
+        "q": "Which coagulation complex initiates the extrinsic pathway in vivo upon vascular injury, and which laboratory test evaluates this pathway?",
         "accept": [
           "Prothrombin time",
           "PT",
           "INR",
-          "PT/INR"
+          "PT/INR",
+          "tissue factor–viia complex; assessed by pt/inr"
         ]
       }
     },
@@ -367,19 +363,16 @@
       "options": [
         "Inhibits hepatic synthesis of vitamin K-dependent factors",
         "Directly degrades fibrin polymers",
-        "Blocks platelet GpIIb/IIIa receptors",
-        "Potentiates antithrombin inhibition of thrombin and factor Xa"
+        "Enhances antithrombin inhibition of thrombin and Xa",
+        "Blocks platelet GpIIb/IIIa receptors"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Heparin binds to a lysine-rich site on antithrombin III (ATIII), dramatically enhancing ATIII's ability to neutralize serine proteases, especially thrombin and Factor Xa.",
       "verified": false,
       "open": {
-        "q": "Name the endogenous plasma serine protease inhibitor whose activity is accelerated 1,000-fold by heparin.",
+        "q": "How does unfractionated heparin produce rapid anticoagulation in vivo?",
         "accept": [
-          "Antithrombin III",
-          "Antithrombin",
-          "ATIII",
-          "AT-III"
+          "enhances antithrombin inhibition of thrombin and xa"
         ]
       }
     },
@@ -390,20 +383,18 @@
       "sub": "Natural Anticoagulants and Fibrinolysis",
       "q": "How does the endothelial protein C pathway limit thrombus extension on intact vascular endothelium?",
       "options": [
-        "Thrombomodulin activates protein C; APC–protein S inactivates Va/VIIIa",
         "Protein C activates Factors V and VIII to strengthen clots",
+        "APC–protein S inactivates Va and VIIIa",
         "Thrombomodulin converts plasminogen directly into fibrin",
         "Protein S inhibits antithrombin III"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Intact endothelial cells express thrombomodulin, which switches thrombin's substrate specificity from fibrinogen to protein C; activated protein C (APC) with cofactor protein S cleaves and inactivates Factors Va and VIIIa.",
       "verified": false,
       "open": {
-        "q": "Which two activated coagulation cofactors are proteolytically inactivated by activated protein C and protein S?",
+        "q": "How does the endothelial protein C pathway limit thrombus extension on intact vascular endothelium?",
         "accept": [
-          "Factors Va and VIIIa",
-          "Factor Va and Factor VIIIa",
-          "Va and VIIIa"
+          "apc–protein s inactivates va and viiia"
         ]
       }
     },
@@ -415,18 +406,17 @@
       "q": "A 29-year-old woman develops a deep vein thrombosis after starting oral contraceptives. Genetic testing reveals Factor V Leiden. What is the specific molecular abnormality in Factor V Leiden?",
       "options": [
         "Complete absence of Factor V synthesis",
-        "Factor V Arg506Gln causes resistance to activated protein C",
         "Overexpression of tissue plasminogen activator",
-        "Gain-of-function mutation in antithrombin III"
+        "Gain-of-function mutation in antithrombin III",
+        "Arg506Gln causes APC resistance"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Factor V Leiden replaces arginine with glutamine at position 506, eliminating the primary cleavage site for activated protein C (APC resistance) and causing inherited thrombophilia.",
       "verified": false,
       "open": {
-        "q": "Name the inherited thrombophilia caused by a mutation in Factor V that confers resistance to inactivation by activated protein C.",
+        "q": "A 29-year-old woman develops a deep vein thrombosis after starting oral contraceptives. Genetic testing reveals Factor V Leiden. What is the specific molecular abnormality in Factor V Leiden?",
         "accept": [
-          "Factor V Leiden",
-          "APC resistance"
+          "arg506gln causes apc resistance"
         ]
       }
     },
@@ -437,18 +427,19 @@
       "sub": "Natural Anticoagulants and Fibrinolysis",
       "q": "Which serine protease dissolves blood clots by cleaving crosslinked fibrin polymers into fibrin degradation products including D-dimers?",
       "options": [
+        "Plasmin",
         "Thrombin",
         "Kallikrein",
-        "Plasmin",
         "Elastase"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Tissue plasminogen activator (tPA) converts inactive zymogen plasminogen into active plasmin, which digests fibrin meshes and releases D-dimers from Factor XIIIa-crosslinked fibrin.",
       "verified": false,
       "open": {
-        "q": "Name the active fibrinolytic enzyme derived from plasminogen that degrades fibrin clots.",
+        "q": "Which serine protease dissolves blood clots by cleaving crosslinked fibrin polymers into fibrin degradation products including D-dimers?",
         "accept": [
-          "Plasmin"
+          "Plasmin",
+          "plasmin"
         ]
       }
     },
@@ -459,19 +450,18 @@
       "sub": "Natural Anticoagulants and Fibrinolysis",
       "q": "Why does an elevated plasma D-dimer level specifically indicate degradation of a stabilized fibrin clot rather than simple fibrinogenolysis?",
       "options": [
+        "Plasmin degrades factor XIIIa-crosslinked fibrin",
         "D-dimer is synthesised directly by hepatocytes during inflammation",
         "Unpolymerised fibrinogen contains preformed D-dimer epitopes",
-        "Plasmin generates D-dimer only from uncrosslinked fibrin monomers",
-        "D-dimer is released when plasmin degrades factor XIIIa-crosslinked fibrin"
+        "Plasmin generates D-dimer only from uncrosslinked fibrin monomers"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Free fibrinogen and uncrosslinked fibrin lack covalent bonds between adjacent D domains; D-dimer appears only when a thrombus has been crosslinked by Factor XIIIa and then degraded by plasmin.",
       "verified": false,
       "open": {
-        "q": "Which fibrin degradation product specifically reflects plasmin cleavage of Factor XIIIa-crosslinked fibrin?",
+        "q": "Why does an elevated plasma D-dimer level specifically indicate degradation of a stabilized fibrin clot rather than simple fibrinogenolysis?",
         "accept": [
-          "D-dimer",
-          "D-dimers"
+          "plasmin degrades factor xiiia-crosslinked fibrin"
         ]
       }
     },
@@ -482,14 +472,20 @@
       "sub": "Body Fluid Compartments and Electrolytes",
       "q": "A patient receives a rapid infusion of isotonic saline. Which immediate change is expected in the fluid compartments?",
       "options": [
-        "Expansion of extracellular fluid with little change in intracellular volume",
         "Expansion of intracellular fluid with contraction of extracellular fluid",
         "Equal expansion of intracellular and extracellular fluid",
-        "Contraction of both fluid compartments"
+        "Contraction of both fluid compartments",
+        "Extracellular fluid expands; intracellular volume changes little"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Isotonic saline remains in the extracellular compartment and expands its volume without creating a sustained osmotic gradient across cell membranes.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient receives a rapid infusion of isotonic saline. Which immediate change is expected in the fluid compartments?",
+        "accept": [
+          "extracellular fluid expands; intracellular volume changes little"
+        ]
+      }
     },
     {
       "id": "ba-body-fluids-and-blood-clotting-022",
@@ -505,7 +501,13 @@
       ],
       "answer": 0,
       "explain": "A hypertonic extracellular fluid draws water from cells by osmosis, reducing intracellular volume until effective osmolalities approach equilibrium.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A marked rise in extracellular sodium concentration makes the extracellular fluid hypertonic. What happens to most body cells?",
+        "accept": [
+          "water moves out and the cells shrink"
+        ]
+      }
     },
     {
       "id": "ba-body-fluids-and-blood-clotting-023",
@@ -514,14 +516,20 @@
       "sub": "Body Fluid Compartments and Electrolytes",
       "q": "A patient with severe hypoalbuminaemia develops dependent pitting oedema. Which Starling-force change most directly favours movement of fluid out of capillaries?",
       "options": [
-        "Reduced plasma colloid oncotic pressure",
         "Increased plasma colloid oncotic pressure",
         "Reduced capillary hydrostatic pressure",
+        "Reduced plasma colloid oncotic pressure",
         "Increased interstitial oncotic pressure clearance"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Low plasma albumin reduces the inward oncotic force opposing filtration, favouring net movement of fluid from capillaries into the interstitium.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient with severe hypoalbuminaemia develops dependent pitting oedema. Which Starling-force change most directly favours movement of fluid out of capillaries?",
+        "accept": [
+          "reduced plasma colloid oncotic pressure"
+        ]
+      }
     },
     {
       "id": "ba-body-fluids-and-blood-clotting-024",
@@ -530,14 +538,20 @@
       "sub": "Coagulation Cascade and Vitamin K-Dependent Factors",
       "q": "A patient receiving a massive blood transfusion develops perioral tingling and a prolonged QT interval. Citrate in stored blood can produce these findings by binding which ion?",
       "options": [
-        "Calcium",
         "Potassium",
         "Magnesium",
-        "Sodium"
+        "Sodium",
+        "Calcium"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Citrate anticoagulant binds ionised calcium. A sufficiently rapid citrate load can cause transient hypocalcaemia, impairing neuromuscular function and cardiac repolarisation.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient receiving a massive blood transfusion develops perioral tingling and a prolonged QT interval. Citrate in stored blood can produce these findings by binding which ion?",
+        "accept": [
+          "calcium"
+        ]
+      }
     },
     {
       "id": "ba-body-fluids-and-blood-clotting-025",
@@ -546,14 +560,20 @@
       "sub": "Natural Anticoagulants and Fibrinolysis",
       "q": "Which endothelial protein inhibits fibrinolysis by blocking tissue plasminogen activator and urokinase?",
       "options": [
-        "Plasminogen activator inhibitor-1",
         "Antithrombin",
         "Protein C",
+        "Plasminogen activator inhibitor-1",
         "Thrombomodulin"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "PAI-1 inhibits tissue plasminogen activator and urokinase, reducing conversion of plasminogen to plasmin and thereby limiting fibrin breakdown.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which endothelial protein inhibits fibrinolysis by blocking tissue plasminogen activator and urokinase?",
+        "accept": [
+          "plasminogen activator inhibitor-1"
+        ]
+      }
     }
   ]
 }
