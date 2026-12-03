@@ -45,7 +45,7 @@ targets as (
    when 1 then 'Reduced baroreceptor stretch increases sympathetic and reduces vagal activity.'
    when 2 then 'Plasma proteins generate an inward colloid osmotic force.'
    when 3 then 'The foramen ovale connects the right and left atria; the ductus arteriosus connects pulmonary artery and aorta.'
-   when 4 then 'Gravity shifts blood into dependent venous reservoirs and reduces preload.'
+   when 4 then 'Gravity causes blood to pool in dependent venous reservoirs and reduces preload.'
    when 5 then 'Pressure natriuresis and diuresis help lower extracellular fluid and blood volume.'
    else 'V1 is located at the fourth right intercostal space at the sternal border.' end),
   jsonb_build_object('statement',case i.sort_order
