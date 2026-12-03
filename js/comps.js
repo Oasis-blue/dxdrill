@@ -208,7 +208,7 @@
   function playHtml() {
     var s = K.st, c = K.cur;
     if (!s) return '<p class="muted">Starting…</p>';
-    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. You can see your provisional score and review your answers now. The leaderboard and final rankings remain hidden until the challenge closes.</p><div class="row tight"><button class="btn primary" data-act="provisional">View my score and answers</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
+    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. Your provisional score is available now. The leaderboard and full answer review will be available when the challenge closes.</p><div class="row tight"><button class="btn primary" data-act="provisional">View provisional score</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
     if (s.state !== "question") return '<p class="muted">Loading…</p>';
     var letters = ["A", "B", "C", "D"];
     return '<section class="cmp"><div class="row tight" style="justify-content:space-between"><span class="tag">Question ' + (Number(s.q_idx) + 1) + ' of ' + s.q_total + '</span><span class="ctime" id="cd-t" aria-live="off"></span></div>' +
@@ -237,15 +237,8 @@
     var c = K.cur, R = K.res;
     var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back to competitions</button></div><header><p class="eyebrow">Provisional result</p><h1>' + esc(c.name) + '</h1></header>';
     if (K.busy || !R) return head + '<p class="muted">Loading your score…</p>';
-    var score = '<section class="cmp"><h3>Your score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal provisional result. The leaderboard and class rankings will be published when the challenge closes.</p></section>';
-    var rv = "";
-    if (!K.review) rv = '<div class="row tight"><button class="btn primary" data-act="review">Review my answers</button></div>';
-    else rv = '<section class="section stack"><h2>Your answers</h2>' + K.review.map(function (x) {
-      var L = ["A", "B", "C", "D"];
-      return '<div class="cmp"><span class="tag">Question ' + (x.idx + 1) + ' · ' + (x.was_correct ? "correct" : x.your_choice < 0 ? "out of time" : "wrong") + '</span><p>' + esc(x.q_text) + '</p>' +
-        x.q_options.map(function (o, i) { return '<div class="copt' + (i === x.right_answer ? " right" : "") + (i === x.your_choice ? " mine" : "") + '"><b>' + L[i] + '</b> ' + esc(o) + (i === x.your_choice ? " (your answer)" : "") + '</div>'; }).join("") +
-        (x.explain ? '<p class="why">' + esc(x.explain) + '</p>' : "") + '</div>'; }).join("") + '</section>';
-    return head + score + rv;
+    var score = '<section class="cmp"><h3>Your provisional score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal score only. The leaderboard, class rankings, correct answers and explanations will be available when the challenge closes.</p></section>';
+    return head + score;
   }
 
   function resultsHtml() {
