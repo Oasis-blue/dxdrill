@@ -57,7 +57,7 @@ create or replace function public.record_mcq_attempts(p_rows jsonb)
 returns integer
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $
 declare
   inserted_count integer;
@@ -4564,7 +4564,7 @@ create or replace function public.record_tf_attempts(p_rows jsonb)
 returns integer
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   inserted_count integer;
@@ -4695,7 +4695,7 @@ returns table (user_id uuid, last_activity_at timestamptz)
 language sql
 security definer
 stable
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
   select activity.user_id, max(activity.created_at) as last_activity_at
   from (
@@ -4882,7 +4882,7 @@ begin
         'admin_site_settings','admin_set_setting'
       )
   loop
-    execute format('alter function %s set search_path to public, pg_temp', fn.signature);
+    execute format('alter function %s set search_path to pg_catalog, public, pg_temp', fn.signature);
   end loop;
 end $$;
 
@@ -4893,7 +4893,7 @@ create or replace function public.admin_import_comp_questions(p_items jsonb, p_p
 returns int
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   it jsonb;
@@ -4973,7 +4973,7 @@ create or replace function public.admin_delete_comp_pool(p_pool text)
 returns int
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare n int;
 begin
@@ -5010,7 +5010,7 @@ create or replace function public.comp_start(p_comp bigint)
 returns table (state text, q_idx int, q_total int, q_text text, q_options text[], secs_left numeric)
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   c public.competitions;
@@ -5060,7 +5060,7 @@ create or replace function public.comp_answer(p_comp bigint, p_idx int, p_choice
 returns table (state text, q_idx int, q_total int, q_text text, q_options text[], secs_left numeric)
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   c public.competitions;
@@ -5120,7 +5120,7 @@ create or replace function public.room_answer(p_room bigint, p_idx int, p_choice
 returns void
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
   r public.rooms;
