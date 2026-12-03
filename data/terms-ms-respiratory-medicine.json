@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "ms-respiratory-medicine",
+      "sub": "Respiratory medicine",
+      "term": "Asthma",
+      "clues": [
+        "A chronic heterogeneous airway disease with variable respiratory symptoms",
+        "It is associated with variable expiratory airflow limitation",
+        "Symptoms may include wheeze, cough, chest tightness and breathlessness"
+      ],
+      "forbidden": [
+        "wheeze",
+        "bronchospasm",
+        "airway hyperresponsiveness",
+        "COPD",
+        "respiratory"
+      ]
+    },
+    {
+      "topic": "ms-respiratory-medicine",
+      "sub": "Respiratory medicine",
+      "term": "Chronic obstructive pulmonary disease",
+      "clues": [
+        "A chronic lung condition characterised by persistent respiratory symptoms and airflow limitation",
+        "It is commonly associated with tobacco smoke or other harmful inhalational exposures",
+        "Spirometry is used to confirm persistent airflow obstruction"
+      ],
+      "forbidden": [
+        "COPD",
+        "emphysema",
+        "chronic bronchitis",
+        "asthma",
+        "airflow"
+      ]
+    },
+    {
+      "topic": "ms-respiratory-medicine",
+      "sub": "Respiratory physiology",
+      "term": "FEV1/FVC ratio",
+      "clues": [
+        "A spirometric ratio comparing forced expiratory volume in one second with forced vital capacity",
+        "A reduced post-bronchodilator value supports persistent airflow obstruction",
+        "It is used in the assessment of obstructive lung disease"
+      ],
+      "forbidden": [
+        "spirometry",
+        "obstruction",
+        "FVC",
+        "FEV1",
+        "ratio"
+      ]
+    },
+    {
+      "topic": "ms-respiratory-medicine",
+      "sub": "Respiratory medicine",
+      "term": "Pleural effusion",
+      "clues": [
+        "An abnormal accumulation of fluid in the pleural space",
+        "It commonly causes stony dullness and reduced breath sounds",
+        "It may result from heart failure, infection, malignancy or other disease"
+      ],
+      "forbidden": [
+        "empyema",
+        "pneumothorax",
+        "fluid",
+        "pleura",
+        "effusion"
+      ]
+    },
+    {
+      "topic": "ms-respiratory-medicine",
+      "sub": "Respiratory medicine",
+      "term": "Pulmonary embolism",
+      "clues": [
+        "Obstruction of pulmonary arterial circulation, usually by thrombus from a deep vein",
+        "It may present with sudden dyspnoea, pleuritic chest pain and tachycardia",
+        "It can cause acute right ventricular strain and haemodynamic compromise"
+      ],
+      "forbidden": [
+        "PE",
+        "DVT",
+        "thrombus",
+        "pulmonary artery",
+        "embolus"
+      ]
+    }
+  ]
+}
