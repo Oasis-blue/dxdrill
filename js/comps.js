@@ -192,12 +192,48 @@
     if (bar) { bar.firstChild.style.width = Math.min(100, left * 100 / per) + "%"; bar.className = "cbar" + (left < 6000 ? " low" : ""); }
     if (left <= 0 && !K.sent && K.st && K.st.state === "question") { K.sent = true; send(-1); }
   }
+  function recoverAnswerState(previousIndex, reason) {
+    K.busy = true; K.err = ""; K.msg = "Checking your saved challenge progress…"; repaint();
+    C().sb.rpc("comp_state", { p_comp: K.cur.id }).then(function (r) {
+      if (r.error) throw r.error;
+      setState(r); K.busy = false; K.retry = false; K.err = "";
+      var currentIndex = K.st && K.st.state === "question" ? Number(K.st.q_idx) : -1;
+      K.msg = K.st && K.st.state === "finished"
+        ? "Your challenge has been safely completed."
+        : currentIndex > previousIndex
+          ? "Your previous answer was received. We restored your next question."
+          : "Your saved progress is safe. You can continue from the current question.";
+      repaint();
+    }).catch(function (e) {
+      K.busy = true; K.retry = true;
+      K.err = fail(e, reason || "We couldn't confirm whether your answer was received. Tap Try again to safely restore your challenge.");
+      K.msg = ""; repaint();
+    });
+  }
   function send(choice) {
     if (!K.st || K.st.state !== "question" || K.busy) return;
-    K.sent = true; stopTimer(); K.busy = true; K.err = "";
-    C().sb.rpc("comp_answer", { p_comp: K.cur.id, p_idx: K.st.q_idx, p_choice: choice }).then(function (r) {
-      if (r.error) throw r.error; K.busy = false; setState(r); repaint();
-    }).catch(function (e) { K.busy = false; K.err = fail(e, "Could not send your answer."); K.retry = true; repaint(); });
+    var previousIndex = Number(K.st.q_idx), settled = false, timeoutId;
+    K.sent = true; stopTimer(); K.busy = true; K.err = ""; K.msg = "Sending your answer…"; repaint();
+    var request = C().sb.rpc("comp_answer", { p_comp: K.cur.id, p_idx: previousIndex, p_choice: choice });
+    var timeout = new Promise(function (_, reject) {
+      timeoutId = setTimeout(function () {
+        var e = new Error("Answer submission timed out");
+        e.code = "DX_ANSWER_TIMEOUT"; reject(e);
+      }, 12000);
+    });
+    Promise.race([request, timeout]).then(function (r) {
+      settled = true; clearTimeout(timeoutId);
+      if (r.error) throw r.error;
+      K.busy = false; K.msg = ""; K.retry = false; setState(r); repaint();
+    }).catch(function (e) {
+      if (settled) return;
+      settled = true; clearTimeout(timeoutId);
+      /* The server may have committed the answer even if the response was lost.
+         Always read authoritative state before allowing another answer. */
+      recoverAnswerState(previousIndex, e && e.code === "DX_ANSWER_TIMEOUT"
+        ? "The answer request took too long. We're checking whether the server saved it."
+        : fail(e, "The answer request was interrupted. We're checking your saved progress."));
+    });
   }
   function begin(c) {
     K.cur = c; K.view = "play"; K.st = null;
@@ -385,7 +421,7 @@
     if (a === "details") { K.details = K.details === id ? null : id; repaint();
     } else if (a === "share") { var cs = comp(); if (cs) shareCompetition(cs.id, cs.name);
     } else if (a === "start") { var c1 = comp(); if (c1) begin(c1);
-    } else if (a === "resume") { K.retry = false; K.err = ""; act(sb.rpc("comp_state", { p_comp: K.cur.id }), function (r) { setState(r); });
+    } else if (a === "resume") { K.err = ""; K.msg = "Restoring your saved challenge…"; act(sb.rpc("comp_state", { p_comp: K.cur.id }), function (r) { setState(r); K.retry = false; K.msg = ""; });
     } else if (a === "pick") { send(parseInt(b.getAttribute("data-i"), 10));
     } else if (a === "back") { stopTimer(); K.view = "list"; K.err = ""; K.retry = false; K.loaded = false; K.loading = false; repaint();
     } else if (a === "results") { var c2 = comp(); if (c2) openResults(c2);
