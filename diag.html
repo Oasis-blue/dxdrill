@@ -10,39 +10,39 @@ table{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px} td,th{
 pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radius:8px}
 </style></head><body>
 <h1>DxDrill connection check</h1>
-<p>Tap <b>Run check</b> and wait for "Finished". Then screenshot this page and send it to your helper.</p>
+<p>Tap <b>Run check</b> and wait for "Finished". This checks every question and term file without using the service-worker cache. Send the results screenshot if any file fails or is slow.</p>
 <button id="go">Run check</button><button id="clr">Clear saved copies</button>
 <pre id="info"></pre>
-<table id="t"><thead><tr><th>File</th><th>Result</th><th>Time</th><th>Size</th></tr></thead><tbody></tbody></table>
+<table id="t"><thead><tr><th>File</th><th>Result</th><th>Time</th><th>Size</th><th>Delivery headers</th></tr></thead><tbody></tbody></table>
 <script>
 (function () {
   var tb = document.querySelector("#t tbody"), info = document.getElementById("info");
-  function row(name) { var tr = document.createElement("tr"); tr.innerHTML = "<td></td><td>…</td><td></td><td></td>"; tr.children[0].textContent = name; tb.appendChild(tr); return tr; }
+  function row(name) { var tr = document.createElement("tr"); tr.innerHTML = "<td></td><td>…</td><td></td><td></td><td></td>"; tr.children[0].textContent = name; tb.appendChild(tr); return tr; }
   function check(name, url, opt) {
     var tr = row(name), t0 = Date.now(), ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
     return fetch(url, { cache: "no-store", signal: ctl.signal, mode: opt && opt.cors ? "cors" : "same-origin" }).then(function (r) {
       return r.text().then(function (txt) {
         var ms = Date.now() - t0; clearTimeout(timer);
         var cls = !r.ok ? "bad" : ms > 4000 ? "slow" : "ok";
-        tr.children[1].innerHTML = '<span class="' + cls + '">' + r.status + "</span>"; tr.children[2].textContent = ms + " ms"; tr.children[3].textContent = Math.round(txt.length / 1024) + " KB";
+        tr.children[1].innerHTML = '<span class="' + cls + '">' + r.status + "</span>"; tr.children[2].textContent = ms + " ms"; tr.children[3].textContent = Math.round(txt.length / 1024) + " KB";\n        tr.children[4].textContent = ["cache: " + (r.headers.get("cf-cache-status") || r.headers.get("x-cache") || "n/a"), "age: " + (r.headers.get("age") || "n/a"), "server: " + (r.headers.get("server") || "n/a")].join(" · ");
         return txt;
       });
     }).catch(function (e) {
-      clearTimeout(timer); tr.children[1].innerHTML = '<span class="bad">' + (e.name === "AbortError" ? "TIMED OUT (20 s)" : "FAILED " + e.message) + "</span>"; tr.children[2].textContent = (Date.now() - t0) + " ms"; return null;
+      clearTimeout(timer); tr.children[1].innerHTML = '<span class="bad">' + (e.name === "AbortError" ? "TIMED OUT (20 s)" : "FAILED " + e.message) + "</span>"; tr.children[2].textContent = (Date.now() - t0) + " ms"; tr.children[4].textContent = "No response headers"; return null;
     });
   }
   function pool(tasks, n) { var i = 0; return Promise.all(new Array(n).fill(0).map(function () { return (function nx() { if (i >= tasks.length) return Promise.resolve(); return tasks[i++]().then(nx); })(); })); }
   document.getElementById("go").onclick = function () {
     tb.innerHTML = "";
     info.textContent = "Online: " + navigator.onLine + "\nConnection: " + ((navigator.connection && (navigator.connection.effectiveType + ", " + navigator.connection.downlink + " Mbps")) || "unknown") + "\nPage: " + location.href + "\nBrowser: " + navigator.userAgent;
-    var files = [];
+    var files = [], terms = [];
     check("curriculum.json", "data/curriculum.json").then(function () { return check("manifest.json", "data/manifest.json"); }).then(function (m) {
       try { var man = JSON.parse(m); files = (man.questions || []).map(function (f) { return "data/questions/" + f + ".json"; }); info.textContent += "\nQuestion files listed: " + files.length; } catch (e) { info.textContent += "\nmanifest.json is NOT valid JSON: " + e.message; }
       var tasks = [
         function () { return check("app.js", "js/app.js"); }, function () { return check("style.css", "css/style.css"); },
         function () { return check("sw.js", "sw.js"); }
       ].concat(files.map(function (u) { return function () { return check(u.replace("data/questions/", ""), u); }; }));
-      return pool(tasks, 6);
+      return pool(tasks.concat(terms.map(function (u) { return function () { return check(u.replace("data/", ""), u); }; })), 3);
     }).then(function () {
       return check("jsdelivr supabase script", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", { cors: true });
     }).then(function () {
