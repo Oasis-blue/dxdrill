@@ -1151,3 +1151,19 @@ body:has(.practice-run-actions) #totop{display:none!important}
 .wrapped-promo .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;margin:0}
 @media(max-width:480px){.wrapped-promo{align-items:flex-start;gap:14px}.wrapped-promo-art{font-size:48px}.wrapped-promo .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.wrapped-promo-art{animation:none}}
+
+
+/* Learner resource catalogue: clear, staged feedback while remote content loads. */
+.catalogue-loading{min-height:48vh;align-content:start;padding-top:clamp(26px,7vh,64px)}
+.catalogue-loading-panel{width:100%;max-width:620px;margin-top:10px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 28px rgba(0,0,0,.045)}
+.catalogue-loading-track{height:7px;overflow:hidden;border-radius:99px;background:var(--surface2)}
+.catalogue-loading-track span{display:block;width:38%;height:100%;border-radius:inherit;background:var(--accent);animation:catalogue-loading-sweep 1.35s ease-in-out infinite}
+.catalogue-loading-current{margin:13px 0 10px;font-weight:700;color:var(--text)}
+.catalogue-loading-steps{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13px}
+.catalogue-loading-steps li{display:flex;align-items:center;gap:9px}
+.catalogue-loading-steps li>span{width:18px;text-align:center;font-weight:800}
+.catalogue-loading-steps li.active{color:var(--text);font-weight:700}
+.catalogue-loading-steps li.done{color:var(--accent)}
+.catalogue-loading-note{margin:17px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.55}
+@keyframes catalogue-loading-sweep{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.catalogue-loading-track span{width:100%;animation:none;opacity:.65}}
