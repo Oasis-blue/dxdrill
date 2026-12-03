@@ -19,13 +19,13 @@
       '<div class="wrap wide stack">' +
       '<header class="hero"><p class="eyebrow">For medical students</p>' +
       '<h1>Drill the basics until they <span>stick</span></h1>' +
-      '<p class="lede">Practice questions with explanations, and live quiz rounds for the hall. Topics follow the MDCN curriculum, and every question you study here can be added to the bank.</p></header>' +
+      '<p class="lede">Practice questions with explanations and exam-style sessions. Topics follow the MDCN curriculum, and every question you study here can be added to the bank. Class activities and live quiz rounds live in Play.</p></header>' +
       (DX.comps && DX.comps.homeHtml ? DX.comps.homeHtml() : '') +
       (DX.features && DX.features.on("wrapped") ? '<article class="wrapped-promo"><div class="wrapped-promo-art" aria-hidden="true">🌯</div><div class="wrapped-promo-copy"><p class="eyebrow">YOUR 2026 RECAP</p><h2>Your year in learning, wrapped.</h2><p>See your study highlights, favourite topics and little victories from the year.</p><a class="btn primary" href="#wrapped" style="text-decoration:none">Unwrap your year <span aria-hidden="true">→</span></a></div></article>' : '') +
       '<section class="cards">' +
       '<article class="card"><h2>Practice</h2><p data-home-practice-summary>' + (DX.loadingQuestions ? 'Loading the question bank…' : totalQ + ' questions across ' + doneTopics + ' topics.') + ' Study mode explains each answer as you go. Exam mode saves the marks for the end.</p><a class="btn primary" href="#practice" style="text-decoration:none">Start practising</a></article>' +
       ((DX.tfStems && DX.tfStems.length) || DX.loadingQuestions ? '<article class="card tf-feature"><p class="eyebrow">A second way to learn</p><h2>True / False</h2><p><b>' + (DX.tfStems && DX.tfStems.length ? DX.tfStems.length + ' exam-style stems. ' : '') + '</b>Test the details that multiple-choice questions can miss. Mark four or five statements True or False, then learn from every explanation.</p><div class="row"><a class="btn primary" href="#truefalse" style="text-decoration:none">Start True / False</a></div></article>' : '') +
-      '<article class="card"><h2>Hall mode</h2><p>One screen, a quizmaster and teams. Rapid fire, a question board, everyone-answers rounds, describe-it and explain-it.</p><a class="btn" href="#hall" style="text-decoration:none">Open hall mode</a></article>' +
+
       (DX.reminders ? DX.reminders.homeHtml() : '<article class="card"><h2>Study reminders</h2><p>Set a daily nudge in Account settings.</p><a class="btn" href="#account" style="text-decoration:none">Set a reminder</a></article>') +
       '</section>' +
       (DX.streakHtml ? DX.streakHtml() : '') +
@@ -106,11 +106,11 @@
   }
 
   /* Play: one joined-up home for solo practice, competitions and social learning. */
-  var PLAY = { truefalse: "play", competitions: "play", live: "play", cards: "play", debates: "play", studygroups: "play" };
+  var PLAY = { truefalse: "play", competitions: "play", live: "play", cards: "play", debates: "play", studygroups: "play", hall: "play" };
   function playHub(el) {
     var F = DX.features;
     function card(c, primary) {
-      var visible = c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" ||
+      var visible = c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || c[0] === "hall" ||
         F.visibleToStudents(c[0]) || (c[0] === "live" && (F.visibleToStudents("live") || F.visibleToStudents("friends")));
       return '<article class="card play-card"><div class="play-card-top"><h3>' + c[1] + '</h3>' +
         (c[5] ? '<span class="play-tag">Solo</span>' : '') + '</div>' +
@@ -126,13 +126,14 @@
       ["competitions", "Timed competitions", "Take a ranked quiz during its open period. Your result and class ranking are revealed when it closes.", "#competitions", "See competitions", false]
     ];
     var social = [
+      ["hall", "Hall mode", "Quizmaster-led classroom rounds for a group using one shared screen: rapid fire, question board, everyone-answers, describe-it and explain-it.", "#hall", "Open Hall mode", false],
       ["live", "Live rooms & peer challenges", "Two ways to play together: join a quizmaster-led Live Room with its room code, or create a student-led peer challenge, choose a topic and invite friends to compete on their own phones.", "#live", "Open Live Rooms", false],
       ["studygroups", "Study groups", "Create a private group, invite classmates and work towards a shared weekly goal for a curriculum topic.", "#studygroups", "Open study groups", false],
       ["debates", "Debates", "Take a side on a claim, explain your reasoning and react to classmates’ contributions.", "#debates", "Join a debate", false],
       ["polls", "Class polls", "Vote in class polls and see how the class is split on light, just-for-fun questions.", "#polls", "View polls", false]
     ];
     function available(c) {
-      return c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" ||
+      return c[0] === "spotter" || c[0] === "truefalse" || c[0] === "studygroups" || c[0] === "hall" ||
         F.on(c[0]) || (c[0] === "live" && (F.on("live") || F.on("friends")));
     }
     function section(title, intro, items) {
@@ -183,7 +184,7 @@
   };
 
   /* A small "back" link above pages that sit one level down. It lives outside #app, so live pages that repaint do not remove it. */
-  var BACK = { play: ["#home", "Home"], hall: ["#home", "Home"], exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#play", "Play"], board: ["#home", "Home"], account: ["#home", "Home"], library: ["#home", "Home"] };
+  var BACK = { play: ["#home", "Home"], hall: ["#play", "Play"], exam: ["#home", "Home"], truefalse: ["#play", "Play"], spotter: ["#play", "Play"], cards: ["#play", "Play"], competitions: ["#play", "Play"], live: ["#play", "Play"], debates: ["#play", "Play"], studygroups: ["#play", "Play"], polls: ["#play", "Play"], board: ["#home", "Home"], account: ["#home", "Home"], library: ["#home", "Home"] };
   function backBar(h) {
     var bar = document.getElementById("backbar"), a = document.getElementById("backlink"), b = BACK[h];
     if (!bar || !a) return;
