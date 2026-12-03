@@ -244,7 +244,7 @@
       '<div class="field"><label class="label" for="ci-text">Questions (JSON)</label><textarea id="ci-text" spellcheck="false">' + esc(fv("ci-text", "")) + '</textarea></div>' +
       '<div class="row tight"><button class="btn small primary" data-act="import"' + (K.busy ? " disabled" : "") + '>Import</button>' +
       K.bank.map(function (b) { return '<button class="btn ghost small" data-act="pooldel" data-pool="' + esc(b.pool) + '">Delete pool ' + esc(b.pool) + '</button>'; }).join("") + '</div>' +
-      (K.poolConfirm ? '<p class="note bad">Delete every question in the pool “' + esc(K.poolConfirm) + '”? Competitions already run keep their results, but their questions will be gone from the review.</p><div class="row tight"><button class="btn small primary" data-act="pooldelyes">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "") + '</section>';
+      (K.poolConfirm ? '<p class="note bad">Delete every question in the pool “' + esc(K.poolConfirm) + '”? A pool cannot be deleted while a scheduled/open competition depends on it or while past attempts still need its questions for review.</p><div class="row tight"><button class="btn small primary" data-act="pooldelyes">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "") + '</section>';
     var now = Date.now();
     var create = '<section class="section stack cform"><h2>Admin: new competition</h2>' +
       '<div class="field"><label class="label" for="cf-name">Name</label><input type="text" id="cf-name" maxlength="80" value="' + esc(fv("cf-name", "")) + '"></div>' +
