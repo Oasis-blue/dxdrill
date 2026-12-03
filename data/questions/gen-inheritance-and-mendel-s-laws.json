@@ -1,0 +1,121 @@
+{
+  "topic": "gen-inheritance-and-mendel-s-laws",
+  "questions": [
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-001",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Mendelian inheritance",
+      "q": "In a cross between two heterozygotes (Aa × Aa), what proportion of offspring is expected to be homozygous recessive?",
+      "options": [
+        "One quarter",
+        "One half",
+        "Three quarters",
+        "All offspring"
+      ],
+      "answer": 0,
+      "explain": "The genotype ratio is 1 AA : 2 Aa : 1 aa. One of four expected offspring is aa, assuming complete dominance and independent segregation.",
+      "verified": false,
+      "open": {
+        "q": "What fraction of Aa × Aa offspring is expected to be aa?",
+        "accept": [
+          "one quarter",
+          "25%",
+          "1/4"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-002",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Mendelian inheritance",
+      "q": "The law of segregation states that:",
+      "options": [
+        "Alleles of a gene separate during gamete formation",
+        "Dominant alleles always mutate into recessive alleles",
+        "Genes on different chromosomes are inherited together",
+        "Every trait is controlled by one gene"
+      ],
+      "answer": 0,
+      "explain": "The two alleles at a locus segregate during meiosis so each gamete receives one allele. Fertilisation restores the pair.",
+      "verified": false,
+      "open": {
+        "q": "State Mendel's law of segregation.",
+        "accept": [
+          "alleles separate during gamete formation",
+          "each gamete receives one allele"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-003",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pedigree analysis",
+      "q": "A disorder appears in every generation, affects both sexes, and an affected heterozygous parent can transmit it to half of offspring. This pattern most strongly suggests:",
+      "options": [
+        "Autosomal recessive inheritance",
+        "Autosomal dominant inheritance",
+        "Mitochondrial inheritance",
+        "Y-linked inheritance"
+      ],
+      "answer": 1,
+      "explain": "Vertical transmission across generations and equal sex distribution are typical of autosomal dominant inheritance, although pedigree interpretation must consider penetrance and family size.",
+      "verified": false,
+      "open": {
+        "q": "Which inheritance pattern is suggested by vertical transmission affecting both sexes?",
+        "accept": [
+          "autosomal dominant"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-004",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Blood groups",
+      "q": "A mother with blood group O and a father with blood group AB can have children with which ABO phenotypes?",
+      "options": [
+        "A or B",
+        "AB only",
+        "O only",
+        "A, B, AB or O"
+      ],
+      "answer": 0,
+      "explain": "The O mother contributes an i allele; the AB father contributes either IA or IB. Expected offspring are IAi (group A) or IBi (group B).",
+      "verified": false,
+      "open": {
+        "q": "What ABO phenotypes are possible from an O mother and AB father?",
+        "accept": [
+          "A and B",
+          "group A or group B"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-005",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Genetic probability",
+      "q": "Two unaffected parents have a child with an autosomal recessive disorder. If both are confirmed carriers, the risk that their next child will be affected is:",
+      "options": [
+        "0%",
+        "25%",
+        "50%",
+        "75%"
+      ],
+      "answer": 1,
+      "explain": "For Aa × Aa, each pregnancy has an independent 1/4 probability of aa. The previous child's outcome does not change the next pregnancy's probability.",
+      "verified": false,
+      "open": {
+        "q": "What is the recurrence risk per pregnancy for two carriers of an autosomal recessive condition?",
+        "accept": [
+          "25%",
+          "one in four",
+          "1/4"
+        ]
+      }
+    }
+  ]
+}
