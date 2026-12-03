@@ -222,8 +222,8 @@
       }, 12000);
     });
     Promise.race([request, timeout]).then(function (r) {
-      settled = true; clearTimeout(timeoutId);
       if (r.error) throw r.error;
+      settled = true; clearTimeout(timeoutId);
       K.busy = false; K.msg = ""; K.retry = false; setState(r); repaint();
     }).catch(function (e) {
       if (settled) return;
