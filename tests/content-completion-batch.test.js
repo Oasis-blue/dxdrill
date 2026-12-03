@@ -440,3 +440,39 @@ test("fourth Pathology batch has balanced MCQs, terms and source-linked T/F", ()
     assert.ok(stem.items.some(item => item.answer === false));
   }
 });
+
+test("fifth Pathology batch has balanced haematology MCQs, terms and source-linked T/F", () => {
+  const topics = [
+    "pah-haemolytic-anaemias-and-haemoglobinopathies",
+    "pah-aplastic-anaemia-leukaemias-and-lymphomas",
+    "pah-myeloproliferative-disorders-and-myeloma",
+    "pah-blood-groups-and-transfusion",
+    "pah-thrombosis"
+  ];
+  for (const topic of topics) {
+    assert.ok(manifest.questions.includes(topic));
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.questions.length, 8);
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    for (const term of terms.terms) {
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+      assert.ok(term.clues.every(clue => !clue.toLowerCase().includes(term.term.toLowerCase())));
+    }
+  }
+  const tfId = "tf-pathology-batch-05";
+  assert.ok(manifest.questions.includes(tfId));
+  const tf = json(path.join(data, "questions", tfId + ".json"));
+  assert.equal(tf.questions.length, 15);
+  for (const stem of tf.questions) {
+    assert.ok(topics.includes(stem.topic));
+    assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
+    assert.equal(stem.items.length, 4);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+  }
+});
