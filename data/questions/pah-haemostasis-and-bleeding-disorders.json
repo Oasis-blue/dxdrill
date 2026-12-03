@@ -8,12 +8,12 @@
       "sub": "Coagulation tests",
       "q": "The prothrombin time primarily assesses the:",
       "options": [
-        "Intrinsic pathway only",
-        "Platelet adhesion only",
-        "Fibrinolytic pathway only",
-        "Extrinsic and common coagulation pathways"
+        "Extrinsic and common coagulation pathways",
+        "Intrinsic and common coagulation pathways",
+        "Platelet adhesion and aggregation",
+        "Fibrinolysis and clot breakdown"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "PT evaluates the extrinsic and common pathways, including factors VII, X, V, II and fibrinogen.",
       "verified": false,
       "open": {
@@ -31,10 +31,10 @@
       "sub": "Coagulation tests",
       "q": "The activated partial thromboplastin time is prolonged in deficiency of:",
       "options": [
-        "Factor VII only",
+        "Factor IX",
         "Factor VIII",
-        "Factor XIII only",
-        "Platelet glycoprotein Ib only"
+        "Factor XI",
+        "Factor VII"
       ],
       "answer": 1,
       "explain": "aPTT assesses the intrinsic and common pathways; factor VIII deficiency in haemophilia A prolongs it.",
@@ -54,12 +54,12 @@
       "sub": "Inherited bleeding disorders",
       "q": "Von Willebrand disease causes bleeding mainly because of impaired:",
       "options": [
+        "Platelet aggregation and fibrin cross-linking",
+        "Fibrin formation and plasmin inhibition",
         "Platelet adhesion and, in some forms, reduced factor VIII stability",
-        "Vitamin K absorption only",
-        "Fibrin breakdown only",
-        "Red-cell membrane integrity"
+        "Vitamin K-dependent factor synthesis"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Von Willebrand factor mediates platelet adhesion and carries factor VIII in plasma.",
       "verified": false,
       "open": {
@@ -78,11 +78,11 @@
       "q": "Haemophilia A is caused by deficiency of:",
       "options": [
         "Factor IX",
-        "Factor VII",
-        "Factor VIII",
-        "Factor XIII"
+        "Factor XI",
+        "Factor XIII",
+        "Factor VIII"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Haemophilia A is an X-linked bleeding disorder caused by factor VIII deficiency.",
       "verified": false,
       "open": {
@@ -101,9 +101,9 @@
       "q": "A typical laboratory pattern in DIC includes:",
       "options": [
         "Low platelets, prolonged PT/aPTT, raised D-dimer and reduced fibrinogen",
-        "High platelets, shortened PT and low D-dimer",
-        "Normal clotting times with high fibrinogen in every case",
-        "Isolated prolonged bleeding time only"
+        "Low platelets, normal PT/aPTT, normal D-dimer and raised fibrinogen",
+        "Raised platelets, prolonged PT and reduced D-dimer",
+        "Normal platelets, isolated prolonged bleeding time and normal fibrinogen"
       ],
       "answer": 0,
       "explain": "Consumption of platelets and clotting factors with fibrin breakdown produces thrombocytopenia, prolonged clotting times, high D-dimer and often low fibrinogen.",
@@ -123,12 +123,12 @@
       "sub": "Vitamin K deficiency",
       "q": "Vitamin K deficiency initially affects coagulation because it impairs:",
       "options": [
-        "Synthesis of haemoglobin",
-        "Platelet production in marrow",
+        "Hydroxylation of collagen proline and lysine residues",
         "Gamma-carboxylation of factors II, VII, IX and X",
-        "Conversion of fibrin to fibrinogen"
+        "Synthesis of platelet glycoprotein receptors",
+        "Conversion of plasminogen to plasmin"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Vitamin K is required for gamma-carboxylation of several clotting factors and proteins C and S.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Platelet disorders",
       "q": "A patient with thrombocytopenia is more likely to present with:",
       "options": [
-        "Deep muscle haematomas only",
+        "Deep muscle haematomas and haemarthroses",
+        "Delayed bleeding after surgery with normal platelet count",
         "Mucocutaneous bleeding such as petechiae and gum bleeding",
-        "Haemarthroses only",
-        "Delayed bleeding after surgery with normal platelet count"
+        "Isolated intracranial bleeding without skin signs"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Platelet disorders commonly cause mucocutaneous bleeding, petechiae and purpura; coagulation factor deficiencies more often cause deep tissue bleeding.",
       "verified": false,
       "open": {
@@ -169,9 +169,9 @@
       "sub": "Clinical haematology",
       "q": "A patient has recurrent haemarthroses, prolonged aPTT and normal platelet count. The most likely category is:",
       "options": [
-        "Platelet production failure",
-        "Vascular fragility only",
-        "Iron deficiency",
+        "Platelet adhesion defect",
+        "Vascular wall disorder",
+        "Primary fibrinolytic disorder",
         "Coagulation factor deficiency"
       ],
       "answer": 3,
