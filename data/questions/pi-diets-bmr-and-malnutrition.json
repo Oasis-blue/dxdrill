@@ -23,12 +23,12 @@
       "sub": "Respiratory quotient",
       "q": "During indirect calorimetry, a resting subject has a respiratory quotient close to 0.70. Which fuel is being oxidised predominantly?",
       "options": [
-        "Fat",
         "Carbohydrate",
+        "Fat",
         "Protein exclusively",
         "A mixture with equal energy contribution from carbohydrate and fat"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The respiratory quotient (CO2 produced divided by O2 consumed) is approximately 0.7 for predominant fat oxidation and approximately 1.0 for carbohydrate oxidation. Mixed diets produce intermediate values; protein oxidation has a value around 0.8."
     },
     {
@@ -39,11 +39,11 @@
       "q": "After a mixed meal, energy expenditure rises above the fasting level. Which term describes this increase?",
       "options": [
         "Basal metabolic rate",
-        "Thermic effect of food",
         "Respiratory quotient",
+        "Thermic effect of food",
         "Obligatory urine output"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The thermic effect of food is the increase in energy expenditure associated with digestion, absorption, metabolism and storage of nutrients.",
       "verified": false
     },
@@ -55,11 +55,11 @@
       "q": "A person consumes more metabolizable energy than is expended over several weeks. What is the expected net effect?",
       "options": [
         "Loss of body energy stores",
-        "Positive energy balance with gain in stored energy",
         "No change in energy stores",
-        "A fall in body energy stores despite the surplus"
+        "A fall in body energy stores despite the surplus",
+        "Positive energy balance with gain in stored energy"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "When energy intake persistently exceeds energy expenditure, the surplus is stored, mainly as triglyceride, resulting in positive energy balance.",
       "verified": false
     },
@@ -86,12 +86,12 @@
       "sub": "Nitrogen balance",
       "q": "A growing child is receiving adequate energy and protein. Which nitrogen-balance state is expected during normal growth?",
       "options": [
-        "Positive nitrogen balance because nitrogen retention supports new tissue synthesis",
         "Negative nitrogen balance because protein synthesis exceeds protein breakdown",
+        "Positive nitrogen balance because nitrogen retention supports new tissue synthesis",
         "Zero nitrogen balance because growth does not alter body protein",
         "Negative nitrogen balance because all excess amino acids are stored unchanged"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Nitrogen balance compares nitrogen intake with nitrogen losses. During growth, protein accretion exceeds protein breakdown, so nitrogen retention produces a positive nitrogen balance. Negative balance occurs when losses exceed intake, as may occur with severe illness, inadequate intake or prolonged immobilisation.",
       "verified": false,
       "open": {
@@ -113,12 +113,12 @@
       "sub": "Thermogenesis",
       "q": "A newborn has limited ability to generate heat by shivering. Which tissue provides an important alternative mechanism for non-shivering thermogenesis?",
       "options": [
-        "Brown adipose tissue",
         "White subcutaneous adipose tissue",
         "Skeletal muscle glycogen stores",
+        "Brown adipose tissue",
         "Hepatic connective tissue"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Brown adipose tissue contains abundant mitochondria and is richly vascularised. Sympathetic stimulation activates uncoupling protein 1 (UCP1), allowing mitochondrial proton gradient energy to be released as heat rather than being used for ATP synthesis. This is particularly important in neonates.",
       "verified": false,
       "open": {
@@ -159,17 +159,369 @@
       "sub": "Respiratory quotient and metabolic fuel use",
       "q": "A patient with untreated type 1 diabetes has marked insulin deficiency and is unable to use carbohydrate normally. Which respiratory quotient is most likely during the post-absorptive period when fat oxidation predominates?",
       "options": [
-        "0.50",
         "0.70",
+        "0.50",
         "0.85",
         "1.00"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The respiratory quotient for predominant fat oxidation is approximately 0.70, compared with about 1.0 for carbohydrate and about 0.8 for protein. In severe insulin deficiency, tissues rely more heavily on fat oxidation, so the RQ approaches 0.70.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 71; original reworded practice item."
       ]
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Basal metabolic rate",
+      "q": "Basal metabolic rate is measured under which conditions? ",
+      "options": [
+        "Immediately after a meal",
+        "Awake, resting, post-absorptive and thermoneutral",
+        "During vigorous exercise",
+        "During fever"
+      ],
+      "answer": 1,
+      "explain": "BMR is the minimum energy expenditure needed to maintain vital functions, measured in an awake, resting, post-absorptive person in a thermoneutral environment.",
+      "verified": false,
+      "open": {
+        "q": "Basal metabolic rate is measured under which conditions?",
+        "accept": [
+          "awake, resting, post-absorptive and thermoneutral"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "BMR determinant",
+      "q": "Which factor is a major determinant of basal metabolic rate? ",
+      "options": [
+        "Hair colour",
+        "Blood group",
+        "Lean body mass",
+        "Dominant hand"
+      ],
+      "answer": 2,
+      "explain": "Lean body mass is a major determinant of BMR because metabolically active organs and muscle consume energy at rest.",
+      "verified": false,
+      "open": {
+        "q": "Which factor is a major determinant of basal metabolic rate?",
+        "accept": [
+          "lean body mass"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thermic effect",
+      "q": "The thermic effect of food refers to the:",
+      "options": [
+        "Energy used only during sleep",
+        "Heat lost through sweating",
+        "Energy stored as adipose tissue",
+        "Increase in energy expenditure associated with digestion, absorption and metabolism of food"
+      ],
+      "answer": 3,
+      "explain": "The thermic effect of food is the rise in energy expenditure after eating due to processing and storing nutrients; protein generally has the largest thermic effect.",
+      "verified": false,
+      "open": {
+        "q": "The thermic effect of food refers to the:",
+        "accept": [
+          "increase in energy expenditure associated with digestion, absorption and metabolism of food"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Respiratory quotient",
+      "q": "The respiratory quotient (RQ) for predominantly carbohydrate oxidation is approximately:",
+      "options": [
+        "1.0",
+        "0.7",
+        "0.8",
+        "1.3"
+      ],
+      "answer": 0,
+      "explain": "Carbohydrate oxidation has an RQ near 1.0, fat oxidation near 0.7 and mixed diets typically around 0.8–0.85.",
+      "verified": false,
+      "open": {
+        "q": "The respiratory quotient (RQ) for predominantly carbohydrate oxidation is approximately:",
+        "accept": [
+          "1.0"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Energy balance",
+      "q": "A sustained positive energy balance is most likely to cause:",
+      "options": [
+        "Progressive depletion of adipose tissue",
+        "Increase in body energy stores",
+        "Negative nitrogen balance in every case",
+        "Reduced body mass"
+      ],
+      "answer": 1,
+      "explain": "When energy intake chronically exceeds expenditure, surplus energy is stored, mainly as triglyceride in adipose tissue, leading to weight gain.",
+      "verified": false,
+      "open": {
+        "q": "A sustained positive energy balance is most likely to cause:",
+        "accept": [
+          "increase in body energy stores"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Protein quality",
+      "q": "A complete dietary protein supplies:",
+      "options": [
+        "Only non-essential amino acids",
+        "No nitrogen",
+        "All essential amino acids in adequate proportions",
+        "Only branched-chain amino acids"
+      ],
+      "answer": 2,
+      "explain": "A complete protein provides all essential amino acids in amounts sufficient to support growth and tissue maintenance.",
+      "verified": false,
+      "open": {
+        "q": "A complete dietary protein supplies:",
+        "accept": [
+          "all essential amino acids in adequate proportions"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Nitrogen balance",
+      "q": "A positive nitrogen balance is expected during:",
+      "options": [
+        "Untreated severe burns",
+        "Prolonged starvation",
+        "Severe sepsis with muscle wasting",
+        "Growth and pregnancy"
+      ],
+      "answer": 3,
+      "explain": "Positive nitrogen balance occurs when protein synthesis exceeds breakdown, as during growth, pregnancy and recovery from illness.",
+      "verified": false,
+      "open": {
+        "q": "A positive nitrogen balance is expected during:",
+        "accept": [
+          "growth and pregnancy"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Kwashiorkor",
+      "q": "Kwashiorkor is classically associated with:",
+      "options": [
+        "Oedema and fatty liver",
+        "Severe wasting without oedema only",
+        "Excess muscle mass",
+        "Hyperalbuminaemia"
+      ],
+      "answer": 0,
+      "explain": "Kwashiorkor is severe protein deficiency with oedema, fatty liver, skin and hair changes and impaired immune function; energy intake may be relatively preserved.",
+      "verified": false,
+      "open": {
+        "q": "Kwashiorkor is classically associated with:",
+        "accept": [
+          "oedema and fatty liver"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Marasmus",
+      "q": "Marasmus is characterised mainly by:",
+      "options": [
+        "Oedema as the defining feature",
+        "Severe wasting due to chronic energy deficiency",
+        "Isolated vitamin C deficiency",
+        "Excess adipose tissue"
+      ],
+      "answer": 1,
+      "explain": "Marasmus results from prolonged inadequate energy intake and causes marked loss of fat and muscle, typically without the oedema characteristic of kwashiorkor.",
+      "verified": false,
+      "open": {
+        "q": "Marasmus is characterised mainly by:",
+        "accept": [
+          "severe wasting due to chronic energy deficiency"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vitamin A",
+      "q": "Night blindness in a malnourished child most strongly suggests deficiency of:",
+      "options": [
+        "Vitamin D",
+        "Vitamin K",
+        "Vitamin A",
+        "Vitamin B12"
+      ],
+      "answer": 2,
+      "explain": "Vitamin A is required for retinal photopigment function. Deficiency impairs dark adaptation and can progress to xerophthalmia.",
+      "verified": false,
+      "open": {
+        "q": "Night blindness in a malnourished child most strongly suggests deficiency of:",
+        "accept": [
+          "vitamin a"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vitamin C",
+      "q": "Scurvy results from deficiency of vitamin C, which is required for:",
+      "options": [
+        "Gamma-carboxylation of clotting factors",
+        "Transamination of amino acids",
+        "Synthesis of thyroid hormones",
+        "Hydroxylation of proline and lysine in collagen synthesis"
+      ],
+      "answer": 3,
+      "explain": "Vitamin C is a cofactor for prolyl and lysyl hydroxylases. Deficiency impairs collagen maturation, causing bleeding gums, petechiae and poor wound healing.",
+      "verified": false,
+      "open": {
+        "q": "Scurvy results from deficiency of vitamin C, which is required for:",
+        "accept": [
+          "hydroxylation of proline and lysine in collagen synthesis"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vitamin D",
+      "q": "Vitamin D deficiency in children causes:",
+      "options": [
+        "Rickets",
+        "Scurvy",
+        "Pellagra",
+        "Beriberi"
+      ],
+      "answer": 0,
+      "explain": "Vitamin D deficiency impairs calcium and phosphate homeostasis and mineralisation of growing bone, causing rickets.",
+      "verified": false,
+      "open": {
+        "q": "Vitamin D deficiency in children causes:",
+        "accept": [
+          "rickets"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Iodine",
+      "q": "Iodine deficiency can cause goitre because it reduces synthesis of:",
+      "options": [
+        "Insulin",
+        "Thyroid hormones",
+        "Cortisol",
+        "Parathyroid hormone"
+      ],
+      "answer": 1,
+      "explain": "Iodine is required for thyroid hormone synthesis. Deficiency lowers T4/T3 production, raises TSH and can cause thyroid enlargement.",
+      "verified": false,
+      "open": {
+        "q": "Iodine deficiency can cause goitre because it reduces synthesis of:",
+        "accept": [
+          "thyroid hormones"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Iron",
+      "q": "Iron deficiency commonly produces which red-cell pattern? ",
+      "options": [
+        "Macrocytic hyperchromic anaemia",
+        "Normocytic polycythaemia",
+        "Microcytic hypochromic anaemia",
+        "Spherocytosis"
+      ],
+      "answer": 2,
+      "explain": "Iron deficiency reduces haemoglobin synthesis, producing microcytic, hypochromic red cells and often low ferritin.",
+      "verified": false,
+      "open": {
+        "q": "Iron deficiency commonly produces which red-cell pattern?",
+        "accept": [
+          "microcytic hypochromic anaemia"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Folate",
+      "q": "Folate deficiency impairs DNA synthesis and commonly causes:",
+      "options": [
+        "Microcytic anaemia",
+        "Haemolytic anaemia only",
+        "Aplastic anaemia in every case",
+        "Megaloblastic anaemia"
+      ],
+      "answer": 3,
+      "explain": "Folate is required for one-carbon transfer reactions in nucleotide synthesis. Deficiency causes megaloblastic anaemia without the characteristic neurological features of B12 deficiency.",
+      "verified": false,
+      "open": {
+        "q": "Folate deficiency impairs DNA synthesis and commonly causes:",
+        "accept": [
+          "megaloblastic anaemia"
+        ]
+      }
+    },
+    {
+      "id": "pi-diets-bmr-and-malnutrition-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dietary fibre",
+      "q": "Adequate dietary fibre supports bowel health mainly by:",
+      "options": [
+        "Increasing stool bulk and supporting normal intestinal transit",
+        "Preventing all nutrient absorption",
+        "Directly digesting proteins",
+        "Suppressing colonic motility"
+      ],
+      "answer": 0,
+      "explain": "Dietary fibre increases stool bulk, influences water content and can support healthy transit and colonic microbiota.",
+      "verified": false,
+      "open": {
+        "q": "Adequate dietary fibre supports bowel health mainly by:",
+        "accept": [
+          "increasing stool bulk and supporting normal intestinal transit"
+        ]
+      }
     }
   ]
 }
