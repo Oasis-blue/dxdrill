@@ -126,3 +126,23 @@ test("first physiology terms batch is registered and structurally complete", () 
     }
   }
 });
+
+test("Biochemistry terminology gaps are now filled for the five general topics", () => {
+  const biochemistryTopics = [
+    "bc-chemistry-of-biomolecules",
+    "bc-amino-acids-and-proteins",
+    "bc-nucleotides-and-nucleic-acids",
+    "bc-enzymes-and-bioenergetics",
+    "bc-vitamins-and-coenzymes"
+  ];
+  for (const topic of biochemistryTopics) {
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const bank = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(bank.terms.length, 5);
+    for (const term of bank.terms) {
+      assert.equal(term.topic, topic);
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+    }
+  }
+});
