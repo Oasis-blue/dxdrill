@@ -636,3 +636,30 @@ HIV/AIDS already had T/F coverage, so it was not duplicated. MCQ answer position
 | Terms files listed in manifest | 197 |
 
 Pathology now has 6 remaining MCQ/terms topic gaps and 14 remaining T/F gaps.
+
+
+## Batch 21 — eighth Pathology content batch
+
+Completed the remaining Pathology MCQ and terminology topic files:
+
+- 48 MCQs and 30 terminology prompts across systemic/hospital-acquired infections, antimicrobial chemotherapy/zoonoses, wounds/firearms/road traffic injuries, asphyxia/drowning/burns, poisoning/alcohol, and medico-legal reports/court.
+- 18 source-linked T/F stems (72 statements) across those six topics.
+
+**All 54 Pathology curriculum topics now have MCQ and terminology files.** Eight Pathology topics still need T/F coverage; these are topics that already had MCQs and terms, so the remaining work is T/F-only. MCQ answer positions are balanced, open-answer synonyms are present, and terminology clues were checked for answer leakage. Generated material remains unverified.
+
+### Current coverage after batch 21
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 194 |
+| Topics still missing an MCQ file | 164 |
+| Terms topic files | 194 |
+| Topics still missing a terms file | 164 |
+| T/F stems in the banks | 734 |
+| Curriculum topics represented in T/F | 193 |
+| Topics still missing T/F coverage | 165 |
+| MCQ files listed in manifest | 225 |
+| Terms files listed in manifest | 203 |
+
+Pathology now has complete MCQ and terminology topic-file coverage. Eight T/F-only topic gaps remain in Pathology.
