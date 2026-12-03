@@ -8,18 +8,19 @@
       "sub": "HIV virology",
       "q": "HIV is classified as a:",
       "options": [
-        "Adenovirus",
-        "Herpesvirus",
         "Retrovirus",
+        "Hepadnavirus",
+        "Herpesvirus",
         "Orthomyxovirus"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "HIV is an enveloped RNA retrovirus that uses reverse transcriptase to generate DNA from its RNA genome.",
       "verified": false,
       "open": {
         "q": "What viral family does HIV belong to?",
         "accept": [
-          "retrovirus"
+          "retrovirus",
+          "lentivirus (family Retroviridae)"
         ]
       }
     },
@@ -30,12 +31,12 @@
       "sub": "HIV entry",
       "q": "HIV entry into susceptible CD4 T cells involves binding of gp120 to:",
       "options": [
-        "CD4 and a chemokine co-receptor such as CCR5 or CXCR4",
         "CD8 and HLA class I",
-        "CD19 and CD20",
-        "CD28 and CTLA-4"
+        "CD4 and a chemokine co-receptor such as CCR5 or CXCR4",
+        "CD4 and CD8",
+        "CCR5 and CXCR4 without CD4"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Viral gp120 binds CD4 and a co-receptor, commonly CCR5 or CXCR4, enabling membrane fusion and entry.",
       "verified": false,
       "open": {
@@ -55,10 +56,10 @@
       "options": [
         "Integration of viral DNA into host DNA",
         "Cleavage of viral polyproteins",
-        "Assembly of viral envelope glycoproteins",
-        "Synthesis of DNA from an RNA template"
+        "Synthesis of DNA from an RNA template",
+        "Degradation of host ribosomal RNA"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Reverse transcriptase converts the viral RNA genome into DNA, which can subsequently be integrated into host DNA.",
       "verified": false,
       "open": {
@@ -77,11 +78,11 @@
       "q": "HIV integrase is responsible for:",
       "options": [
         "Binding gp120 to CD4",
-        "Insertion of viral DNA into the host genome",
         "Cleavage of viral polyproteins",
-        "Reverse transcription of RNA"
+        "Synthesis of DNA from an RNA template",
+        "Insertion of viral DNA into the host genome"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Integrase inserts viral DNA into host chromosomal DNA, establishing proviral integration.",
       "verified": false,
       "open": {
@@ -99,12 +100,12 @@
       "sub": "HIV laboratory diagnosis",
       "q": "The p24 antigen is a component of:",
       "options": [
-        "The viral envelope receptor",
-        "The host CD4 molecule",
-        "The reverse transcriptase active site",
-        "The HIV capsid"
+        "The HIV capsid",
+        "The viral envelope glycoprotein gp120",
+        "The viral matrix protein p17",
+        "The viral enzyme reverse transcriptase"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "p24 is the HIV capsid protein and is detected in some antigen-based diagnostic assays.",
       "verified": false,
       "open": {
@@ -122,10 +123,10 @@
       "sub": "HIV immunopathology",
       "q": "Progressive HIV infection is associated with depletion of:",
       "options": [
-        "CD8 T cells only",
+        "CD8-positive cytotoxic T lymphocytes",
         "CD4-positive T lymphocytes",
-        "Neutrophils only",
-        "Platelets only"
+        "B lymphocytes",
+        "Natural killer cells"
       ],
       "answer": 1,
       "explain": "HIV infects and progressively depletes CD4 T cells, impairing cell-mediated immunity.",
@@ -145,12 +146,12 @@
       "sub": "AIDS-defining illness",
       "q": "Pneumocystis jirovecii pneumonia is an important opportunistic infection in:",
       "options": [
+        "Pneumocystis pneumonia in a patient with CD4 count below 200 cells/µL",
+        "Cryptococcal meningitis in advanced immunosuppression",
         "Advanced HIV-related immunodeficiency",
-        "Uncomplicated iron deficiency",
-        "Isolated hyperthyroidism",
-        "Mild allergic rhinitis"
+        "CMV retinitis in advanced immunosuppression"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Pneumocystis pneumonia is an important opportunistic infection in patients with advanced cellular immunodeficiency.",
       "verified": false,
       "open": {
@@ -168,12 +169,12 @@
       "sub": "Clinical virology",
       "q": "A patient with untreated HIV has a very low CD4 count and recurrent opportunistic infections. This indicates:",
       "options": [
-        "Complete viral eradication",
-        "A normal immune response",
-        "Advanced immunodeficiency",
-        "An isolated bacterial infection without immune compromise"
+        "Acute seroconversion before immune decline",
+        "Immune reconstitution after effective therapy",
+        "A controlled infection with preserved CD4 function",
+        "Advanced immunodeficiency"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Low CD4 count with opportunistic infections indicates advanced HIV-associated immune suppression.",
       "verified": false,
       "open": {
