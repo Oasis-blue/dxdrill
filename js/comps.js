@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var K = { loaded: false, loading: false, comps: [], mine: {}, bank: [], view: "list", cur: null, st: null, res: null, review: null,
-            err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, cardTicker: null, deadline: 0, sent: false };
+            err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, cardTicker: null, deadline: 0, sent: false, analytics: { loaded: false, loading: false, rows: [], error: "" } };
 
   /* Home-page Daily Challenge: a curated competition named "Daily Challenge: …".
      It reuses the existing server-marked competition engine and never exposes questions or scores. */
@@ -153,7 +153,7 @@
   function load() {
     var sb = C().sb;
     Promise.all([
-      sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool").order("opens_at", { ascending: false }).limit(20),
+      sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool,review_while_open").order("opens_at", { ascending: false }).limit(20),
       sb.from("competition_entries").select("competition_id,finished_at").eq("user_id", C().user.id),
       admin() ? sb.rpc("admin_comp_bank") : Promise.resolve({ data: [] }),
       sharedCompetitionId() ? sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
@@ -249,7 +249,7 @@
   function playHtml() {
     var s = K.st, c = K.cur;
     if (!s) return '<p class="muted">Starting…</p>';
-    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. Your provisional score is available now. The leaderboard and full answer review will be available when the challenge closes.</p><div class="row tight"><button class="btn primary" data-act="provisional">View provisional score</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
+    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. Your provisional score is available now. ' + (c.review_while_open ? "You can review your answers now; the leaderboard remains hidden until the challenge closes." : "The full answer review and leaderboard will be available when the challenge closes.") + '</p><div class="row tight"><button class="btn primary" data-act="provisional">View your result</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
     if (s.state !== "question") return '<p class="muted">Loading…</p>';
     var letters = ["A", "B", "C", "D"];
     return '<section class="cmp"><div class="row tight" style="justify-content:space-between"><span class="tag">Question ' + (Number(s.q_idx) + 1) + ' of ' + s.q_total + '</span><span class="ctime" id="cd-t" aria-live="off"></span></div>' +
@@ -313,7 +313,7 @@
     var countdownTarget = st === "soon" ? new Date(c.opens_at).getTime() : st === "open" ? new Date(c.closes_at).getTime() : 0;
     var countdown = st === "closed" ? '<div class="cmp-countdown closed"><span class="cmp-countdown-label">Challenge ended</span></div>' :
       '<div class="cmp-countdown"><span class="cmp-countdown-label">' + (st === "soon" ? "OPENS IN" : "CLOSING IN") + '</span><span class="cmp-countdown-time" data-countdown data-target="' + countdownTarget + '" data-mode="' + st + '">…</span><span class="cmp-countdown-caption">' + (st === "soon" ? "Get ready for the next challenge" : "Finish before the competition closes") + '</span></div>';
-    if (st === "open") btn = mine ? (mine.finished ? '<span class="tag">Finished. Results open when it closes.</span>' : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Resume</button>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Start</button>';
+    if (st === "open") btn = mine ? (mine.finished ? (c.review_while_open ? '<button class="btn primary" data-act="provisional">Review your answers</button>' : '<span class="tag">Finished. Results open when it closes.</span>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Resume</button>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Start</button>';
     if (st === "closed" || admin()) btn += (btn ? " " : "") + '<button class="btn' + (st === "closed" ? " primary" : " ghost small") + '" data-act="results" data-id="' + c.id + '">' + (st === "closed" ? "Results" : "Results (admin)") + '</button>';
     var detailsOpen = K.details === c.id, invited = sharedCompetitionId() === Number(c.id);
     var details = detailsOpen ? '<section class="cdetails"><dl>' +
@@ -323,7 +323,7 @@
       '<dt>Questions</dt><dd>' + Number(c.n_questions) + '</dd>' +
       '<dt>Time per question</dt><dd>' + Number(c.seconds_per_q) + ' seconds</dd>' +
       '<dt>Attempts</dt><dd>One per student</dd>' +
-      '<dt>Results</dt><dd>' + (st === "closed" ? "Available" : "Available after closing") + '</dd>' +
+      '<dt>Answer review</dt><dd>' + (c.review_while_open ? "Immediately after finishing" : "After closing") + '</dd>' +
       (admin() ? '<dt>Question pool</dt><dd>' + esc(c.pool || "Whole bank") + '</dd>' : '') +
       '</dl></section>' : "";
     var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
@@ -344,6 +344,7 @@
       K.bank.map(function (b) { return '<button class="btn ghost small" data-act="pooldel" data-pool="' + esc(b.pool) + '">Delete pool ' + esc(b.pool) + '</button>'; }).join("") + '</div>' +
       (K.poolConfirm ? '<p class="note bad">Delete every question in the pool “' + esc(K.poolConfirm) + '”? A pool cannot be deleted while a scheduled/open competition depends on it or while past attempts still need its questions for review.</p><div class="row tight"><button class="btn small primary" data-act="pooldelyes">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "") + '</section>';
     var now = Date.now();
+    var analytics = dailyAnalyticsHtml();
     var create = '<section class="section stack cform"><h2>Admin: new competition</h2>' +
       '<div class="field"><label class="label" for="cf-name">Name</label><input type="text" id="cf-name" maxlength="80" value="' + esc(fv("cf-name", "")) + '"></div>' +
       '<div class="teamrow"><div class="field"><label class="label" for="cf-open">Opens</label><input type="datetime-local" id="cf-open" value="' + esc(fv("cf-open", localDT(now))) + '"></div>' +
@@ -351,9 +352,42 @@
       '<div class="teamrow"><div class="field"><label class="label" for="cf-n">Questions</label><input type="number" id="cf-n" min="1" max="100" value="' + esc(fv("cf-n", "10")) + '"></div>' +
       '<div class="field"><label class="label" for="cf-sec">Seconds each</label><input type="number" id="cf-sec" min="5" max="300" value="' + esc(fv("cf-sec", "30")) + '"></div></div>' +
       '<div class="field"><label class="label" for="cf-pool">Draw from</label><select id="cf-pool"><option value="">Whole bank</option>' + pools + '</select></div>' +
-      '<p class="hint">Students must start early enough to finish before it closes. Answers and scores stay hidden until then.</p>' +
+      '<div class="field"><label><input type="checkbox" id="cf-review-open"' + (fv("cf-review-open", "false") === "true" ? " checked" : "") + '> Allow students to review their own answers immediately after finishing</label><p class="hint">Optional. If enabled, completed students can see correct answers and explanations while others may still be taking the challenge. The leaderboard remains hidden until closing. Off by default.</p></div>' +
+      '<p class="hint">Students must start early enough to finish before it closes.</p>' +
       '<div class="row tight"><button class="btn small primary" data-act="create"' + (K.busy ? " disabled" : "") + '>Create competition</button></div></section>';
-    return bank + create;
+    return bank + create + analytics;
+  }
+
+  function loadDailyAnalytics(force) {
+    var A = K.analytics;
+    if (!admin() || A.loading || (A.loaded && !force)) return;
+    A.loading = true; A.error = "";
+    C().sb.rpc("admin_daily_challenge_analytics", { p_days: 90 }).then(function (r) {
+      A.loading = false; A.loaded = true;
+      if (r.error) { A.error = "Could not load Daily Challenge analytics. Run supabase/update-55.sql in Supabase."; A.rows = []; }
+      else { A.rows = r.data || []; }
+      repaint();
+    }).catch(function () {
+      A.loading = false; A.loaded = true; A.error = "Could not reach the server for Daily Challenge analytics."; repaint();
+    });
+  }
+  function dailyAnalyticsHtml() {
+    var A = K.analytics, rows = A.rows || [];
+    if (!A.loaded && !A.loading) loadDailyAnalytics(false);
+    var total = rows.reduce(function (n, x) { return n + Number(x.participants || 0); }, 0);
+    var finished = rows.reduce(function (n, x) { return n + Number(x.completed || 0); }, 0);
+    var pct = total ? (finished * 100 / total).toFixed(1) + "%" : "—";
+    var avgRows = rows.filter(function (x) { return x.avg_score_pct != null && Number(x.completed) > 0; });
+    var avg = avgRows.length ? (avgRows.reduce(function (n, x) { return n + Number(x.avg_score_pct) * Number(x.completed); }, 0) /
+      avgRows.reduce(function (n, x) { return n + Number(x.completed); }, 0)).toFixed(1) + "%" : "—";
+    var body = A.loading || !A.loaded ? '<p class="muted">Loading the last 90 days…</p>' :
+      A.error ? '<p class="note bad">' + esc(A.error) + '</p>' :
+      !rows.length ? '<p class="muted">No Daily Challenge history found in the last 90 days.</p>' :
+      '<div class="statrow"><div class="stat"><b>' + total + '</b><span>Challenge entries</span></div><div class="stat"><b>' + finished + '</b><span>Completed</span></div><div class="stat"><b>' + pct + '</b><span>Completion rate</span></div><div class="stat"><b>' + avg + '</b><span>Weighted average score</span></div></div>' +
+      '<div class="cscroll"><table class="ctable"><thead><tr><th>Challenge</th><th>Date</th><th class="n">Joined</th><th class="n">Finished</th><th class="n">Avg. score</th></tr></thead><tbody>' +
+      rows.map(function (x) { return '<tr><td>' + esc(x.challenge_name) + '</td><td>' + esc(new Date(x.challenge_day + "T12:00:00").toLocaleDateString()) + '</td><td class="n">' + Number(x.participants) + '</td><td class="n">' + Number(x.completed) + '</td><td class="n">' + (x.avg_score_pct == null ? "—" : Number(x.avg_score_pct).toFixed(1) + "%") + '</td></tr>'; }).join("") +
+      '</tbody></table></div>';
+    return '<section class="section stack"><div class="row tight" style="justify-content:space-between"><div><h2>Daily Challenge analytics</h2><p class="hint">Participation and completion across the last 90 days. A participant is a student who started that challenge.</p></div><button class="btn ghost small" data-act="analytics-refresh"' + (A.loading ? " disabled" : "") + '>Refresh</button></div>' + body + '</section>';
   }
 
   function updateCardCountdowns() {
@@ -405,7 +439,7 @@
     if (K.view === "list" && K.loaded && sharedCompetitionId()) setTimeout(focusSharedCompetition, 0);
   }
 
-  function onInput(e) { var id = e.target && e.target.id; if (id && /^c[if]-/.test(id)) K.form[id] = e.target.value; }
+  function onInput(e) { var id = e.target && e.target.id; if (id && /^c[if]-/.test(id)) K.form[id] = e.target.type === "checkbox" ? (e.target.checked ? "true" : "false") : e.target.value; }
   function onKey(e) {
     if (K.view !== "play" || !K.st || K.st.state !== "question") return;
     var i = "abcd".indexOf(e.key.toLowerCase()); if (i < 0) i = ["1", "2", "3", "4"].indexOf(e.key);
@@ -423,7 +457,8 @@
     var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
     var a = b.getAttribute("data-act"), sb = C().sb, id = parseInt(b.getAttribute("data-id"), 10);
     var comp = function () { return K.comps.filter(function (x) { return x.id === id; })[0]; };
-    if (a === "details") { K.details = K.details === id ? null : id; repaint();
+    if (a === "analytics-refresh") { K.analytics.loaded = false; loadDailyAnalytics(true);
+    } else if (a === "details") { K.details = K.details === id ? null : id; repaint();
     } else if (a === "share") { var cs = comp(); if (cs) shareCompetition(cs.id, cs.name);
     } else if (a === "start") { var c1 = comp(); if (c1) begin(c1);
     } else if (a === "resume") { K.err = ""; K.msg = "Restoring your saved challenge…"; act(sb.rpc("comp_state", { p_comp: K.cur.id }), function (r) { setState(r); K.retry = false; K.msg = ""; });
@@ -456,8 +491,8 @@
       var n = parseInt(f["cf-n"] || "10", 10), sec = parseInt(f["cf-sec"] || "30", 10);
       if (name.length < 3) { K.err = "Give the competition a name."; return repaint(); }
       if (new Date(cl) <= new Date(op)) { K.err = "It must close after it opens."; return repaint(); }
-      act(sb.rpc("admin_create_competition", { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null }), function () {
-        K.form["cf-name"] = ""; K.msg = "Competition created."; K.loaded = false; K.loading = false; });
+      act(sb.rpc("admin_create_competition", { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null, p_review_while_open: f["cf-review-open"] === "true" }), function () {
+        K.form["cf-name"] = ""; K.form["cf-review-open"] = "false"; K.msg = "Competition created."; K.loaded = false; K.loading = false; });
     }
   }
 })();
