@@ -335,3 +335,31 @@ All generated MCQs and T/F stems remain unverified. The T/F bank includes WHO so
 | **Total** | **226** | **226** | **205** |
 
 This is a file/topic inventory only. Existing banks still need a separate question-depth, duplication, explanation and answer-key audit.
+
+
+## Batch 10 — first Pharmacology content batch
+
+Added the first five Pharmacology topic banks:
+
+- 40 MCQs across cholinergic agonists/antagonists, adrenergic drugs, autacoids, alimentary drugs and respiratory drugs.
+- 25 terminology prompts across the same five topics.
+- 6 source-linked T/F stems (24 statements) for the two topics that previously lacked T/F coverage: autacoids and alimentary-system drugs.
+
+All MCQs have balanced answer-key positions and open-answer synonyms. New material remains unverified.
+
+### Current coverage after batch 10
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 137 |
+| Topics still missing an MCQ file | 221 |
+| Terms topic files | 137 |
+| Topics still missing a terms file | 221 |
+| T/F stems in the banks | 620 |
+| Curriculum topics represented in T/F | 155 |
+| Topics still missing T/F coverage | 203 |
+| MCQ files listed in manifest | 159 |
+| Terms files listed in manifest | 146 |
+
+Pharmacology now has 16 remaining MCQ/terms topic gaps and 7 remaining T/F gaps.
