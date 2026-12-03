@@ -609,3 +609,30 @@ The anaemia and haemostasis topics already had T/F coverage. MCQ answer position
 | Terms files listed in manifest | 192 |
 
 Pathology now has 11 remaining MCQ/terms topic gaps and 18 remaining T/F gaps.
+
+
+## Batch 20 — seventh Pathology content batch
+
+Added five Virology/Parasitology topics:
+
+- 40 MCQs and 25 terminology prompts across HIV/AIDS, other viruses, fungi, malaria/blood parasites, and intestinal/tissue helminths.
+- 12 source-linked T/F stems (48 statements) for the four topics that previously lacked T/F coverage: viruses, fungi, malaria/blood parasites, and helminths.
+
+HIV/AIDS already had T/F coverage, so it was not duplicated. MCQ answer positions are balanced, accepted synonyms are present, and terminology clues were checked for answer leakage. Generated material remains unverified.
+
+### Current coverage after batch 20
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 188 |
+| Topics still missing an MCQ file | 170 |
+| Terms topic files | 188 |
+| Topics still missing a terms file | 170 |
+| T/F stems in the banks | 716 |
+| Curriculum topics represented in T/F | 187 |
+| Topics still missing T/F coverage | 171 |
+| MCQ files listed in manifest | 218 |
+| Terms files listed in manifest | 197 |
+
+Pathology now has 6 remaining MCQ/terms topic gaps and 14 remaining T/F gaps.
