@@ -1,0 +1,343 @@
+{
+  "questions": [
+    {
+      "id": "tf-pathim-001",
+      "type": "tf",
+      "topic": "pai-hla-autoimmunity-and-immunodeficiency",
+      "level": 1,
+      "sub": "HLA antigen presentation",
+      "q": "About HLA antigen presentation:",
+      "items": [
+        {
+          "text": "HLA class I molecules present intracellularly derived peptides to CD8-positive T cells.",
+          "answer": true,
+          "explain": "Class I molecules present endogenous peptides to cytotoxic T lymphocytes."
+        },
+        {
+          "text": "HLA class II molecules present peptides mainly to CD4-positive helper T cells.",
+          "answer": true,
+          "explain": "Class II molecules on professional antigen-presenting cells present exogenous peptides to CD4 cells."
+        },
+        {
+          "text": "HLA class I is expressed only on B lymphocytes.",
+          "answer": false,
+          "explain": "Class I is expressed on nearly all nucleated cells."
+        },
+        {
+          "text": "Dendritic cells are professional antigen-presenting cells that express HLA class II.",
+          "answer": true,
+          "explain": "Dendritic cells are specialised for antigen presentation to helper T cells."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK27156/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK279396/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathim-002",
+      "type": "tf",
+      "topic": "pai-hla-autoimmunity-and-immunodeficiency",
+      "level": 2,
+      "sub": "Autoimmunity",
+      "q": "About autoimmunity:",
+      "items": [
+        {
+          "text": "Autoimmune disease can result from failure of self-tolerance.",
+          "answer": true,
+          "explain": "Central and peripheral tolerance mechanisms normally prevent harmful responses to self-antigens."
+        },
+        {
+          "text": "HLA-B27 is associated with ankylosing spondylitis and related spondyloarthropathies.",
+          "answer": true,
+          "explain": "The allele is strongly associated with axial spondyloarthritis but is not diagnostic by itself."
+        },
+        {
+          "text": "Myasthenia gravis is commonly associated with antibodies against postsynaptic acetylcholine receptors.",
+          "answer": true,
+          "explain": "These antibodies impair neuromuscular transmission."
+        },
+        {
+          "text": "The presence of an HLA risk allele guarantees that an individual will develop the associated autoimmune disease.",
+          "answer": false,
+          "explain": "HLA associations alter susceptibility but do not determine disease with certainty."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK27156/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK279396/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathim-003",
+      "type": "tf",
+      "topic": "pai-hla-autoimmunity-and-immunodeficiency",
+      "level": 2,
+      "sub": "Immunodeficiency",
+      "q": "About primary immunodeficiency:",
+      "items": [
+        {
+          "text": "Severe combined immunodeficiency involves profound impairment of T-cell function.",
+          "answer": true,
+          "explain": "SCID is characterised by severe defects in cellular immunity and often associated humoral defects."
+        },
+        {
+          "text": "Terminal complement deficiency can increase susceptibility to Neisseria infection.",
+          "answer": true,
+          "explain": "C5-C9 components form the membrane attack complex, which is important in defence against Neisseria."
+        },
+        {
+          "text": "A complement deficiency and a neutrophil oxidative burst defect are the same disorder.",
+          "answer": false,
+          "explain": "They affect different arms of innate immunity and have distinct mechanisms and infection patterns."
+        },
+        {
+          "text": "Recurrent severe or unusual infections can be a clue to an underlying immunodeficiency.",
+          "answer": true,
+          "explain": "Infection frequency, severity, organism and response to treatment help identify immune defects."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK27156/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK279396/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathva-001",
+      "type": "tf",
+      "topic": "pai-vaccines-and-serology",
+      "level": 1,
+      "sub": "Vaccine types",
+      "q": "About vaccine types:",
+      "items": [
+        {
+          "text": "Live attenuated vaccines contain weakened organisms that can replicate to a limited extent.",
+          "answer": true,
+          "explain": "Limited replication helps stimulate humoral and cellular immunity."
+        },
+        {
+          "text": "Inactivated vaccines cannot replicate in the recipient.",
+          "answer": true,
+          "explain": "The organisms or components have been rendered non-replicating."
+        },
+        {
+          "text": "Toxoid vaccines contain active toxin that causes the disease in a mild form.",
+          "answer": false,
+          "explain": "Toxoids are inactivated toxins that retain antigenicity and induce neutralising antibodies."
+        },
+        {
+          "text": "Conjugate vaccines link a polysaccharide antigen to a protein carrier to recruit T-cell help.",
+          "answer": true,
+          "explain": "Conjugation improves immunogenicity and memory responses to selected polysaccharide antigens."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/teams/immunization-vaccines-and-biologicals/policies/position-papers",
+        "https://www.cdc.gov/vaccines/hcp/conversations/understanding-vacc-work.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathva-002",
+      "type": "tf",
+      "topic": "pai-vaccines-and-serology",
+      "level": 2,
+      "sub": "Humoral immune response",
+      "q": "About antibody responses:",
+      "items": [
+        {
+          "text": "IgM is commonly the first antibody isotype detected in a primary response.",
+          "answer": true,
+          "explain": "IgM is produced early before class switching in a primary humoral response."
+        },
+        {
+          "text": "A secondary antibody response is usually faster and stronger than the primary response.",
+          "answer": true,
+          "explain": "Memory B cells support rapid, higher-affinity antibody production."
+        },
+        {
+          "text": "Passive immunisation provides immediate but usually temporary protection.",
+          "answer": true,
+          "explain": "Transferred antibodies act immediately but do not generally create long-lasting immune memory."
+        },
+        {
+          "text": "A positive pathogen-specific IgG result always proves active infection at the time of testing.",
+          "answer": false,
+          "explain": "IgG may reflect previous infection or vaccination and requires interpretation with timing and clinical context."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/teams/immunization-vaccines-and-biologicals/policies/position-papers",
+        "https://www.cdc.gov/vaccines/hcp/conversations/understanding-vacc-work.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathva-003",
+      "type": "tf",
+      "topic": "pai-vaccines-and-serology",
+      "level": 2,
+      "sub": "Vaccine safety and serology",
+      "q": "About vaccine interpretation:",
+      "items": [
+        {
+          "text": "Vaccine choice and timing may depend on age, pregnancy, immune status and local epidemiology.",
+          "answer": true,
+          "explain": "Recommendations vary with host factors and disease risk."
+        },
+        {
+          "text": "A serological test should be interpreted in relation to the specific assay and timing of specimen collection.",
+          "answer": true,
+          "explain": "Antibody kinetics and assay characteristics influence interpretation."
+        },
+        {
+          "text": "All live attenuated vaccines are routinely recommended for people with severe immunodeficiency.",
+          "answer": false,
+          "explain": "Some live vaccines are contraindicated or require specialist assessment in severe immunodeficiency."
+        },
+        {
+          "text": "A vaccine-induced antibody response can provide evidence of immune exposure but does not always prove sterilising immunity.",
+          "answer": true,
+          "explain": "Antibody presence and protection are related but not identical; correlates vary by pathogen and vaccine."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/teams/immunization-vaccines-and-biologicals/policies/position-papers",
+        "https://www.cdc.gov/vaccines/hcp/conversations/understanding-vacc-work.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathmi-001",
+      "type": "tf",
+      "topic": "pam-mycobacteria-chlamydia-rickettsia-and-venereolog",
+      "level": 1,
+      "sub": "Mycobacteria",
+      "q": "About mycobacterial infection:",
+      "items": [
+        {
+          "text": "Mycobacterium tuberculosis has a lipid-rich cell wall containing mycolic acids.",
+          "answer": true,
+          "explain": "Mycolic acids contribute to the acid-fast staining property and cell-envelope structure."
+        },
+        {
+          "text": "A positive tuberculin skin test proves active pulmonary tuberculosis.",
+          "answer": false,
+          "explain": "The test indicates immune sensitisation and cannot distinguish latent infection from active disease."
+        },
+        {
+          "text": "Tuberculosis is caused by a bacterium in the Mycobacterium tuberculosis complex.",
+          "answer": true,
+          "explain": "The disease is caused by members of the M. tuberculosis complex."
+        },
+        {
+          "text": "Molecular tests can be used in the diagnosis of tuberculosis.",
+          "answer": true,
+          "explain": "Nucleic acid amplification tests can rapidly detect mycobacterial genetic material and selected resistance markers."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.cdc.gov/tb/about/index.html",
+        "https://www.cdc.gov/chlamydia/about/index.html",
+        "https://www.cdc.gov/syphilis/about/index.html",
+        "https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathmi-002",
+      "type": "tf",
+      "topic": "pam-mycobacteria-chlamydia-rickettsia-and-venereolog",
+      "level": 2,
+      "sub": "Chlamydia and rickettsia",
+      "q": "About intracellular bacterial pathogens:",
+      "items": [
+        {
+          "text": "Chlamydia trachomatis is an obligate intracellular bacterium with elementary and reticulate body forms.",
+          "answer": true,
+          "explain": "The elementary body is infectious, while the reticulate body replicates intracellularly."
+        },
+        {
+          "text": "Many Rickettsia species are transmitted by arthropod vectors.",
+          "answer": true,
+          "explain": "Ticks, fleas and lice transmit different rickettsial diseases."
+        },
+        {
+          "text": "Rickettsiae commonly infect vascular endothelial cells.",
+          "answer": true,
+          "explain": "Endothelial infection contributes to vasculitis and systemic manifestations."
+        },
+        {
+          "text": "Chlamydia trachomatis is a free-living organism that grows readily on routine agar.",
+          "answer": false,
+          "explain": "It is obligately intracellular and requires specialised cell culture or molecular detection."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.cdc.gov/tb/about/index.html",
+        "https://www.cdc.gov/chlamydia/about/index.html",
+        "https://www.cdc.gov/syphilis/about/index.html",
+        "https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pathmi-003",
+      "type": "tf",
+      "topic": "pam-mycobacteria-chlamydia-rickettsia-and-venereolog",
+      "level": 2,
+      "sub": "Venereology and serology",
+      "q": "About sexually transmitted infections:",
+      "items": [
+        {
+          "text": "Syphilis is caused by the spirochaete Treponema pallidum.",
+          "answer": true,
+          "explain": "T. pallidum is the causative organism of syphilis."
+        },
+        {
+          "text": "VDRL and RPR are non-treponemal tests used in screening and monitoring syphilis.",
+          "answer": true,
+          "explain": "They detect reagin antibodies and titres can be followed after treatment."
+        },
+        {
+          "text": "Nucleic acid amplification tests are widely used to diagnose chlamydial infection.",
+          "answer": true,
+          "explain": "NAATs are highly sensitive and commonly used on appropriate genital specimens."
+        },
+        {
+          "text": "A positive non-treponemal test is always specific for syphilis and never produces biological false positives.",
+          "answer": false,
+          "explain": "Non-treponemal tests can produce biological false positives and require appropriate interpretation and confirmatory testing."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.cdc.gov/tb/about/index.html",
+        "https://www.cdc.gov/chlamydia/about/index.html",
+        "https://www.cdc.gov/syphilis/about/index.html",
+        "https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    }
+  ]
+}
