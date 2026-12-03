@@ -208,7 +208,7 @@
   function playHtml() {
     var s = K.st, c = K.cur;
     if (!s) return '<p class="muted">Starting…</p>';
-    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. Results open when the competition closes on ' + esc(when(c.closes_at)) + '.</p><div class="row tight"><button class="btn" data-act="back">Back to competitions</button></div></section>';
+    if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. You can see your provisional score and review your answers now. The leaderboard and final rankings remain hidden until the challenge closes.</p><div class="row tight"><button class="btn primary" data-act="provisional">View my score and answers</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
     if (s.state !== "question") return '<p class="muted">Loading…</p>';
     var letters = ["A", "B", "C", "D"];
     return '<section class="cmp"><div class="row tight" style="justify-content:space-between"><span class="tag">Question ' + (Number(s.q_idx) + 1) + ' of ' + s.q_total + '</span><span class="ctime" id="cd-t" aria-live="off"></span></div>' +
@@ -226,6 +226,28 @@
       K.res = { me: (r[0].data || [])[0] || null, lb: r[1].data || [], cls: r[2].data || [] }; K.busy = false; repaint();
     }).catch(function (e) { K.busy = false; K.err = fail(e, "Could not load the results."); K.view = "list"; repaint(); });
   }
+  function openProvisional(c) {
+    K.cur = c; K.view = "provisional"; K.res = null; K.review = null; K.err = ""; K.busy = true; repaint();
+    C().sb.rpc("comp_my_provisional_result", { p_comp: c.id }).then(function (r) {
+      if (r.error) throw r.error;
+      K.res = (r.data || [])[0] || null; K.busy = false; repaint();
+    }).catch(function (e) { K.busy = false; K.err = fail(e, "Could not load your provisional score."); repaint(); });
+  }
+  function provisionalHtml() {
+    var c = K.cur, R = K.res;
+    var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back to competitions</button></div><header><p class="eyebrow">Provisional result</p><h1>' + esc(c.name) + '</h1></header>';
+    if (K.busy || !R) return head + '<p class="muted">Loading your score…</p>';
+    var score = '<section class="cmp"><h3>Your score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal provisional result. The leaderboard and class rankings will be published when the challenge closes.</p></section>';
+    var rv = "";
+    if (!K.review) rv = '<div class="row tight"><button class="btn primary" data-act="review">Review my answers</button></div>';
+    else rv = '<section class="section stack"><h2>Your answers</h2>' + K.review.map(function (x) {
+      var L = ["A", "B", "C", "D"];
+      return '<div class="cmp"><span class="tag">Question ' + (x.idx + 1) + ' · ' + (x.was_correct ? "correct" : x.your_choice < 0 ? "out of time" : "wrong") + '</span><p>' + esc(x.q_text) + '</p>' +
+        x.q_options.map(function (o, i) { return '<div class="copt' + (i === x.right_answer ? " right" : "") + (i === x.your_choice ? " mine" : "") + '"><b>' + L[i] + '</b> ' + esc(o) + (i === x.your_choice ? " (your answer)" : "") + '</div>'; }).join("") +
+        (x.explain ? '<p class="why">' + esc(x.explain) + '</p>' : "") + '</div>'; }).join("") + '</section>';
+    return head + score + rv;
+  }
+
   function resultsHtml() {
     var c = K.cur, R = K.res;
     var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back</button></div><header><p class="eyebrow">Results</p><h1>' + esc(c.name) + '</h1></header>';
@@ -338,6 +360,7 @@
     if (!K.loaded && K.view === "list") { body = '<p class="muted">Loading…</p>'; if (!K.loading) { K.loading = true; load(); } }
     var note = (K.err ? '<p class="note bad" role="alert">' + esc(K.err) + '</p>' + (K.retry ? '<div class="row tight"><button class="btn small" data-act="resume">Try again</button></div>' : K.down ? '<div class="row tight"><button class="btn small" data-act="back">Try again</button></div>' : "") : "") + (K.msg ? '<p class="note">' + esc(K.msg) + '</p>' : "");
     if (K.view === "play") body = playHtml();
+    else if (K.view === "provisional") body = provisionalHtml();
     else if (K.view === "results") body = resultsHtml();
     else if (K.loaded) body = (K.comps.length ? K.comps.map(cardHtml).join("") : '<p class="muted">No competitions yet.</p>') + (admin() ? adminHtml() : "");
     var head = K.view === "list" ? '<header><p class="eyebrow">Challenges</p><h1>Challenges</h1><p class="lede">Ranked and timed. Every student gets different questions from a hidden bank, and answers stay secret until it closes.</p></header>' : "";
@@ -373,6 +396,7 @@
     } else if (a === "pick") { send(parseInt(b.getAttribute("data-i"), 10));
     } else if (a === "back") { stopTimer(); K.view = "list"; K.err = ""; K.retry = false; K.loaded = false; K.loading = false; repaint();
     } else if (a === "results") { var c2 = comp(); if (c2) openResults(c2);
+    } else if (a === "provisional") { if (K.cur) openProvisional(K.cur);
     } else if (a === "review") {
       act(sb.rpc("comp_review", { p_comp: K.cur.id }), function (r) { K.review = r.data || []; });
     } else if (a === "cend") { act(sb.rpc("admin_end_competition", { p_id: id }), function () { K.loaded = false; K.loading = false; K.msg = "Competition ended."; });
