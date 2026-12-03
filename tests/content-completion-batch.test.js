@@ -209,3 +209,28 @@ test("first Pharmacology batch has balanced MCQs, terminology and source-linked 
     assert.ok(stem.items.some(item => item.answer === false));
   }
 });
+
+test("second Pharmacology batch has balanced MCQs and complete terminology", () => {
+  const topics = [
+    "ps-drugs-acting-on-blood-forming-organs-and-coagula",
+    "ps-drugs-acting-on-the-cardiovascular-system",
+    "ps-diuretics-and-the-urinary-system",
+    "ps-antibacterial-drugs-and-tuberculosis-and-leprosy",
+    "ps-antifungal-antiviral-and-antiprotozoal-drugs"
+  ];
+  for (const topic of topics) {
+    assert.ok(manifest.questions.includes(topic));
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.questions.length, 8);
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    for (const term of terms.terms) {
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+      assert.ok(term.clues.every(clue => !clue.toLowerCase().includes(term.term.toLowerCase())));
+    }
+  }
+});
