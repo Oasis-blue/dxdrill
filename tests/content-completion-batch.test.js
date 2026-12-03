@@ -107,7 +107,12 @@ test("first physiology terms batch is registered and structurally complete", () 
     "pe-hypothalamus-and-pituitary",
     "pe-adrenal-glands",
     "pe-pancreas",
-    "pe-gonadal-hormones"
+    "pe-gonadal-hormones",
+    "pe-other-hormones",
+    "pp-male-reproductive-system",
+    "pp-female-reproductive-system-and-ovarian-cycle",
+    "pp-pregnancy-and-parturition",
+    "pp-contraception"
   ];
   for (const topic of physiologyTopics) {
     assert.ok(manifest.terms.includes("terms-" + topic));
