@@ -18,7 +18,8 @@ const reviewedBanks = [
   "histo-sh-male-genital-system",
   "pb-blood-groups",
   "ba-molecular-biology",
-  "ba-immunochemistry"
+  "ba-immunochemistry",
+  "ba-biomembranes"
 ];
 
 for (const topic of reviewedBanks) {
