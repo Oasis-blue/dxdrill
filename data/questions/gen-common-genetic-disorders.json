@@ -8,12 +8,12 @@
       "sub": "Chromosomal disorders",
       "q": "A newborn has hypotonia, a single transverse palmar crease and characteristic facial features. The most likely chromosomal diagnosis is:",
       "options": [
-        "Trisomy 13",
         "Trisomy 21",
+        "Trisomy 13",
         "Trisomy 18",
         "45,X"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Down syndrome is most commonly caused by trisomy 21. Clinical features vary, and diagnosis is confirmed by chromosome analysis or an appropriate genomic test.",
       "verified": false,
       "open": {
@@ -32,11 +32,11 @@
       "q": "Turner syndrome is classically associated with which karyotype?",
       "options": [
         "47,XXY",
-        "47,XXX",
         "45,X",
+        "47,XXX",
         "46,XY"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Turner syndrome usually results from complete or partial absence of one X chromosome; 45,X is the classic karyotype, though mosaic and structural variants occur.",
       "verified": false,
       "open": {
@@ -56,10 +56,10 @@
       "options": [
         "Alpha-globin",
         "Spectrin",
-        "G6PD",
-        "Beta-globin"
+        "Beta-globin",
+        "G6PD"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "The common HbS variant results from a missense substitution in the HBB gene, replacing glutamic acid with valine at position 6 of the beta-globin chain.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Inheritance",
       "q": "Cystic fibrosis is most commonly inherited in which pattern?",
       "options": [
-        "Autosomal recessive",
         "Autosomal dominant",
         "X-linked recessive",
-        "Mitochondrial"
+        "Mitochondrial",
+        "Autosomal recessive"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Cystic fibrosis is an autosomal recessive disorder caused by pathogenic variants in CFTR. An affected child usually inherits one pathogenic allele from each carrier parent.",
       "verified": false,
       "open": {
@@ -99,18 +99,458 @@
       "sub": "Clinical genetics",
       "q": "A child with phenylketonuria benefits from early dietary treatment because untreated accumulation of which substance can damage the developing brain?",
       "options": [
-        "Tyrosine",
         "Phenylalanine",
+        "Tyrosine",
         "Lactose",
         "Urea"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Phenylalanine hydroxylase deficiency or related defects cause elevated phenylalanine. Early dietary management reduces neurotoxicity and prevents severe developmental impairment.",
       "verified": false,
       "open": {
         "q": "Which amino acid accumulates in untreated phenylketonuria?",
         "accept": [
           "phenylalanine"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Down syndrome",
+      "q": "The usual karyotype in non-mosaic Down syndrome is:",
+      "options": [
+        "45,X",
+        "47,XX,+21 or 47,XY,+21",
+        "47,XXY",
+        "46,XY,del(5p)"
+      ],
+      "answer": 1,
+      "explain": "Down syndrome is most commonly caused by trisomy 21, usually due to meiotic nondisjunction.",
+      "verified": false,
+      "open": {
+        "q": "The usual karyotype in non-mosaic Down syndrome is:",
+        "accept": [
+          "47,xx,+21 or 47,xy,+21"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Turner syndrome",
+      "q": "Turner syndrome is classically associated with:",
+      "options": [
+        "47,XXY",
+        "47,XXX",
+        "45,X",
+        "47,XYY"
+      ],
+      "answer": 2,
+      "explain": "Turner syndrome results from complete or partial absence of one X chromosome, classically 45,X, and may cause short stature and gonadal dysgenesis.",
+      "verified": false,
+      "open": {
+        "q": "Turner syndrome is classically associated with:",
+        "accept": [
+          "45,x"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Klinefelter syndrome",
+      "q": "A typical karyotype in Klinefelter syndrome is:",
+      "options": [
+        "45,X",
+        "47,XXX",
+        "46,XX",
+        "47,XXY"
+      ],
+      "answer": 3,
+      "explain": "Klinefelter syndrome is most commonly due to an additional X chromosome in a male, producing 47,XXY and often testicular failure and infertility.",
+      "verified": false,
+      "open": {
+        "q": "A typical karyotype in Klinefelter syndrome is:",
+        "accept": [
+          "47,xxy"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cri-du-chat",
+      "q": "Cri-du-chat syndrome is most commonly caused by:",
+      "options": [
+        "Deletion of the short arm of chromosome 5",
+        "Trisomy 18",
+        "Deletion of chromosome 21 long arm",
+        "A mitochondrial mutation"
+      ],
+      "answer": 0,
+      "explain": "Cri-du-chat syndrome is associated with deletion of 5p and classically causes a high-pitched cat-like cry, developmental delay and characteristic features.",
+      "verified": false,
+      "open": {
+        "q": "Cri-du-chat syndrome is most commonly caused by:",
+        "accept": [
+          "deletion of the short arm of chromosome 5"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Edwards syndrome",
+      "q": "Edwards syndrome is caused by:",
+      "options": [
+        "Trisomy 21",
+        "Trisomy 18",
+        "Trisomy 13",
+        "Monosomy X"
+      ],
+      "answer": 1,
+      "explain": "Edwards syndrome is trisomy 18 and is associated with severe developmental abnormalities, clenched hands with overlapping fingers and congenital heart disease.",
+      "verified": false,
+      "open": {
+        "q": "Edwards syndrome is caused by:",
+        "accept": [
+          "trisomy 18"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Patau syndrome",
+      "q": "Patau syndrome is caused by:",
+      "options": [
+        "Trisomy 18",
+        "Trisomy 21",
+        "Trisomy 13",
+        "47,XXY"
+      ],
+      "answer": 2,
+      "explain": "Patau syndrome is trisomy 13 and may cause holoprosencephaly, cleft lip/palate, polydactyly and severe congenital anomalies.",
+      "verified": false,
+      "open": {
+        "q": "Patau syndrome is caused by:",
+        "accept": [
+          "trisomy 13"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fragile X",
+      "q": "Fragile X syndrome is commonly caused by:",
+      "options": [
+        "A deletion of chromosome 5p",
+        "Trisomy 21",
+        "A mutation in the CFTR gene",
+        "CGG repeat expansion in the FMR1 gene"
+      ],
+      "answer": 3,
+      "explain": "Fragile X syndrome results from CGG repeat expansion in FMR1, leading to gene silencing when the full mutation is present.",
+      "verified": false,
+      "open": {
+        "q": "Fragile X syndrome is commonly caused by:",
+        "accept": [
+          "cgg repeat expansion in the fmr1 gene"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Huntington disease",
+      "q": "Huntington disease is associated with expansion of:",
+      "options": [
+        "CAG repeats in the HTT gene",
+        "CGG repeats in FMR1",
+        "CTG repeats in DMPK",
+        "GAA repeats in FXN"
+      ],
+      "answer": 0,
+      "explain": "Huntington disease is caused by CAG repeat expansion in HTT, producing an expanded polyglutamine tract and an autosomal dominant neurodegenerative disorder.",
+      "verified": false,
+      "open": {
+        "q": "Huntington disease is associated with expansion of:",
+        "accept": [
+          "cag repeats in the htt gene"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Duchenne muscular dystrophy",
+      "q": "Duchenne muscular dystrophy is usually inherited as:",
+      "options": [
+        "Autosomal dominant",
+        "X-linked recessive",
+        "Mitochondrial",
+        "Y-linked"
+      ],
+      "answer": 1,
+      "explain": "Duchenne muscular dystrophy is usually X-linked recessive and caused by pathogenic variants in DMD leading to absent or severely reduced dystrophin.",
+      "verified": false,
+      "open": {
+        "q": "Duchenne muscular dystrophy is usually inherited as:",
+        "accept": [
+          "x-linked recessive"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cystic fibrosis",
+      "q": "Cystic fibrosis is caused by pathogenic variants in:",
+      "options": [
+        "HBB",
+        "FMR1",
+        "CFTR",
+        "HTT"
+      ],
+      "answer": 2,
+      "explain": "CFTR encodes a chloride channel. Dysfunction causes thick secretions, chronic pulmonary disease, pancreatic insufficiency and elevated sweat chloride.",
+      "verified": false,
+      "open": {
+        "q": "Cystic fibrosis is caused by pathogenic variants in:",
+        "accept": [
+          "cftr"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Sickle cell disease",
+      "q": "Sickle cell disease is caused by a missense variant in the gene encoding:",
+      "options": [
+        "Alpha-globin",
+        "Dystrophin",
+        "Collagen type I",
+        "Beta-globin"
+      ],
+      "answer": 3,
+      "explain": "The HbS variant is a glutamic acid-to-valine substitution at position 6 of beta-globin, promoting polymerisation when deoxygenated.",
+      "verified": false,
+      "open": {
+        "q": "Sickle cell disease is caused by a missense variant in the gene encoding:",
+        "accept": [
+          "beta-globin"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thalassaemia",
+      "q": "Thalassaemia results from:",
+      "options": [
+        "Reduced or absent synthesis of one or more globin chains",
+        "Abnormal platelet adhesion",
+        "Defective collagen cross-linking",
+        "Mitochondrial DNA deletion"
+      ],
+      "answer": 0,
+      "explain": "Thalassaemias are inherited disorders with reduced synthesis of alpha- or beta-globin chains, causing ineffective erythropoiesis and haemolysis.",
+      "verified": false,
+      "open": {
+        "q": "Thalassaemia results from:",
+        "accept": [
+          "reduced or absent synthesis of one or more globin chains"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Phenylketonuria",
+      "q": "Classic phenylketonuria is usually caused by deficiency of:",
+      "options": [
+        "Tyrosinase",
+        "Phenylalanine hydroxylase",
+        "Galactokinase",
+        "Hexosaminidase A"
+      ],
+      "answer": 1,
+      "explain": "Phenylalanine hydroxylase deficiency causes phenylalanine accumulation; early dietary treatment prevents severe neurodevelopmental impairment.",
+      "verified": false,
+      "open": {
+        "q": "Classic phenylketonuria is usually caused by deficiency of:",
+        "accept": [
+          "phenylalanine hydroxylase"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Albinism",
+      "q": "Oculocutaneous albinism commonly involves impaired:",
+      "options": [
+        "Haemoglobin synthesis",
+        "Collagen synthesis",
+        "Melanin synthesis",
+        "Bile salt production"
+      ],
+      "answer": 2,
+      "explain": "Many forms of oculocutaneous albinism involve defects in melanin synthesis or melanosome function, causing reduced pigmentation and visual problems.",
+      "verified": false,
+      "open": {
+        "q": "Oculocutaneous albinism commonly involves impaired:",
+        "accept": [
+          "melanin synthesis"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Marfan syndrome",
+      "q": "Marfan syndrome is commonly caused by a pathogenic variant in:",
+      "options": [
+        "CFTR",
+        "HBB",
+        "DMD",
+        "FBN1"
+      ],
+      "answer": 3,
+      "explain": "FBN1 encodes fibrillin-1, an extracellular matrix glycoprotein; pathogenic variants can affect the aorta, lens and skeleton.",
+      "verified": false,
+      "open": {
+        "q": "Marfan syndrome is commonly caused by a pathogenic variant in:",
+        "accept": [
+          "fbn1"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Achondroplasia",
+      "q": "Achondroplasia is usually caused by activating variants in:",
+      "options": [
+        "FGFR3",
+        "FBN1",
+        "COL1A1",
+        "HTT"
+      ],
+      "answer": 0,
+      "explain": "Gain-of-function variants in FGFR3 inhibit endochondral bone growth, causing disproportionate short-limbed stature.",
+      "verified": false,
+      "open": {
+        "q": "Achondroplasia is usually caused by activating variants in:",
+        "accept": [
+          "fgfr3"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osteogenesis imperfecta",
+      "q": "Many cases of osteogenesis imperfecta are caused by defects in:",
+      "options": [
+        "Dystrophin",
+        "Type I collagen genes",
+        "CFTR",
+        "FMR1"
+      ],
+      "answer": 1,
+      "explain": "Type I collagen gene variants impair bone matrix formation, causing bone fragility, fractures and sometimes blue sclerae and hearing loss.",
+      "verified": false,
+      "open": {
+        "q": "Many cases of osteogenesis imperfecta are caused by defects in:",
+        "accept": [
+          "type i collagen genes"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neurofibromatosis type 1",
+      "q": "Neurofibromatosis type 1 is associated with pathogenic variants in:",
+      "options": [
+        "RB1",
+        "APC",
+        "NF1",
+        "BRCA1"
+      ],
+      "answer": 2,
+      "explain": "NF1 encodes neurofibromin, a tumour suppressor that regulates RAS signalling; features include café-au-lait macules and neurofibromas.",
+      "verified": false,
+      "open": {
+        "q": "Neurofibromatosis type 1 is associated with pathogenic variants in:",
+        "accept": [
+          "nf1"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Retinoblastoma",
+      "q": "Hereditary retinoblastoma is associated with loss of function of:",
+      "options": [
+        "TP53 only",
+        "CFTR",
+        "FBN1",
+        "RB1"
+      ],
+      "answer": 3,
+      "explain": "RB1 is a tumour suppressor gene. Inherited pathogenic variants predispose to bilateral or multifocal retinoblastoma after a second somatic hit.",
+      "verified": false,
+      "open": {
+        "q": "Hereditary retinoblastoma is associated with loss of function of:",
+        "accept": [
+          "rb1"
+        ]
+      }
+    },
+    {
+      "id": "gen-common-genetic-disorders-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hereditary breast cancer",
+      "q": "A pathogenic variant in BRCA1 or BRCA2 increases risk of:",
+      "options": [
+        "Breast and ovarian cancers",
+        "Sickle cell disease",
+        "Cystic fibrosis",
+        "Duchenne muscular dystrophy"
+      ],
+      "answer": 0,
+      "explain": "BRCA1 and BRCA2 participate in homologous recombination DNA repair; pathogenic variants increase susceptibility to breast, ovarian and other cancers.",
+      "verified": false,
+      "open": {
+        "q": "A pathogenic variant in BRCA1 or BRCA2 increases risk of:",
+        "accept": [
+          "breast and ovarian cancers"
         ]
       }
     }
