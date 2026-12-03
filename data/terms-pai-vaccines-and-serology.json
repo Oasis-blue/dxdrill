@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pai-vaccines-and-serology",
+      "sub": "Vaccine immunology",
+      "term": "Live attenuated vaccine",
+      "clues": [
+        "A preparation containing a weakened organism that retains limited ability to replicate",
+        "It can induce strong humoral and cellular responses",
+        "It is generally avoided in selected severely immunocompromised patients"
+      ],
+      "forbidden": [
+        "inactivated",
+        "toxoid",
+        "conjugate",
+        "antibody",
+        "vaccine"
+      ]
+    },
+    {
+      "topic": "pai-vaccines-and-serology",
+      "sub": "Vaccine immunology",
+      "term": "Toxoid vaccine",
+      "clues": [
+        "A preparation containing an inactivated bacterial toxin that remains antigenic",
+        "It induces antibodies that neutralise the corresponding toxin",
+        "Diphtheria and tetanus vaccines are examples"
+      ],
+      "forbidden": [
+        "live",
+        "attenuated",
+        "conjugate",
+        "toxin",
+        "vaccine"
+      ]
+    },
+    {
+      "topic": "pai-vaccines-and-serology",
+      "sub": "Vaccine immunology",
+      "term": "Conjugate vaccine",
+      "clues": [
+        "A preparation in which a polysaccharide antigen is linked to a protein carrier",
+        "It recruits T-cell help and improves immunological memory",
+        "It is used for selected encapsulated bacteria"
+      ],
+      "forbidden": [
+        "polysaccharide",
+        "carrier protein",
+        "live",
+        "toxoid",
+        "vaccine"
+      ]
+    },
+    {
+      "topic": "pai-vaccines-and-serology",
+      "sub": "Serology",
+      "term": "Immunoglobulin M",
+      "clues": [
+        "An antibody isotype commonly produced early in a primary immune response",
+        "It often forms pentamers in plasma",
+        "It is useful in interpreting some recent infections, depending on assay and timing"
+      ],
+      "forbidden": [
+        "IgG",
+        "IgA",
+        "memory",
+        "antibody",
+        "immunoglobulin"
+      ]
+    },
+    {
+      "topic": "pai-vaccines-and-serology",
+      "sub": "Adaptive immunity",
+      "term": "Memory B cell",
+      "clues": [
+        "A long-lived antigen-experienced lymphocyte generated after immune activation",
+        "It can respond rapidly upon re-exposure to the same antigen",
+        "It contributes to the faster secondary antibody response"
+      ],
+      "forbidden": [
+        "plasma cell",
+        "naive",
+        "IgM",
+        "T cell",
+        "lymphocyte"
+      ]
+    }
+  ]
+}
