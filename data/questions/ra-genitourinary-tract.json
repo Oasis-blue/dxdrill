@@ -8,12 +8,12 @@
       "sub": "Intravenous urography",
       "q": "In intravenous urography, iodinated contrast reaches the urinary collecting system after it is:",
       "options": [
-        "Secreted into bile by the liver",
         "Filtered by the kidneys and excreted into urine",
+        "Secreted into bile by the liver",
         "Injected directly into the ureter",
         "Absorbed through the bladder wall"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Intravenous contrast is filtered and excreted by the kidneys, opacifying the renal collecting systems, ureters and bladder over time.",
       "verified": false,
       "open": {
@@ -32,11 +32,11 @@
       "q": "Hysterosalpingography is used mainly to assess:",
       "options": [
         "Ovarian perfusion and follicular activity",
-        "Renal cortical thickness and perfusion",
         "Uterine cavity contour and fallopian tube patency",
+        "Renal cortical thickness and perfusion",
         "Pelvic bone density and alignment"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "HSG introduces contrast through the cervix to outline the uterine cavity and determine whether contrast passes through the fallopian tubes into the peritoneal cavity.",
       "verified": false,
       "open": {
@@ -56,10 +56,10 @@
       "options": [
         "Cerebral aneurysm and infarction",
         "Pulmonary embolism and infarction",
-        "Coronary stenosis and calcification",
-        "Hydronephrosis and renal size"
+        "Hydronephrosis and renal size",
+        "Coronary stenosis and calcification"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Ultrasound can demonstrate renal size, cortical appearance and collecting-system dilatation. It is useful for suspected obstruction without ionising radiation.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Imaging safety",
       "q": "Which imaging modality is commonly preferred initially in pregnancy when assessing the kidneys and urinary tract?",
       "options": [
-        "Ultrasound",
         "CT urography",
         "Plain abdominal radiography",
-        "Radionuclide bone imaging"
+        "Radionuclide bone imaging",
+        "Ultrasound"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Ultrasound avoids ionising radiation and is generally the first-line imaging modality for many urinary tract questions in pregnancy, with MRI considered when further imaging is required.",
       "verified": false,
       "open": {
@@ -99,12 +99,12 @@
       "sub": "Urinary tract imaging",
       "q": "A filling defect within the renal pelvis on an excretory contrast study may represent:",
       "options": [
-        "Normal renal cortical tissue",
         "A calculus or urothelial lesion",
+        "Normal renal cortical tissue",
         "A vertebral intervertebral disc",
         "A common bile duct calculus"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "A filling defect is a region that fails to fill with contrast and may reflect a calculus, clot or urothelial lesion. Further imaging or endoscopic evaluation may be needed.",
       "verified": false,
       "open": {
@@ -113,6 +113,446 @@
           "calculus",
           "blood clot",
           "urothelial lesion"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Intravenous urography",
+      "q": "Intravenous urography (IVU) uses contrast excreted by the kidneys to outline the:",
+      "options": [
+        "Biliary tree",
+        "Renal collecting systems and ureters",
+        "Uterine cavity",
+        "Pulmonary arteries"
+      ],
+      "answer": 1,
+      "explain": "IVU uses intravenous iodinated contrast filtered by the kidneys to opacify calyces, renal pelvis and ureters over time.",
+      "verified": false,
+      "open": {
+        "q": "Intravenous urography (IVU) uses contrast excreted by the kidneys to outline the:",
+        "accept": [
+          "renal collecting systems and ureters"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "IVU nephrogram",
+      "q": "The nephrogram phase of IVU demonstrates:",
+      "options": [
+        "Only the urinary bladder",
+        "The urethra during voiding",
+        "Renal parenchymal opacification",
+        "The gallbladder"
+      ],
+      "answer": 2,
+      "explain": "During the nephrogram phase, contrast is distributed in renal parenchyma, allowing assessment of renal size, outline and function-related enhancement.",
+      "verified": false,
+      "open": {
+        "q": "The nephrogram phase of IVU demonstrates:",
+        "accept": [
+          "renal parenchymal opacification"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hydronephrosis",
+      "q": "Hydronephrosis on ultrasound is characterised by:",
+      "options": [
+        "A uniformly shrunken renal pelvis",
+        "Increased cortical thickness only",
+        "A calcified bladder wall",
+        "Dilatation of the renal pelvis and calyces"
+      ],
+      "answer": 3,
+      "explain": "Hydronephrosis is dilatation of the collecting system due to impaired urine drainage; ultrasound commonly demonstrates dilated renal pelvis and calyces.",
+      "verified": false,
+      "open": {
+        "q": "Hydronephrosis on ultrasound is characterised by:",
+        "accept": [
+          "dilatation of the renal pelvis and calyces"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renal calculus",
+      "q": "A renal calculus is usually seen on ultrasound as:",
+      "options": [
+        "An echogenic focus with posterior acoustic shadowing",
+        "A purely anechoic cyst",
+        "A thickened renal cortex",
+        "A normal renal sinus"
+      ],
+      "answer": 0,
+      "explain": "Calculi often appear echogenic and cast posterior acoustic shadows; small stones may be difficult to visualise depending on location and size.",
+      "verified": false,
+      "open": {
+        "q": "A renal calculus is usually seen on ultrasound as:",
+        "accept": [
+          "an echogenic focus with posterior acoustic shadowing"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ureteric calculus",
+      "q": "A ureteric stone may be associated with:",
+      "options": [
+        "A contracted gallbladder",
+        "Hydroureter and upstream hydronephrosis",
+        "A widened uterine cavity",
+        "A dilated common bile duct"
+      ],
+      "answer": 1,
+      "explain": "A ureteric calculus can obstruct urine flow, producing proximal ureteric dilatation and hydronephrosis.",
+      "verified": false,
+      "open": {
+        "q": "A ureteric stone may be associated with:",
+        "accept": [
+          "hydroureter and upstream hydronephrosis"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renal cyst",
+      "q": "A simple renal cyst on ultrasound is typically:",
+      "options": [
+        "Solid and markedly vascular",
+        "Filled with echogenic debris in every case",
+        "Anechoic with a thin wall and posterior acoustic enhancement",
+        "Associated with internal calcification always"
+      ],
+      "answer": 2,
+      "explain": "A simple cyst is usually anechoic, thin-walled and demonstrates posterior acoustic enhancement, without septa or solid components.",
+      "verified": false,
+      "open": {
+        "q": "A simple renal cyst on ultrasound is typically:",
+        "accept": [
+          "anechoic with a thin wall and posterior acoustic enhancement"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renal mass",
+      "q": "A solid renal mass on ultrasound generally requires further characterisation because it may represent:",
+      "options": [
+        "A normal renal pyramid",
+        "A simple cortical cyst",
+        "A normal renal sinus",
+        "A renal neoplasm"
+      ],
+      "answer": 3,
+      "explain": "A solid renal lesion may represent a neoplasm and is commonly characterised with contrast-enhanced CT or MRI.",
+      "verified": false,
+      "open": {
+        "q": "A solid renal mass on ultrasound generally requires further characterisation because it may represent:",
+        "accept": [
+          "a renal neoplasm"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bladder ultrasound",
+      "q": "A post-void residual measurement estimates:",
+      "options": [
+        "Urine remaining in the bladder after micturition",
+        "Total renal blood flow",
+        "Glomerular filtration rate directly",
+        "Ureteric length"
+      ],
+      "answer": 0,
+      "explain": "Post-void residual volume is measured after urination and helps assess incomplete bladder emptying, retention or outlet obstruction.",
+      "verified": false,
+      "open": {
+        "q": "A post-void residual measurement estimates:",
+        "accept": [
+          "urine remaining in the bladder after micturition"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bladder tumour",
+      "q": "A bladder tumour on ultrasound may appear as:",
+      "options": [
+        "A simple anechoic cyst outside the bladder",
+        "A focal soft-tissue mass projecting into the bladder lumen",
+        "A normal ureteric jet",
+        "A renal cortical scar"
+      ],
+      "answer": 1,
+      "explain": "Bladder tumours can appear as focal soft-tissue lesions arising from the bladder wall; cystoscopy and histology are needed for diagnosis.",
+      "verified": false,
+      "open": {
+        "q": "A bladder tumour on ultrasound may appear as:",
+        "accept": [
+          "a focal soft-tissue mass projecting into the bladder lumen"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prostate ultrasound",
+      "q": "Transrectal ultrasound is commonly used to assess:",
+      "options": [
+        "Renal artery flow only",
+        "Uterine endometrial thickness",
+        "Prostate size and guide biopsy",
+        "Gallbladder stones"
+      ],
+      "answer": 2,
+      "explain": "Transrectal ultrasound provides detailed prostate imaging and can guide targeted or systematic prostate biopsy.",
+      "verified": false,
+      "open": {
+        "q": "Transrectal ultrasound is commonly used to assess:",
+        "accept": [
+          "prostate size and guide biopsy"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prostate enlargement",
+      "q": "Benign prostatic hyperplasia commonly arises in the:",
+      "options": [
+        "Peripheral zone only",
+        "Central zone only",
+        "Seminal vesicles",
+        "Transition zone"
+      ],
+      "answer": 3,
+      "explain": "BPH typically develops in the transition zone around the prostatic urethra, potentially causing bladder outlet obstruction.",
+      "verified": false,
+      "open": {
+        "q": "Benign prostatic hyperplasia commonly arises in the:",
+        "accept": [
+          "transition zone"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Scrotal ultrasound",
+      "q": "Colour Doppler ultrasound is particularly useful in suspected testicular torsion because it assesses:",
+      "options": [
+        "Testicular blood flow",
+        "Sperm count",
+        "Testosterone concentration",
+        "Urethral patency"
+      ],
+      "answer": 0,
+      "explain": "Reduced or absent intratesticular blood flow supports testicular torsion, although clinical suspicion should prompt urgent surgical assessment.",
+      "verified": false,
+      "open": {
+        "q": "Colour Doppler ultrasound is particularly useful in suspected testicular torsion because it assesses:",
+        "accept": [
+          "testicular blood flow"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Testicular tumour",
+      "q": "A solid intratesticular mass on ultrasound should be regarded as:",
+      "options": [
+        "A simple hydrocele",
+        "Suspicious for malignancy until evaluated",
+        "A normal variant",
+        "A varicocele"
+      ],
+      "answer": 1,
+      "explain": "Solid intratesticular masses have a significant risk of malignancy and require urgent urological assessment and appropriate work-up.",
+      "verified": false,
+      "open": {
+        "q": "A solid intratesticular mass on ultrasound should be regarded as:",
+        "accept": [
+          "suspicious for malignancy until evaluated"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hydrocele",
+      "q": "A hydrocele typically appears on ultrasound as:",
+      "options": [
+        "A solid intratesticular mass",
+        "Dilated pampiniform veins",
+        "Fluid surrounding the testis",
+        "A calcified ureter"
+      ],
+      "answer": 2,
+      "explain": "A hydrocele is fluid within the tunica vaginalis surrounding the testis and appears as an anechoic or mildly complex fluid collection.",
+      "verified": false,
+      "open": {
+        "q": "A hydrocele typically appears on ultrasound as:",
+        "accept": [
+          "fluid surrounding the testis"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Varicocele",
+      "q": "A varicocele is characterised on Doppler ultrasound by:",
+      "options": [
+        "Absent testicular arterial flow",
+        "Fluid around the testis only",
+        "A solid epididymal mass",
+        "Dilated pampiniform plexus veins with reflux"
+      ],
+      "answer": 3,
+      "explain": "Varicocele consists of dilated pampiniform plexus veins, often with reflux accentuated by Valsalva manoeuvre.",
+      "verified": false,
+      "open": {
+        "q": "A varicocele is characterised on Doppler ultrasound by:",
+        "accept": [
+          "dilated pampiniform plexus veins with reflux"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hysterosalpingography",
+      "q": "Hysterosalpingography (HSG) is used to assess:",
+      "options": [
+        "Uterine cavity contour and fallopian tube patency",
+        "Renal cortical thickness",
+        "Ovarian blood flow only",
+        "Bladder emptying"
+      ],
+      "answer": 0,
+      "explain": "HSG introduces contrast through the cervix to outline the uterine cavity and determine whether the fallopian tubes are patent.",
+      "verified": false,
+      "open": {
+        "q": "Hysterosalpingography (HSG) is used to assess:",
+        "accept": [
+          "uterine cavity contour and fallopian tube patency"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Tubal occlusion",
+      "q": "On HSG, failure of contrast to spill into the peritoneal cavity may indicate:",
+      "options": [
+        "Normal bilateral tubal patency",
+        "Fallopian tube obstruction",
+        "A renal calculus",
+        "A uterine fibroid in every case"
+      ],
+      "answer": 1,
+      "explain": "Free intraperitoneal spill indicates tubal patency; absent spill may reflect proximal or distal obstruction, spasm or technical factors.",
+      "verified": false,
+      "open": {
+        "q": "On HSG, failure of contrast to spill into the peritoneal cavity may indicate:",
+        "accept": [
+          "fallopian tube obstruction"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ectopic pregnancy",
+      "q": "Transvaginal ultrasound is important in suspected ectopic pregnancy because it can identify:",
+      "options": [
+        "A renal cortical cyst",
+        "A gallstone",
+        "An extrauterine gestational sac or adnexal mass",
+        "A pulmonary embolus"
+      ],
+      "answer": 2,
+      "explain": "Transvaginal ultrasound helps localise pregnancy and assess the uterus and adnexa; an empty uterus with a positive pregnancy test requires careful interpretation with serial hCG.",
+      "verified": false,
+      "open": {
+        "q": "Transvaginal ultrasound is important in suspected ectopic pregnancy because it can identify:",
+        "accept": [
+          "an extrauterine gestational sac or adnexal mass"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Endometrial thickness",
+      "q": "In postmenopausal bleeding, transvaginal ultrasound can assess:",
+      "options": [
+        "Ureteric peristalsis",
+        "Renal filtration fraction",
+        "Sperm motility",
+        "Endometrial thickness"
+      ],
+      "answer": 3,
+      "explain": "Endometrial thickness on transvaginal ultrasound helps stratify risk in postmenopausal bleeding, although persistent bleeding may still require histological assessment.",
+      "verified": false,
+      "open": {
+        "q": "In postmenopausal bleeding, transvaginal ultrasound can assess:",
+        "accept": [
+          "endometrial thickness"
+        ]
+      }
+    },
+    {
+      "id": "ra-genitourinary-tract-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Imaging modality",
+      "q": "Ultrasound is particularly useful in renal and pelvic imaging because it:",
+      "options": [
+        "Uses no ionising radiation and provides real-time assessment",
+        "Always provides better detail than MRI",
+        "Requires iodinated contrast in every patient",
+        "Cannot assess fluid collections"
+      ],
+      "answer": 0,
+      "explain": "Ultrasound uses non-ionising sound waves, is widely available and provides real-time assessment of renal, bladder, scrotal and pelvic structures.",
+      "verified": false,
+      "open": {
+        "q": "Ultrasound is particularly useful in renal and pelvic imaging because it:",
+        "accept": [
+          "uses no ionising radiation and provides real-time assessment"
         ]
       }
     }
