@@ -160,7 +160,7 @@
   window.addEventListener("error", function (e) {
     if (e && e.target && (e.target.src || e.target.href)) {
       var url = String(e.target.src || e.target.href);
-      if (/\.js(?:[?#]|$)/i.test(url)) capture("APP-SCRIPT-001", "Script resource failed to load", url.split("/").slice(-2).join("/"), true);
+      if (/\.js(?:[?#]|$)/i.test(url)) capture("APP-SCRIPT-001", new Error("Script resource failed to load: " + url), url.split("/").slice(-2).join("/"), true);
       return;
     }
     capture("APP-JS-001", e && (e.error || e.message), (e && e.filename ? e.filename.split("/").slice(-1)[0] + ":" + e.lineno : ""), true);
