@@ -251,3 +251,33 @@ Added 25 terms across the final five missing Physiology topics:
 | Terms files listed in manifest | 133 |
 
 The next highest-value content work is to complete the five missing Biochemistry terminology files, then fill the three Behavioural Sciences topics across MCQ, terms and T/F before moving into the much larger Pathology, Pharmacology, Medicine and Surgery gaps.
+
+
+## Batch 8 — Biochemistry terminology completion
+
+Added 25 terms across the five Biochemistry topics that lacked terminology files:
+
+- `bc-chemistry-of-biomolecules`
+- `bc-amino-acids-and-proteins`
+- `bc-nucleotides-and-nucleic-acids`
+- `bc-enzymes-and-bioenergetics`
+- `bc-vitamins-and-coenzymes`
+
+**All 17 Biochemistry curriculum topics now have a corresponding terms file.** As with Physiology, this is file-level coverage; the terms still require academic review.
+
+### Current coverage after batch 8
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 129 |
+| Topics still missing a terms file | 229 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 138 |
+
+The remaining topic-file gaps are now concentrated outside the first three core subjects. The next batch targets the three Behavioural Sciences topics across all three content types.
