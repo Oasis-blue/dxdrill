@@ -14,7 +14,7 @@
         "7.8–8.0"
       ],
       "answer": 1,
-      "explain": "Life-threatening changes occur below about 6.8 and above about 7.8.",
+      "explain": "Normal arterial blood pH is approximately 7.35–7.45, maintained by chemical buffers, the lungs and the kidneys. Acidaemia is pH below 7.35 and alkalaemia is above 7.45. Severe deviations can impair protein structure, enzyme activity, membrane excitability and cardiovascular function; the exact danger depends on severity, duration and the underlying illness.",
       "verified": false,
       "open": {
         "q": "What is the normal arterial blood pH range?",
@@ -38,7 +38,7 @@
         "20 : 1"
       ],
       "answer": 3,
-      "explain": "From the Henderson–Hasselbalch equation: pH = 6.1 + log (HCO₃⁻ ÷ H₂CO₃).",
+      "explain": "The Henderson–Hasselbalch equation is pH = 6.1 + log10([HCO3−]/(0.03 × PCO2)). At pH 7.4, the ratio of bicarbonate to dissolved CO2 (often simplified as bicarbonate to carbonic acid) is approximately 20:1. The lungs regulate PCO2 rapidly, while the kidneys regulate bicarbonate and net acid excretion more slowly.",
       "verified": false,
       "open": {
         "q": "What bicarbonate to carbonic acid ratio keeps blood pH at 7.4?",
@@ -62,7 +62,7 @@
         "About 100%, with none in later segments"
       ],
       "answer": 0,
-      "explain": "The rest is reabsorbed in the loop and the collecting duct.",
+      "explain": "Approximately 80–90% of filtered bicarbonate is reclaimed in the proximal tubule. Secreted H+ combines with filtered HCO3− to form carbonic acid; brush-border carbonic anhydrase converts this to CO2 and water, which enter the cell. Intracellular carbonic anhydrase reforms HCO3−, which returns to blood, while H+ is secreted again. The remaining bicarbonate is reclaimed downstream.",
       "verified": false,
       "open": {
         "q": "Roughly how much of the filtered bicarbonate is reabsorbed in the proximal tubule?",
@@ -88,7 +88,7 @@
         "Angiotensin-converting enzyme"
       ],
       "answer": 2,
-      "explain": "It speeds the reaction CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻.",
+      "explain": "Carbonic anhydrase catalyses the reversible conversion of CO2 and water to carbonic acid, which dissociates into H+ and HCO3−. In tubular cells this reaction supplies H+ for secretion and enables filtered bicarbonate to be reclaimed. Inhibition by drugs such as acetazolamide reduces proximal bicarbonate reabsorption and can produce a metabolic acidosis.",
       "verified": false,
       "open": {
         "q": "Which enzyme is essential for H⁺ secretion and bicarbonate reabsorption in tubular cells?",
@@ -110,7 +110,7 @@
         "Chloride and sodium"
       ],
       "answer": 2,
-      "explain": "They bind H⁺ so the urine pH does not fall below the limit of about 4.5.",
+      "explain": "The main urinary buffers are phosphate (the HPO4²−/H2PO4− system) and ammonia (NH3/NH4+). They bind secreted H+, allowing large amounts of acid to be excreted without lowering tubular-fluid pH below its limiting value of roughly 4.5. Excretion of H+ as titratable acid or ammonium also generates new bicarbonate for the blood.",
       "verified": false,
       "open": {
         "q": "Which two buffers in tubular fluid allow large amounts of H⁺ to be excreted?",
@@ -134,7 +134,7 @@
         "Arginine"
       ],
       "answer": 1,
-      "explain": "Glutaminase releases NH₃ and generates new bicarbonate.",
+      "explain": "Renal ammoniagenesis occurs mainly in proximal-tubule cells, where glutamine metabolism produces NH4+ (and NH3) and new HCO3−. Ammonia diffuses into tubular fluid and traps secreted H+ as NH4+, which is excreted. This mechanism increases during chronic acidosis and helps the kidney remove acid while restoring plasma bicarbonate.",
       "verified": false,
       "open": {
         "q": "From which amino acid is ammonia produced in the renal tubular cells?",
@@ -156,7 +156,7 @@
         "About 7.4"
       ],
       "answer": 0,
-      "explain": "The H⁺ gradient between blood and tubular fluid limits further acidification.",
+      "explain": "The kidney can lower urine pH to about 4.5. Further acidification is limited by the steep H+ concentration gradient that tubular cells would need to overcome. The kidney therefore excretes much of its daily acid load buffered as ammonium and titratable acid rather than as free H+ alone.",
       "verified": false,
       "open": {
         "q": "What is the lowest urine pH the kidney can reach?",
@@ -179,7 +179,7 @@
         "Macula densa cells"
       ],
       "answer": 1,
-      "explain": "They use H⁺-ATPase and H⁺-K⁺ ATPase, and are stimulated in acidosis.",
+      "explain": "Alpha-intercalated cells of the collecting duct secrete H+ using apical proton pumps, including H+-ATPase and H+/K+-ATPase. They also return newly generated bicarbonate to the blood. Their activity increases during acidosis, helping the kidney excrete acid and restore systemic pH.",
       "verified": false,
       "open": {
         "q": "Which cells secrete H⁺ in the collecting duct using a primary active proton pump?",
@@ -204,7 +204,7 @@
         "High pH and low bicarbonate"
       ],
       "answer": 1,
-      "explain": "Bicarbonate is lost or used up in buffering, so the ratio falls.",
+      "explain": "In primary metabolic acidosis, arterial pH falls and plasma bicarbonate falls because bicarbonate has been lost (for example, in diarrhoea) or consumed buffering excess acid (for example, in diabetic ketoacidosis). The lungs compensate by increasing ventilation and lowering PCO2. The anion gap and clinical context help identify the cause.",
       "verified": false,
       "open": {
         "q": "What are the typical blood pH and bicarbonate changes in metabolic acidosis?",
@@ -229,7 +229,7 @@
         "Deep, rapid Kussmaul breathing"
       ],
       "answer": 3,
-      "explain": "Peripheral chemoreceptors respond to the fall in pH and ventilation increases to blow off CO₂.",
+      "explain": "The fall in arterial pH stimulates peripheral chemoreceptors, especially the carotid bodies, increasing respiratory drive. Deeper and faster breathing lowers arterial PCO2, reducing carbonic acid and partially raising pH. In diabetic ketoacidosis this may appear as deep Kussmaul breathing; respiratory compensation does not fully correct the primary metabolic disorder.",
       "verified": false,
       "open": {
         "q": "What is the typical respiratory response to metabolic acidosis?",
