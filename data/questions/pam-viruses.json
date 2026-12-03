@@ -8,12 +8,12 @@
       "sub": "Hepatitis viruses",
       "q": "Hepatitis B virus is unusual among common hepatitis viruses because it is:",
       "options": [
-        "A non-enveloped RNA virus",
-        "A retrovirus",
-        "A prion",
-        "A partially double-stranded DNA virus"
+        "A partially double-stranded DNA virus",
+        "An enveloped negative-sense RNA virus",
+        "A positive-sense RNA virus",
+        "A partially double-stranded RNA virus"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "HBV is an enveloped DNA virus with a partially double-stranded genome and uses reverse transcriptase during replication.",
       "verified": false,
       "open": {
@@ -31,10 +31,10 @@
       "sub": "Hepatitis B serology",
       "q": "The presence of HBsAg usually indicates:",
       "options": [
-        "Immunity from vaccination only",
+        "Anti-HBs without HBsAg",
         "Current hepatitis B infection",
-        "Past resolved infection only",
-        "Absence of HBV infection"
+        "Anti-HBc IgG alone",
+        "HBeAg without HBsAg"
       ],
       "answer": 1,
       "explain": "HBsAg is a marker of current HBV infection, though interpretation requires the full serological profile and clinical context.",
@@ -54,12 +54,12 @@
       "sub": "Hepatitis C",
       "q": "Hepatitis C virus is:",
       "options": [
+        "A partially double-stranded DNA virus",
+        "A negative-sense RNA virus",
         "An enveloped positive-sense RNA virus",
-        "A double-stranded DNA virus",
-        "A retrovirus with integrated provirus in all cases",
-        "A non-enveloped bacterium"
+        "A double-stranded RNA virus"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "HCV is an enveloped positive-sense single-stranded RNA virus in the Flaviviridae family.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Herpesviruses",
       "q": "Herpes simplex virus establishes latency mainly in:",
       "options": [
+        "B lymphocytes",
+        "Monocytes",
         "Hepatocytes",
-        "Renal glomeruli",
-        "Sensory ganglia",
-        "Bone marrow stromal cells"
+        "Sensory ganglia"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "HSV establishes latency in sensory neurons, with reactivation producing recurrent mucocutaneous lesions.",
       "verified": false,
       "open": {
@@ -101,9 +101,9 @@
       "q": "Epstein-Barr virus infects B lymphocytes through:",
       "options": [
         "CD21 receptor",
-        "CD4 receptor only",
-        "ACE2 receptor",
-        "Duffy antigen receptor"
+        "CD4 receptor",
+        "CCR5 chemokine receptor",
+        "ICAM-1"
       ],
       "answer": 0,
       "explain": "EBV gp350 binds CD21 (complement receptor 2) on B cells, facilitating infection.",
@@ -123,12 +123,12 @@
       "sub": "Human papillomavirus",
       "q": "High-risk HPV types contribute to carcinogenesis through viral proteins that inactivate:",
       "options": [
-        "BCR-ABL and JAK2 only",
-        "Haemoglobin and albumin",
+        "BCR-ABL and JAK2 signalling pathways",
         "p53 and retinoblastoma tumour suppressor pathways",
-        "Complement C5 and C9"
+        "BCL-2 and MYC only",
+        "Cyclin D1 and cyclin-dependent kinase 4 only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "HPV E6 and E7 interfere with p53 and Rb tumour suppressor pathways, promoting cell-cycle dysregulation.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Cytomegalovirus",
       "q": "Cytomegalovirus infection in an immunocompromised patient may cause:",
       "options": [
-        "Only acute otitis externa",
+        "CMV colitis",
+        "CMV oesophagitis",
         "Retinitis and disseminated end-organ disease",
-        "Only bacterial pneumonia",
-        "Only skin dermatophyte infection"
+        "CMV pneumonitis"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "CMV can cause retinitis, colitis, pneumonitis and other end-organ disease in immunocompromised patients.",
       "verified": false,
       "open": {
@@ -169,9 +169,9 @@
       "sub": "Clinical virology",
       "q": "A patient with chronic hepatitis B has persistent HBsAg and detectable HBV DNA. This pattern supports:",
       "options": [
-        "Immunity after vaccination only",
-        "Complete viral clearance",
-        "Past infection with no current virus",
+        "Resolved infection with anti-HBs and no detectable HBV DNA",
+        "Immunity after vaccination with anti-HBs alone",
+        "A false-positive antibody result without viral antigen",
         "Ongoing hepatitis B infection"
       ],
       "answer": 3,
