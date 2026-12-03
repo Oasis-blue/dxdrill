@@ -11,12 +11,22 @@
         {
           "text": "Crossing over normally occurs during prophase I of meiosis.",
           "answer": true,
-          "explain": "Crossing over occurs during pachytene of prophase I."
+          "explain": "Crossing over takes place during pachytene of prophase I."
         },
         {
           "text": "Meiosis produces daughter cells with the same chromosome number as the parent cell.",
           "answer": false,
-          "explain": "Meiosis is a reduction division and normally halves the chromosome number."
+          "explain": "Meiosis is a reduction division that normally halves the chromosome number."
+        },
+        {
+          "text": "DNA replication occurs during the S phase before meiosis I begins.",
+          "answer": true,
+          "explain": "The premeiotic S phase duplicates each chromosome before the two meiotic divisions."
+        },
+        {
+          "text": "Homologous chromosomes separate from one another during anaphase II.",
+          "answer": false,
+          "explain": "Homologous chromosomes separate during anaphase I; sister chromatids separate during anaphase II."
         }
       ],
       "verified": false,
@@ -35,14 +45,24 @@
       "q": "About Mendelian inheritance:",
       "items": [
         {
-          "text": "A heterozygous autosomal recessive carrier is usually affected by the condition.",
+          "text": "A heterozygous carrier of a fully autosomal recessive condition is usually clinically unaffected.",
           "answer": true,
-          "explain": "A single pathogenic allele usually makes an individual a carrier rather than affected in a fully recessive condition."
+          "explain": "One functioning allele is generally sufficient to prevent the fully recessive condition from being expressed."
         },
         {
-          "text": "In a fully recessive condition, a heterozygous carrier is always clinically affected.",
+          "text": "A heterozygous autosomal recessive carrier is usually affected by the condition.",
           "answer": false,
-          "explain": "A heterozygous carrier usually has one normal allele and one pathogenic allele and is generally unaffected in a fully recessive condition."
+          "explain": "A heterozygous individual is generally a carrier rather than affected in a fully recessive condition."
+        },
+        {
+          "text": "When both parents are heterozygous carriers, each pregnancy has a 25% probability of an affected child.",
+          "answer": true,
+          "explain": "The two carrier genotypes produce a one-in-four probability of inheriting both pathogenic alleles in each pregnancy."
+        },
+        {
+          "text": "An affected heterozygous parent with a fully penetrant autosomal dominant condition has a 25% transmission risk in each pregnancy.",
+          "answer": false,
+          "explain": "A heterozygous affected parent has a 50% chance of transmitting the pathogenic allele in each pregnancy."
         }
       ],
       "verified": false,
@@ -63,12 +83,22 @@
         {
           "text": "Sickle cell disease is commonly caused by a pathogenic variant in the beta-globin gene.",
           "answer": true,
-          "explain": "The risk is 1 in 4 for each pregnancy and does not change with previous outcomes."
+          "explain": "The HbS variant is in HBB, the gene that encodes the beta-globin chain."
         },
         {
           "text": "Turner syndrome is classically associated with a 47,XXY karyotype.",
           "answer": false,
-          "explain": "The classic Turner syndrome karyotype is 45,X, although mosaic and structural variants also occur. 47,XXY is associated with Klinefelter syndrome."
+          "explain": "The classic Turner syndrome karyotype is 45,X; 47,XXY is associated with Klinefelter syndrome."
+        },
+        {
+          "text": "Down syndrome is most commonly associated with an additional copy of chromosome 21.",
+          "answer": true,
+          "explain": "Most cases result from trisomy 21, although translocation and mosaic forms also occur."
+        },
+        {
+          "text": "Klinefelter syndrome is classically associated with a 45,X karyotype.",
+          "answer": false,
+          "explain": "The classic Klinefelter syndrome karyotype is 47,XXY; 45,X is the classic Turner syndrome karyotype."
         }
       ],
       "verified": false,
@@ -89,12 +119,22 @@
         {
           "text": "Each pregnancy of two carriers of an autosomal recessive condition has an independent 25% risk of an affected child.",
           "answer": true,
-          "explain": "The risk is 1 in 4 for each pregnancy and does not change with previous outcomes."
+          "explain": "The risk is one in four for each pregnancy and is not altered by the outcomes of previous pregnancies."
         },
         {
           "text": "A positive newborn screening result is always a definitive diagnosis and never requires confirmatory testing.",
           "answer": false,
-          "explain": "Screening identifies infants at increased likelihood of a condition. Appropriate confirmatory diagnostic testing and clinical assessment are required."
+          "explain": "Screening identifies infants at increased likelihood of a condition; confirmatory diagnostic testing is required."
+        },
+        {
+          "text": "Genetic counselling should support informed decisions without directing the individual or family toward a particular choice.",
+          "answer": true,
+          "explain": "Non-directive counselling provides understandable information and supports autonomous, informed decisions."
+        },
+        {
+          "text": "Two heterozygous carriers of an autosomal recessive condition have a 50% risk of an affected child in each pregnancy.",
+          "answer": false,
+          "explain": "The usual Mendelian probabilities are 25% affected, 50% carrier and 25% unaffected non-carrier."
         }
       ],
       "verified": false,
