@@ -238,7 +238,7 @@
   function adminHtml() {
     var pools = K.bank.map(function (b) { return '<option value="' + esc(b.pool) + '"' + (fv("cf-pool", "") === b.pool ? " selected" : "") + '>' + esc(b.pool) + ' (' + b.questions + ')</option>'; }).join("");
     var total = K.bank.reduce(function (s, b) { return s + Number(b.questions); }, 0);
-    var bank = '<section class="section stack cform"><h2>Admin: hidden question bank</h2><p class="hint">Paste questions here, never on GitHub. Anything on GitHub is public. Use the same JSON the checker produces (the questions list). Only questions with exactly 4 options are used.</p>' +
+    var bank = '<section class="section stack cform"><h2>Admin: hidden question bank</h2><p class="hint">Paste questions here, never on GitHub. Anything on GitHub is public. Use the same JSON the checker produces (the questions list). Only questions with exactly 4 options are used. A pool assigned to a scheduled/open competition is locked until it closes. Question IDs used in past attempts are preserved for review: create a new ID when revising a used question.</p>' +
       (K.bank.length ? '<p class="hint">In the bank: ' + K.bank.map(function (b) { return esc(b.pool) + " " + b.questions; }).join(" · ") + ' (' + total + ' total)</p>' : '<p class="hint">The bank is empty.</p>') +
       '<div class="field"><label class="label" for="ci-pool">Pool name</label><input type="text" id="ci-pool" maxlength="40" value="' + esc(fv("ci-pool", "general")) + '"></div>' +
       '<div class="field"><label class="label" for="ci-text">Questions (JSON)</label><textarea id="ci-text" spellcheck="false">' + esc(fv("ci-text", "")) + '</textarea></div>' +
