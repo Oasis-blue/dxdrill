@@ -177,3 +177,35 @@ test("Behavioural Sciences topics have MCQ, terminology and T/F starter banks", 
     assert.ok(stem.items.some(item => item.answer === false));
   }
 });
+
+test("first Pharmacology batch has balanced MCQs, terminology and source-linked T/F", () => {
+  const topics = [
+    "pn2-cholinergic-agonists-and-antagonists",
+    "pn2-adrenergic-stimulants-and-blockers",
+    "pn2-autacoids",
+    "ps-drugs-acting-on-the-alimentary-system",
+    "ps-drugs-acting-on-the-respiratory-system"
+  ];
+  for (const topic of topics) {
+    assert.ok(manifest.questions.includes(topic));
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.questions.length, 8);
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.every(term => term.clues.length === 3 && term.forbidden.length >= 4 && term.forbidden.length <= 6));
+  }
+  const tfId = "tf-pharmacology-batch-01";
+  assert.ok(manifest.questions.includes(tfId));
+  const tf = json(path.join(data, "questions", tfId + ".json"));
+  assert.equal(tf.questions.length, 6);
+  for (const stem of tf.questions) {
+    assert.ok(["pn2-autacoids", "ps-drugs-acting-on-the-alimentary-system"].includes(stem.topic));
+    assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
+    assert.equal(stem.items.length, 4);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+  }
+});
