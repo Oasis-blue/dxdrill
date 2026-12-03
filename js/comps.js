@@ -503,7 +503,26 @@
     } else if (a === "cdelyes") { K.confirm = null; act(sb.rpc("admin_delete_competition", { p_id: id }), function () { K.comps = K.comps.filter(function (x) { return x.id !== id; }); K.msg = "Competition deleted."; });
     } else if (a === "cedit") { var ce=comp(); if(ce){K.editCompId=ce.id;K.form={};K.form["cf-pool"]=ce.pool||"";K.form["cf-review-open"]=ce.review_while_open?"true":"false";repaint();}
     } else if (a === "ceditcancel") { K.editCompId=null;K.form={};repaint();
-    } else if (a === "cupdate") { var ef=K.form,eid=K.editCompId,eo=ef["cf-open"],ec=ef["cf-close"];if(!eid||!eo||!ec||new Date(ec)<=new Date(eo)){K.err="Enter valid competition dates.";return repaint();}act(sb.rpc("admin_update_competition",{p_id:eid,p_name:(ef["cf-name"]||"").trim(),p_opens:new Date(eo).toISOString(),p_closes:new Date(ec).toISOString(),p_n:parseInt(ef["cf-n"],10),p_sec:parseInt(ef["cf-sec"],10),p_pool:ef["cf-pool"]||null,p_review_while_open:ef["cf-review-open"]==="true"}),function(){K.editCompId=null;K.form={};K.loaded=false;K.loading=false;K.msg="Competition updated.";});
+    } else if (a === "cupdate") {
+      var ef = K.form, eid = K.editCompId;
+      /* Read date controls at submit time as well as tracking input events.
+         datetime-local controls can otherwise leave stale/empty delegated state
+         in some browser interactions (especially when the picker is used). */
+      var openEl = document.getElementById("cf-open"), closeEl = document.getElementById("cf-close");
+      var eo = openEl ? openEl.value : ef["cf-open"], ec = closeEl ? closeEl.value : ef["cf-close"];
+      var openMs = eo ? Date.parse(eo) : NaN, closeMs = ec ? Date.parse(ec) : NaN;
+      if (!eid || !isFinite(openMs) || !isFinite(closeMs) || closeMs <= openMs) {
+        K.err = "Enter valid competition dates. The closing date and time must be later than the opening date and time.";
+        return repaint();
+      }
+      act(sb.rpc("admin_update_competition", {
+        p_id: eid, p_name: (ef["cf-name"] || "").trim(),
+        p_opens: new Date(openMs).toISOString(), p_closes: new Date(closeMs).toISOString(),
+        p_n: parseInt(ef["cf-n"], 10), p_sec: parseInt(ef["cf-sec"], 10),
+        p_pool: ef["cf-pool"] || null, p_review_while_open: ef["cf-review-open"] === "true"
+      }), function () {
+        K.editCompId = null; K.form = {}; K.loaded = false; K.loading = false; K.msg = "Competition updated.";
+      });
     } else if (a === "poolview") { var sp=b.getAttribute("data-pool");K.poolSelected=sp;K.poolQuestions=null;act(sb.rpc("admin_comp_pool_questions",{p_pool:sp}),function(r){K.poolQuestions=r.data||[];});
     } else if (a === "poolclose") { K.poolSelected=null;K.poolQuestions=null;repaint();
     } else if (a === "poolrename") { var np=(document.getElementById("pool-rename")||{}).value||"";act(sb.rpc("admin_rename_comp_pool",{p_old:K.poolSelected,p_new:np}),function(){K.poolSelected=np.trim();K.loaded=false;K.loading=false;K.msg="Pool renamed.";});
