@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal function testing",
+      "term": "Creatinine clearance",
+      "clues": [
+        "A practical estimate of glomerular filtration using urine and plasma measurements",
+        "It is calculated from urinary creatinine concentration and urine flow divided by plasma creatinine",
+        "It may slightly overestimate true filtration because some creatinine is secreted by tubules"
+      ],
+      "forbidden": [
+        "GFR",
+        "creatinine",
+        "urine",
+        "clearance",
+        "filtration"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal tubular assessment",
+      "term": "Fractional excretion of sodium",
+      "clues": [
+        "The percentage of filtered sodium that is ultimately excreted in urine",
+        "It is calculated using urine and plasma sodium and creatinine concentrations",
+        "It can help assess renal sodium handling in selected acute kidney injury settings"
+      ],
+      "forbidden": [
+        "FENa",
+        "sodium",
+        "creatinine",
+        "urine",
+        "fraction"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Azotaemia",
+      "clues": [
+        "An increase in nitrogenous waste products in the blood",
+        "It is commonly assessed using urea and creatinine concentrations",
+        "It may result from reduced renal perfusion, intrinsic renal disease or urinary obstruction"
+      ],
+      "forbidden": [
+        "urea",
+        "creatinine",
+        "blood",
+        "kidney",
+        "nitrogen"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Clinical assessment of urine output",
+      "term": "Oliguria",
+      "clues": [
+        "A markedly reduced volume of urine production",
+        "In adults it is commonly defined as less than about 0.5 mL/kg/hour",
+        "It may occur with hypovolaemia, renal injury or urinary obstruction"
+      ],
+      "forbidden": [
+        "anuria",
+        "urine",
+        "volume",
+        "kidney",
+        "output"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Acute kidney injury",
+      "clues": [
+        "A rapid decline in renal function over hours to days",
+        "It is identified by changes in serum creatinine and/or urine output",
+        "It may be caused by prerenal, intrinsic renal or postrenal processes"
+      ],
+      "forbidden": [
+        "chronic",
+        "kidney",
+        "creatinine",
+        "urine",
+        "failure"
+      ]
+    }
+  ]
+}
