@@ -25,12 +25,12 @@
       "sub": "Histology: Female genital system",
       "q": "What are the small round structures just under the surface?",
       "options": [
-        "Primordial follicles",
         "Seminiferous tubules",
+        "Primordial follicles",
         "Lymphoid nodules",
         "Glomeruli"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Primordial follicles lie in the outer cortex.",
       "image": "histo-sh-female-genital-system-01.jpg",
       "verified": false,
@@ -43,12 +43,12 @@
       "sub": "Histology: Female genital system",
       "q": "Which feature separates ovary from testis here?",
       "options": [
-        "Follicles with a central oocyte",
         "Seminiferous tubules with sperm stages",
         "Colloid-filled lumens",
+        "Follicles with a central oocyte",
         "Villi with goblet cells"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Follicles with oocytes are unique to the ovary.",
       "image": "histo-sh-female-genital-system-01.jpg",
       "verified": false,
@@ -61,12 +61,12 @@
       "sub": "Histology: Female genital system",
       "q": "Which organ is shown in this slide?",
       "options": [
-        "Ovary",
         "Testis",
         "Thyroid gland",
-        "Lymph node"
+        "Lymph node",
+        "Ovary"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Follicles containing a central oocyte in a cellular stroma indicate the ovary.",
       "image": "histo-sh-female-genital-system-03.jpg",
       "verified": false,
@@ -97,12 +97,12 @@
       "sub": "Histology: Female genital system",
       "q": "Which organ is shown in this slide?",
       "options": [
-        "Ovary",
         "Testis",
+        "Ovary",
         "Thyroid gland",
         "Lymph node"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Follicles containing a central oocyte in a cellular stroma indicate the ovary.",
       "image": "histo-sh-female-genital-system-02.jpg",
       "verified": false,
@@ -132,12 +132,12 @@
       "sub": "Histology: Female genital system",
       "q": "Which cells form the granulosa layer surrounding the developing oocyte in an ovarian follicle?",
       "options": [
-        "Follicular epithelial cells",
         "Theca externa cells",
         "Ovarian stromal fibroblasts",
-        "Luteal cells"
+        "Luteal cells",
+        "Follicular epithelial cells"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Granulosa cells are derived from follicular epithelial cells and surround and support the oocyte; they also participate in oestrogen synthesis.",
       "verified": false
     },
@@ -148,12 +148,12 @@
       "sub": "Histology: Female genital system",
       "q": "After ovulation, the ruptured ovarian follicle is transformed into which temporary endocrine structure?",
       "options": [
-        "Corpus albicans",
         "Corpus luteum",
+        "Corpus albicans",
         "Primordial follicle",
         "Medullary cord"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The granulosa and theca interna cells luteinise after ovulation to form the corpus luteum, which secretes progesterone and some oestrogen.",
       "verified": false
     },
@@ -180,14 +180,322 @@
       "sub": "Histology: Female genital system",
       "q": "Which epithelial lining is characteristic of most of the uterine tube and is important for movement of the oocyte?",
       "options": [
-        "Simple columnar epithelium containing ciliated and secretory cells",
         "Stratified squamous keratinised epithelium",
         "Pseudostratified columnar epithelium with stereocilia",
+        "Simple columnar epithelium containing ciliated and secretory cells",
         "Transitional epithelium"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The uterine tube is lined by simple columnar epithelium with ciliated cells that help move the oocyte and secretory peg cells that provide a supportive fluid.",
       "verified": false
+    },
+    {
+      "id": "histo-sh-female-genital-system-12",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovary",
+      "q": "The surface epithelium of the ovary is traditionally called:",
+      "options": [
+        "Stratified squamous epithelium",
+        "Transitional epithelium",
+        "Pseudostratified columnar epithelium",
+        "Simple cuboidal (germinal) epithelium"
+      ],
+      "answer": 3,
+      "explain": "The ovarian surface is covered by simple cuboidal to low columnar epithelium, historically termed germinal epithelium, although it does not produce ova.",
+      "verified": false,
+      "open": {
+        "q": "The surface epithelium of the ovary is traditionally called:",
+        "accept": [
+          "simple cuboidal (germinal) epithelium"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-13",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovarian cortex",
+      "q": "Ovarian follicles are located mainly in the:",
+      "options": [
+        "Cortex",
+        "Medulla",
+        "Hilum",
+        "Mesovarium"
+      ],
+      "answer": 0,
+      "explain": "The ovarian cortex contains follicles at different stages of development within a cellular stroma; the medulla contains vessels and connective tissue.",
+      "verified": false,
+      "open": {
+        "q": "Ovarian follicles are located mainly in the:",
+        "accept": [
+          "cortex"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-14",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Primordial follicle",
+      "q": "A primordial follicle consists of a primary oocyte surrounded by:",
+      "options": [
+        "Several layers of granulosa cells",
+        "A single layer of flattened follicular cells",
+        "A fluid-filled antrum",
+        "A theca interna and externa"
+      ],
+      "answer": 1,
+      "explain": "Primordial follicles contain a primary oocyte arrested in prophase I, surrounded by a single layer of flattened follicular cells.",
+      "verified": false,
+      "open": {
+        "q": "A primordial follicle consists of a primary oocyte surrounded by:",
+        "accept": [
+          "a single layer of flattened follicular cells"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-15",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Graafian follicle",
+      "q": "The antrum of a mature ovarian follicle contains:",
+      "options": [
+        "Colloid",
+        "Seminal plasma",
+        "Liquor folliculi",
+        "Cerebrospinal fluid"
+      ],
+      "answer": 2,
+      "explain": "The antrum is a fluid-filled cavity containing liquor folliculi and is prominent in antral and mature Graafian follicles.",
+      "verified": false,
+      "open": {
+        "q": "The antrum of a mature ovarian follicle contains:",
+        "accept": [
+          "liquor folliculi"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-16",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Corpus luteum",
+      "q": "The corpus luteum is formed from the:",
+      "options": [
+        "Primordial follicle before ovulation",
+        "Ovarian surface epithelium",
+        "Medullary stromal cells",
+        "Luteinised cells of the ruptured follicle"
+      ],
+      "answer": 3,
+      "explain": "After ovulation, granulosa and theca interna cells luteinise to form the corpus luteum, which secretes progesterone.",
+      "verified": false,
+      "open": {
+        "q": "The corpus luteum is formed from the:",
+        "accept": [
+          "luteinised cells of the ruptured follicle"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-17",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Uterine endometrium",
+      "q": "The functional layer of the endometrium is shed during:",
+      "options": [
+        "Menstruation",
+        "Ovulation",
+        "Fertilisation",
+        "Implantation"
+      ],
+      "answer": 0,
+      "explain": "The stratum functionalis undergoes cyclic growth and shedding; the stratum basalis remains and regenerates the functional layer.",
+      "verified": false,
+      "open": {
+        "q": "The functional layer of the endometrium is shed during:",
+        "accept": [
+          "menstruation"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-18",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Endometrial glands",
+      "q": "During the secretory phase, endometrial glands become:",
+      "options": [
+        "Straight and inactive",
+        "Coiled and actively secretory",
+        "Keratinised",
+        "Ciliated throughout"
+      ],
+      "answer": 1,
+      "explain": "Progesterone causes endometrial glands to become tortuous and secretory, producing glycogen-rich material that supports early implantation.",
+      "verified": false,
+      "open": {
+        "q": "During the secretory phase, endometrial glands become:",
+        "accept": [
+          "coiled and actively secretory"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-19",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Myometrium",
+      "q": "The thick muscular layer of the uterus is the:",
+      "options": [
+        "Endometrium",
+        "Perimetrium",
+        "Myometrium",
+        "Parametrium"
+      ],
+      "answer": 2,
+      "explain": "The myometrium is composed of interlacing bundles of smooth muscle and undergoes marked hypertrophy and stretching during pregnancy.",
+      "verified": false,
+      "open": {
+        "q": "The thick muscular layer of the uterus is the:",
+        "accept": [
+          "myometrium"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-20",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Uterine tube",
+      "q": "The mucosa of the uterine tube is lined by:",
+      "options": [
+        "Stratified squamous epithelium",
+        "Transitional epithelium",
+        "Pseudostratified ciliated epithelium",
+        "Simple columnar epithelium with ciliated and secretory cells"
+      ],
+      "answer": 3,
+      "explain": "The uterine tube has simple columnar epithelium with ciliated cells that help move the oocyte and secretory peg cells that support gametes.",
+      "verified": false,
+      "open": {
+        "q": "The mucosa of the uterine tube is lined by:",
+        "accept": [
+          "simple columnar epithelium with ciliated and secretory cells"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-21",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Uterine tube site",
+      "q": "Fertilisation most commonly occurs in the:",
+      "options": [
+        "Ampulla of the uterine tube",
+        "Isthmus of the uterus",
+        "Cervical canal",
+        "Vaginal fornix"
+      ],
+      "answer": 0,
+      "explain": "The ampulla is the widest and longest part of the uterine tube and is the usual site of fertilisation.",
+      "verified": false,
+      "open": {
+        "q": "Fertilisation most commonly occurs in the:",
+        "accept": [
+          "ampulla of the uterine tube"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-22",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cervix",
+      "q": "The ectocervix is normally lined by:",
+      "options": [
+        "Simple columnar epithelium",
+        "Stratified squamous non-keratinised epithelium",
+        "Transitional epithelium",
+        "Pseudostratified ciliated epithelium"
+      ],
+      "answer": 1,
+      "explain": "The ectocervix is covered by stratified squamous non-keratinised epithelium, while the endocervical canal is lined by mucus-secreting simple columnar epithelium.",
+      "verified": false,
+      "open": {
+        "q": "The ectocervix is normally lined by:",
+        "accept": [
+          "stratified squamous non-keratinised epithelium"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-23",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vagina",
+      "q": "The vaginal mucosa is lined by:",
+      "options": [
+        "Simple columnar epithelium",
+        "Transitional epithelium",
+        "Stratified squamous non-keratinised epithelium",
+        "Simple cuboidal epithelium"
+      ],
+      "answer": 2,
+      "explain": "The vaginal epithelium is stratified squamous non-keratinised and accumulates glycogen under oestrogen influence.",
+      "verified": false,
+      "open": {
+        "q": "The vaginal mucosa is lined by:",
+        "accept": [
+          "stratified squamous non-keratinised epithelium"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-24",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Placenta",
+      "q": "The maternal component of the placenta is derived from the:",
+      "options": [
+        "Chorion laeve",
+        "Amnion",
+        "Yolk sac",
+        "Decidua basalis"
+      ],
+      "answer": 3,
+      "explain": "The maternal part of the placenta is the decidua basalis, while the fetal part is formed by the chorion frondosum.",
+      "verified": false,
+      "open": {
+        "q": "The maternal component of the placenta is derived from the:",
+        "accept": [
+          "decidua basalis"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-female-genital-system-25",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Mammary gland",
+      "q": "During lactation, mammary alveoli are lined by secretory cells that produce:",
+      "options": [
+        "Milk",
+        "Bile",
+        "Urine",
+        "Cerebrospinal fluid"
+      ],
+      "answer": 0,
+      "explain": "Mammary alveolar epithelial cells synthesise milk components, while surrounding myoepithelial cells contract in response to oxytocin to eject milk.",
+      "verified": false,
+      "open": {
+        "q": "During lactation, mammary alveoli are lined by secretory cells that produce:",
+        "accept": [
+          "milk"
+        ]
+      }
     }
   ]
 }
