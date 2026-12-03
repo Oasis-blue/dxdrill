@@ -85,7 +85,7 @@
     ".cform input[type=text],.cform input[type=number],.cform input[type=datetime-local],.cform select,.cform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}" +
     ".cform textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:13px}" +
     ".ctable{width:100%;border-collapse:collapse;font-size:14px}.ctable th,.ctable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.ctable td.n,.ctable th.n{text-align:right;font-variant-numeric:tabular-nums}" +
-    ".cscroll{overflow-x:auto}" +
+    ".cscroll{overflow-x:auto}" +".cmp-archive{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:0 13px;margin-top:4px}.cmp-archive>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;font-size:14px;font-weight:650;color:var(--muted)}.cmp-archive>summary::-webkit-details-marker{display:none}.cmp-archive>summary:after{content:\"+\";font-size:18px;font-weight:500}.cmp-archive[open]>summary:after{content:\"−\"}.cmp-archive-count{font-size:12px;font-weight:500;color:var(--muted)}.cmp-archive-list{display:grid;gap:10px;padding:0 0 13px}.cmp-archive-list .cmp{padding:13px;gap:8px}.cmp-archive-list .cmp-countdown{padding:10px 12px}.cmp-archive-list .cmp-countdown-label{font-size:10px}" +
     ".daily-challenge{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface));border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}" +
     ".daily-challenge h2{font-size:clamp(20px,4vw,26px);margin:0}.daily-challenge .eyebrow{margin:0}.daily-challenge-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.daily-challenge-state{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--accent)}" +
     ".daily-challenge-time{font-weight:700;font-variant-numeric:tabular-nums;margin:0}";
@@ -437,7 +437,18 @@
     if (K.view === "play") body = playHtml();
     else if (K.view === "provisional") body = provisionalHtml();
     else if (K.view === "results") body = resultsHtml();
-    else if (K.loaded) body = (K.comps.length ? K.comps.map(cardHtml).join("") : '<p class="muted">No competitions yet.</p>') + (admin() ? adminHtml() : "");
+    else if (K.loaded) {
+      var currentComps = K.comps.filter(function (x) { return status(x) !== "closed"; });
+      var pastComps = K.comps.filter(function (x) { return status(x) === "closed"; });
+      var currentHtml = currentComps.length
+        ? '<section class="stack"><h2>Current &amp; upcoming</h2>' + currentComps.map(cardHtml).join("") + '</section>'
+        : '<section class="stack"><h2>Current &amp; upcoming</h2><p class="muted">No active or upcoming challenges.</p></section>';
+      var sharedPast = pastComps.some(function (x) { return Number(x.id) === sharedCompetitionId(); });
+      var pastHtml = pastComps.length
+        ? '<details class="cmp-archive"' + (sharedPast ? ' open' : '') + '><summary><span>Past challenges</span><span class="cmp-archive-count">' + pastComps.length + ' closed</span></summary><div class="cmp-archive-list">' + pastComps.map(cardHtml).join("") + '</div></details>'
+        : '';
+      body = (K.comps.length ? currentHtml + pastHtml : '<p class="muted">No competitions yet.</p>') + (admin() ? adminHtml() : "");
+    }
     var head = K.view === "list" ? '<header><p class="eyebrow">Challenges</p><h1>Challenges</h1><p class="lede">Ranked and timed. Every student gets different questions from a hidden bank, and answers stay secret until it closes.</p></header>' : "";
     a.innerHTML = '<div class="wrap stack">' + head + note + body + '</div>';
     ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
