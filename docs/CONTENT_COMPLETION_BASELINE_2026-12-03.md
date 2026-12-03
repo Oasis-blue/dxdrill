@@ -696,3 +696,52 @@ Added 24 source-linked T/F stems (96 statements) for the final eight Pathology t
 | Terms files listed in manifest | 203 |
 
 Pathology is complete for topic-file coverage. The remaining global gaps are outside Pathology.
+
+
+## Batch 23 — first Internal Medicine content batch
+
+Added five Internal Medicine topics:
+
+- 40 MCQs and 25 terminology prompts across general medicine, cardiology, respiratory medicine, gastroenterology/hepatology, and endocrinology/diabetes.
+- 15 source-linked T/F stems (60 statements) across those same five topics.
+
+MCQ answer positions are balanced, accepted open-answer synonyms are present, and terminology clues were checked for answer leakage. The content remains unverified.
+
+### Current global coverage after batch 23
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| Topics with MCQ files | 218 |
+| Topics still missing MCQ files | 140 |
+| Topics with terminology files | 222 |
+| Topics still missing terminology files | 136 |
+| T/F stems in the banks | 773 |
+| Curriculum topics represented in T/F | 206 |
+| Topics still missing T/F coverage | 152 |
+| Question-bank files listed in manifest | 254 |
+| Terminology files listed in manifest | 231 |
+
+### Subject-level status
+
+| Subject | MCQ | Terms | T/F |
+|---|---:|---:|---:|
+| Anatomy | 47/51 | 51/51 | 51/51 |
+| Physiology | 51/51 | 51/51 | 51/51 |
+| Biochemistry | 17/17 | 17/17 | 17/17 |
+| Behavioural Sciences | 3/3 | 3/3 | 3/3 |
+| Pharmacology and Therapeutics | 25/25 | 25/25 | 25/25 |
+| Pathology | 54/54 | 54/54 | 54/54 |
+| Internal Medicine | 17/17 | 17/17 | 5/17 |
+| Surgery | 4/51 | 4/51 | 0/51 |
+| Obstetrics and Gynaecology | 0/19 | 0/19 | 0/19 |
+| Paediatrics and Child Health | 0/15 | 0/15 | 0/15 |
+| Psychiatry | 0/12 | 0/12 | 0/12 |
+| Community Health | 0/20 | 0/20 | 0/20 |
+| Family Medicine | 0/5 | 0/5 | 0/5 |
+| Radiology | 0/12 | 0/12 | 0/12 |
+| Medical Ethics and Jurisprudence | 0/6 | 0/6 | 0/6 |
+
+Anatomy, Physiology, Biochemistry, Behavioural Sciences, Pharmacology and Pathology have complete T/F topic-file coverage. Internal Medicine has complete MCQ and terminology topic-file coverage; 12 of its topics still need T/F coverage.
+
+All counts describe file/topic coverage, not academic verification or question-bank depth.
