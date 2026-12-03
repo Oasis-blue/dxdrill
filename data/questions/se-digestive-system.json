@@ -32,11 +32,11 @@
       "q": "The midgut normally rotates through how many degrees around the superior mesenteric artery?",
       "options": [
         "90 degrees",
-        "180 degrees",
         "270 degrees",
+        "180 degrees",
         "360 degrees"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "The midgut undergoes a total of 270 degrees of counterclockwise rotation around the superior mesenteric artery when viewed from the front.",
       "verified": false,
       "open": {
@@ -55,11 +55,11 @@
       "q": "During normal development, the midgut temporarily herniates into the umbilical cord mainly because:",
       "options": [
         "The diaphragm is absent permanently",
-        "The rapidly growing liver and intestinal loop temporarily exceed abdominal cavity capacity",
         "The cloaca has not divided",
+        "The rapidly growing liver and intestinal loop temporarily exceed abdominal cavity capacity",
         "The kidneys obstruct the abdominal cavity"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Physiological umbilical herniation occurs during rapid growth when the abdominal cavity is temporarily too small to accommodate the midgut loop.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Pancreatic development",
       "q": "The uncinate process and inferior part of the pancreatic head develop mainly from the:",
       "options": [
-        "Dorsal pancreatic bud",
         "Ventral pancreatic bud",
+        "Dorsal pancreatic bud",
         "Hepatic diverticulum",
         "Cystic diverticulum"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The ventral pancreatic bud rotates posteriorly with the bile duct and contributes to the uncinate process and inferior pancreatic head.",
       "verified": false,
       "open": {
@@ -124,11 +124,11 @@
       "q": "The duodenum develops from the:",
       "options": [
         "Entire foregut only",
+        "Caudal foregut and cranial midgut",
         "Entire midgut only",
-        "Hindgut and cloaca",
-        "Caudal foregut and cranial midgut"
+        "Hindgut and cloaca"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "The duodenum has a dual embryological origin: its proximal part is from foregut and its distal part from midgut.",
       "verified": false,
       "open": {
@@ -169,12 +169,12 @@
       "sub": "Clinical embryology",
       "q": "A newborn has bilious vomiting and imaging suggests an annular pancreas. Which developmental error is most likely?",
       "options": [
-        "Abnormal migration or fusion of the ventral pancreatic bud around the duodenum",
         "Failure of midgut rotation",
         "Persistence of the vitelline duct",
-        "Failure of cloacal membrane breakdown"
+        "Failure of cloacal membrane breakdown",
+        "Abnormal migration or fusion of the ventral pancreatic bud around the duodenum"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Annular pancreas results when pancreatic tissue derived from an abnormally positioned or divided ventral bud encircles the duodenum.",
       "verified": false,
       "open": {
@@ -182,6 +182,380 @@
         "accept": [
           "abnormal ventral bud rotation",
           "ventral pancreatic bud malrotation"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Primitive gut",
+      "q": "The primitive gut tube is formed mainly by:",
+      "options": [
+        "Incorporation of part of the yolk sac during embryonic folding",
+        "Fusion of the amniotic cavity with the chorion",
+        "Migration of neural crest into the ectoderm",
+        "Splitting of the notochord"
+      ],
+      "answer": 0,
+      "explain": "Cephalocaudal and lateral folding incorporate part of the endoderm-lined yolk sac into the embryo, forming the primitive gut tube.",
+      "verified": false,
+      "open": {
+        "q": "The primitive gut tube is formed mainly by:",
+        "accept": [
+          "incorporation of part of the yolk sac during embryonic folding"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Gut endoderm",
+      "q": "The epithelial lining of most of the gastrointestinal tract develops from:",
+      "options": [
+        "Surface ectoderm",
+        "Endoderm",
+        "Neural crest",
+        "Intermediate mesoderm"
+      ],
+      "answer": 1,
+      "explain": "Endoderm forms most of the gastrointestinal epithelial lining and glandular parenchyma. Smooth muscle and connective tissue are largely mesodermal.",
+      "verified": false,
+      "open": {
+        "q": "The epithelial lining of most of the gastrointestinal tract develops from:",
+        "accept": [
+          "endoderm"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Foregut supply",
+      "q": "The foregut is supplied by branches of the:",
+      "options": [
+        "Superior mesenteric artery",
+        "Inferior mesenteric artery",
+        "Coeliac trunk",
+        "Internal iliac artery"
+      ],
+      "answer": 2,
+      "explain": "The coeliac trunk supplies foregut derivatives, including the abdominal oesophagus, stomach, proximal duodenum, liver, gallbladder and pancreas.",
+      "verified": false,
+      "open": {
+        "q": "The foregut is supplied by branches of the:",
+        "accept": [
+          "coeliac trunk"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Midgut supply",
+      "q": "The midgut is supplied by the:",
+      "options": [
+        "Coeliac trunk",
+        "Inferior mesenteric artery",
+        "Renal arteries",
+        "Superior mesenteric artery"
+      ],
+      "answer": 3,
+      "explain": "The superior mesenteric artery supplies midgut derivatives from the distal duodenum to the proximal two-thirds of the transverse colon.",
+      "verified": false,
+      "open": {
+        "q": "The midgut is supplied by the:",
+        "accept": [
+          "superior mesenteric artery"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hindgut supply",
+      "q": "The hindgut is supplied primarily by the:",
+      "options": [
+        "Inferior mesenteric artery",
+        "Coeliac trunk",
+        "Superior mesenteric artery",
+        "Common hepatic artery"
+      ],
+      "answer": 0,
+      "explain": "The inferior mesenteric artery supplies hindgut derivatives from the distal third of the transverse colon to the upper anal canal.",
+      "verified": false,
+      "open": {
+        "q": "The hindgut is supplied primarily by the:",
+        "accept": [
+          "inferior mesenteric artery"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological herniation",
+      "q": "The midgut normally herniates into the umbilical cord because:",
+      "options": [
+        "The diaphragm has not formed",
+        "The rapidly growing liver and intestines temporarily exceed abdominal cavity capacity",
+        "The kidneys occupy the entire abdomen",
+        "The yolk sac remains inside the thorax"
+      ],
+      "answer": 1,
+      "explain": "Rapid elongation of the midgut and growth of the liver temporarily crowd the abdominal cavity, producing physiological umbilical herniation around week 6.",
+      "verified": false,
+      "open": {
+        "q": "The midgut normally herniates into the umbilical cord because:",
+        "accept": [
+          "the rapidly growing liver and intestines temporarily exceed abdominal cavity capacity"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Midgut rotation",
+      "q": "The midgut normally rotates a total of:",
+      "options": [
+        "90 degrees clockwise",
+        "180 degrees clockwise",
+        "270 degrees counterclockwise",
+        "360 degrees clockwise"
+      ],
+      "answer": 2,
+      "explain": "The midgut rotates 270 degrees counterclockwise around the superior mesenteric artery when viewed from the front, including rotation during herniation and return.",
+      "verified": false,
+      "open": {
+        "q": "The midgut normally rotates a total of:",
+        "accept": [
+          "270 degrees counterclockwise"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Gut return",
+      "q": "The midgut usually returns to the abdominal cavity during approximately:",
+      "options": [
+        "Week 8",
+        "Week 16",
+        "Week 24",
+        "Week 10"
+      ],
+      "answer": 3,
+      "explain": "The midgut returns to the abdominal cavity around week 10, with the jejunum returning first and the caecal bud returning later.",
+      "verified": false,
+      "open": {
+        "q": "The midgut usually returns to the abdominal cavity during approximately:",
+        "accept": [
+          "week 10"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Omphalocele",
+      "q": "An omphalocele is characterised by:",
+      "options": [
+        "Herniated abdominal viscera covered by a membranous sac at the umbilical ring",
+        "Uncovered bowel herniating through the abdominal wall lateral to the umbilicus",
+        "Failure of the diaphragm to close",
+        "Persistence of the vitelline duct only"
+      ],
+      "answer": 0,
+      "explain": "Omphalocele results from failure of midgut return or closure at the umbilical ring. Herniated viscera are covered by a sac and may be associated with other anomalies.",
+      "verified": false,
+      "open": {
+        "q": "An omphalocele is characterised by:",
+        "accept": [
+          "herniated abdominal viscera covered by a membranous sac at the umbilical ring"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Gastroschisis",
+      "q": "Gastroschisis differs from omphalocele because the bowel is:",
+      "options": [
+        "Covered by amnion and peritoneum",
+        "Exposed without a covering sac",
+        "Located inside the thoracic cavity",
+        "Always associated with a patent vitelline duct"
+      ],
+      "answer": 1,
+      "explain": "Gastroschisis is a paraumbilical abdominal wall defect with exposed bowel and no covering sac, unlike omphalocele.",
+      "verified": false,
+      "open": {
+        "q": "Gastroschisis differs from omphalocele because the bowel is:",
+        "accept": [
+          "exposed without a covering sac"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Stomach rotation",
+      "q": "Rotation of the stomach around its longitudinal axis causes the:",
+      "options": [
+        "Right side to face anteriorly",
+        "Pylorus to remain superior to the cardia",
+        "Left side to face anteriorly",
+        "Greater curvature to remain on the right"
+      ],
+      "answer": 2,
+      "explain": "The stomach rotates about 90 degrees clockwise when viewed from above, bringing its left side anteriorly and right side posteriorly.",
+      "verified": false,
+      "open": {
+        "q": "Rotation of the stomach around its longitudinal axis causes the:",
+        "accept": [
+          "left side to face anteriorly"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Duodenal development",
+      "q": "The duodenum is derived from:",
+      "options": [
+        "Foregut only",
+        "Midgut only",
+        "Hindgut only",
+        "Caudal foregut and cranial midgut"
+      ],
+      "answer": 3,
+      "explain": "The duodenum develops from the caudal foregut and cranial midgut, with the junction near the major duodenal papilla.",
+      "verified": false,
+      "open": {
+        "q": "The duodenum is derived from:",
+        "accept": [
+          "caudal foregut and cranial midgut"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Duodenal recanalisation",
+      "q": "Failure of duodenal recanalisation can result in:",
+      "options": [
+        "Duodenal atresia or stenosis",
+        "Meckel diverticulum",
+        "Hirschsprung disease",
+        "Annular pancreas only"
+      ],
+      "answer": 0,
+      "explain": "The duodenal lumen is temporarily occluded by epithelial proliferation and later recanalises. Failure can cause stenosis or atresia.",
+      "verified": false,
+      "open": {
+        "q": "Failure of duodenal recanalisation can result in:",
+        "accept": [
+          "duodenal atresia or stenosis"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pancreas",
+      "q": "The ventral pancreatic bud contributes to the:",
+      "options": [
+        "Body and tail",
+        "Uncinate process and inferior part of the head",
+        "Entire pancreatic head",
+        "Spleen"
+      ],
+      "answer": 1,
+      "explain": "The ventral pancreatic bud rotates posteriorly with the bile duct and fuses with the dorsal bud, contributing to the uncinate process and inferior head.",
+      "verified": false,
+      "open": {
+        "q": "The ventral pancreatic bud contributes to the:",
+        "accept": [
+          "uncinate process and inferior part of the head"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Annular pancreas",
+      "q": "Annular pancreas most commonly results from:",
+      "options": [
+        "Failure of dorsal pancreatic bud formation",
+        "Persistence of the vitelline duct",
+        "Abnormal migration or bifid ventral pancreatic bud tissue around the duodenum",
+        "Failure of the liver to rotate"
+      ],
+      "answer": 2,
+      "explain": "An annular pancreas forms when pancreatic tissue encircles the second part of the duodenum, potentially causing duodenal obstruction.",
+      "verified": false,
+      "open": {
+        "q": "Annular pancreas most commonly results from:",
+        "accept": [
+          "abnormal migration or bifid ventral pancreatic bud tissue around the duodenum"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hindgut partition",
+      "q": "The cloaca is divided into anorectal canal and urogenital sinus by the:",
+      "options": [
+        "Septum transversum",
+        "Pleuroperitoneal membrane",
+        "Dorsal mesentery",
+        "Urorectal septum"
+      ],
+      "answer": 3,
+      "explain": "The urorectal septum grows caudally to divide the cloaca into a posterior anorectal canal and an anterior urogenital sinus.",
+      "verified": false,
+      "open": {
+        "q": "The cloaca is divided into anorectal canal and urogenital sinus by the:",
+        "accept": [
+          "urorectal septum"
+        ]
+      }
+    },
+    {
+      "id": "se-digestive-system-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hirschsprung disease",
+      "q": "Hirschsprung disease results from failure of migration of:",
+      "options": [
+        "Neural crest cells into the distal bowel",
+        "Endoderm into the primitive gut",
+        "Somites into the mesentery",
+        "Intermediate mesoderm into the cloaca"
+      ],
+      "answer": 0,
+      "explain": "Failure of neural crest-derived enteric ganglion cells to populate the distal bowel causes aganglionosis, impaired relaxation and functional obstruction.",
+      "verified": false,
+      "open": {
+        "q": "Hirschsprung disease results from failure of migration of:",
+        "accept": [
+          "neural crest cells into the distal bowel"
         ]
       }
     }
