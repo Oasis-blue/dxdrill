@@ -31,7 +31,7 @@
       "sub": "Neuroimaging",
       "q": "Which imaging modality is generally more sensitive than CT for early ischaemic changes in the brain?",
       "options": [
-        "MRI with diffusion-weighted imaging",
+        "Diffusion-weighted MRI",
         "Non-contrast CT",
         "CT angiography",
         "Carotid Doppler ultrasound"
@@ -42,7 +42,7 @@
       "open": {
         "q": "Which imaging modality is generally more sensitive than CT for early ischaemic changes in the brain?",
         "accept": [
-          "mri with diffusion-weighted imaging"
+          "diffusion-weighted mri"
         ]
       }
     },
@@ -56,7 +56,7 @@
         "Cerebral aqueduct",
         "Foramen magnum",
         "Median aperture",
-        "Interventricular foramina (of Monro)"
+        "Foramina of Monro"
       ],
       "answer": 3,
       "explain": "Each lateral ventricle communicates with the third ventricle through an interventricular foramen (foramen of Monro). The cerebral aqueduct connects the third and fourth ventricles.",
@@ -64,7 +64,7 @@
       "open": {
         "q": "The lateral ventricles communicate with the third ventricle through the:",
         "accept": [
-          "interventricular foramina (of monro)"
+          "foramina of monro"
         ]
       }
     },
@@ -122,7 +122,7 @@
       "q": "On a non-contrast CT scan, acute intracranial haemorrhage is usually:",
       "options": [
         "Hypodense to brain tissue",
-        "Hyperdense to brain tissue",
+        "Hyperdense",
         "Isodense to air",
         "Always invisible on CT"
       ],
@@ -132,7 +132,7 @@
       "open": {
         "q": "On a non-contrast CT scan, acute intracranial haemorrhage is usually:",
         "accept": [
-          "hyperdense to brain tissue"
+          "hyperdense"
         ]
       }
     },
@@ -143,7 +143,7 @@
       "sub": "CT windowing",
       "q": "A brain window is optimised to assess:",
       "options": [
-        "Brain parenchyma and grey-white matter",
+        "Brain tissue contrast",
         "Cranial cortical bone",
         "Lung parenchyma",
         "Abdominal fat planes"
@@ -154,7 +154,7 @@
       "open": {
         "q": "A brain window is optimised to assess:",
         "accept": [
-          "brain parenchyma and grey-white matter"
+          "brain tissue contrast"
         ]
       }
     },
@@ -188,7 +188,7 @@
       "q": "A subdural haematoma classically appears as a:",
       "options": [
         "Biconvex lens-shaped collection",
-        "Crescentic extra-axial collection",
+        "Crescentic collection",
         "Intraparenchymal ring lesion",
         "Intraventricular calcification"
       ],
@@ -198,7 +198,7 @@
       "open": {
         "q": "A subdural haematoma classically appears as a:",
         "accept": [
-          "crescentic extra-axial collection"
+          "crescentic collection"
         ]
       }
     },
@@ -212,7 +212,7 @@
         "Diploic space",
         "Choroid plexus only",
         "Paranasal sinuses",
-        "Basal cisterns and cortical sulci"
+        "Basal cisterns and sulci"
       ],
       "answer": 3,
       "explain": "Acute subarachnoid blood may appear hyperdense in basal cisterns, fissures and cortical sulci on non-contrast CT.",
@@ -220,7 +220,7 @@
       "open": {
         "q": "Acute subarachnoid haemorrhage on non-contrast CT may be seen as hyperdensity in the:",
         "accept": [
-          "basal cisterns and cortical sulci"
+          "basal cisterns and sulci"
         ]
       }
     },
@@ -233,7 +233,7 @@
       "options": [
         "Biconvex extra-axial collection",
         "Diffuse skull thickening",
-        "Insular ribbon loss and sulcal effacement",
+        "Insular ribbon loss",
         "Widening of the sella"
       ],
       "answer": 2,
@@ -242,7 +242,7 @@
       "open": {
         "q": "Early CT signs of middle cerebral artery infarction may include:",
         "accept": [
-          "insular ribbon loss and sulcal effacement"
+          "insular ribbon loss"
         ]
       }
     },
@@ -320,7 +320,7 @@
       "q": "The cerebellum and brainstem are located in the:",
       "options": [
         "Anterior cranial fossa",
-        "Posterior cranial fossa",
+        "Posterior fossa",
         "Middle cranial fossa",
         "Orbit"
       ],
@@ -330,7 +330,7 @@
       "open": {
         "q": "The cerebellum and brainstem are located in the:",
         "accept": [
-          "posterior cranial fossa"
+          "posterior fossa"
         ]
       }
     },
@@ -365,7 +365,7 @@
       "options": [
         "Widening of cortical sulci",
         "Enlargement of all CSF spaces",
-        "Sulcal effacement and ventricular compression",
+        "Ventricular compression",
         "Increased visibility of sulci"
       ],
       "answer": 2,
@@ -374,7 +374,7 @@
       "open": {
         "q": "Diffuse cerebral oedema may cause:",
         "accept": [
-          "sulcal effacement and ventricular compression"
+          "ventricular compression"
         ]
       }
     },
@@ -429,7 +429,7 @@
       "sub": "Meningioma",
       "q": "A typical extra-axial meningioma may show:",
       "options": [
-        "Broad dural attachment with adjacent hyperostosis",
+        "Dural base with hyperostosis",
         "Crescentic subdural collection",
         "Diffuse ventricular enlargement",
         "Central spinal cord lesion"
@@ -440,7 +440,7 @@
       "open": {
         "q": "A typical extra-axial meningioma may show:",
         "accept": [
-          "broad dural attachment with adjacent hyperostosis"
+          "dural base with hyperostosis"
         ]
       }
     },
@@ -454,7 +454,7 @@
         "Acute blood detection in every case",
         "Bone mineral density alone",
         "Air in the paranasal sinuses",
-        "Tumour, vascular and inflammatory enhancement"
+        "Lesion enhancement"
       ],
       "answer": 3,
       "explain": "Intravenous iodinated contrast helps assess vascular structures and enhancement in tumours, abscesses and inflammatory lesions. Non-contrast CT is generally used first when acute intracranial haemorrhage is suspected.",
@@ -462,7 +462,7 @@
       "open": {
         "q": "Intravenous contrast in CT is particularly useful for assessing:",
         "accept": [
-          "tumour, vascular and inflammatory enhancement"
+          "lesion enhancement"
         ]
       }
     },
@@ -475,7 +475,7 @@
       "options": [
         "Vessel in the Sylvian fissure",
         "Part of the pituitary gland",
-        "Midline dural fold between the hemispheres",
+        "Midline dural fold",
         "Cerebellar folium"
       ],
       "answer": 2,
@@ -484,7 +484,7 @@
       "open": {
         "q": "The falx cerebri is normally seen on CT as a:",
         "accept": [
-          "midline dural fold between the hemispheres"
+          "midline dural fold"
         ]
       }
     },
@@ -495,7 +495,7 @@
       "sub": "Basal cisterns",
       "q": "The suprasellar cistern is located around the:",
       "options": [
-        "Optic chiasm and infundibulum",
+        "Optic chiasm",
         "Foramen magnum",
         "Cerebellar tonsils",
         "Lateral ventricles"
@@ -506,7 +506,7 @@
       "open": {
         "q": "The suprasellar cistern is located around the:",
         "accept": [
-          "optic chiasm and infundibulum"
+          "optic chiasm"
         ]
       }
     },
