@@ -660,7 +660,7 @@ Completed the remaining Pathology MCQ and terminology topic files:
 | Curriculum topics represented in T/F | 193 |
 | Topics still missing T/F coverage | 165 |
 | MCQ files listed in manifest | 225 |
-| Terms files listed in manifest | 203 |
+| Terms files listed in manifest | 207 |
 
 Pathology now has complete MCQ and terminology topic-file coverage. Eight T/F-only topic gaps remain in Pathology.
 
@@ -692,7 +692,7 @@ Added 24 source-linked T/F stems (96 statements) for the final eight Pathology t
 | T/F stems in the banks | 758 |
 | Curriculum topics represented in T/F | 201 |
 | Topics still missing T/F coverage | 157 |
-| MCQ files listed in manifest | 226 |
+| MCQ files listed in manifest | 231 |
 | Terms files listed in manifest | 203 |
 
 Pathology is complete for topic-file coverage. The remaining global gaps are outside Pathology.
