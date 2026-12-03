@@ -85,3 +85,24 @@ test("histology True/False batch is registered, source-linked and unverified", (
     }
   }
 });
+
+test("first physiology terms batch is registered and structurally complete", () => {
+  const physiologyTopics = [
+    "pb-platelets-and-haemostasis",
+    "pb-blood-groups",
+    "pi-motor-functions-of-the-gi-tract",
+    "pi-digestion-and-absorption",
+    "pi-accessory-organs"
+  ];
+  for (const topic of physiologyTopics) {
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const bank = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(bank.terms.length, 5);
+    for (const term of bank.terms) {
+      assert.equal(term.topic, topic);
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+      assert.ok(term.clues.every(clue => !clue.toLowerCase().includes(term.term.toLowerCase())));
+    }
+  }
+});
