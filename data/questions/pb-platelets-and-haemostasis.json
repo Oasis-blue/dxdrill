@@ -23,12 +23,12 @@
       "sub": "Platelet activation",
       "q": "A patient taking low-dose aspirin has reduced platelet aggregation in response to arachidonic acid. Which platelet enzyme is irreversibly inhibited by aspirin?",
       "options": [
-        "Cyclo-oxygenase-1",
         "Thrombin",
+        "Cyclo-oxygenase-1",
         "Plasmin",
         "Tissue plasminogen activator"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Aspirin irreversibly acetylates platelet cyclo-oxygenase-1 (COX-1), reducing thromboxane A2 synthesis and platelet activation/aggregation. Platelets cannot synthesise new COX-1, so the effect lasts for the platelet lifespan."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Coagulation pathways",
       "q": "A patient with severe vitamin K deficiency develops prolonged PT and aPTT. Which group of clotting factors is most directly affected by impaired gamma-carboxylation?",
       "options": [
-        "Factors II, VII, IX and X",
         "Factors I, V, VIII and XIII",
         "Factors XI, XII and XIII",
+        "Factors II, VII, IX and X",
         "Only factor VIII"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Vitamin K is required for gamma-carboxylation of factors II, VII, IX and X, as well as proteins C and S. This permits calcium-dependent binding to phospholipid surfaces.",
       "verified": false
     },
@@ -54,12 +54,12 @@
       "sub": "Coagulation pathways",
       "q": "A patient has an isolated prolonged aPTT that corrects after mixing with normal plasma. What is the most likely interpretation?",
       "options": [
-        "A circulating coagulation-factor deficiency",
         "A strong lupus anticoagulant",
         "An acquired factor inhibitor",
-        "Thrombocytopenia"
+        "Thrombocytopenia",
+        "A circulating coagulation-factor deficiency"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Correction after mixing supports a factor deficiency because normal plasma supplies the missing factor. Failure to correct suggests an inhibitor.",
       "verified": false
     },
@@ -87,11 +87,11 @@
       "q": "A child has recurrent delayed bleeding after minor procedures despite a normal platelet count, PT, and aPTT. Initial fibrin clots form but are unstable and break down easily. Which factor is most likely deficient?",
       "options": [
         "Factor VIII",
-        "Factor IX",
         "Factor XIII",
+        "Factor IX",
         "von Willebrand factor"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Factor XIII is the fibrin-stabilising factor. Activated factor XIII cross-links fibrin strands after fibrin has formed, strengthening the clot. PT and aPTT may remain normal because routine assays measure clot formation before this stabilisation step.",
       "verified": false,
       "references": [
@@ -106,16 +106,412 @@
       "q": "A patient has recurrent epistaxis. Platelet count and bleeding time are normal, PT is within reference range, but aPTT is prolonged and corrects after mixing with normal plasma. Which part of haemostasis is most likely affected?",
       "options": [
         "Platelet adhesion and aggregation",
-        "Intrinsic coagulation pathway due to a clotting-factor deficiency",
         "Extrinsic coagulation pathway due to factor VII deficiency",
+        "Intrinsic coagulation pathway due to a clotting-factor deficiency",
         "Fibrinolysis due to excess plasmin"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "A prolonged aPTT with normal PT localises the abnormality to the intrinsic or common pathway. Correction after mixing with normal plasma supports a factor deficiency rather than an inhibitor. Normal platelet count and bleeding time make a primary platelet disorder less likely.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 36; original reworded practice item."
       ]
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet origin",
+      "q": "Platelets are cytoplasmic fragments derived from which bone-marrow cell? ",
+      "options": [
+        "Myeloblast",
+        "Reticulocyte",
+        "Monocyte",
+        "Megakaryocyte"
+      ],
+      "answer": 3,
+      "explain": "Megakaryocytes extend proplatelet processes into marrow sinusoids and release platelets, which are anucleate fragments involved in primary haemostasis.",
+      "verified": false,
+      "open": {
+        "q": "Platelets are cytoplasmic fragments derived from which bone-marrow cell?",
+        "accept": [
+          "megakaryocyte"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet lifespan",
+      "q": "The typical lifespan of a circulating platelet is approximately:",
+      "options": [
+        "7–10 days",
+        "1 day",
+        "30 days",
+        "120 days"
+      ],
+      "answer": 0,
+      "explain": "Platelets circulate for about 7–10 days before being removed mainly by the spleen and liver.",
+      "verified": false,
+      "open": {
+        "q": "The typical lifespan of a circulating platelet is approximately:",
+        "accept": [
+          "7–10 days"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet adhesion",
+      "q": "Platelet adhesion to exposed subendothelial collagen is mediated importantly by:",
+      "options": [
+        "Glycoprotein IIb/IIIa binding fibrinogen",
+        "Glycoprotein Ib binding von Willebrand factor",
+        "Thrombin binding antithrombin",
+        "Factor XIII binding plasmin"
+      ],
+      "answer": 1,
+      "explain": "Von Willebrand factor binds exposed collagen and platelet glycoprotein Ib, anchoring platelets to the damaged vessel wall, especially under high shear.",
+      "verified": false,
+      "open": {
+        "q": "Platelet adhesion to exposed subendothelial collagen is mediated importantly by:",
+        "accept": [
+          "glycoprotein ib binding von willebrand factor"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet aggregation",
+      "q": "Which platelet receptor binds fibrinogen to link adjacent activated platelets? ",
+      "options": [
+        "GPIb",
+        "GPIa/IIa",
+        "GPIIb/IIIa",
+        "P-selectin"
+      ],
+      "answer": 2,
+      "explain": "Activated GPIIb/IIIa (integrin αIIbβ3) binds fibrinogen, which bridges adjacent platelets during aggregation.",
+      "verified": false,
+      "open": {
+        "q": "Which platelet receptor binds fibrinogen to link adjacent activated platelets?",
+        "accept": [
+          "gpiib/iiia"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet activation",
+      "q": "Which platelet granule type contains ADP, calcium and serotonin? ",
+      "options": [
+        "Alpha granules",
+        "Lysosomes only",
+        "Peroxisomes",
+        "Dense granules"
+      ],
+      "answer": 3,
+      "explain": "Dense granules contain ADP, ATP, calcium and serotonin. ADP recruits and activates additional platelets, amplifying the platelet response.",
+      "verified": false,
+      "open": {
+        "q": "Which platelet granule type contains ADP, calcium and serotonin?",
+        "accept": [
+          "dense granules"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Alpha granules",
+      "q": "Platelet alpha granules contain:",
+      "options": [
+        "Fibrinogen, von Willebrand factor and platelet-derived growth factor",
+        "ADP, ATP and serotonin only",
+        "Haemoglobin and carbonic anhydrase",
+        "Bile salts and bilirubin"
+      ],
+      "answer": 0,
+      "explain": "Alpha granules store adhesive proteins and growth factors, including fibrinogen, von Willebrand factor, factor V and platelet-derived growth factor.",
+      "verified": false,
+      "open": {
+        "q": "Platelet alpha granules contain:",
+        "accept": [
+          "fibrinogen, von willebrand factor and platelet-derived growth factor"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Primary haemostasis",
+      "q": "The immediate formation of a platelet plug after endothelial injury is part of:",
+      "options": [
+        "Fibrinolysis",
+        "Primary haemostasis",
+        "Erythropoiesis",
+        "Secondary fibrinolysis"
+      ],
+      "answer": 1,
+      "explain": "Primary haemostasis comprises vasoconstriction, platelet adhesion, activation and aggregation to form a temporary platelet plug.",
+      "verified": false,
+      "open": {
+        "q": "The immediate formation of a platelet plug after endothelial injury is part of:",
+        "accept": [
+          "primary haemostasis"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Secondary haemostasis",
+      "q": "The main purpose of the coagulation cascade during secondary haemostasis is to:",
+      "options": [
+        "Produce new platelets",
+        "Dissolve the platelet plug",
+        "Convert fibrinogen to fibrin and stabilise the platelet plug",
+        "Increase red-cell deformability"
+      ],
+      "answer": 2,
+      "explain": "Thrombin converts soluble fibrinogen to fibrin, which polymerises and is stabilised to reinforce the initial platelet plug.",
+      "verified": false,
+      "open": {
+        "q": "The main purpose of the coagulation cascade during secondary haemostasis is to:",
+        "accept": [
+          "convert fibrinogen to fibrin and stabilise the platelet plug"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thromboxane A2",
+      "q": "Thromboxane A2 released by activated platelets promotes:",
+      "options": [
+        "Vasodilation and inhibition of aggregation",
+        "Fibrinolysis",
+        "Red-cell production",
+        "Vasoconstriction and platelet aggregation"
+      ],
+      "answer": 3,
+      "explain": "Thromboxane A2 is generated from arachidonic acid via cyclo-oxygenase and promotes vasoconstriction and platelet recruitment/aggregation.",
+      "verified": false,
+      "open": {
+        "q": "Thromboxane A2 released by activated platelets promotes:",
+        "accept": [
+          "vasoconstriction and platelet aggregation"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prostacyclin",
+      "q": "Endothelial prostacyclin (PGI2) normally:",
+      "options": [
+        "Inhibits platelet aggregation and causes vasodilation",
+        "Promotes platelet aggregation",
+        "Activates factor X directly",
+        "Converts plasminogen to plasmin"
+      ],
+      "answer": 0,
+      "explain": "Endothelial prostacyclin raises platelet cAMP, inhibiting activation and aggregation, and also causes vasodilation.",
+      "verified": false,
+      "open": {
+        "q": "Endothelial prostacyclin (PGI2) normally:",
+        "accept": [
+          "inhibits platelet aggregation and causes vasodilation"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Aspirin",
+      "q": "Low-dose aspirin reduces platelet aggregation mainly by irreversibly inhibiting:",
+      "options": [
+        "Thrombin",
+        "Cyclo-oxygenase-1",
+        "Plasmin",
+        "Vitamin K epoxide reductase"
+      ],
+      "answer": 1,
+      "explain": "Aspirin irreversibly acetylates platelet COX-1, reducing thromboxane A2 synthesis for the life of the platelet.",
+      "verified": false,
+      "open": {
+        "q": "Low-dose aspirin reduces platelet aggregation mainly by irreversibly inhibiting:",
+        "accept": [
+          "cyclo-oxygenase-1"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thrombocytopenia",
+      "q": "A patient with severe thrombocytopenia is most likely to develop:",
+      "options": [
+        "Deep muscle haematomas only",
+        "Haemarthroses as the sole feature",
+        "Petechiae and mucosal bleeding",
+        "Delayed bleeding with normal platelet count"
+      ],
+      "answer": 2,
+      "explain": "Low platelet numbers impair primary haemostasis and typically cause mucocutaneous bleeding, petechiae and purpura.",
+      "verified": false,
+      "open": {
+        "q": "A patient with severe thrombocytopenia is most likely to develop:",
+        "accept": [
+          "petechiae and mucosal bleeding"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet function",
+      "q": "A patient has normal platelet count but prolonged bleeding time and mucosal bleeding. This pattern suggests:",
+      "options": [
+        "Isolated factor VIII deficiency",
+        "Vitamin K excess",
+        "Polycythaemia",
+        "A qualitative platelet disorder"
+      ],
+      "answer": 3,
+      "explain": "A qualitative platelet defect can impair adhesion, activation or aggregation despite a normal platelet count, causing prolonged bleeding time and mucocutaneous bleeding.",
+      "verified": false,
+      "open": {
+        "q": "A patient has normal platelet count but prolonged bleeding time and mucosal bleeding. This pattern suggests:",
+        "accept": [
+          "a qualitative platelet disorder"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "von Willebrand disease",
+      "q": "In von Willebrand disease, defective platelet adhesion is associated with reduced or dysfunctional:",
+      "options": [
+        "von Willebrand factor",
+        "Factor XIII only",
+        "Protein C",
+        "Antithrombin"
+      ],
+      "answer": 0,
+      "explain": "Von Willebrand factor mediates platelet adhesion to collagen and carries factor VIII in plasma. Deficiency can prolong bleeding time and sometimes aPTT.",
+      "verified": false,
+      "open": {
+        "q": "In von Willebrand disease, defective platelet adhesion is associated with reduced or dysfunctional:",
+        "accept": [
+          "von willebrand factor"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bernard-Soulier syndrome",
+      "q": "Bernard-Soulier syndrome results from deficiency or dysfunction of:",
+      "options": [
+        "GPIIb/IIIa",
+        "GPIb",
+        "Factor IX",
+        "Plasminogen"
+      ],
+      "answer": 1,
+      "explain": "Bernard-Soulier syndrome is a GPIb-IX-V complex defect, impairing vWF-mediated platelet adhesion and often causing giant platelets and thrombocytopenia.",
+      "verified": false,
+      "open": {
+        "q": "Bernard-Soulier syndrome results from deficiency or dysfunction of:",
+        "accept": [
+          "gpib"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Glanzmann thrombasthenia",
+      "q": "Glanzmann thrombasthenia is caused by a defect in:",
+      "options": [
+        "GPIb",
+        "von Willebrand factor only",
+        "GPIIb/IIIa",
+        "Factor VII"
+      ],
+      "answer": 2,
+      "explain": "Glanzmann thrombasthenia is due to deficient or dysfunctional GPIIb/IIIa, preventing fibrinogen-mediated platelet aggregation.",
+      "verified": false,
+      "open": {
+        "q": "Glanzmann thrombasthenia is caused by a defect in:",
+        "accept": [
+          "gpiib/iiia"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Clot retraction",
+      "q": "Clot retraction is produced mainly by:",
+      "options": [
+        "Red-cell haemoglobin",
+        "Plasma albumin",
+        "Fibrinolytic enzymes",
+        "Platelet actin-myosin contractile machinery"
+      ],
+      "answer": 3,
+      "explain": "Activated platelets use actin and myosin to contract against the fibrin network, drawing the clot together and bringing wound edges closer.",
+      "verified": false,
+      "open": {
+        "q": "Clot retraction is produced mainly by:",
+        "accept": [
+          "platelet actin-myosin contractile machinery"
+        ]
+      }
+    },
+    {
+      "id": "pb-platelets-and-haemostasis-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelet production",
+      "q": "Thrombopoietin, the major regulator of platelet production, is produced mainly by the:",
+      "options": [
+        "Liver",
+        "Spleen",
+        "Thymus",
+        "Pancreas"
+      ],
+      "answer": 0,
+      "explain": "Thrombopoietin is produced predominantly by the liver and stimulates megakaryocyte development and platelet production in the bone marrow.",
+      "verified": false,
+      "open": {
+        "q": "Thrombopoietin, the major regulator of platelet production, is produced mainly by the:",
+        "accept": [
+          "liver"
+        ]
+      }
     }
   ]
 }
