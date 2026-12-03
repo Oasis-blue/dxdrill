@@ -8,12 +8,12 @@
       "sub": "Cell cycle",
       "q": "Which event occurs during S phase of the cell cycle?",
       "options": [
+        "DNA replication",
         "Separation of sister chromatids",
         "Cytokinesis",
-        "Synapsis of homologous chromosomes",
-        "DNA replication"
+        "Synapsis of homologous chromosomes"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "During S phase, each chromosome is replicated to form two sister chromatids. Chromatid separation occurs later in anaphase; cytokinesis divides the cytoplasm.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Mitosis",
       "q": "At the end of mitotic anaphase, each pole receives:",
       "options": [
-        "A diploid set of single-chromatid chromosomes",
         "A haploid set of unreplicated chromosomes",
+        "A diploid set of single-chromatid chromosomes",
         "A diploid set of homologous pairs still joined",
         "A tetraploid set of replicated chromosomes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Centromeric cohesion is released and sister chromatids separate. Each chromatid is now counted as a chromosome, producing an equivalent diploid complement at each pole.",
       "verified": false,
       "open": {
@@ -55,11 +55,11 @@
       "q": "Crossing over between homologous chromosomes normally occurs during:",
       "options": [
         "Leptotene",
-        "Pachytene of prophase I",
         "Metaphase I",
+        "Pachytene of prophase I",
         "Anaphase II"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Synapsis occurs during prophase I; crossing over is classically associated with pachytene. Chiasmata become visible later as homologues begin to separate.",
       "verified": false,
       "open": {
@@ -79,10 +79,10 @@
       "options": [
         "Two equal-sized haploid cells",
         "An ovum and second polar body",
-        "A secondary oocyte and first polar body",
-        "Two diploid daughter cells"
+        "Two diploid daughter cells",
+        "A secondary oocyte and first polar body"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Completion of meiosis I produces a large secondary oocyte and a much smaller first polar body because cytokinesis is unequal. Meiosis II is completed only after fertilisation.",
       "verified": false,
       "open": {
@@ -99,12 +99,12 @@
       "sub": "Clinical cytogenetics",
       "q": "A nondisjunction event during meiosis can produce gametes with:",
       "options": [
+        "An abnormal number of chromosomes",
         "Only balanced structural rearrangements",
         "Identical chromosome number in every gamete",
-        "No possibility of fertilisation",
-        "An abnormal number of chromosomes"
+        "No possibility of fertilisation"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Nondisjunction is failure of homologous chromosomes or sister chromatids to separate, producing aneuploid gametes. After fertilisation this may result in trisomy or monosomy.",
       "verified": false,
       "open": {
@@ -112,6 +112,446 @@
         "accept": [
           "aneuploidy",
           "abnormal chromosome number"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Mitosis",
+      "q": "Mitosis produces daughter cells that are normally:",
+      "options": [
+        "Haploid and genetically unique",
+        "Genetically similar to the parent cell and diploid when the parent is diploid",
+        "Always aneuploid",
+        "Without chromosomes"
+      ],
+      "answer": 1,
+      "explain": "Mitosis preserves chromosome number and usually produces two genetically similar daughter cells for growth and tissue repair.",
+      "verified": false,
+      "open": {
+        "q": "Mitosis produces daughter cells that are normally:",
+        "accept": [
+          "genetically similar to the parent cell and diploid when the parent is diploid"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meiosis",
+      "q": "Meiosis is important in human reproduction because it:",
+      "options": [
+        "Doubles chromosome number in gametes",
+        "Produces four diploid cells",
+        "Reduces chromosome number from diploid to haploid",
+        "Occurs only after fertilisation"
+      ],
+      "answer": 2,
+      "explain": "Meiosis reduces chromosome number by half, producing haploid gametes so fertilisation restores the diploid number.",
+      "verified": false,
+      "open": {
+        "q": "Meiosis is important in human reproduction because it:",
+        "accept": [
+          "reduces chromosome number from diploid to haploid"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meiosis I",
+      "q": "Homologous chromosomes separate during:",
+      "options": [
+        "Anaphase II",
+        "Metaphase II",
+        "Telophase II",
+        "Anaphase I"
+      ],
+      "answer": 3,
+      "explain": "Homologous chromosome pairs separate during anaphase I; sister chromatids remain joined until anaphase II.",
+      "verified": false,
+      "open": {
+        "q": "Homologous chromosomes separate during:",
+        "accept": [
+          "anaphase i"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meiosis II",
+      "q": "Sister chromatids separate during:",
+      "options": [
+        "Anaphase II",
+        "Anaphase I",
+        "Prophase I",
+        "Metaphase I"
+      ],
+      "answer": 0,
+      "explain": "Meiosis II resembles mitosis and separates sister chromatids during anaphase II.",
+      "verified": false,
+      "open": {
+        "q": "Sister chromatids separate during:",
+        "accept": [
+          "anaphase ii"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Crossing over",
+      "q": "Crossing over normally occurs during:",
+      "options": [
+        "Prophase II",
+        "Prophase I of meiosis",
+        "Metaphase of mitosis",
+        "Telophase I"
+      ],
+      "answer": 1,
+      "explain": "Crossing over occurs during pachytene of prophase I between non-sister chromatids of homologous chromosomes, producing genetic recombination.",
+      "verified": false,
+      "open": {
+        "q": "Crossing over normally occurs during:",
+        "accept": [
+          "prophase i of meiosis"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Synapsis",
+      "q": "Synapsis refers to:",
+      "options": [
+        "Separation of sister chromatids",
+        "Replication of DNA in S phase",
+        "Pairing of homologous chromosomes during prophase I",
+        "Division of the cytoplasm"
+      ],
+      "answer": 2,
+      "explain": "Homologous chromosomes pair during prophase I through synapsis, forming bivalents that permit crossing over.",
+      "verified": false,
+      "open": {
+        "q": "Synapsis refers to:",
+        "accept": [
+          "pairing of homologous chromosomes during prophase i"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Chiasma",
+      "q": "A chiasma is the visible site of:",
+      "options": [
+        "Centromere duplication",
+        "DNA replication",
+        "Spindle attachment to kinetochores",
+        "Crossing over between homologous chromatids"
+      ],
+      "answer": 3,
+      "explain": "Chiasmata are visible manifestations of crossing over and help hold homologous chromosomes together until anaphase I.",
+      "verified": false,
+      "open": {
+        "q": "A chiasma is the visible site of:",
+        "accept": [
+          "crossing over between homologous chromatids"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Independent assortment",
+      "q": "Independent assortment results from random orientation of:",
+      "options": [
+        "Homologous chromosome pairs at metaphase I",
+        "Sister chromatids at metaphase II only",
+        "Ribosomes during translation",
+        "Centrioles during interphase"
+      ],
+      "answer": 0,
+      "explain": "The random orientation of each homologous pair at metaphase I creates different combinations of maternal and paternal chromosomes in gametes.",
+      "verified": false,
+      "open": {
+        "q": "Independent assortment results from random orientation of:",
+        "accept": [
+          "homologous chromosome pairs at metaphase i"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "S phase",
+      "q": "DNA replication occurs during which phase of the cell cycle? ",
+      "options": [
+        "G1 phase",
+        "S phase",
+        "G2 phase",
+        "M phase"
+      ],
+      "answer": 1,
+      "explain": "The S phase of interphase is when nuclear DNA is replicated, producing sister chromatids before mitosis or meiosis.",
+      "verified": false,
+      "open": {
+        "q": "DNA replication occurs during which phase of the cell cycle?",
+        "accept": [
+          "s phase"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "G1 phase",
+      "q": "During G1 phase, a cell primarily:",
+      "options": [
+        "Separates sister chromatids",
+        "Completes cytokinesis",
+        "Grows and synthesises proteins and organelles",
+        "Undergoes crossing over"
+      ],
+      "answer": 2,
+      "explain": "G1 is a growth phase in which the cell synthesises RNA, proteins and organelles and prepares for DNA replication.",
+      "verified": false,
+      "open": {
+        "q": "During G1 phase, a cell primarily:",
+        "accept": [
+          "grows and synthesises proteins and organelles"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "G2 phase",
+      "q": "The G2 phase occurs:",
+      "options": [
+        "Before G1",
+        "During cytokinesis only",
+        "After meiosis II",
+        "After DNA synthesis and before mitosis"
+      ],
+      "answer": 3,
+      "explain": "G2 follows S phase and includes further growth and preparation for mitosis, including checking replicated DNA.",
+      "verified": false,
+      "open": {
+        "q": "The G2 phase occurs:",
+        "accept": [
+          "after dna synthesis and before mitosis"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Spindle checkpoint",
+      "q": "The spindle assembly checkpoint prevents anaphase until:",
+      "options": [
+        "Chromosomes are properly attached to spindle microtubules",
+        "DNA replication has not begun",
+        "The nuclear envelope reforms",
+        "Cytokinesis is complete"
+      ],
+      "answer": 0,
+      "explain": "The spindle checkpoint delays anaphase until kinetochores are correctly attached to spindle microtubules, reducing chromosome mis-segregation.",
+      "verified": false,
+      "open": {
+        "q": "The spindle assembly checkpoint prevents anaphase until:",
+        "accept": [
+          "chromosomes are properly attached to spindle microtubules"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Nondisjunction",
+      "q": "Nondisjunction is the failure of:",
+      "options": [
+        "DNA to replicate in S phase",
+        "Homologous chromosomes or sister chromatids to separate properly",
+        "The nuclear envelope to break down",
+        "Cytoplasm to grow"
+      ],
+      "answer": 1,
+      "explain": "Nondisjunction during meiosis can produce gametes with abnormal chromosome numbers, leading to aneuploidy after fertilisation.",
+      "verified": false,
+      "open": {
+        "q": "Nondisjunction is the failure of:",
+        "accept": [
+          "homologous chromosomes or sister chromatids to separate properly"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Trisomy",
+      "q": "A gamete carrying two copies of a chromosome fertilised by a normal gamete can produce:",
+      "options": [
+        "Monosomy",
+        "Triploidy",
+        "Trisomy",
+        "Haploidy"
+      ],
+      "answer": 2,
+      "explain": "A gamete with an extra chromosome can produce a trisomic zygote after fusion with a normal haploid gamete.",
+      "verified": false,
+      "open": {
+        "q": "A gamete carrying two copies of a chromosome fertilised by a normal gamete can produce:",
+        "accept": [
+          "trisomy"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Down syndrome",
+      "q": "The most common mechanism causing Down syndrome is:",
+      "options": [
+        "Deletion of chromosome 21",
+        "Mitochondrial inheritance",
+        "A point mutation in the CFTR gene",
+        "Meiotic nondisjunction leading to trisomy 21"
+      ],
+      "answer": 3,
+      "explain": "Most Down syndrome cases result from meiotic nondisjunction and an extra chromosome 21; translocation and mosaic forms are less common.",
+      "verified": false,
+      "open": {
+        "q": "The most common mechanism causing Down syndrome is:",
+        "accept": [
+          "meiotic nondisjunction leading to trisomy 21"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Mosaicism",
+      "q": "Chromosomal mosaicism arises when:",
+      "options": [
+        "A post-zygotic event produces two or more genetically distinct cell lines",
+        "Both parents carry identical alleles",
+        "All gametes are haploid",
+        "DNA replication never occurs"
+      ],
+      "answer": 0,
+      "explain": "Mosaicism results from a post-zygotic mitotic error or mutation, producing genetically distinct cell populations within one individual.",
+      "verified": false,
+      "open": {
+        "q": "Chromosomal mosaicism arises when:",
+        "accept": [
+          "a post-zygotic event produces two or more genetically distinct cell lines"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Apoptosis",
+      "q": "Apoptosis is best described as:",
+      "options": [
+        "Uncontrolled cell swelling and rupture",
+        "Programmed cell death with regulated cellular dismantling",
+        "A form of bacterial division",
+        "DNA replication"
+      ],
+      "answer": 1,
+      "explain": "Apoptosis is a regulated process involving caspases, cell shrinkage and apoptotic bodies, usually without the inflammation associated with necrosis.",
+      "verified": false,
+      "open": {
+        "q": "Apoptosis is best described as:",
+        "accept": [
+          "programmed cell death with regulated cellular dismantling"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cell cycle",
+      "q": "Cyclin-dependent kinases regulate cell-cycle progression by:",
+      "options": [
+        "Degrading all chromosomes",
+        "Producing ribosomal RNA only",
+        "Phosphorylating target proteins when activated by cyclins",
+        "Blocking all protein synthesis"
+      ],
+      "answer": 2,
+      "explain": "Cyclin-CDK complexes phosphorylate target proteins that drive transitions through cell-cycle checkpoints.",
+      "verified": false,
+      "open": {
+        "q": "Cyclin-dependent kinases regulate cell-cycle progression by:",
+        "accept": [
+          "phosphorylating target proteins when activated by cyclins"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meiotic arrest",
+      "q": "In human females, primary oocytes remain arrested for years in:",
+      "options": [
+        "Metaphase II",
+        "Anaphase I",
+        "Telophase II",
+        "Prophase I"
+      ],
+      "answer": 3,
+      "explain": "Primary oocytes enter meiosis during fetal development and remain arrested in prophase I until selected follicles resume maturation.",
+      "verified": false,
+      "open": {
+        "q": "In human females, primary oocytes remain arrested for years in:",
+        "accept": [
+          "prophase i"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oocyte completion",
+      "q": "The secondary oocyte completes meiosis II normally after:",
+      "options": [
+        "Fertilisation",
+        "Ovulation alone",
+        "Menstruation",
+        "Implantation"
+      ],
+      "answer": 0,
+      "explain": "The ovulated secondary oocyte is arrested in metaphase II and completes meiosis II only after sperm entry.",
+      "verified": false,
+      "open": {
+        "q": "The secondary oocyte completes meiosis II normally after:",
+        "accept": [
+          "fertilisation"
         ]
       }
     }
