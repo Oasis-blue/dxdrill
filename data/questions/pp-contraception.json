@@ -8,17 +8,17 @@
       "sub": "Hormonal contraception",
       "q": "A combined oral contraceptive prevents pregnancy primarily through which endocrine mechanism?",
       "options": [
-        "Suppression of FSH and LH, preventing ovulation",
         "Destruction of ovarian follicles",
+        "Suppress FSH and LH to prevent ovulation",
         "Stimulation of a premature LH surge",
         "Increased pulsatile GnRH release"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Oestrogen and progestin provide negative feedback on the hypothalamic-pituitary axis, suppressing FSH and LH and preventing the mid-cycle LH surge and ovulation. Progestin also thickens cervical mucus.",
       "open": {
         "q": "A combined oral contraceptive prevents pregnancy primarily through which endocrine mechanism?",
         "accept": [
-          "suppression of fsh and lh, preventing ovulation"
+          "suppress fsh and lh to prevent ovulation"
         ]
       }
     },
@@ -29,17 +29,17 @@
       "sub": "Intrauterine contraception",
       "q": "Which mechanism is most important for the contraceptive action of a copper intrauterine device?",
       "options": [
+        "Copper-mediated impairment of sperm function",
         "Suppression of pituitary LH secretion",
-        "Local impairment of sperm function and fertilisation",
         "Inhibition of ovarian oestrogen production",
         "Stimulation of implantation"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Copper ions and the local sterile inflammatory response impair sperm motility, viability and fertilising capacity. The copper IUD is non-hormonal and does not primarily suppress ovulation.",
       "open": {
         "q": "Which mechanism is most important for the contraceptive action of a copper intrauterine device?",
         "accept": [
-          "local impairment of sperm function and fertilisation"
+          "copper-mediated impairment of sperm function"
         ]
       }
     },
@@ -67,11 +67,11 @@
       "q": "Levonorgestrel emergency contraception primarily reduces pregnancy risk by which mechanism when taken before ovulation?",
       "options": [
         "Disrupting an implanted embryo",
+        "Delaying or inhibiting ovulation",
         "Inducing a uterine contraction",
-        "Blocking progesterone receptors throughout pregnancy",
-        "Delaying or inhibiting ovulation"
+        "Blocking progesterone receptors throughout pregnancy"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Levonorgestrel emergency contraception acts mainly by delaying or inhibiting ovulation when given before the LH surge. It does not terminate an established pregnancy.",
       "verified": false
     },
@@ -82,18 +82,18 @@
       "sub": "Barrier contraception",
       "q": "Which additional benefit is provided by consistent and correct use of latex condoms compared with most hormonal contraceptive methods?",
       "options": [
-        "Reduced risk of many sexually transmitted infections",
         "Complete protection from every STI",
         "Suppression of ovarian steroid secretion",
-        "Prevention of all ectopic pregnancies"
+        "Prevention of all ectopic pregnancies",
+        "Lower risk of many STIs"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Condoms reduce the risk of many sexually transmitted infections as well as pregnancy, although protection is incomplete for infections spread by uncovered skin.",
       "verified": false,
       "open": {
         "q": "Which additional benefit is provided by consistent and correct use of latex condoms compared with most hormonal contraceptive methods?",
         "accept": [
-          "reduced risk of many sexually transmitted infections"
+          "lower risk of many stis"
         ]
       }
     },
@@ -104,12 +104,12 @@
       "sub": "Combined oral contraceptive",
       "q": "Combined hormonal contraception prevents pregnancy primarily by suppressing:",
       "options": [
-        "Missed doses or inconsistent use",
         "Drug interactions that reduce hormone levels",
         "Increased ovarian reserve",
+        "Missed doses or inconsistent use",
         "Increased sperm production"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Combined oral contraceptives are highly effective with correct use, but missed pills and inconsistent dosing can allow follicular development and ovulation. This question tests typical-use adherence rather than repeating the endocrine mechanism.",
       "verified": false,
       "open": {
@@ -126,18 +126,18 @@
       "sub": "Progestin-only pill",
       "q": "The progestin-only pill prevents pregnancy importantly by:",
       "options": [
+        "Thicken cervical mucus; some suppress ovulation",
         "Increasing sperm motility",
         "Stimulating ovulation",
-        "Thickening cervical mucus and, in some formulations, suppressing ovulation",
         "Increasing endometrial receptivity"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Progestin thickens cervical mucus, making sperm penetration difficult; some progestin-only formulations also suppress ovulation consistently.",
       "verified": false,
       "open": {
         "q": "The progestin-only pill prevents pregnancy importantly by:",
         "accept": [
-          "thickening cervical mucus and, in some formulations, suppressing ovulation"
+          "thicken cervical mucus; some suppress ovulation"
         ]
       }
     },
@@ -148,18 +148,18 @@
       "sub": "Emergency contraception",
       "q": "Levonorgestrel emergency contraception works mainly by:",
       "options": [
+        "Delay ovulation via progesterone-receptor modulation",
         "Stimulating implantation",
-        "Delaying ovulation through progesterone-receptor modulation",
         "Terminating an implanted pregnancy",
         "Increasing endometrial receptivity"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Ulipristal acetate is a selective progesterone-receptor modulator that can delay ovulation when taken within its recommended emergency-contraception window. It does not terminate an established pregnancy.",
       "verified": false,
       "open": {
         "q": "Levonorgestrel emergency contraception works mainly by:",
         "accept": [
-          "delaying ovulation through progesterone-receptor modulation"
+          "delay ovulation via progesterone-receptor modulation"
         ]
       }
     },
@@ -170,12 +170,12 @@
       "sub": "Copper IUD",
       "q": "The copper intrauterine device prevents pregnancy mainly by:",
       "options": [
-        "Heavier or longer menstrual bleeding",
         "Suppression of ovarian function",
         "Reduced menstrual flow in every user",
+        "Heavier or longer menstrual bleeding",
         "Permanent cessation of ovulation"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Copper IUD use can increase menstrual bleeding and cramping, particularly in the early months. It is non-hormonal and does not suppress ovarian function.",
       "verified": false,
       "open": {
@@ -193,7 +193,7 @@
       "q": "The levonorgestrel-releasing intrauterine system acts mainly by:",
       "options": [
         "Increasing ovulation frequency",
-        "Thickening cervical mucus and causing endometrial suppression",
+        "Thicken mucus and suppress the endometrium",
         "Stimulating sperm transport",
         "Increasing endometrial gland growth"
       ],
@@ -203,7 +203,7 @@
       "open": {
         "q": "The levonorgestrel-releasing intrauterine system acts mainly by:",
         "accept": [
-          "thickening cervical mucus and causing endometrial suppression"
+          "thicken mucus and suppress the endometrium"
         ]
       }
     },
@@ -216,16 +216,16 @@
       "options": [
         "Suppressing ovulation",
         "Blocking the fallopian tubes",
-        "Preventing semen from entering the vagina",
-        "Inhibiting gonadotropin release"
+        "Inhibiting gonadotropin release",
+        "Block semen entering the vagina"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Condoms provide a physical barrier to sperm and also reduce transmission of many sexually transmitted infections.",
       "verified": false,
       "open": {
         "q": "A correctly used male condom reduces pregnancy risk by:",
         "accept": [
-          "preventing semen from entering the vagina"
+          "block semen entering the vagina"
         ]
       }
     },
@@ -238,16 +238,16 @@
       "options": [
         "Releases systemic oestrogen",
         "Permanently occludes the vas deferens",
-        "Prevents ovarian follicle development",
-        "Covers the cervix to block sperm entry"
+        "Covers the cervix",
+        "Prevents ovarian follicle development"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "A diaphragm is a barrier device placed over the cervix, usually with spermicide, to reduce sperm passage into the uterus.",
       "verified": false,
       "open": {
         "q": "A diaphragm is a contraceptive method that:",
         "accept": [
-          "covers the cervix to block sperm entry"
+          "covers the cervix"
         ]
       }
     },
@@ -258,18 +258,18 @@
       "sub": "Spermicides",
       "q": "Spermicides act by:",
       "options": [
-        "Disrupting sperm membranes and reducing sperm motility",
         "Suppressing FSH release",
+        "Disrupt sperm membranes",
         "Destroying ovarian follicles",
         "Blocking progesterone receptors"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Spermicides such as nonoxynol-9 disrupt sperm membranes and reduce motility; used alone they are less effective than many other methods.",
       "verified": false,
       "open": {
         "q": "Spermicides act by:",
         "accept": [
-          "disrupting sperm membranes and reducing sperm motility"
+          "disrupt sperm membranes"
         ]
       }
     },
@@ -281,17 +281,17 @@
       "q": "A progestin contraceptive implant provides long-term contraception mainly through:",
       "options": [
         "Increased LH surges",
-        "Ovulation suppression and cervical mucus thickening",
         "Stimulation of endometrial proliferation",
-        "Increasing sperm capacitation"
+        "Increasing sperm capacitation",
+        "Suppress ovulation and thicken mucus"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Subdermal progestin implants suppress ovulation in many cycles and thicken cervical mucus, providing highly effective long-acting reversible contraception.",
       "verified": false,
       "open": {
         "q": "A progestin contraceptive implant provides long-term contraception mainly through:",
         "accept": [
-          "ovulation suppression and cervical mucus thickening"
+          "suppress ovulation and thicken mucus"
         ]
       }
     },
@@ -302,12 +302,12 @@
       "sub": "Injectable contraception",
       "q": "Depot medroxyprogesterone acetate prevents pregnancy mainly by:",
       "options": [
+        "Suppressing ovulation",
         "Increasing FSH and LH",
         "Stimulating follicular maturation",
-        "Suppressing ovulation",
         "Increasing endometrial receptivity"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Depot medroxyprogesterone suppresses gonadotropins and ovulation and thickens cervical mucus; return to fertility may be delayed after the last injection.",
       "verified": false,
       "open": {
@@ -327,7 +327,7 @@
         "Removing the ovaries",
         "Suppressing pituitary hormones",
         "Blocking the cervix",
-        "Occluding or interrupting the fallopian tubes"
+        "Occlude the fallopian tubes"
       ],
       "answer": 3,
       "explain": "Tubal occlusion prevents sperm and ovum from meeting. It is intended as permanent contraception and does not usually alter ovarian hormone production.",
@@ -335,7 +335,7 @@
       "open": {
         "q": "Female sterilisation prevents pregnancy by:",
         "accept": [
-          "occluding or interrupting the fallopian tubes"
+          "occlude the fallopian tubes"
         ]
       }
     },
@@ -346,12 +346,12 @@
       "sub": "Vasectomy",
       "q": "Vasectomy prevents conception by:",
       "options": [
-        "Interrupting the vas deferens",
         "Removing the testes",
         "Suppressing testosterone production",
+        "Interrupting the vas deferens",
         "Blocking the prostate ducts"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Vasectomy interrupts sperm transport through the vas deferens. Sperm may remain in the distal tract for weeks, so alternative contraception is required until semen testing confirms clearance.",
       "verified": false,
       "open": {
@@ -368,18 +368,18 @@
       "sub": "Fertility awareness",
       "q": "Fertility-awareness methods aim to avoid intercourse or use barriers during:",
       "options": [
+        "Fertile days near ovulation",
         "The entire luteal phase only",
-        "The fertile window around ovulation",
         "Menstruation only",
         "The first week after menopause"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Fertility-awareness methods identify the days when sperm and ovum could meet, using cycle timing, cervical mucus or basal temperature; effectiveness depends on correct use.",
       "verified": false,
       "open": {
         "q": "Fertility-awareness methods aim to avoid intercourse or use barriers during:",
         "accept": [
-          "the fertile window around ovulation"
+          "fertile days near ovulation"
         ]
       }
     },
@@ -391,11 +391,11 @@
       "q": "The lactational amenorrhoea method is most reliable when the woman is amenorrhoeic, fully or nearly fully breastfeeding and the infant is:",
       "options": [
         "Older than one year",
-        "Between 18 and 24 months",
         "Younger than six months",
+        "Between 18 and 24 months",
         "Already taking solid meals exclusively"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "LAM is effective only when all three criteria are met: amenorrhoea, exclusive or near-exclusive breastfeeding and infant age under six months.",
       "verified": false,
       "open": {
@@ -414,10 +414,10 @@
       "options": [
         "Mild acne",
         "Primary dysmenorrhoea alone",
-        "A history of uncomplicated vaginal delivery",
-        "Migraine with aura"
+        "Migraine with aura",
+        "A history of uncomplicated vaginal delivery"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Oestrogen-containing contraception increases ischaemic stroke risk in migraine with aura and is generally contraindicated; alternatives should be discussed.",
       "verified": false,
       "open": {
@@ -434,18 +434,18 @@
       "sub": "Contraceptive counselling",
       "q": "A key principle of contraceptive counselling is to:",
       "options": [
-        "Voluntary, informed choice based on needs and eligibility",
         "A single preferred method for every patient",
         "Partner permission as a universal requirement",
+        "Voluntary informed choice",
         "Withholding information about adverse effects"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Person-centred counselling supports voluntary informed choice, explains benefits and risks, and respects autonomy, confidentiality and medical eligibility.",
       "verified": false,
       "open": {
         "q": "A key principle of contraceptive counselling is to:",
         "accept": [
-          "voluntary, informed choice based on needs and eligibility"
+          "voluntary informed choice"
         ]
       }
     },
@@ -456,12 +456,12 @@
       "sub": "Dual protection",
       "q": "Dual protection refers to using a method that prevents pregnancy together with:",
       "options": [
-        "Two hormonal methods simultaneously",
         "A condom to reduce STI transmission",
+        "Two hormonal methods simultaneously",
         "Emergency contraception every month",
         "A fertility-awareness method only"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Dual protection commonly means combining effective pregnancy prevention with condom use to reduce sexually transmitted infection risk.",
       "verified": false,
       "open": {
@@ -480,16 +480,16 @@
       "options": [
         "Only after a positive pregnancy test",
         "Only during menstruation",
-        "As soon as possible after unprotected intercourse",
-        "After an embryo has implanted"
+        "After an embryo has implanted",
+        "As soon as possible"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Emergency contraception is most effective when used promptly after unprotected intercourse; options and effective time windows differ by method.",
       "verified": false,
       "open": {
         "q": "Emergency contraceptive pills should generally be taken:",
         "accept": [
-          "as soon as possible after unprotected intercourse"
+          "as soon as possible"
         ]
       }
     },
@@ -500,18 +500,18 @@
       "sub": "Postpartum contraception",
       "q": "The timing of postpartum contraception should consider:",
       "options": [
-        "Breastfeeding, postpartum timing and thrombotic risk",
         "Infant sex and birth weight alone",
+        "Breastfeeding, timing and VTE risk",
         "Maternal blood group alone",
         "The date of the last antenatal visit"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Postpartum method choice depends on breastfeeding, time since delivery, venous thromboembolism risk, medical eligibility and the person's reproductive goals.",
       "verified": false,
       "open": {
         "q": "The timing of postpartum contraception should consider:",
         "accept": [
-          "breastfeeding, postpartum timing and thrombotic risk"
+          "breastfeeding, timing and vte risk"
         ]
       }
     },
@@ -522,18 +522,18 @@
       "sub": "Contraceptive effectiveness",
       "q": "Typical-use contraceptive failure rates are higher than perfect-use rates mainly because:",
       "options": [
-        "People may miss doses or use methods inconsistently or incorrectly",
         "Hormonal methods never suppress ovulation",
         "Condoms always break",
-        "All methods lose effectiveness after one month"
+        "All methods lose effectiveness after one month",
+        "Missed doses and inconsistent use"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Typical-use estimates include real-world missed pills, delayed injections and inconsistent use, whereas perfect-use estimates assume correct and consistent use.",
       "verified": false,
       "open": {
         "q": "Typical-use contraceptive failure rates are higher than perfect-use rates mainly because:",
         "accept": [
-          "people may miss doses or use methods inconsistently or incorrectly"
+          "missed doses and inconsistent use"
         ]
       }
     }
