@@ -8,12 +8,12 @@
       "sub": "Somite derivatives",
       "q": "Which part of a somite gives rise primarily to the vertebral bodies and arches?",
       "options": [
+        "Sclerotome",
         "Dermatome",
         "Myotome",
-        "Intermediate mesoderm",
-        "Sclerotome"
+        "Intermediate mesoderm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Sclerotomal cells migrate around the notochord and neural tube and contribute to vertebrae and ribs.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Limb development",
       "q": "The skeletal elements of the limbs develop mainly from mesenchyme derived from:",
       "options": [
-        "Somatic layer of lateral plate mesoderm",
         "Endoderm of the yolk sac",
         "Neural tube",
+        "Somatic layer of lateral plate mesoderm",
         "Intermediate mesoderm"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Limb-bud mesenchyme is derived largely from the somatic layer of lateral plate mesoderm, while myogenic cells migrate from somites.",
       "verified": false,
       "open": {
@@ -79,10 +79,10 @@
       "options": [
         "Intramembranous ossification",
         "Dystrophic calcification",
-        "Endochondral ossification",
-        "Appositional growth alone"
+        "Appositional growth alone",
+        "Endochondral ossification"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Endochondral ossification replaces a hyaline cartilage model with bone and forms most long bones.",
       "verified": false,
       "open": {
@@ -124,11 +124,11 @@
       "q": "The centrum of a developing vertebra forms around which embryonic structure?",
       "options": [
         "Neural crest",
-        "Dorsal aorta",
         "Notochord",
+        "Dorsal aorta",
         "Allantois"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Sclerotomal cells surround the notochord; the notochord largely regresses within vertebral bodies but persists as the nucleus pulposus.",
       "verified": false,
       "open": {
@@ -147,11 +147,11 @@
       "q": "The apical ectodermal ridge of a limb bud is most directly responsible for:",
       "options": [
         "Dorsoventral patterning only",
-        "Proximodistal outgrowth",
         "Formation of the notochord",
+        "Proximodistal outgrowth",
         "Segmentation of somites"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The apical ectodermal ridge maintains underlying progress-zone mesenchyme and promotes proximodistal limb growth.",
       "verified": false,
       "open": {
@@ -182,6 +182,380 @@
         "accept": [
           "sclerotome resegmentation",
           "resegmentation of adjacent sclerotomes"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Limb bud",
+      "q": "The upper limb buds first become visible during which week of embryonic development? ",
+      "options": [
+        "Fourth week",
+        "Sixth week",
+        "Eighth week",
+        "Twelfth week"
+      ],
+      "answer": 0,
+      "explain": "Upper limb buds appear near the end of the fourth week, followed shortly by lower limb buds. Their development proceeds proximodistally.",
+      "verified": false,
+      "open": {
+        "q": "The upper limb buds first become visible during which week of embryonic development?",
+        "accept": [
+          "fourth week"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Limb rotation",
+      "q": "During development, the upper limbs rotate mainly:",
+      "options": [
+        "Medially",
+        "Laterally",
+        "Without rotation",
+        "Only at the wrist"
+      ],
+      "answer": 1,
+      "explain": "The upper limbs rotate laterally, while the lower limbs rotate medially. This helps explain the adult arrangement of flexor and extensor compartments.",
+      "verified": false,
+      "open": {
+        "q": "During development, the upper limbs rotate mainly:",
+        "accept": [
+          "laterally"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Lower limb rotation",
+      "q": "The medial rotation of the lower limb during development contributes to the:",
+      "options": [
+        "Posterior position of the patella",
+        "Lateral position of the hallux",
+        "Anterior position of the patella",
+        "Posterior position of the fibula"
+      ],
+      "answer": 2,
+      "explain": "The lower limb rotates medially, bringing the extensor compartment anteriorly and the patella to the front of the knee.",
+      "verified": false,
+      "open": {
+        "q": "The medial rotation of the lower limb during development contributes to the:",
+        "accept": [
+          "anterior position of the patella"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Somites",
+      "q": "The axial skeleton develops largely from the:",
+      "options": [
+        "Dermatome of somites",
+        "Lateral plate ectoderm",
+        "Neural tube lumen",
+        "Sclerotome of somites"
+      ],
+      "answer": 3,
+      "explain": "Sclerotome cells migrate around the notochord and neural tube and contribute to vertebrae and ribs. Myotome forms skeletal muscle and dermatome contributes to dermis.",
+      "verified": false,
+      "open": {
+        "q": "The axial skeleton develops largely from the:",
+        "accept": [
+          "sclerotome of somites"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vertebral development",
+      "q": "The annulus fibrosus of the intervertebral disc develops mainly from:",
+      "options": [
+        "Sclerotome",
+        "Notochord",
+        "Neural crest",
+        "Surface ectoderm"
+      ],
+      "answer": 0,
+      "explain": "The annulus fibrosus develops from sclerotome-derived mesenchyme. The nucleus pulposus is derived from the notochord.",
+      "verified": false,
+      "open": {
+        "q": "The annulus fibrosus of the intervertebral disc develops mainly from:",
+        "accept": [
+          "sclerotome"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Notochord",
+      "q": "The remnant of the notochord in the adult is the:",
+      "options": [
+        "Annulus fibrosus",
+        "Nucleus pulposus",
+        "Vertebral body",
+        "Posterior longitudinal ligament"
+      ],
+      "answer": 1,
+      "explain": "The notochord largely regresses as vertebral bodies form, persisting as the nucleus pulposus of the intervertebral discs.",
+      "verified": false,
+      "open": {
+        "q": "The remnant of the notochord in the adult is the:",
+        "accept": [
+          "nucleus pulposus"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Rib development",
+      "q": "Ribs develop from processes of the:",
+      "options": [
+        "Cervical vertebrae",
+        "Lumbar vertebrae",
+        "Thoracic vertebrae",
+        "Sacral vertebrae"
+      ],
+      "answer": 2,
+      "explain": "Ribs arise from the costal processes of thoracic vertebrae, which develop from the sclerotome portions of somites.",
+      "verified": false,
+      "open": {
+        "q": "Ribs develop from processes of the:",
+        "accept": [
+          "thoracic vertebrae"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Skull development",
+      "q": "The membranous neurocranium contributes primarily to the:",
+      "options": [
+        "Auditory ossicles",
+        "Vertebral arches",
+        "Mandibular condyle",
+        "Flat bones of the cranial vault"
+      ],
+      "answer": 3,
+      "explain": "The membranous neurocranium forms the flat bones of the cranial vault by intramembranous ossification. The cartilaginous neurocranium forms much of the skull base.",
+      "verified": false,
+      "open": {
+        "q": "The membranous neurocranium contributes primarily to the:",
+        "accept": [
+          "flat bones of the cranial vault"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Intramembranous ossification",
+      "q": "Intramembranous ossification occurs when:",
+      "options": [
+        "Mesenchymal cells differentiate directly into osteoblasts",
+        "A cartilage model is replaced by bone",
+        "Neural tube cells become osteocytes",
+        "A tendon calcifies"
+      ],
+      "answer": 0,
+      "explain": "In intramembranous ossification, mesenchymal cells differentiate into osteoblasts without a cartilage precursor. It forms many flat bones, including much of the skull.",
+      "verified": false,
+      "open": {
+        "q": "Intramembranous ossification occurs when:",
+        "accept": [
+          "mesenchymal cells differentiate directly into osteoblasts"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Endochondral ossification",
+      "q": "The primary ossification centre of a long bone usually appears in the:",
+      "options": [
+        "Epiphysis",
+        "Diaphysis",
+        "Articular cartilage",
+        "Periosteal joint capsule"
+      ],
+      "answer": 1,
+      "explain": "The primary ossification centre develops in the diaphysis. Secondary centres usually appear in the epiphyses.",
+      "verified": false,
+      "open": {
+        "q": "The primary ossification centre of a long bone usually appears in the:",
+        "accept": [
+          "diaphysis"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Growth plate",
+      "q": "Longitudinal growth of a long bone occurs at the:",
+      "options": [
+        "Articular surface",
+        "Periosteal fibrous layer",
+        "Epiphyseal plate",
+        "Medullary cavity"
+      ],
+      "answer": 2,
+      "explain": "Longitudinal growth occurs through proliferation and hypertrophy of chondrocytes in the epiphyseal growth plate, followed by replacement of cartilage by bone.",
+      "verified": false,
+      "open": {
+        "q": "Longitudinal growth of a long bone occurs at the:",
+        "accept": [
+          "epiphyseal plate"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Growth plate zones",
+      "q": "Which growth-plate zone contains chondrocytes arranged in longitudinal columns undergoing mitosis? ",
+      "options": [
+        "Resting zone",
+        "Hypertrophic zone",
+        "Calcification zone",
+        "Proliferative zone"
+      ],
+      "answer": 3,
+      "explain": "In the proliferative zone, chondrocytes divide and form columns parallel to the long axis of the bone, contributing to longitudinal growth.",
+      "verified": false,
+      "open": {
+        "q": "Which growth-plate zone contains chondrocytes arranged in longitudinal columns undergoing mitosis?",
+        "accept": [
+          "proliferative zone"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fontanelles",
+      "q": "The anterior fontanelle normally closes later than the posterior fontanelle because it is:",
+      "options": [
+        "Larger and located at the junction of more sutures",
+        "Composed of cartilage",
+        "Part of the facial skeleton",
+        "Formed by the mandible"
+      ],
+      "answer": 0,
+      "explain": "The anterior fontanelle is larger and typically closes around 18 months, whereas the posterior fontanelle usually closes within the first few months after birth.",
+      "verified": false,
+      "open": {
+        "q": "The anterior fontanelle normally closes later than the posterior fontanelle because it is:",
+        "accept": [
+          "larger and located at the junction of more sutures"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Clavicle",
+      "q": "The clavicle is unusual because it:",
+      "options": [
+        "Develops entirely from endochondral ossification",
+        "Begins ossification early and ossifies mainly intramembranously",
+        "Has no secondary ossification centre",
+        "Forms from neural crest alone"
+      ],
+      "answer": 1,
+      "explain": "The clavicle is among the first bones to begin ossification and develops largely by intramembranous ossification, although its ends have cartilaginous contributions.",
+      "verified": false,
+      "open": {
+        "q": "The clavicle is unusual because it:",
+        "accept": [
+          "begins ossification early and ossifies mainly intramembranously"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Limb patterning",
+      "q": "The apical ectodermal ridge is essential for:",
+      "options": [
+        "Neural tube closure",
+        "Somite segmentation",
+        "Proximodistal limb outgrowth",
+        "Formation of the primitive heart tube"
+      ],
+      "answer": 2,
+      "explain": "The apical ectodermal ridge at the distal limb bud maintains underlying mesenchyme in a proliferative state and drives proximodistal outgrowth.",
+      "verified": false,
+      "open": {
+        "q": "The apical ectodermal ridge is essential for:",
+        "accept": [
+          "proximodistal limb outgrowth"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Digit formation",
+      "q": "Separation of developing digits is achieved largely by:",
+      "options": [
+        "Fusion of adjacent digital rays",
+        "Ossification of the web spaces",
+        "Migration of notochord cells",
+        "Apoptosis of interdigital mesenchyme"
+      ],
+      "answer": 3,
+      "explain": "Programmed cell death removes interdigital tissue, separating the digital rays. Failure of this process can cause syndactyly.",
+      "verified": false,
+      "open": {
+        "q": "Separation of developing digits is achieved largely by:",
+        "accept": [
+          "apoptosis of interdigital mesenchyme"
+        ]
+      }
+    },
+    {
+      "id": "se-musculoskeletal-system-and-ossification-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Congenital limb anomaly",
+      "q": "Failure of normal proximodistal limb development can result in:",
+      "options": [
+        "Limb reduction defects",
+        "Cleft palate only",
+        "Neural tube defects only",
+        "Persistent ductus arteriosus"
+      ],
+      "answer": 0,
+      "explain": "Disruption of limb-bud outgrowth can produce reduction defects such as meromelia or amelia, depending on timing and severity.",
+      "verified": false,
+      "open": {
+        "q": "Failure of normal proximodistal limb development can result in:",
+        "accept": [
+          "limb reduction defects"
         ]
       }
     }
