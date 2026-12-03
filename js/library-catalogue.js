@@ -2,7 +2,7 @@
    Reads are restricted by the library RLS policies; this page never requests drafts. */
 (function () {
   var DX = window.DX;
-  var S = { userId: "", loading: false, loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {}, activeCollection: "", activeItem: "", collectionListScrollTop: 0 };
+  var S = { userId: "", loading: false, loadingStage: "collections", loaded: false, error: "", collections: [], items: [], parts: [], answers: [], rubrics: [], derivatives: [], filters: { q: "", type: "all", origin: "all", year: "all", session: "all", subject: "all" }, revealed: {}, quiz: {}, activeCollection: "", activeItem: "", collectionListScrollTop: 0 };
   var app = null;
   function C() { return DX.cloud; }
   function esc(v) { return DX.esc(String(v == null ? "" : v)); }
@@ -15,13 +15,14 @@
     if (!c || !c.user || !c.sb) { reset(""); return Promise.resolve(S); }
     if (S.userId !== c.user.id) reset(c.user.id);
     if (S.loading || (S.loaded && !force)) return Promise.resolve(S);
-    S.loading = true; S.error = ""; render();
+    S.loading = true; S.loadingStage = "collections"; S.error = ""; render();
     return c.sb.from("library_collections")
       .select("id,source_institution_label,collection_type,title,cohort_label,academic_year,session_label,sitting_date,subject_id,source_attribution,status")
       .eq("status", "published").order("created_at", { ascending: false })
       .then(function (cr) {
         if (cr.error) throw cr.error;
         S.collections = cr.data || [];
+        S.loadingStage = "questions"; render();
         var collectionIds = S.collections.map(function (x) { return x.id; });
         if (!collectionIds.length) { S.items = []; return null; }
         return c.sb.from("library_items")
@@ -30,6 +31,7 @@
           .then(function (ir) {
             if (ir.error) throw ir.error;
             S.items = ir.data || [];
+            S.loadingStage = "details"; render();
             var ids = S.items.map(function (x) { return x.id; });
             if (!ids.length) { S.parts = []; S.answers = []; S.rubrics = []; S.derivatives = []; return null; }
             return Promise.all([
@@ -44,9 +46,9 @@
             });
           });
       }).then(function () {
-        S.loading = false; S.loaded = true; render(); return S;
+        S.loading = false; S.loadingStage = "complete"; S.loaded = true; render(); return S;
       }).catch(function (e) {
-        S.loading = false; S.loaded = true;
+        S.loading = false; S.loadingStage = "error"; S.loaded = true;
         S.error = e && e.message ? e.message : "The shared library could not be loaded.";
         render(); return S;
       });
@@ -302,7 +304,20 @@
       return;
     }
     if (S.loading) {
-      app.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1></header><p class="muted">Loading published resources…</p></div>';
+      var stages = [
+        { id: "collections", label: "Finding published collections" },
+        { id: "questions", label: "Loading questions" },
+        { id: "details", label: "Loading answers and practice material" }
+      ];
+      var activeIndex = stages.findIndex(function (x) { return x.id === S.loadingStage; });
+      app.innerHTML = '<div class="wrap stack catalogue-loading"><header><p class="eyebrow">Shared learning library</p><h1>Resources</h1><p class="lede">Getting your learning resources ready…</p></header>' +
+        '<section class="catalogue-loading-panel" role="status" aria-live="polite" aria-atomic="true">' +
+        '<div class="catalogue-loading-track" role="progressbar" aria-label="Loading published resources" aria-valuetext="' + esc(stages[Math.max(0,activeIndex)].label) + '"><span></span></div>' +
+        '<p class="catalogue-loading-current">' + esc(stages[Math.max(0,activeIndex)].label) + '…</p>' +
+        '<ol class="catalogue-loading-steps">' + stages.map(function (x,i) {
+          var state = i < activeIndex ? "done" : i === activeIndex ? "active" : "waiting";
+          return '<li class="' + state + '"><span aria-hidden="true">' + (i < activeIndex ? "✓" : i === activeIndex ? "●" : "○") + '</span>' + esc(x.label) + '</li>';
+        }).join("") + '</ol><p class="catalogue-loading-note">This can take a little while on a slow connection. Keep this page open; we’ll show the resources as soon as they’re ready.</p></section></div>';
       return;
     }
     if (S.error) {
