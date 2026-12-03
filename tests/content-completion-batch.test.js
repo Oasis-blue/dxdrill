@@ -32,7 +32,7 @@ test("systemic histology MCQ and term banks are registered and structurally comp
 
     const mcq = json(path.join(data, "questions", topic + ".json"));
     assert.equal(mcq.topic, topic);
-    const expanded = ["sh-cardiovascular-system", "sh-respiratory-system", "sh-digestive-system", "sh-urinary-system", "sh-endocrine-system", "se-musculoskeletal-system-and-ossification", "se-digestive-system"].includes(topic);
+    const expanded = ["sh-cardiovascular-system", "sh-respiratory-system", "sh-digestive-system", "sh-urinary-system", "sh-endocrine-system", "se-musculoskeletal-system-and-ossification", "se-digestive-system", "se-genitourinary-system", "se-nervous-system-and-endocrine-glands", "ra-musculoskeletal-system"].includes(topic);
     assert.equal(mcq.questions.length, expanded ? 25 : 8);
 
     const answerDistribution = [0, 1, 2, 3].map(index =>
