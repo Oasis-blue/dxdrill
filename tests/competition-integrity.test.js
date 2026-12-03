@@ -99,7 +99,7 @@ test("admin can inspect and safely edit unused pool questions and rename pools",
   assert.match(migration56, /admin_comp_pool_questions/);
   assert.match(migration56, /admin_update_comp_question/);
   assert.match(migration56, /admin_rename_comp_pool/);
-  assert.match(migration56, /competition_entries[\\s\\S]*?any\\(e\\.qids\\)/i);
+  assert.match(migration56, /competition_entries[\s\S]*?any\(e\.qids\)/i);
   assert.match(comps, /data-act="poolview"/);
   assert.match(comps, /data-act="qsave"/);
   assert.match(comps, /data-act="poolrename"/);
