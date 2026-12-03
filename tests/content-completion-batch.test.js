@@ -97,7 +97,12 @@ test("first physiology terms batch is registered and structurally complete", () 
     "phys-urine-formation",
     "phys-urine-concentration",
     "phys-renal-acidbase",
-    "phys-renal-tests-failure"
+    "phys-renal-tests-failure",
+    "pi-diets-bmr-and-malnutrition",
+    "phys-micturition",
+    "phys-dialysis-diuretics",
+    "phys-renal-endocrine",
+    "phys-skin"
   ];
   for (const topic of physiologyTopics) {
     assert.ok(manifest.terms.includes("terms-" + topic));
