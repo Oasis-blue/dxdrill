@@ -1179,3 +1179,16 @@ body:has(.practice-run-actions) #totop{display:none!important}
 @keyframes wrapped-burrito-wiggle{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(7deg)}}
 @media(max-width:480px){.wrapped-promo-burrito{margin-inline:-5px}.wrapped-promo-tap-hint{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.wrapped-promo-burrito .wrapped-promo-art,.wrapped-promo-tap-hint{animation:none!important;transition:none}}
+
+
+/* Keep the Wrapped card balanced on narrow phone screens. */
+@media(max-width:480px){
+  .wrapped-promo{display:flex;align-items:flex-start;gap:12px;padding:18px 14px}
+  .wrapped-promo-burrito{width:76px;min-width:76px;margin:0;padding:2px 0;gap:6px}
+  .wrapped-promo-burrito .wrapped-promo-art{font-size:48px}
+  .wrapped-promo-tap-hint{max-width:76px;white-space:normal;text-align:center;font-size:10px;line-height:1.2;opacity:1;transform:none}
+  .wrapped-promo-copy{flex:1 1 0;min-width:0}
+  .wrapped-promo h2{font-size:clamp(21px,6vw,27px);overflow-wrap:normal}
+  .wrapped-promo .btn{display:flex;box-sizing:border-box;width:100%;max-width:100%;min-width:0;align-items:center;justify-content:center;gap:7px;padding:10px 11px;font-size:15px;line-height:1.2;white-space:nowrap}
+  .wrapped-promo .btn span{flex:0 0 auto}
+}
