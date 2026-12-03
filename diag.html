@@ -37,7 +37,7 @@ pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radi
     info.textContent = "Online: " + navigator.onLine + "\nConnection: " + ((navigator.connection && (navigator.connection.effectiveType + ", " + navigator.connection.downlink + " Mbps")) || "unknown") + "\nPage: " + location.href + "\nBrowser: " + navigator.userAgent;
     var files = [], terms = [];
     check("curriculum.json", "data/curriculum.json").then(function () { return check("manifest.json", "data/manifest.json"); }).then(function (m) {
-      try { var man = JSON.parse(m); files = (man.questions || []).map(function (f) { return "data/questions/" + f + ".json"; }); info.textContent += "\nQuestion files listed: " + files.length; } catch (e) { info.textContent += "\nmanifest.json is NOT valid JSON: " + e.message; }
+      try { var man = JSON.parse(m); files = (man.questions || []).map(function (f) { return "data/questions/" + f + ".json"; }); terms = (man.terms || []).map(function (f) { return "data/" + f + ".json"; }); info.textContent += "\nQuestion files listed: " + files.length + "\nTerm files listed: " + terms.length; } catch (e) { info.textContent += "\nmanifest.json is NOT valid JSON: " + e.message; }
       var tasks = [
         function () { return check("app.js", "js/app.js"); }, function () { return check("style.css", "css/style.css"); },
         function () { return check("sw.js", "sw.js"); }
