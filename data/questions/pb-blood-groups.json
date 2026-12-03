@@ -9,11 +9,11 @@
       "q": "A patient with blood group A is mistakenly transfused with group B red cells. Which antibody-mediated reaction is most likely?",
       "options": [
         "Recipient anti-A IgG binds donor red-cell A antigen without complement activation",
-        "Recipient anti-B IgM causes donor-cell haemolysis",
         "Donor anti-B antibodies destroy the recipient's platelets",
+        "Recipient anti-B IgM causes donor-cell haemolysis",
         "Recipient anti-D antibodies cause immediate haemolysis in every first exposure"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "A group A recipient has naturally occurring anti-B antibodies, predominantly IgM. These bind B antigens on transfused red cells, activate complement and can cause acute intravascular haemolysis. ABO-incompatible transfusion is a medical emergency.",
       "open": {
         "q": "A patient with blood group A is mistakenly transfused with group B red cells. Which antibody-mediated reaction is most likely?",
@@ -29,12 +29,12 @@
       "sub": "Rh incompatibility",
       "q": "An RhD-negative woman has delivered an RhD-positive infant and has no evidence of prior sensitisation. What is the purpose of administering anti-D immunoglobulin postpartum?",
       "options": [
+        "Clear fetal D-positive cells before sensitisation",
         "Treat fetal anaemia by stimulating erythropoiesis",
         "Destroy maternal anti-D antibodies already formed",
-        "Prevent ABO incompatibility in a subsequent pregnancy",
-        "Clear fetal D-positive cells before sensitisation"
+        "Prevent ABO incompatibility in a subsequent pregnancy"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Anti-D immunoglobulin binds fetal RhD-positive erythrocytes that enter the maternal circulation, promoting their clearance before the mother mounts an active anti-D immune response. It prevents sensitisation and reduces the risk of haemolytic disease in a future RhD-positive pregnancy.",
       "open": {
         "q": "An RhD-negative woman has delivered an RhD-positive infant and has no evidence of prior sensitisation. What is the purpose of administering anti-D immunoglobulin postpartum?",
@@ -52,10 +52,10 @@
       "options": [
         "0%",
         "50%",
-        "25%",
-        "75%"
+        "75%",
+        "25%"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "The possible genotypes are IᴬIᴬ, Iᴬi, Iᴬi and ii; therefore one quarter of offspring are expected to have group O.",
       "verified": false,
       "open": {
@@ -116,12 +116,12 @@
       "sub": "ABO antigens",
       "q": "The ABO blood group of an individual is determined primarily by the presence or absence of which structures on red-cell membranes? ",
       "options": [
-        "A and B carbohydrate antigens",
         "Duffy protein only",
+        "A and B carbohydrate antigens",
         "Platelet glycoproteins",
         "Haemoglobin chains"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "ABO groups depend on A and B carbohydrate antigens on the red-cell surface. The corresponding antibodies are usually naturally occurring IgM.",
       "verified": false,
       "open": {
@@ -138,12 +138,12 @@
       "sub": "Group A plasma",
       "q": "A person with blood group A normally has which ABO antibody in plasma? ",
       "options": [
+        "Anti-B",
         "Anti-A",
         "Both anti-A and anti-B",
-        "Neither anti-A nor anti-B",
-        "Anti-B"
+        "Neither anti-A nor anti-B"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Group A red cells express A antigen, while plasma normally contains anti-B antibodies.",
       "verified": false,
       "open": {
@@ -182,12 +182,12 @@
       "sub": "Group AB",
       "q": "Which ABO group has both A and B antigens on red cells and neither anti-A nor anti-B in plasma? ",
       "options": [
-        "AB",
         "A",
+        "AB",
         "B",
         "O"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Group AB red cells express both A and B antigens. Because the corresponding ABO antibodies are absent, AB individuals are universal recipients for ABO-compatible red-cell transfusion.",
       "verified": false,
       "open": {
@@ -205,11 +205,11 @@
       "q": "Group O red cells characteristically have:",
       "options": [
         "Both A and B antigens",
-        "Neither A nor B antigen",
         "A antigen only",
-        "B antigen only"
+        "B antigen only",
+        "Neither A nor B antigen"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Group O red cells lack A and B antigens; plasma normally contains both anti-A and anti-B antibodies.",
       "verified": false,
       "open": {
@@ -248,12 +248,12 @@
       "sub": "Forward grouping",
       "q": "Forward ABO grouping tests for:",
       "options": [
+        "Red-cell surface antigens",
         "Antibodies in the patient's plasma",
         "Platelet antigens only",
-        "Red-cell surface antigens",
         "Serum complement only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Forward grouping mixes patient red cells with known anti-A and anti-B reagents to detect A and B antigens.",
       "verified": false,
       "open": {
@@ -294,10 +294,10 @@
       "options": [
         "Normal rouleaux only",
         "Haemoglobin synthesis",
-        "Platelet activation",
-        "Antibody-mediated red-cell clumping"
+        "Antibody-mediated red-cell clumping",
+        "Platelet activation"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Agglutination occurs when antibodies cross-link corresponding antigens on red cells, producing visible clumping.",
       "verified": false,
       "open": {
@@ -359,11 +359,11 @@
       "q": "Maternal anti-D can cause haemolytic disease of the fetus and newborn because IgG:",
       "options": [
         "Cannot cross the placenta",
-        "Placental IgG-mediated haemolysis",
         "Activates fetal platelets only",
+        "Placental IgG-mediated haemolysis",
         "Prevents fetal erythropoiesis without haemolysis"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Maternal IgG anti-D crosses the placenta and binds fetal RhD-positive red cells, causing haemolysis and potentially fetal anaemia and hydrops.",
       "verified": false,
       "open": {
@@ -378,20 +378,20 @@
       "type": "mcq",
       "level": 2,
       "sub": "Rh prophylaxis",
-      "q": "Anti-D immunoglobulin prevents Rh sensitisation by:",
+      "q": "After delivery of an RhD-positive infant to a non-sensitised RhD-negative mother, anti-D immunoglobulin should ideally be given within:",
       "options": [
-        "Clear fetal D-positive cells before immune priming",
-        "Stimulating maternal anti-D production",
-        "Destroying maternal red cells",
-        "Blocking fetal haemoglobin synthesis"
+        "24 hours",
+        "72 hours",
+        "Seven days",
+        "Four weeks"
       ],
-      "answer": 0,
-      "explain": "Passive anti-D binds fetal RhD-positive red cells that enter maternal circulation, promoting their clearance before the mother mounts an active immune response.",
+      "answer": 1,
+      "explain": "Postpartum anti-D is ideally administered within 72 hours to reduce maternal sensitisation. If this window is missed, local guidance may still recommend giving it as soon as possible.",
       "verified": false,
       "open": {
-        "q": "Anti-D immunoglobulin prevents Rh sensitisation by:",
+        "q": "After delivery of an RhD-positive infant to a non-sensitised RhD-negative mother, anti-D immunoglobulin should ideally be given within:",
         "accept": [
-          "clear fetal d-positive cells before immune priming"
+          "72 hours"
         ]
       }
     },
@@ -404,10 +404,10 @@
       "options": [
         "Donor serum with recipient platelets",
         "Recipient red cells with donor leukocytes",
-        "Recipient serum with donor red cells",
-        "Donor plasma with donor red cells"
+        "Donor plasma with donor red cells",
+        "Recipient serum with donor red cells"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "The major crossmatch tests recipient plasma against donor red cells to detect antibodies that could cause haemolysis of transfused cells.",
       "verified": false,
       "open": {
@@ -424,12 +424,12 @@
       "sub": "Universal red-cell donor",
       "q": "For emergency red-cell transfusion when the ABO group is unknown, which group is generally preferred? ",
       "options": [
-        "AB positive",
         "O negative",
+        "AB positive",
         "A positive",
         "B negative"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "O-negative red cells lack A, B and D antigens and are commonly used for emergency red-cell transfusion when the recipient's group is unknown, subject to local protocols.",
       "verified": false,
       "open": {
@@ -512,12 +512,12 @@
       "sub": "Newborn grouping",
       "q": "Reverse ABO grouping is unreliable in young infants because:",
       "options": [
-        "ABO antibodies are not yet fully developed",
         "Their red cells lack all ABO antigens",
+        "ABO antibodies are not yet fully developed",
         "They have no plasma",
         "Their haemoglobin prevents agglutination"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Infants have not yet developed robust naturally occurring ABO antibodies, and maternal IgG may be present; therefore reverse grouping is unreliable in early infancy.",
       "verified": false,
       "open": {
