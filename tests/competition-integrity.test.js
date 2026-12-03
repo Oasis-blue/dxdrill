@@ -26,6 +26,7 @@ test("competition bank is not directly readable by students", () => {
 });
 
 test("timed competition answers are marked against the protected bank", () => {
+  assert.match(migration, /set search_path = pg_catalog, public, pg_temp/i);
   assert.match(migration, /perform pg_advisory_xact_lock\(62026, 52\)/i);
   assert.match(migration, /select cq\.answer into ans[\s\S]*?from public\.competition_questions/i);
   assert.match(migration, /select \* into e from public\.competition_entries where id = e\.id for update/i);
