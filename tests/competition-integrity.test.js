@@ -105,6 +105,15 @@ test("admin can inspect and safely edit unused pool questions and rename pools",
   assert.match(comps, /data-act="poolrename"/);
 });
 
+test("competition edit validates the live datetime-local values before updating", () => {
+  assert.match(comps, /var openEl = document\.getElementById\("cf-open"\), closeEl = document\.getElementById\("cf-close"\)/);
+  assert.match(comps, /Date\.parse\(eo\)/);
+  assert.match(comps, /Date\.parse\(ec\)/);
+  assert.match(comps, /closeMs <= openMs/);
+  assert.match(comps, /new Date\(openMs\)\.toISOString\(\)/);
+  assert.match(comps, /new Date\(closeMs\)\.toISOString\(\)/);
+});
+
 test("scheduled competitions can be edited only before any student attempts", () => {
   assert.match(migration56, /admin_update_competition/);
   assert.match(migration56, /competition_entries where competition_id = p_id/i);
