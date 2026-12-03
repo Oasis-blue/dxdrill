@@ -194,7 +194,11 @@
   }
   function recoverAnswerState(previousIndex, reason) {
     K.busy = true; K.err = ""; K.msg = "Checking your saved challenge progress…"; repaint();
-    C().sb.rpc("comp_state", { p_comp: K.cur.id }).then(function (r) {
+    var recovery = C().sb.rpc("comp_state", { p_comp: K.cur.id });
+    var recoveryTimeout = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("Challenge state recovery timed out")); }, 12000);
+    });
+    Promise.race([recovery, recoveryTimeout]).then(function (r) {
       if (r.error) throw r.error;
       setState(r); K.busy = false; K.retry = false; K.err = "";
       var currentIndex = K.st && K.st.state === "question" ? Number(K.st.q_idx) : -1;
@@ -230,6 +234,7 @@
       settled = true; clearTimeout(timeoutId);
       /* The server may have committed the answer even if the response was lost.
          Always read authoritative state before allowing another answer. */
+      if (DX.errors && DX.errors.capture) DX.errors.capture("COMP-SUBMIT-001", e, "Timed competition answer submission · " + (e && e.code === "DX_ANSWER_TIMEOUT" ? "client wait limit reached" : "RPC rejected or connection interrupted"), false);
       recoverAnswerState(previousIndex, e && e.code === "DX_ANSWER_TIMEOUT"
         ? "The answer request took too long. We're checking whether the server saved it."
         : fail(e, "The answer request was interrupted. We're checking your saved progress."));
