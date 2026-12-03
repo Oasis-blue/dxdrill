@@ -211,3 +211,43 @@ This batch adds 25 terms. The associated MCQ and T/F topic banks already existed
 | Terms files listed in manifest | 123 |
 
 Ten Physiology topics still lack terms files. The remaining Physiology terminology gaps are concentrated in temperature regulation and endocrine/reproductive physiology.
+
+
+## Batch 6 — temperature and endocrine physiology terminology
+
+Added 25 terms across five more topics:
+
+- `phys-temperature`
+- `pe-hypothalamus-and-pituitary`
+- `pe-adrenal-glands`
+- `pe-pancreas`
+- `pe-gonadal-hormones`
+
+## Batch 7 — other hormones and reproductive physiology terminology
+
+Added 25 terms across the final five missing Physiology topics:
+
+- `pe-other-hormones`
+- `pp-male-reproductive-system`
+- `pp-female-reproductive-system-and-ovarian-cycle`
+- `pp-pregnancy-and-parturition`
+- `pp-contraception`
+
+**All 51 Physiology curriculum topics now have a corresponding terms file.** This means file-level terminology coverage is complete for Physiology; content depth and correctness still require review.
+
+### Current coverage after batch 7
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 124 |
+| Topics still missing a terms file | 234 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 133 |
+
+The next highest-value content work is to complete the five missing Biochemistry terminology files, then fill the three Behavioural Sciences topics across MCQ, terms and T/F before moving into the much larger Pathology, Pharmacology, Medicine and Surgery gaps.
