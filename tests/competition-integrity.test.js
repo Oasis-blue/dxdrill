@@ -54,7 +54,7 @@ test("answer review defaults to close-only and can be enabled per challenge with
   assert.match(migration55, /drop function if exists public\.admin_create_competition/i);
   assert.match(migration55, /p_review_while_open boolean default false/i);
   assert.match(migration55, /admin_daily_challenge_analytics/i);
-  assert.match(comps, /p_review_while_open: f\["cf-review-open"\] === "true"/i);
+  assert.match(comps, /p_review_while_open: reviewOpen/i);
   assert.match(comps, /admin_daily_challenge_analytics/i);
   assert.match(comps, /createRequest = createRequest\.then/i);
   assert.match(comps, /review_while_open/i);
