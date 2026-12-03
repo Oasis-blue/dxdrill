@@ -281,3 +281,57 @@ Added 25 terms across the five Biochemistry topics that lacked terminology files
 | Terms files listed in manifest | 138 |
 
 The remaining topic-file gaps are now concentrated outside the first three core subjects. The next batch targets the three Behavioural Sciences topics across all three content types.
+
+
+## Batch 9 — Behavioural Sciences content completion
+
+The three Behavioural Sciences topics were missing all three content types. Added:
+
+- 24 MCQs (8 per topic), with balanced answer-key positions and open-answer synonyms.
+- 15 terminology prompts (5 per topic).
+- 9 source-linked T/F stems containing 36 independently marked statements.
+
+Topics completed at file level:
+- `bh-medical-psychology`
+- `bh-medical-sociology`
+- `bh-statistics-for-medicine`
+
+All generated MCQs and T/F stems remain unverified. The T/F bank includes WHO sources for mental health and social determinants, and CDC/BMJ references for epidemiology and statistics.
+
+### Current coverage after batch 9
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 132 |
+| Topics still missing an MCQ file | 226 |
+| Terms topic files | 132 |
+| Topics still missing a terms file | 226 |
+| T/F stems in the two original banks plus batch 1 and batch 9 | 614 |
+| Curriculum topics represented in T/F | 153 |
+| Topics still missing T/F coverage | 205 |
+| MCQ files listed in manifest | 153 |
+| Terms files listed in manifest | 141 |
+
+### Remaining gaps by subject after batch 9
+
+| Subject | Missing MCQ files | Missing terms files | Missing T/F coverage |
+|---|---:|---:|---:|
+| Anatomy | 15 | 15 | 0 |
+| Physiology | 0 | 0 | 0 |
+| Biochemistry | 0 | 0 | 0 |
+| Behavioural Sciences | 0 | 0 | 0 |
+| Pharmacology and Therapeutics | 21 | 21 | 9 |
+| Pathology | 41 | 41 | 39 |
+| Internal Medicine | 13 | 13 | 17 |
+| Surgery | 47 | 47 | 51 |
+| Obstetrics and Gynaecology | 19 | 19 | 19 |
+| Paediatrics and Child Health | 15 | 15 | 15 |
+| Psychiatry (Mental Health) | 12 | 12 | 12 |
+| Community Health and Primary Health Care | 20 | 20 | 20 |
+| Family Medicine | 5 | 5 | 5 |
+| Radiology | 12 | 12 | 12 |
+| Medical Ethics and Jurisprudence | 6 | 6 | 6 |
+| **Total** | **226** | **226** | **205** |
+
+This is a file/topic inventory only. Existing banks still need a separate question-depth, duplication, explanation and answer-key audit.
