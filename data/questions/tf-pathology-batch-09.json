@@ -1,0 +1,895 @@
+{
+  "questions": [
+    {
+      "id": "tf-paggen-001",
+      "type": "tf",
+      "topic": "pag-genetic-basis-of-disease",
+      "level": 1,
+      "sub": "Genetic variation",
+      "q": "About genetic disease:",
+      "items": [
+        {
+          "text": "A single-gene disorder can result from a pathogenic variant in one gene.",
+          "answer": true,
+          "explain": "Single-gene disorders arise from pathogenic changes in a particular gene."
+        },
+        {
+          "text": "A chromosomal abnormality can involve chromosome number or structure.",
+          "answer": true,
+          "explain": "Chromosomal disorders include aneuploidy and structural rearrangements."
+        },
+        {
+          "text": "A somatic mutation is necessarily inherited by every child of the affected person.",
+          "answer": false,
+          "explain": "Somatic variants are acquired in non-germline cells and are not usually transmitted to offspring."
+        },
+        {
+          "text": "A germline variant can be passed to offspring.",
+          "answer": true,
+          "explain": "Variants in germ cells or their precursors can be inherited."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK557691/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK132149/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-paggen-002",
+      "type": "tf",
+      "topic": "pag-genetic-basis-of-disease",
+      "level": 2,
+      "sub": "Inheritance patterns",
+      "q": "About inheritance:",
+      "items": [
+        {
+          "text": "An autosomal dominant disorder can affect individuals of either sex.",
+          "answer": true,
+          "explain": "Autosomal genes are not restricted to sex chromosomes."
+        },
+        {
+          "text": "A person with an autosomal recessive disorder generally has pathogenic variants in both copies of the relevant gene.",
+          "answer": true,
+          "explain": "Most classic autosomal recessive disorders require biallelic pathogenic variants."
+        },
+        {
+          "text": "A pedigree can help identify inheritance patterns and guide genetic risk assessment.",
+          "answer": true,
+          "explain": "Family history and pedigree analysis are important tools in clinical genetics."
+        },
+        {
+          "text": "Every person with a pathogenic variant necessarily develops the associated disease.",
+          "answer": false,
+          "explain": "Penetrance and expressivity vary, and some variants do not produce clinical disease in every carrier."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK557691/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK132149/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-paggen-003",
+      "type": "tf",
+      "topic": "pag-genetic-basis-of-disease",
+      "level": 2,
+      "sub": "Chromosomal abnormalities",
+      "q": "About chromosomal disorders:",
+      "items": [
+        {
+          "text": "Trisomy is a numerical chromosomal abnormality involving an extra copy of a chromosome.",
+          "answer": true,
+          "explain": "Trisomy results in three copies of a particular chromosome."
+        },
+        {
+          "text": "A balanced translocation always produces an abnormal chromosome number.",
+          "answer": false,
+          "explain": "Balanced translocations rearrange chromosome material without necessarily changing total chromosome number."
+        },
+        {
+          "text": "Karyotyping can identify many numerical and large structural chromosomal abnormalities.",
+          "answer": true,
+          "explain": "Conventional cytogenetics can identify aneuploidies and larger rearrangements."
+        },
+        {
+          "text": "The clinical effect of a chromosomal abnormality depends partly on the genes and chromosome regions involved.",
+          "answer": true,
+          "explain": "Gene dosage and breakpoint location influence phenotype."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK557691/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK132149/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pagnut-001",
+      "type": "tf",
+      "topic": "pag-disorders-of-nutrition",
+      "level": 1,
+      "sub": "Malnutrition",
+      "q": "About malnutrition:",
+      "items": [
+        {
+          "text": "Malnutrition includes undernutrition, micronutrient deficiencies and excess body weight.",
+          "answer": true,
+          "explain": "WHO describes malnutrition as deficiencies, excesses or imbalances in energy or nutrient intake."
+        },
+        {
+          "text": "Wasting refers to low weight-for-height.",
+          "answer": true,
+          "explain": "Wasting often reflects recent or severe weight loss."
+        },
+        {
+          "text": "Stunting refers to low height-for-age.",
+          "answer": true,
+          "explain": "Stunting reflects chronic or recurrent undernutrition and other constraints on growth."
+        },
+        {
+          "text": "Obesity is not considered a form of malnutrition.",
+          "answer": false,
+          "explain": "WHO includes overweight and obesity within the broad definition of malnutrition."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+        "https://www.ncbi.nlm.nih.gov/books/NBK580496/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pagnut-002",
+      "type": "tf",
+      "topic": "pag-disorders-of-nutrition",
+      "level": 2,
+      "sub": "Protein-energy malnutrition",
+      "q": "About severe undernutrition:",
+      "items": [
+        {
+          "text": "Severe wasting in children is associated with increased risk of illness and death.",
+          "answer": true,
+          "explain": "Wasting is a marker of acute undernutrition and increased vulnerability."
+        },
+        {
+          "text": "Kwashiorkor is classically associated with oedema.",
+          "answer": true,
+          "explain": "Oedema is a defining clinical feature of kwashiorkor."
+        },
+        {
+          "text": "Marasmus is characterised by severe wasting without the typical oedema of kwashiorkor.",
+          "answer": true,
+          "explain": "Marasmus involves marked loss of fat and muscle and usually lacks nutritional oedema."
+        },
+        {
+          "text": "A child with nutritional oedema should be assumed to have adequate nutritional status.",
+          "answer": false,
+          "explain": "Oedema can mask weight loss and is a sign of severe acute malnutrition."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+        "https://www.ncbi.nlm.nih.gov/books/NBK580496/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pagnut-003",
+      "type": "tf",
+      "topic": "pag-disorders-of-nutrition",
+      "level": 2,
+      "sub": "Nutritional assessment",
+      "q": "About nutritional assessment:",
+      "items": [
+        {
+          "text": "Nutritional assessment may include dietary history, anthropometry and relevant laboratory tests.",
+          "answer": true,
+          "explain": "Assessment combines clinical history, growth measures, examination and selected investigations."
+        },
+        {
+          "text": "A single serum albumin result is sufficient to diagnose all forms of malnutrition.",
+          "answer": false,
+          "explain": "Albumin is influenced by inflammation, liver function and protein loss and is not a stand-alone nutritional marker."
+        },
+        {
+          "text": "Micronutrient deficiencies can occur even when energy intake is adequate.",
+          "answer": true,
+          "explain": "Dietary quality and absorption influence micronutrient status independently of calories."
+        },
+        {
+          "text": "Inflammation can alter the interpretation of some nutritional biomarkers.",
+          "answer": true,
+          "explain": "Acute-phase responses influence markers such as ferritin and albumin."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+        "https://www.ncbi.nlm.nih.gov/books/NBK580496/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-paclab-001",
+      "type": "tf",
+      "topic": "pac-laboratory-principles-specimens-and-reference-va",
+      "level": 1,
+      "sub": "Specimen collection",
+      "q": "About laboratory specimen handling:",
+      "items": [
+        {
+          "text": "Correct patient identification and specimen labelling are essential before analysis.",
+          "answer": true,
+          "explain": "Misidentification can lead to serious diagnostic and treatment errors."
+        },
+        {
+          "text": "Specimens should be collected in the appropriate container and transported under suitable conditions.",
+          "answer": true,
+          "explain": "Container, transport medium, temperature and timing can affect specimen integrity."
+        },
+        {
+          "text": "Delayed processing can alter the reliability of some laboratory results.",
+          "answer": true,
+          "explain": "Cell degradation, bacterial growth and analyte instability can occur during delays."
+        },
+        {
+          "text": "A specimen without adequate identification should always be processed as if its identity were certain.",
+          "answer": false,
+          "explain": "Unidentified or mislabelled specimens require resolution according to laboratory policy and may need recollection."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://extranet.who.int/lqsi/checklist",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK570615/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-paclab-002",
+      "type": "tf",
+      "topic": "pac-laboratory-principles-specimens-and-reference-va",
+      "level": 2,
+      "sub": "Laboratory quality",
+      "q": "About laboratory quality assurance:",
+      "items": [
+        {
+          "text": "Pre-analytical errors can arise during patient preparation, collection, labelling, storage or transport.",
+          "answer": true,
+          "explain": "Pre-analytical factors are a major source of laboratory error."
+        },
+        {
+          "text": "Reference intervals may vary between laboratories and populations.",
+          "answer": true,
+          "explain": "Methods, populations and local validation influence reference intervals."
+        },
+        {
+          "text": "Internal quality control helps monitor analytical performance.",
+          "answer": true,
+          "explain": "Quality-control materials help identify analytical problems before results are released."
+        },
+        {
+          "text": "A laboratory result should be interpreted without considering the clinical context.",
+          "answer": false,
+          "explain": "Clinical context, pre-test probability and other findings are essential to interpretation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://extranet.who.int/lqsi/checklist",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK570615/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-paclab-003",
+      "type": "tf",
+      "topic": "pac-laboratory-principles-specimens-and-reference-va",
+      "level": 2,
+      "sub": "Biosafety and reporting",
+      "q": "About laboratory practice:",
+      "items": [
+        {
+          "text": "Biological specimens should be handled using appropriate biosafety precautions.",
+          "answer": true,
+          "explain": "Universal precautions and risk-based biosafety procedures protect staff and patients."
+        },
+        {
+          "text": "Critical laboratory results should be communicated according to defined procedures.",
+          "answer": true,
+          "explain": "Timely communication of critical results supports urgent clinical decisions."
+        },
+        {
+          "text": "Specimen acceptance criteria help maintain quality and consistency.",
+          "answer": true,
+          "explain": "Laboratories define criteria for volume, container, labelling and specimen suitability."
+        },
+        {
+          "text": "A laboratory can ignore specimen quality if the requested test is urgent.",
+          "answer": false,
+          "explain": "Urgency does not remove the need to assess specimen suitability and potential error."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://extranet.who.int/lqsi/checklist",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK570615/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pahcbc-001",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 1,
+      "sub": "Complete blood count",
+      "q": "About the complete blood count:",
+      "items": [
+        {
+          "text": "A standard CBC includes red-cell measures, white-cell count and platelet count.",
+          "answer": true,
+          "explain": "CBC components include haemoglobin, haematocrit, red-cell indices, white-cell count and platelets."
+        },
+        {
+          "text": "The mean corpuscular volume describes average red-cell size.",
+          "answer": true,
+          "explain": "MCV is a calculated index of average erythrocyte volume."
+        },
+        {
+          "text": "A peripheral blood film can provide information about blood-cell morphology.",
+          "answer": true,
+          "explain": "Microscopy can reveal abnormal size, shape, inclusions and immature cells."
+        },
+        {
+          "text": "A CBC alone identifies the exact cause of every anaemia.",
+          "answer": false,
+          "explain": "CBC findings guide further evaluation but require clinical context and additional tests."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK604207/",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK542172/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pahcbc-002",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Reticulocytes and blood films",
+      "q": "About blood-film interpretation:",
+      "items": [
+        {
+          "text": "Reticulocytes are immature red cells recently released from the bone marrow.",
+          "answer": true,
+          "explain": "They mature in the circulation over a short period."
+        },
+        {
+          "text": "An increased reticulocyte response can occur in haemolysis when marrow function is preserved.",
+          "answer": true,
+          "explain": "The marrow increases red-cell production to compensate for destruction."
+        },
+        {
+          "text": "Schistocytes can indicate red-cell fragmentation in microangiopathic haemolysis.",
+          "answer": true,
+          "explain": "Fragmented red cells are seen in disorders such as DIC and thrombotic microangiopathy."
+        },
+        {
+          "text": "A low reticulocyte count always indicates increased red-cell destruction.",
+          "answer": false,
+          "explain": "A low or inappropriately normal count suggests reduced production or an impaired marrow response."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK604207/",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK542172/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pahcbc-003",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Cytopenias",
+      "q": "About abnormalities in blood counts:",
+      "items": [
+        {
+          "text": "Pancytopenia refers to reduction in red cells, white cells and platelets.",
+          "answer": true,
+          "explain": "It is a pattern involving all three major circulating cell lines."
+        },
+        {
+          "text": "Pancytopenia can result from marrow failure, infiltration, infection or peripheral destruction.",
+          "answer": true,
+          "explain": "There are multiple central and peripheral causes."
+        },
+        {
+          "text": "A marked leukocytosis with immature forms may require assessment for leukaemia or a reactive leukemoid process.",
+          "answer": true,
+          "explain": "The differential diagnosis depends on morphology, clinical context and further tests."
+        },
+        {
+          "text": "An isolated low platelet count is the definition of pancytopenia.",
+          "answer": false,
+          "explain": "Isolated thrombocytopenia affects only the platelet lineage."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK604207/",
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK542172/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pai-lym-001",
+      "type": "tf",
+      "topic": "pai-lymphocytes-immunoglobulins-complement-and-cytok",
+      "level": 1,
+      "sub": "Lymphocyte function",
+      "q": "About lymphocytes:",
+      "items": [
+        {
+          "text": "B lymphocytes can differentiate into plasma cells that secrete antibodies.",
+          "answer": true,
+          "explain": "Plasma cells are terminally differentiated antibody-producing B cells."
+        },
+        {
+          "text": "CD4-positive T cells coordinate immune responses through cell interactions and cytokines.",
+          "answer": true,
+          "explain": "Helper T cells regulate B-cell, macrophage and cytotoxic T-cell responses."
+        },
+        {
+          "text": "CD8-positive cytotoxic T cells can kill infected or malignant cells.",
+          "answer": true,
+          "explain": "Cytotoxic T lymphocytes recognise antigen presented on MHC class I."
+        },
+        {
+          "text": "Neutrophils are the only cells capable of antigen-specific immune memory.",
+          "answer": false,
+          "explain": "Adaptive immune memory is primarily mediated by B and T lymphocytes."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK7795/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK539801/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pai-lym-002",
+      "type": "tf",
+      "topic": "pai-lymphocytes-immunoglobulins-complement-and-cytok",
+      "level": 2,
+      "sub": "Immunoglobulins",
+      "q": "About antibody classes:",
+      "items": [
+        {
+          "text": "IgM is commonly produced early in a primary antibody response.",
+          "answer": true,
+          "explain": "IgM is usually the first antibody isotype secreted after primary antigen exposure."
+        },
+        {
+          "text": "IgA is important in mucosal secretions.",
+          "answer": true,
+          "explain": "Secretory IgA contributes to mucosal defence."
+        },
+        {
+          "text": "IgE is involved in immediate hypersensitivity and defence against some helminths.",
+          "answer": true,
+          "explain": "IgE binds mast cells and basophils and participates in allergic responses and parasite defence."
+        },
+        {
+          "text": "IgG is normally the largest immunoglobulin class in mucosal secretions.",
+          "answer": false,
+          "explain": "IgA is the major antibody class in many mucosal secretions; IgG is abundant in serum."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK7795/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK539801/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pai-lym-003",
+      "type": "tf",
+      "topic": "pai-lymphocytes-immunoglobulins-complement-and-cytok",
+      "level": 2,
+      "sub": "Complement and cytokines",
+      "q": "About complement and cytokines:",
+      "items": [
+        {
+          "text": "Complement can promote opsonisation, inflammation and direct lysis of susceptible targets.",
+          "answer": true,
+          "explain": "Complement fragments have opsonic, inflammatory and membrane-attack functions."
+        },
+        {
+          "text": "The classical complement pathway can be activated by antigen-antibody complexes.",
+          "answer": true,
+          "explain": "IgG or IgM immune complexes can initiate classical pathway activation."
+        },
+        {
+          "text": "Cytokines are signalling proteins that coordinate immune and inflammatory responses.",
+          "answer": true,
+          "explain": "Cytokines regulate cell activation, proliferation, migration and function."
+        },
+        {
+          "text": "Complement proteins are produced only by lymphocytes.",
+          "answer": false,
+          "explain": "Many complement proteins are produced by the liver and other tissues, with additional local synthesis."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/sites/books/NBK7795/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK539801/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pamgram-001",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 1,
+      "sub": "Gram stain",
+      "q": "About Gram-positive and Gram-negative bacteria:",
+      "items": [
+        {
+          "text": "Gram-positive bacteria have a thick peptidoglycan cell wall.",
+          "answer": true,
+          "explain": "The thick peptidoglycan layer retains crystal violet during Gram staining."
+        },
+        {
+          "text": "Gram-negative bacteria have an outer membrane containing lipopolysaccharide.",
+          "answer": true,
+          "explain": "The outer membrane is a defining feature and contains LPS."
+        },
+        {
+          "text": "Gram-negative bacteria generally have a thinner peptidoglycan layer than Gram-positive bacteria.",
+          "answer": true,
+          "explain": "Their peptidoglycan is thin and located within the periplasmic space."
+        },
+        {
+          "text": "Gram-positive bacteria have an outer membrane rich in lipopolysaccharide.",
+          "answer": false,
+          "explain": "Gram-positive bacteria lack the Gram-negative outer membrane and LPS."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://cdn.who.int/media/docs/default-source/searo/essential-medicines/pharmacology-of-antimicrobials.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13167891/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pamgram-002",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 2,
+      "sub": "Bacterial cell wall",
+      "q": "About bacterial cell envelopes:",
+      "items": [
+        {
+          "text": "Teichoic acids are associated with Gram-positive cell walls.",
+          "answer": true,
+          "explain": "Wall and lipoteichoic acids are characteristic components of many Gram-positive bacteria."
+        },
+        {
+          "text": "The outer membrane of Gram-negative bacteria contributes to a permeability barrier.",
+          "answer": true,
+          "explain": "It influences antimicrobial entry and contains porins and lipopolysaccharide."
+        },
+        {
+          "text": "Peptidoglycan is present in most bacterial cell walls.",
+          "answer": true,
+          "explain": "It provides structural strength and is a target of several antimicrobial classes."
+        },
+        {
+          "text": "The Gram stain alone identifies the exact bacterial species.",
+          "answer": false,
+          "explain": "It provides an initial classification by staining and morphology but does not identify species definitively."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://cdn.who.int/media/docs/default-source/searo/essential-medicines/pharmacology-of-antimicrobials.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13167891/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pamgram-003",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 2,
+      "sub": "Clinical bacteriology",
+      "q": "About clinical bacteriology:",
+      "items": [
+        {
+          "text": "Gram staining can help guide early empirical decisions while culture results are pending.",
+          "answer": true,
+          "explain": "It provides rapid preliminary information about bacterial morphology and Gram reaction."
+        },
+        {
+          "text": "Bacterial culture and susceptibility testing may be needed to identify organisms and guide targeted therapy.",
+          "answer": true,
+          "explain": "Culture and susceptibility results support organism identification and antimicrobial selection."
+        },
+        {
+          "text": "Some bacteria do not stain reliably with the conventional Gram method.",
+          "answer": true,
+          "explain": "Mycobacteria, Mycoplasma and other organisms require different approaches or stain poorly."
+        },
+        {
+          "text": "A Gram-negative organism lacks a cell membrane.",
+          "answer": false,
+          "explain": "Gram-negative bacteria have an inner cytoplasmic membrane and an outer membrane."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://cdn.who.int/media/docs/default-source/searo/essential-medicines/pharmacology-of-antimicrobials.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13167891/"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pament-001",
+      "type": "tf",
+      "topic": "pam-enteric-infections-and-typhoid",
+      "level": 1,
+      "sub": "Typhoid fever",
+      "q": "About typhoid fever:",
+      "items": [
+        {
+          "text": "Typhoid fever is caused by Salmonella enterica serovar Typhi.",
+          "answer": true,
+          "explain": "S. Typhi is the causative organism of typhoid fever."
+        },
+        {
+          "text": "Typhoid is usually transmitted through contaminated food or water.",
+          "answer": true,
+          "explain": "Faecal contamination of food and water is the major transmission route."
+        },
+        {
+          "text": "Blood culture is an important diagnostic test for typhoid fever.",
+          "answer": true,
+          "explain": "Blood culture is a mainstay of diagnosis, especially early in illness."
+        },
+        {
+          "text": "A positive Widal test alone is a definitive diagnosis of typhoid fever.",
+          "answer": false,
+          "explain": "Widal testing has limitations and false positives; culture and clinical context are important."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+        "https://portugues.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pament-002",
+      "type": "tf",
+      "topic": "pam-enteric-infections-and-typhoid",
+      "level": 2,
+      "sub": "Enteric infections",
+      "q": "About enteric infections:",
+      "items": [
+        {
+          "text": "Enteric pathogens can spread through faecal-oral transmission.",
+          "answer": true,
+          "explain": "Contaminated food, water and hands are important routes."
+        },
+        {
+          "text": "Severe diarrhoeal disease can cause dehydration and electrolyte disturbances.",
+          "answer": true,
+          "explain": "Fluid and electrolyte losses can be life-threatening, particularly in children."
+        },
+        {
+          "text": "Safe water, sanitation and hand hygiene reduce transmission of many enteric infections.",
+          "answer": true,
+          "explain": "WASH interventions are central to prevention."
+        },
+        {
+          "text": "All enteric infections are caused by bacteria.",
+          "answer": false,
+          "explain": "Enteric infections may be bacterial, viral or parasitic."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+        "https://portugues.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pament-003",
+      "type": "tf",
+      "topic": "pam-enteric-infections-and-typhoid",
+      "level": 2,
+      "sub": "Typhoid diagnosis and prevention",
+      "q": "About typhoid diagnosis and control:",
+      "items": [
+        {
+          "text": "Antimicrobial resistance in Salmonella Typhi can complicate treatment.",
+          "answer": true,
+          "explain": "Resistance to several antimicrobial classes is an increasing concern."
+        },
+        {
+          "text": "Typhoid conjugate vaccines are used in prevention programmes in endemic settings.",
+          "answer": true,
+          "explain": "WHO recommends typhoid conjugate vaccine in appropriate endemic contexts."
+        },
+        {
+          "text": "A person may continue shedding Salmonella Typhi after symptoms improve.",
+          "answer": true,
+          "explain": "Convalescent carriage and chronic carriage can contribute to transmission."
+        },
+        {
+          "text": "Typhoid is primarily transmitted by inhaling droplets from coughing patients.",
+          "answer": false,
+          "explain": "The main route is faecal-oral through contaminated food and water."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+        "https://portugues.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pafdeath-001",
+      "type": "tf",
+      "topic": "paf-medico-legal-system-and-death",
+      "level": 1,
+      "sub": "Cause of death certification",
+      "q": "About medical certification of cause of death:",
+      "items": [
+        {
+          "text": "The medical practitioner certifying death should state the conditions leading directly to death and the antecedent causes.",
+          "answer": true,
+          "explain": "WHO guidance assigns the certifier responsibility for recording the sequence of morbid events."
+        },
+        {
+          "text": "The underlying cause of death is the disease or injury that initiated the sequence leading directly to death.",
+          "answer": true,
+          "explain": "This is the WHO definition used for mortality statistics."
+        },
+        {
+          "text": "Part II of the medical certificate records other significant conditions that contributed but were not part of the direct causal sequence.",
+          "answer": true,
+          "explain": "Part II captures contributory conditions outside the direct sequence in Part I."
+        },
+        {
+          "text": "Heart failure is always an adequate underlying cause of death.",
+          "answer": false,
+          "explain": "A mode or mechanism of dying such as heart failure should not replace the specific disease or injury causing death."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/standards/classifications/classification-of-diseases/cause-of-death",
+        "https://www.who.int/publications/m/item/who-recommendations-for-conducting-an-external-inspection-of-a-body-and-filling-in-the-medical-certificate-of-cause-of-death",
+        "https://www.gov.uk/government/publications/medical-certificate-of-cause-of-death-mccd-guidance-for-medical-practitioners/guidance-for-medical-practitioners-completing-medical-certificates-of-cause-of-death"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pafdeath-002",
+      "type": "tf",
+      "topic": "paf-medico-legal-system-and-death",
+      "level": 2,
+      "sub": "Medical certificate structure",
+      "q": "About the medical certificate of cause of death:",
+      "items": [
+        {
+          "text": "Part I records the sequence of conditions leading directly to death.",
+          "answer": true,
+          "explain": "The sequence begins with the immediate cause and proceeds to antecedent causes."
+        },
+        {
+          "text": "The underlying cause is generally entered on the lowest completed line in Part I.",
+          "answer": true,
+          "explain": "The lowest used line records the initiating condition in the fatal sequence."
+        },
+        {
+          "text": "Approximate time intervals from onset to death can be recorded for the conditions listed.",
+          "answer": true,
+          "explain": "The international form includes a column for intervals."
+        },
+        {
+          "text": "The certificate should list unrelated chronic conditions in the direct causal chain even when they did not contribute to death.",
+          "answer": false,
+          "explain": "Other significant contributory conditions belong in Part II, not in the causal sequence in Part I."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/standards/classifications/classification-of-diseases/cause-of-death",
+        "https://www.who.int/publications/m/item/who-recommendations-for-conducting-an-external-inspection-of-a-body-and-filling-in-the-medical-certificate-of-cause-of-death",
+        "https://www.gov.uk/government/publications/medical-certificate-of-cause-of-death-mccd-guidance-for-medical-practitioners/guidance-for-medical-practitioners-completing-medical-certificates-of-cause-of-death"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pafdeath-003",
+      "type": "tf",
+      "topic": "paf-medico-legal-system-and-death",
+      "level": 2,
+      "sub": "Forensic death investigation",
+      "q": "About death investigation and certification:",
+      "items": [
+        {
+          "text": "Medical certification of cause of death contributes to mortality statistics and public-health planning.",
+          "answer": true,
+          "explain": "Reliable cause-of-death data support research, health planning and monitoring."
+        },
+        {
+          "text": "An external examination of the body may contribute to cause-of-death assessment.",
+          "answer": true,
+          "explain": "WHO guidance includes external examination as part of certification practice."
+        },
+        {
+          "text": "A certifier should use a causal sequence that is medically plausible and supported by available information.",
+          "answer": true,
+          "explain": "The stated conditions should form a coherent sequence, with appropriate evidence."
+        },
+        {
+          "text": "A death certificate should be completed by guessing a specific cause when evidence is insufficient.",
+          "answer": false,
+          "explain": "Uncertainty should be handled according to applicable law and certification guidance; unsupported speculation should be avoided."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/standards/classifications/classification-of-diseases/cause-of-death",
+        "https://www.who.int/publications/m/item/who-recommendations-for-conducting-an-external-inspection-of-a-body-and-filling-in-the-medical-certificate-of-cause-of-death",
+        "https://www.gov.uk/government/publications/medical-certificate-of-cause-of-death-mccd-guidance-for-medical-practitioners/guidance-for-medical-practitioners-completing-medical-certificates-of-cause-of-death"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    }
+  ]
+}
