@@ -8,12 +8,12 @@
       "sub": "Vaccine types",
       "q": "Live attenuated vaccines contain:",
       "options": [
-        "A weakened organism that can replicate to a limited extent",
         "Only purified antibodies",
+        "A weakened organism that can replicate to a limited extent",
         "A fully virulent organism",
         "Only bacterial toxins without antigen"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Live attenuated vaccines contain weakened organisms that retain limited replication and stimulate immune responses.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Vaccine types",
       "q": "Toxoid vaccines are prepared from:",
       "options": [
-        "Inactivated bacterial toxins",
         "Live parasites",
         "Whole red cells",
-        "Antibiotic-resistant bacteria"
+        "Antibiotic-resistant bacteria",
+        "Inactivated bacterial toxins"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Toxoid vaccines use inactivated toxins that retain antigenicity and induce neutralising antibodies.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Vaccine immunology",
       "q": "A conjugate vaccine improves responses to a polysaccharide antigen by:",
       "options": [
-        "Linking it to a protein carrier to recruit T-cell help",
         "Removing all antigenic epitopes",
         "Preventing B-cell activation",
+        "Linking it to a protein carrier to recruit T-cell help",
         "Using only passive antibodies"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Conjugation converts a T-independent polysaccharide response into a more T-dependent response with improved immunological memory.",
       "verified": false,
       "open": {
@@ -99,12 +99,12 @@
       "sub": "Serology",
       "q": "A secondary antibody response is generally characterised by:",
       "options": [
-        "Faster and stronger antibody production with higher affinity",
         "Slower response with no memory cells",
         "Only IgM production at lower concentration",
+        "Faster and stronger antibody production with higher affinity",
         "Complete absence of B-cell activation"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Memory B cells produce a more rapid and robust response, often with class switching and affinity maturation.",
       "verified": false,
       "open": {
@@ -145,12 +145,12 @@
       "sub": "Vaccine safety",
       "q": "An inactivated vaccine:",
       "options": [
-        "Cannot replicate in the recipient",
         "Must replicate to produce immunity",
         "Always causes the disease in immunocompromised people",
-        "Contains only live attenuated organisms"
+        "Contains only live attenuated organisms",
+        "Cannot replicate in the recipient"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Inactivated vaccines cannot replicate and cannot cause infection by vaccine organism, although they may require multiple doses or boosters.",
       "verified": false,
       "open": {
@@ -168,12 +168,12 @@
       "sub": "Clinical serology",
       "q": "A positive IgG result after vaccination may indicate:",
       "options": [
-        "Previous immunisation or exposure, depending on the assay and context",
         "Definite active infection in every case",
+        "Previous immunisation or exposure, depending on the assay and context",
         "No prior immune response",
         "An immediate allergic reaction"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "IgG can reflect previous infection or vaccination and must be interpreted with the specific assay, timing and clinical question.",
       "verified": false,
       "open": {
