@@ -1,0 +1,120 @@
+{
+  "topic": "ra-principles-of-x-ray-production",
+  "questions": [
+    {
+      "id": "ra-principles-of-x-ray-production-001",
+      "type": "mcq",
+      "level": 1,
+      "sub": "X-ray tube",
+      "q": "In an X-ray tube, the principal source of electrons is the:",
+      "options": [
+        "Heated cathode filament",
+        "Rotating anode disc",
+        "Collimator blades",
+        "Image receptor"
+      ],
+      "answer": 0,
+      "explain": "Thermionic emission from the heated cathode filament releases electrons, which are accelerated across the tube towards the anode target.",
+      "verified": false,
+      "open": {
+        "q": "Which component releases electrons in an X-ray tube?",
+        "accept": [
+          "heated cathode filament",
+          "cathode"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-002",
+      "type": "mcq",
+      "level": 1,
+      "sub": "X-ray production",
+      "q": "Most diagnostic X-rays produced when high-speed electrons strike the target arise from:",
+      "options": [
+        "Bremsstrahlung interactions",
+        "Nuclear fission",
+        "Radioactive decay of iodine",
+        "Magnetic resonance"
+      ],
+      "answer": 0,
+      "explain": "Bremsstrahlung radiation is produced when accelerated electrons are decelerated in the electric field of target nuclei. Characteristic radiation also contributes to the X-ray spectrum.",
+      "verified": false,
+      "open": {
+        "q": "What interaction produces most diagnostic X-ray photons?",
+        "accept": [
+          "Bremsstrahlung",
+          "braking radiation"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-003",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Image quality",
+      "q": "Increasing the tube voltage (kVp), with other factors held constant, generally increases the:",
+      "options": [
+        "Penetrating power and average energy of the X-ray beam",
+        "Focal spot size in every tube",
+        "Patient's bone density",
+        "Half-life of the X-ray beam"
+      ],
+      "answer": 0,
+      "explain": "Higher kVp increases the energy and penetrating ability of the X-ray beam and also affects image contrast. Exposure settings must be selected to balance image quality and dose.",
+      "verified": false,
+      "open": {
+        "q": "What happens to beam energy when kVp is increased?",
+        "accept": [
+          "average photon energy increases",
+          "penetrating power increases"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-004",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Radiation protection",
+      "q": "The primary purpose of collimation is to:",
+      "options": [
+        "Restrict the X-ray beam to the area of interest",
+        "Increase scatter production",
+        "Magnify the anatomical image",
+        "Convert X-rays into ultrasound"
+      ],
+      "answer": 0,
+      "explain": "Collimation limits the irradiated field, reducing unnecessary patient exposure and scatter radiation while improving image contrast.",
+      "verified": false,
+      "open": {
+        "q": "Why is the X-ray beam collimated?",
+        "accept": [
+          "restrict the beam to the area of interest",
+          "reduce irradiated field"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-005",
+      "type": "mcq",
+      "level": 2,
+      "sub": "X-ray interactions",
+      "q": "The photoelectric effect is more likely when X-ray photons interact with:",
+      "options": [
+        "Inner-shell electrons and are completely absorbed",
+        "Free neutrons in the nucleus",
+        "Sound waves in soft tissue",
+        "Magnetic dipoles in water"
+      ],
+      "answer": 0,
+      "explain": "In the photoelectric effect, an incident photon transfers all its energy to a bound electron, ejecting it. The probability increases with higher atomic number and lower photon energy.",
+      "verified": false,
+      "open": {
+        "q": "What happens to the photon in a photoelectric interaction?",
+        "accept": [
+          "it is completely absorbed",
+          "all photon energy is transferred to an electron"
+        ]
+      }
+    }
+  ]
+}
