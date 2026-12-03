@@ -1,6 +1,6 @@
--- Update 54: let students see only their own completed result and answer review
--- while a competition is still open. Public/class leaderboards remain locked
--- until the competition closes.
+-- Update 54: let students see only their own provisional score after finishing
+-- an open competition. Answer review and all leaderboards remain locked until
+-- the competition closes, preventing answer-key sharing during a live challenge.
 
 create or replace function public.comp_my_provisional_result(p_comp bigint)
 returns table (score int, q_total int, total_ms bigint)
@@ -24,12 +24,9 @@ begin
   if auth.uid() is null then raise exception 'not allowed'; end if;
   if not (
     public.is_admin()
-    or exists (select 1 from public.competitions where id = p_comp and closes_at <= now())
     or exists (
-      select 1 from public.competition_entries e
-      where e.competition_id = p_comp
-        and e.user_id = auth.uid()
-        and e.finished_at is not null
+      select 1 from public.competitions
+      where id = p_comp and closes_at <= now()
     )
   ) then raise exception 'results not open'; end if;
   return query
