@@ -663,3 +663,36 @@ Completed the remaining Pathology MCQ and terminology topic files:
 | Terms files listed in manifest | 203 |
 
 Pathology now has complete MCQ and terminology topic-file coverage. Eight T/F-only topic gaps remain in Pathology.
+
+
+## Batch 22 — ninth Pathology content batch: T/F completion
+
+Added 24 source-linked T/F stems (96 statements) for the final eight Pathology topics that previously had MCQ and terminology files but no T/F coverage:
+
+- Genetic basis of disease
+- Disorders of nutrition
+- Laboratory principles, specimens and reference values
+- Blood counts, films and routine tests
+- Lymphocytes, immunoglobulins, complement and cytokines
+- Gram-positive and Gram-negative bacteria
+- Enteric infections and typhoid
+- Medico-legal system and death
+
+**Pathology now has complete topic-file coverage across MCQs, terminology and T/F for all 54 curriculum topics.** This is file coverage, not academic verification; the generated items remain explicitly unverified and require subject-expert review.
+
+### Current coverage after batch 22
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 194 |
+| Topics still missing an MCQ file | 164 |
+| Terms topic files | 194 |
+| Topics still missing a terms file | 164 |
+| T/F stems in the banks | 758 |
+| Curriculum topics represented in T/F | 201 |
+| Topics still missing T/F coverage | 157 |
+| MCQ files listed in manifest | 226 |
+| Terms files listed in manifest | 203 |
+
+Pathology is complete for topic-file coverage. The remaining global gaps are outside Pathology.
