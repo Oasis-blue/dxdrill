@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pas-respiratory-system",
+      "sub": "Respiratory pathology",
+      "term": "Lobar pneumonia",
+      "clues": [
+        "An acute infection producing confluent consolidation involving a lobe",
+        "It may progress through congestion, red hepatization, grey hepatization and resolution",
+        "Pneumococcus is a classic causative organism"
+      ],
+      "forbidden": [
+        "pneumonia",
+        "consolidation",
+        "alveolus",
+        "lobar",
+        "infection"
+      ]
+    },
+    {
+      "topic": "pas-respiratory-system",
+      "sub": "Granulomatous pathology",
+      "term": "Caseous necrosis",
+      "clues": [
+        "A form of necrosis with a soft, cheese-like gross appearance",
+        "It is classically associated with tuberculosis",
+        "It occurs within granulomatous inflammatory lesions"
+      ],
+      "forbidden": [
+        "tuberculosis",
+        "granuloma",
+        "caseation",
+        "necrosis",
+        "lung"
+      ]
+    },
+    {
+      "topic": "pas-respiratory-system",
+      "sub": "Obstructive lung pathology",
+      "term": "Emphysema",
+      "clues": [
+        "Permanent enlargement of airspaces distal to terminal bronchioles with destruction of their walls",
+        "It is strongly associated with cigarette smoking and alpha-1 antitrypsin deficiency",
+        "It reduces elastic recoil and impairs expiratory airflow"
+      ],
+      "forbidden": [
+        "COPD",
+        "alveolus",
+        "bronchitis",
+        "smoking",
+        "lung"
+      ]
+    },
+    {
+      "topic": "pas-respiratory-system",
+      "sub": "Respiratory neoplasia",
+      "term": "Small-cell lung carcinoma",
+      "clues": [
+        "A high-grade neuroendocrine carcinoma strongly associated with smoking",
+        "It often presents centrally and may produce paraneoplastic syndromes",
+        "It is characterised by small cells with scant cytoplasm and nuclear moulding"
+      ],
+      "forbidden": [
+        "SCLC",
+        "neuroendocrine",
+        "lung",
+        "tumour",
+        "oat cell"
+      ]
+    },
+    {
+      "topic": "pas-respiratory-system",
+      "sub": "Pleural pathology",
+      "term": "Malignant mesothelioma",
+      "clues": [
+        "A malignant tumour arising from mesothelial cells",
+        "It is strongly associated with asbestos exposure",
+        "It commonly involves the pleura and may encase the lung"
+      ],
+      "forbidden": [
+        "asbestos",
+        "pleura",
+        "adenocarcinoma",
+        "mesothelium",
+        "lung"
+      ]
+    }
+  ]
+}
