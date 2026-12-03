@@ -153,10 +153,10 @@
   function load() {
     var sb = C().sb;
     Promise.all([
-      sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool,review_while_open").order("opens_at", { ascending: false }).limit(20),
+      sb.from("competitions").select("*").order("opens_at", { ascending: false }).limit(20),
       sb.from("competition_entries").select("competition_id,finished_at").eq("user_id", C().user.id),
       admin() ? sb.rpc("admin_comp_bank") : Promise.resolve({ data: [] }),
-      sharedCompetitionId() ? sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool,review_while_open").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
+      sharedCompetitionId() ? sb.from("competitions").select("*").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
     ]).then(function (r) {
       if (r[0].error) throw r[0].error;
       if (r[1].error) throw r[1].error;
@@ -497,7 +497,16 @@
       var n = parseInt(f["cf-n"] || "10", 10), sec = parseInt(f["cf-sec"] || "30", 10);
       if (name.length < 3) { K.err = "Give the competition a name."; return repaint(); }
       if (new Date(cl) <= new Date(op)) { K.err = "It must close after it opens."; return repaint(); }
-      act(sb.rpc("admin_create_competition", { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null, p_review_while_open: f["cf-review-open"] === "true" }), function () {
+      var reviewOpen = f["cf-review-open"] === "true";
+      var createArgs = { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null, p_review_while_open: reviewOpen };
+      var createRequest = sb.rpc("admin_create_competition", createArgs);
+      if (!reviewOpen) createRequest = createRequest.then(function (r) {
+        if (r.error && /schema cache|could not find the function|function .* does not exist/i.test(r.error.message || "")) {
+          return sb.rpc("admin_create_competition", { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null });
+        }
+        return r;
+      });
+      act(createRequest, function () {
         K.form["cf-name"] = ""; K.form["cf-review-open"] = "false"; K.msg = "Competition created."; K.loaded = false; K.loading = false; });
     }
   }
