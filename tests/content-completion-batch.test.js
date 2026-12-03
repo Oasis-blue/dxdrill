@@ -368,3 +368,39 @@ test("second Pathology batch has balanced MCQs, terms and source-linked T/F", ()
     assert.ok(stem.items.some(item => item.answer === false));
   }
 });
+
+test("third Pathology batch has balanced MCQs, terms and source-linked T/F", () => {
+  const topics = [
+    "pas-head-and-neck",
+    "pac-urinalysis-and-csf-examination",
+    "pac-fluid-electrolyte-and-acid-base-disorders",
+    "pac-glucose-homeostasis-and-diabetes-mellitus",
+    "pac-proteins-enzymes-and-lipids-in-diagnosis"
+  ];
+  for (const topic of topics) {
+    assert.ok(manifest.questions.includes(topic));
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.questions.length, 8);
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    for (const term of terms.terms) {
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+      assert.ok(term.clues.every(clue => !clue.toLowerCase().includes(term.term.toLowerCase())));
+    }
+  }
+  const tfId = "tf-pathology-batch-03";
+  assert.ok(manifest.questions.includes(tfId));
+  const tf = json(path.join(data, "questions", tfId + ".json"));
+  assert.equal(tf.questions.length, 12);
+  for (const stem of tf.questions) {
+    assert.ok(["pas-head-and-neck", "pac-urinalysis-and-csf-examination", "pac-fluid-electrolyte-and-acid-base-disorders", "pac-proteins-enzymes-and-lipids-in-diagnosis"].includes(stem.topic));
+    assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
+    assert.equal(stem.items.length, 4);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+  }
+});
