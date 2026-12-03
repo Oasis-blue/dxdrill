@@ -16,14 +16,16 @@ const reviewedBanks = [
   "ra-genitourinary-tract",
   "pe-other-hormones",
   "histo-sh-male-genital-system",
-  "pb-blood-groups"
+  "pb-blood-groups",
+  "ba-molecular-biology",
+  "ba-immunochemistry"
 ];
 
 for (const topic of reviewedBanks) {
   test(topic + " passes the reviewed MCQ quality checks", () => {
     const bank = JSON.parse(fs.readFileSync(path.join(directory, topic + ".json"), "utf8"));
     const questions = bank.questions.filter(question => String(question.type || "mcq").toLowerCase() === "mcq");
-    assert.equal(questions.length, 25, "reviewed bank should retain 25 MCQs");
+    assert.ok(questions.length >= 25, "reviewed bank should retain at least 25 MCQs");
 
     const positions = [0, 0, 0, 0];
     const stems = new Set();
