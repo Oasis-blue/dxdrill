@@ -151,3 +151,33 @@ This batch adds 25 terms. The associated MCQ and T/F banks already existed, so t
 | Terms files listed in manifest | 113 |
 
 The missing-term count is now 254: 20 Physiology topics remain without terminology files, alongside the remaining gaps in the other subjects. Existing file depth and academic correctness still need their own audit.
+
+
+## Batch 4 — renal physiology terminology
+
+Added five more missing Physiology terminology files:
+
+- `phys-renal-structure`
+- `phys-urine-formation`
+- `phys-urine-concentration`
+- `phys-renal-acidbase`
+- `phys-renal-tests-failure`
+
+This batch adds 25 terms. The corresponding MCQ and T/F topic banks were already present.
+
+### Current coverage after batch 4
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 109 |
+| Topics still missing a terms file | 249 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 118 |
+
+Physiology now has 15 remaining topics without terms files. These are not all of the Physiology gaps: the remaining 249 term-file gaps across the curriculum still need to be filled and reviewed.
