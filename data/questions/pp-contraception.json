@@ -8,13 +8,19 @@
       "sub": "Hormonal contraception",
       "q": "A combined oral contraceptive prevents pregnancy primarily through which endocrine mechanism?",
       "options": [
-        "Negative feedback suppression of pituitary FSH and LH, preventing follicular maturation and the LH surge",
-        "Direct destruction of ovarian follicles",
+        "Suppression of FSH and LH, preventing ovulation",
+        "Destruction of ovarian follicles",
         "Stimulation of a premature LH surge",
         "Increased pulsatile GnRH release"
       ],
       "answer": 0,
-      "explain": "Oestrogen and progestin provide negative feedback on the hypothalamic-pituitary axis, suppressing FSH and LH and preventing the mid-cycle LH surge and ovulation. Progestin also thickens cervical mucus and alters the endometrium."
+      "explain": "Oestrogen and progestin provide negative feedback on the hypothalamic-pituitary axis, suppressing FSH and LH and preventing the mid-cycle LH surge and ovulation. Progestin also thickens cervical mucus.",
+      "open": {
+        "q": "A combined oral contraceptive prevents pregnancy primarily through which endocrine mechanism?",
+        "accept": [
+          "suppression of fsh and lh, preventing ovulation"
+        ]
+      }
     },
     {
       "id": "pp-contraception-002",
@@ -24,12 +30,18 @@
       "q": "Which mechanism is most important for the contraceptive action of a copper intrauterine device?",
       "options": [
         "Suppression of pituitary LH secretion",
-        "A local inflammatory reaction that impairs sperm function and fertilisation",
-        "Complete inhibition of ovarian oestrogen production",
+        "Local impairment of sperm function and fertilisation",
+        "Inhibition of ovarian oestrogen production",
         "Stimulation of implantation"
       ],
       "answer": 1,
-      "explain": "Copper ions and the local sterile inflammatory response in the uterine environment impair sperm motility, viability and fertilising capacity. A copper IUD is non-hormonal and does not primarily work by suppressing ovulation."
+      "explain": "Copper ions and the local sterile inflammatory response impair sperm motility, viability and fertilising capacity. The copper IUD is non-hormonal and does not primarily suppress ovulation.",
+      "open": {
+        "q": "Which mechanism is most important for the contraceptive action of a copper intrauterine device?",
+        "accept": [
+          "local impairment of sperm function and fertilisation"
+        ]
+      }
     },
     {
       "id": "pp-contraception-003",
@@ -70,14 +82,20 @@
       "sub": "Barrier contraception",
       "q": "Which additional benefit is provided by consistent and correct use of latex condoms compared with most hormonal contraceptive methods?",
       "options": [
-        "Reduction in transmission risk of many sexually transmitted infections",
-        "Complete elimination of all STI transmission",
+        "Reduced risk of many sexually transmitted infections",
+        "Complete protection from every STI",
         "Suppression of ovarian steroid secretion",
         "Prevention of all ectopic pregnancies"
       ],
       "answer": 0,
-      "explain": "Condoms provide a physical barrier that reduces the risk of many sexually transmitted infections as well as pregnancy, although protection is not complete for infections spread by uncovered skin.",
-      "verified": false
+      "explain": "Condoms reduce the risk of many sexually transmitted infections as well as pregnancy, although protection is incomplete for infections spread by uncovered skin.",
+      "verified": false,
+      "open": {
+        "q": "Which additional benefit is provided by consistent and correct use of latex condoms compared with most hormonal contraceptive methods?",
+        "accept": [
+          "reduced risk of many sexually transmitted infections"
+        ]
+      }
     },
     {
       "id": "pp-contraception-006",
@@ -86,18 +104,18 @@
       "sub": "Combined oral contraceptive",
       "q": "Combined hormonal contraception prevents pregnancy primarily by suppressing:",
       "options": [
-        "Implantation only",
-        "Ovulation through inhibition of FSH and LH secretion",
-        "Sperm production",
-        "Cervical mucus production completely"
+        "Missed doses or inconsistent use",
+        "Missed doses or inconsistent use",
+        "Permanent suppression of menstruation",
+        "Increased sperm production"
       ],
       "answer": 1,
-      "explain": "Combined oestrogen-progestin contraception suppresses hypothalamic-pituitary gonadotropin secretion, preventing follicular maturation and the LH surge.",
+      "explain": "Combined oral contraceptives are highly effective with correct use, but missed pills and inconsistent dosing can allow follicular development and ovulation. This question tests typical-use adherence rather than repeating the endocrine mechanism.",
       "verified": false,
       "open": {
         "q": "Combined hormonal contraception prevents pregnancy primarily by suppressing:",
         "accept": [
-          "ovulation through inhibition of fsh and lh secretion"
+          "missed doses or inconsistent use"
         ]
       }
     },
@@ -130,18 +148,18 @@
       "sub": "Emergency contraception",
       "q": "Levonorgestrel emergency contraception works mainly by:",
       "options": [
-        "Disrupting an implanted embryo",
-        "Inducing abortion",
-        "Preventing fertilisation after implantation",
-        "Delaying or inhibiting ovulation before it occurs"
+        "Stimulating implantation",
+        "Delaying ovulation through progesterone-receptor modulation",
+        "Terminating an implanted pregnancy",
+        "Delaying ovulation through progesterone-receptor modulation"
       ],
       "answer": 3,
-      "explain": "Levonorgestrel emergency contraception primarily delays or inhibits ovulation when taken before the LH surge; it does not terminate an established pregnancy.",
+      "explain": "Ulipristal acetate is a selective progesterone-receptor modulator that can delay ovulation when taken within its recommended emergency-contraception window. It does not terminate an established pregnancy.",
       "verified": false,
       "open": {
         "q": "Levonorgestrel emergency contraception works mainly by:",
         "accept": [
-          "delaying or inhibiting ovulation before it occurs"
+          "delaying ovulation through progesterone-receptor modulation"
         ]
       }
     },
@@ -152,18 +170,18 @@
       "sub": "Copper IUD",
       "q": "The copper intrauterine device prevents pregnancy mainly by:",
       "options": [
-        "Creating a local inflammatory environment toxic to sperm and impairing fertilisation",
-        "Suppressing pituitary FSH permanently",
-        "Blocking implantation by systemic progesterone",
-        "Inducing lactation"
+        "Heavier or longer menstrual bleeding",
+        "Suppression of ovarian function",
+        "Reduced menstrual flow in every user",
+        "Permanent cessation of ovulation"
       ],
       "answer": 0,
-      "explain": "Copper ions and the local uterine inflammatory response impair sperm motility, viability and fertilising capacity, making fertilisation unlikely.",
+      "explain": "Copper IUD use can increase menstrual bleeding and cramping, particularly in the early months. It is non-hormonal and does not suppress ovarian function.",
       "verified": false,
       "open": {
         "q": "The copper intrauterine device prevents pregnancy mainly by:",
         "accept": [
-          "creating a local inflammatory environment toxic to sperm and impairing fertilisation"
+          "heavier or longer menstrual bleeding"
         ]
       }
     },
@@ -416,18 +434,18 @@
       "sub": "Contraceptive counselling",
       "q": "A key principle of contraceptive counselling is to:",
       "options": [
-        "Support informed, voluntary choice based on the person's preferences and medical eligibility",
-        "Select the same method for every patient",
-        "Withhold information about adverse effects",
-        "Require partner consent for all methods"
+        "Voluntary, informed choice based on needs and eligibility",
+        "A single preferred method for every patient",
+        "Partner permission as a universal requirement",
+        "Withholding information about adverse effects"
       ],
       "answer": 0,
-      "explain": "Person-centred counselling supports voluntary informed choice, explains benefits and risks, and respects autonomy and confidentiality.",
+      "explain": "Person-centred counselling supports voluntary informed choice, explains benefits and risks, and respects autonomy, confidentiality and medical eligibility.",
       "verified": false,
       "open": {
         "q": "A key principle of contraceptive counselling is to:",
         "accept": [
-          "support informed, voluntary choice based on the person's preferences and medical eligibility"
+          "voluntary, informed choice based on needs and eligibility"
         ]
       }
     },
@@ -482,18 +500,18 @@
       "sub": "Postpartum contraception",
       "q": "The timing of postpartum contraception should consider:",
       "options": [
-        "Only the infant's sex",
-        "The mother's blood group alone",
-        "The date of the last antenatal visit only",
-        "Breastfeeding, venous thromboembolism risk and individual preferences"
+        "Breastfeeding, postpartum timing and thrombotic risk",
+        "Infant sex and birth weight alone",
+        "Maternal blood group alone",
+        "Breastfeeding, postpartum timing and thrombotic risk"
       ],
       "answer": 3,
-      "explain": "Postpartum method choice depends on breastfeeding, thromboembolic risk, timing after delivery, medical eligibility and the person's reproductive goals.",
+      "explain": "Postpartum method choice depends on breastfeeding, time since delivery, venous thromboembolism risk, medical eligibility and the person's reproductive goals.",
       "verified": false,
       "open": {
         "q": "The timing of postpartum contraception should consider:",
         "accept": [
-          "breastfeeding, venous thromboembolism risk and individual preferences"
+          "breastfeeding, postpartum timing and thrombotic risk"
         ]
       }
     },
