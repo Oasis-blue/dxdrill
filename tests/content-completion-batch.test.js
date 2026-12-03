@@ -92,7 +92,12 @@ test("first physiology terms batch is registered and structurally complete", () 
     "pb-blood-groups",
     "pi-motor-functions-of-the-gi-tract",
     "pi-digestion-and-absorption",
-    "pi-accessory-organs"
+    "pi-accessory-organs",
+    "phys-renal-structure",
+    "phys-urine-formation",
+    "phys-urine-concentration",
+    "phys-renal-acidbase",
+    "phys-renal-tests-failure"
   ];
   for (const topic of physiologyTopics) {
     assert.ok(manifest.terms.includes("terms-" + topic));
