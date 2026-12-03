@@ -9,12 +9,12 @@ const root = path.resolve(__dirname, "..");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 
-test("desktop navigation prioritises the six main destinations", () => {
+test("desktop navigation keeps the six main destinations and exposes leaderboards", () => {
   const start = index.indexOf('<nav class="nav"');
   const end = index.indexOf("</nav>", start);
   const nav = index.slice(start, end);
   const destinations = Array.from(nav.matchAll(/data-nav="([^"]+)"/g)).map(match => match[1]);
-  assert.deepEqual(destinations, ["home", "practice", "exam", "library", "play", "account"]);
+  assert.deepEqual(destinations, ["home", "practice", "exam", "library", "play", "board", "account"]);
 });
 
 test("secondary class activities remain reachable through Play and mobile More", () => {
