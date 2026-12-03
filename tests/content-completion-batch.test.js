@@ -585,3 +585,31 @@ test("eighth Pathology batch completes the remaining MCQ and terminology topics"
     assert.ok(stem.items.some(item => item.answer === false));
   }
 });
+
+test("ninth Pathology batch completes the remaining T/F-only topics", () => {
+  const topics = [
+    "pag-genetic-basis-of-disease",
+    "pag-disorders-of-nutrition",
+    "pac-laboratory-principles-specimens-and-reference-va",
+    "pah-blood-counts-films-and-routine-tests",
+    "pai-lymphocytes-immunoglobulins-complement-and-cytok",
+    "pam-gram-positive-and-gram-negative-bacteria",
+    "pam-enteric-infections-and-typhoid",
+    "paf-medico-legal-system-and-death"
+  ];
+  const tfId = "tf-pathology-batch-09";
+  assert.ok(manifest.questions.includes(tfId));
+  const tf = json(path.join(data, "questions", tfId + ".json"));
+  assert.equal(tf.questions.length, 24);
+  for (const topic of topics) {
+    assert.ok(tf.questions.some(stem => stem.topic === topic));
+    assert.equal(tf.questions.filter(stem => stem.topic === topic).length, 3);
+  }
+  for (const stem of tf.questions) {
+    assert.ok(topics.includes(stem.topic));
+    assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
+    assert.equal(stem.items.length, 4);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+  }
+});
