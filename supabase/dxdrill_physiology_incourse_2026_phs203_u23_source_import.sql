@@ -33,14 +33,6 @@ with new_collection as (
   )
   returning id
 ),
-payload as (
-  select * from jsonb_to_recordset($items$
-  [
-    {"n":1,"label":"Question 1","prompt":"(A) Write on dehydration under the following headings: (i) Definition (10 marks); (ii) Types (10 marks); (iii) Causes (10 marks); (iv) Signs and symptoms (10 marks); (v) Treatment (10 marks).\n(B) Write a short note on the fate of red blood cells (25 marks).\n(C) Write an essay on erythropoiesis (25 marks).","topic":"pb-fluid-compartments"},
-    {"n":2,"label":"Question 2","prompt":"(Source paper contains no separately numbered Question 2.)","topic":"pb-red-blood-cells"},
-    {"n":3,"label":"Question 3","prompt":"(Source paper contains no separately numbered Question 3.)","topic":"pb-red-blood-cells"}
-  ]$items$::jsonb) as p(n integer,label text,prompt text,topic text)
-),
 actual_items as (
   select * from jsonb_to_recordset($actual$
   [
