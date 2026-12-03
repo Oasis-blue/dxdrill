@@ -1,0 +1,119 @@
+{
+  "topic": "gen-cell-division",
+  "questions": [
+    {
+      "id": "gen-cell-division-001",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Cell cycle",
+      "q": "Which event occurs during S phase of the cell cycle?",
+      "options": [
+        "DNA replication",
+        "Separation of sister chromatids",
+        "Cytokinesis",
+        "Synapsis of homologous chromosomes"
+      ],
+      "answer": 0,
+      "explain": "During S phase, each chromosome is replicated to form two sister chromatids. Chromatid separation occurs later in anaphase; cytokinesis divides the cytoplasm.",
+      "verified": false,
+      "open": {
+        "q": "What occurs during S phase? ",
+        "accept": [
+          "DNA replication",
+          "chromosome replication"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-002",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Mitosis",
+      "q": "At the end of mitotic anaphase, each pole receives:",
+      "options": [
+        "A haploid set of unreplicated chromosomes",
+        "A diploid set of single-chromatid chromosomes",
+        "A diploid set of homologous pairs still joined",
+        "A tetraploid set of replicated chromosomes"
+      ],
+      "answer": 1,
+      "explain": "Centromeric cohesion is released and sister chromatids separate. Each chromatid is now counted as a chromosome, producing an equivalent diploid complement at each pole.",
+      "verified": false,
+      "open": {
+        "q": "What chromosome complement reaches each pole in normal mitotic anaphase?",
+        "accept": [
+          "a diploid set of single-chromatid chromosomes",
+          "diploid complement"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-003",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meiosis",
+      "q": "Crossing over between homologous chromosomes normally occurs during:",
+      "options": [
+        "Leptotene",
+        "Metaphase I",
+        "Pachytene of prophase I",
+        "Anaphase II"
+      ],
+      "answer": 2,
+      "explain": "Synapsis occurs during prophase I; crossing over is classically associated with pachytene. Chiasmata become visible later as homologues begin to separate.",
+      "verified": false,
+      "open": {
+        "q": "During which stage of meiosis does crossing over occur?",
+        "accept": [
+          "pachytene",
+          "pachytene of prophase I"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-004",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Meiosis",
+      "q": "A primary oocyte arrested in prophase I resumes meiosis shortly before ovulation and completes meiosis I to form:",
+      "options": [
+        "Two equal-sized haploid cells",
+        "A secondary oocyte and first polar body",
+        "An ovum and second polar body",
+        "Two diploid daughter cells"
+      ],
+      "answer": 1,
+      "explain": "Completion of meiosis I produces a large secondary oocyte and a much smaller first polar body because cytokinesis is unequal. Meiosis II is completed only after fertilisation.",
+      "verified": false,
+      "open": {
+        "q": "What are the products of meiosis I in a primary oocyte?",
+        "accept": [
+          "secondary oocyte and first polar body"
+        ]
+      }
+    },
+    {
+      "id": "gen-cell-division-005",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Clinical cytogenetics",
+      "q": "A nondisjunction event during meiosis can produce gametes with:",
+      "options": [
+        "An abnormal number of chromosomes",
+        "Only balanced structural rearrangements",
+        "Identical chromosome number in every gamete",
+        "No possibility of fertilisation"
+      ],
+      "answer": 0,
+      "explain": "Nondisjunction is failure of homologous chromosomes or sister chromatids to separate, producing aneuploid gametes. After fertilisation this may result in trisomy or monosomy.",
+      "verified": false,
+      "open": {
+        "q": "What chromosomal abnormality can result from meiotic nondisjunction?",
+        "accept": [
+          "aneuploidy",
+          "abnormal chromosome number"
+        ]
+      }
+    }
+  ]
+}
