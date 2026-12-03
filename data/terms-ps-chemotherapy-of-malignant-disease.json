@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "ps-chemotherapy-of-malignant-disease",
+      "sub": "Cancer chemotherapy",
+      "term": "Alkylating agent",
+      "clues": [
+        "A cytotoxic drug class that forms covalent adducts with DNA",
+        "It can cause cross-linking or abnormal base pairing and impair replication",
+        "Cyclophosphamide and cisplatin are commonly taught examples of DNA-damaging therapy"
+      ],
+      "forbidden": [
+        "DNA",
+        "cross-link",
+        "chemotherapy",
+        "cancer",
+        "drug"
+      ]
+    },
+    {
+      "topic": "ps-chemotherapy-of-malignant-disease",
+      "sub": "Cancer chemotherapy",
+      "term": "Antimetabolite",
+      "clues": [
+        "A drug that resembles a normal metabolite or blocks its synthesis",
+        "It interferes with nucleotide production or incorporation into nucleic acids",
+        "Methotrexate and fluorouracil are examples"
+      ],
+      "forbidden": [
+        "folate",
+        "DNA",
+        "RNA",
+        "nucleotide",
+        "drug"
+      ]
+    },
+    {
+      "topic": "ps-chemotherapy-of-malignant-disease",
+      "sub": "Cancer chemotherapy",
+      "term": "Topoisomerase inhibitor",
+      "clues": [
+        "A drug class that interferes with enzymes controlling DNA winding and separation",
+        "It can cause DNA strand breaks or prevent proper DNA processing",
+        "Selected agents target type I or type II enzymes"
+      ],
+      "forbidden": [
+        "DNA",
+        "enzyme",
+        "replication",
+        "topoisomerase",
+        "drug"
+      ]
+    },
+    {
+      "topic": "ps-chemotherapy-of-malignant-disease",
+      "sub": "Cancer chemotherapy",
+      "term": "Microtubule inhibitor",
+      "clues": [
+        "A cytotoxic drug class that disrupts spindle formation or microtubule dynamics",
+        "It interferes with chromosome separation during mitosis",
+        "Vinca alkaloids and taxanes act on this cellular structure in different ways"
+      ],
+      "forbidden": [
+        "tubulin",
+        "mitosis",
+        "spindle",
+        "vincristine",
+        "paclitaxel"
+      ]
+    },
+    {
+      "topic": "ps-chemotherapy-of-malignant-disease",
+      "sub": "Cancer pharmacology",
+      "term": "Targeted therapy",
+      "clues": [
+        "A treatment designed to interfere with a defined molecular abnormality or signalling pathway",
+        "It may act on a mutated kinase, receptor or other tumour-associated target",
+        "Imatinib inhibition of BCR-ABL is a classic example"
+      ],
+      "forbidden": [
+        "chemotherapy",
+        "BCR-ABL",
+        "kinase",
+        "mutation",
+        "cancer"
+      ]
+    }
+  ]
+}
