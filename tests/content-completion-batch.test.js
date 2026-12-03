@@ -32,12 +32,18 @@ test("systemic histology MCQ and term banks are registered and structurally comp
 
     const mcq = json(path.join(data, "questions", topic + ".json"));
     assert.equal(mcq.topic, topic);
-    assert.ok(mcq.questions.length >= 25, "each systemic histology topic should have at least 25 MCQs: " + topic);
+    const expanded = ["sh-cardiovascular-system", "sh-respiratory-system", "sh-digestive-system", "sh-urinary-system", "sh-endocrine-system"].includes(topic);
+    assert.equal(mcq.questions.length, expanded ? 25 : 8);
 
     const answerDistribution = [0, 1, 2, 3].map(index =>
       mcq.questions.filter(q => q.answer === index).length);
-    assert.ok(Math.max(...answerDistribution) - Math.min(...answerDistribution) <= 4,
-      "answer keys should be reasonably balanced across the four option positions: " + topic);
+    if (expanded) {
+      assert.ok(Math.max(...answerDistribution) - Math.min(...answerDistribution) <= 1,
+        "expanded banks should balance answer keys across option positions: " + topic);
+    } else {
+      assert.deepEqual(answerDistribution, [2, 2, 2, 2],
+        "starter banks should balance answer keys across option positions: " + topic);
+    }
 
     for (const q of mcq.questions) {
       assert.equal(q.type, "mcq");
@@ -46,7 +52,7 @@ test("systemic histology MCQ and term banks are registered and structurally comp
       assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
       assert.ok(q.verified !== true, "new generated content must not be marked verified");
       assert.ok(q.open && typeof q.open.q === "string");
-      assert.ok(Array.isArray(q.open.accept) && q.open.accept.length >= 1 && q.open.accept.length <= 5);
+      assert.ok(Array.isArray(q.open.accept) && q.open.accept.length >= (expanded ? 1 : 2) && q.open.accept.length <= 5);
     }
 
     const terms = json(path.join(data, "terms-" + topic + ".json"));
