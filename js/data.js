@@ -78,22 +78,26 @@ window.DX = window.DX || {};
     DX.store.set("dx.stats", st);
   };
 
-  /* Each file gets 15 seconds and one retry, so one stalled request cannot freeze the whole app. */
+  /* Retry transient CDN/edge failures with backoff; report a useful timeout instead of
+     the browser's opaque "signal is aborted" message. */
   function getJSON(url, tries) {
-    tries = tries || 2;
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    tries = tries || 3;
+    var ctl = window.AbortController ? new AbortController() : null, timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 20000);
     return fetch(url, ctl ? { signal: ctl.signal } : undefined).then(function (r) {
       clearTimeout(timer);
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       return r.json();
     }).catch(function (e) {
       clearTimeout(timer);
-      if (tries > 1) return getJSON(url, tries - 1);
+      if (timedOut) e = new Error("Timed out after 20 seconds loading " + url);
+      if (tries > 1) {
+        var delay = (4 - tries) * 700;
+        return new Promise(function (resolve) { setTimeout(resolve, delay); }).then(function () { return getJSON(url, tries - 1); });
+      }
       throw e;
     });
   }
-  /* Run tasks (functions that return promises) a few at a time, so a weak connection is not asked for 80 files at once. */
   function pool(tasks, n) {
     var i = 0;
     return Promise.all(new Array(Math.min(n, tasks.length)).fill(0).map(function () {
@@ -195,7 +199,7 @@ window.DX = window.DX || {};
       DX.loadingQuestions = true;
       DX.questionsReady = false;
       DX.partial = true;
-      DX.loadComplete = pool(jobs, 6).then(function () {
+      DX.loadComplete = pool(jobs, 4).then(function () {
         DX.dataLoad.complete = true;
         DX.dataLoad.incomplete = DX.dataLoad.questionFilesFailed.length > 0 || DX.dataLoad.termFilesFailed.length > 0;
         DX.loadingQuestions = false;
