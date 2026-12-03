@@ -32,7 +32,7 @@ function bootLoader(withFailures = true) {
   const context = {
     window: { DX }, document: { addEventListener() {}, createElement: () => ({}) }, localStorage: { getItem: () => null, setItem() {} },
     fetch, console: { warn() {}, error() {} }, Promise, Date, Math, JSON,
-    setTimeout: () => 1, clearTimeout() {}
+    setTimeout: (fn, delay) => { if (delay !== 20000) fn(); return 1; }, clearTimeout() {}
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../js/data.js"), "utf8"), context);
   return { DX, captures };
