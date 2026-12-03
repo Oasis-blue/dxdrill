@@ -432,7 +432,7 @@
       if (P.view === "run" && P.run && !P.run.done && P.scope) {
         DX.store.set(KEY, { t: Date.now(), scope: P.scope, subs: P.subs, mode: P.mode, count: P.count, i: P.run.i,
           items: P.run.items.map(function (x) { return { id: x.q.id, order: x.order, pick: x.pick }; }) });
-      } else DX.store.set(KEY, null);
+      } else if (!P.resumeAvailable) DX.store.set(KEY, null);
     } catch (e) { }
   }
   function restoreRun(accept) {
