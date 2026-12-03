@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "phys-dialysis-diuretics",
+      "sub": "Renal replacement therapy",
+      "term": "Haemodialysis",
+      "clues": [
+        "A treatment that passes blood through an extracorporeal filter",
+        "Solutes move across a semipermeable membrane down concentration gradients",
+        "Fluid removal is achieved by a transmembrane pressure gradient"
+      ],
+      "forbidden": [
+        "kidney",
+        "dialyser",
+        "blood",
+        "peritoneal",
+        "ultrafiltration"
+      ]
+    },
+    {
+      "topic": "phys-dialysis-diuretics",
+      "sub": "Renal replacement therapy",
+      "term": "Peritoneal dialysis",
+      "clues": [
+        "A treatment that uses the lining of the abdominal cavity as a semipermeable exchange surface",
+        "Dialysis fluid is instilled into the abdominal cavity and later drained",
+        "Small solutes diffuse between peritoneal capillaries and the dialysate"
+      ],
+      "forbidden": [
+        "haemodialysis",
+        "abdomen",
+        "peritoneum",
+        "dialysate",
+        "catheter"
+      ]
+    },
+    {
+      "topic": "phys-dialysis-diuretics",
+      "sub": "Diuretic pharmacology",
+      "term": "Loop diuretic",
+      "clues": [
+        "A drug class that inhibits the sodium-potassium-chloride cotransporter in the thick ascending limb",
+        "It produces potent natriuresis and can increase urinary calcium and magnesium loss",
+        "Furosemide is a common example"
+      ],
+      "forbidden": [
+        "thiazide",
+        "NKCC2",
+        "furosemide",
+        "ascending",
+        "diuresis"
+      ]
+    },
+    {
+      "topic": "phys-dialysis-diuretics",
+      "sub": "Diuretic pharmacology",
+      "term": "Thiazide diuretic",
+      "clues": [
+        "A drug class that inhibits the sodium-chloride cotransporter in the early distal convoluted tubule",
+        "It increases sodium and water excretion while reducing urinary calcium excretion",
+        "Hydrochlorothiazide is a common example"
+      ],
+      "forbidden": [
+        "loop",
+        "NCC",
+        "hydrochlorothiazide",
+        "distal",
+        "diuresis"
+      ]
+    },
+    {
+      "topic": "phys-dialysis-diuretics",
+      "sub": "Dialysis and renal physiology",
+      "term": "Ultrafiltration",
+      "clues": [
+        "Movement of water across a membrane driven by a pressure gradient",
+        "It is used to remove excess fluid during renal replacement therapy",
+        "Its rate depends on the transmembrane pressure and membrane properties"
+      ],
+      "forbidden": [
+        "diffusion",
+        "osmosis",
+        "pressure",
+        "dialysis",
+        "fluid"
+      ]
+    }
+  ]
+}
