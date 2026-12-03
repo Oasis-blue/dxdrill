@@ -23,12 +23,12 @@
       "sub": "Inhibin",
       "q": "Which hormone released by Sertoli cells selectively suppresses pituitary FSH secretion?",
       "options": [
-        "Inhibin B",
         "Testosterone",
+        "Inhibin B",
         "Oestradiol",
         "Anti-diuretic hormone"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Sertoli cells secrete inhibin B, which provides negative feedback on the anterior pituitary to reduce FSH secretion. Testosterone from Leydig cells provides broader negative feedback through the hypothalamic-pituitary axis."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Leydig cell function",
       "q": "A man has selective failure of Leydig-cell function. Which endocrine change is most likely?",
       "options": [
-        "Reduced testosterone despite increased LH",
         "Reduced FSH with increased inhibin B",
         "Increased testosterone with suppressed LH",
+        "Reduced testosterone despite increased LH",
         "Increased progesterone secretion"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Leydig cells respond to LH by synthesising testosterone. Primary Leydig-cell failure lowers testosterone and reduces negative feedback, so LH generally rises.",
       "verified": false
     },
@@ -55,11 +55,11 @@
       "q": "Which ovarian cell type is primarily stimulated by LH to produce androgens that can be aromatised by granulosa cells?",
       "options": [
         "Granulosa cells",
-        "Theca interna cells",
         "Oocytes",
-        "Corpus albicans cells"
+        "Corpus albicans cells",
+        "Theca interna cells"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "LH stimulates theca interna cells to synthesise androgens. FSH stimulates granulosa-cell aromatase, which converts these androgens to oestrogens.",
       "verified": false
     },
@@ -70,12 +70,12 @@
       "sub": "Sertoli cell function",
       "q": "Which pituitary hormone directly supports Sertoli-cell function and promotes production of androgen-binding protein?",
       "options": [
-        "LH",
         "FSH",
+        "LH",
         "ACTH",
         "TSH"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "FSH acts on Sertoli cells, supporting spermatogenesis and stimulating production of androgen-binding protein and inhibin B.",
       "verified": false
     },
@@ -86,17 +86,435 @@
       "sub": "Ovarian cycle and luteal-phase hormones",
       "q": "A woman is examined 7 days after ovulation. Which hormonal pattern is most likely at this stage of a normal menstrual cycle?",
       "options": [
-        "Progesterone is near its peak because the corpus luteum is active",
         "Progesterone is at its lowest because the corpus luteum has regressed",
+        "Progesterone is near its peak because the corpus luteum is active",
         "LH remains at the preovulatory surge peak",
         "FSH is rising rapidly to recruit a new dominant follicle"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "After ovulation, the ruptured follicle becomes the corpus luteum, which secretes progesterone and estrogen. Progesterone rises during the luteal phase and is typically highest in the mid-luteal period, around a week after ovulation.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 81; original reworded practice item."
       ]
+    },
+    {
+      "id": "pe-gonadal-hormones-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Testosterone source",
+      "q": "In adult males, testosterone is produced predominantly by:",
+      "options": [
+        "Sertoli cells",
+        "Spermatogonia",
+        "Leydig cells",
+        "Prostate epithelium"
+      ],
+      "answer": 2,
+      "explain": "Leydig cells in the interstitial tissue of the testes synthesise testosterone in response to LH.",
+      "verified": false,
+      "open": {
+        "q": "In adult males, testosterone is produced predominantly by:",
+        "accept": [
+          "leydig cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "LH action",
+      "q": "In the male, luteinising hormone (LH) acts primarily on:",
+      "options": [
+        "Sertoli cells",
+        "Epididymal principal cells",
+        "Spermatids",
+        "Leydig cells"
+      ],
+      "answer": 3,
+      "explain": "LH stimulates Leydig cells to produce testosterone, which supports spermatogenesis and male reproductive function.",
+      "verified": false,
+      "open": {
+        "q": "In the male, luteinising hormone (LH) acts primarily on:",
+        "accept": [
+          "leydig cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "FSH action",
+      "q": "In the male, follicle-stimulating hormone (FSH) acts mainly on:",
+      "options": [
+        "Sertoli cells",
+        "Leydig cells",
+        "Prostate smooth muscle",
+        "Seminal vesicle epithelium"
+      ],
+      "answer": 0,
+      "explain": "FSH acts on Sertoli cells, supporting spermatogenesis and stimulating production of androgen-binding protein and inhibin B.",
+      "verified": false,
+      "open": {
+        "q": "In the male, follicle-stimulating hormone (FSH) acts mainly on:",
+        "accept": [
+          "sertoli cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Inhibin B",
+      "q": "Inhibin B from Sertoli cells selectively suppresses pituitary secretion of:",
+      "options": [
+        "LH",
+        "FSH",
+        "ACTH",
+        "TSH"
+      ],
+      "answer": 1,
+      "explain": "Inhibin B provides negative feedback on anterior pituitary FSH secretion and reflects Sertoli-cell and seminiferous-tubule activity.",
+      "verified": false,
+      "open": {
+        "q": "Inhibin B from Sertoli cells selectively suppresses pituitary secretion of:",
+        "accept": [
+          "fsh"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Androgen-binding protein",
+      "q": "Androgen-binding protein in the seminiferous tubules helps:",
+      "options": [
+        "Convert testosterone to oestrogen in the liver",
+        "Inhibit Sertoli-cell function",
+        "Maintain high local testosterone concentration",
+        "Transport sperm through the vas deferens"
+      ],
+      "answer": 2,
+      "explain": "Sertoli-cell androgen-binding protein binds testosterone and helps maintain the high intratubular androgen concentration needed for spermatogenesis.",
+      "verified": false,
+      "open": {
+        "q": "Androgen-binding protein in the seminiferous tubules helps:",
+        "accept": [
+          "maintain high local testosterone concentration"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oestrogen source",
+      "q": "In the ovarian follicle, granulosa cells convert theca-derived androgens to oestrogens using:",
+      "options": [
+        "5-alpha-reductase",
+        "17-beta-hydroxysteroid dehydrogenase alone",
+        "Desmolase",
+        "Aromatase"
+      ],
+      "answer": 3,
+      "explain": "FSH stimulates aromatase in granulosa cells, converting androgens supplied by LH-stimulated theca interna cells into oestrogens.",
+      "verified": false,
+      "open": {
+        "q": "In the ovarian follicle, granulosa cells convert theca-derived androgens to oestrogens using:",
+        "accept": [
+          "aromatase"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Two-cell two-gonadotropin model",
+      "q": "In the ovarian follicle, LH stimulates theca cells to produce:",
+      "options": [
+        "Androgens",
+        "Progesterone only",
+        "Inhibin only",
+        "Prolactin"
+      ],
+      "answer": 0,
+      "explain": "LH stimulates theca interna cells to synthesise androgens, which diffuse into granulosa cells and are aromatised to oestrogens under FSH stimulation.",
+      "verified": false,
+      "open": {
+        "q": "In the ovarian follicle, LH stimulates theca cells to produce:",
+        "accept": [
+          "androgens"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oestrogen feedback",
+      "q": "Sustained high oestradiol late in the follicular phase causes:",
+      "options": [
+        "Complete suppression of LH",
+        "Positive feedback and the LH surge",
+        "Immediate menstruation",
+        "Suppression of GnRH for the entire cycle"
+      ],
+      "answer": 1,
+      "explain": "Sustained high oestradiol from the dominant follicle switches to positive feedback, producing the mid-cycle LH surge that triggers ovulation.",
+      "verified": false,
+      "open": {
+        "q": "Sustained high oestradiol late in the follicular phase causes:",
+        "accept": [
+          "positive feedback and the lh surge"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "LH surge",
+      "q": "The immediate hormonal trigger for ovulation is the:",
+      "options": [
+        "Fall in prolactin",
+        "Rise in progesterone after implantation",
+        "LH surge",
+        "Peak in FSH alone"
+      ],
+      "answer": 2,
+      "explain": "The mid-cycle LH surge causes resumption of oocyte meiosis, follicular rupture and luteinisation.",
+      "verified": false,
+      "open": {
+        "q": "The immediate hormonal trigger for ovulation is the:",
+        "accept": [
+          "lh surge"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Corpus luteum",
+      "q": "After ovulation, the corpus luteum secretes predominantly:",
+      "options": [
+        "FSH",
+        "Oxytocin",
+        "Testosterone",
+        "Progesterone"
+      ],
+      "answer": 3,
+      "explain": "The corpus luteum produces progesterone, which converts the endometrium to a secretory state and supports early pregnancy.",
+      "verified": false,
+      "open": {
+        "q": "After ovulation, the corpus luteum secretes predominantly:",
+        "accept": [
+          "progesterone"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Progesterone",
+      "q": "Progesterone in the luteal phase primarily:",
+      "options": [
+        "Maintains a secretory endometrium",
+        "Triggers menstruation immediately",
+        "Causes the LH surge",
+        "Inhibits endometrial gland development"
+      ],
+      "answer": 0,
+      "explain": "Progesterone from the corpus luteum promotes secretory transformation of the endometrium and prepares it for implantation.",
+      "verified": false,
+      "open": {
+        "q": "Progesterone in the luteal phase primarily:",
+        "accept": [
+          "maintains a secretory endometrium"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Menopause",
+      "q": "The menopausal transition is associated with raised FSH because ovarian follicles produce less:",
+      "options": [
+        "ACTH and cortisol",
+        "Inhibin and oestradiol",
+        "TSH and thyroxine",
+        "Insulin and glucagon"
+      ],
+      "answer": 1,
+      "explain": "Declining ovarian follicular activity reduces oestradiol and inhibin feedback, allowing pituitary FSH to rise.",
+      "verified": false,
+      "open": {
+        "q": "The menopausal transition is associated with raised FSH because ovarian follicles produce less:",
+        "accept": [
+          "inhibin and oestradiol"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Placental hormones",
+      "q": "During pregnancy, the placenta becomes a major source of:",
+      "options": [
+        "FSH and LH",
+        "ADH and oxytocin",
+        "Oestrogens and progesterone",
+        "ACTH and TSH"
+      ],
+      "answer": 2,
+      "explain": "The placenta produces progesterone and oestrogens in increasing amounts during pregnancy, supporting the endometrium and maternal adaptations.",
+      "verified": false,
+      "open": {
+        "q": "During pregnancy, the placenta becomes a major source of:",
+        "accept": [
+          "oestrogens and progesterone"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "hCG",
+      "q": "Human chorionic gonadotropin maintains early pregnancy by stimulating the:",
+      "options": [
+        "Anterior pituitary",
+        "Adrenal medulla",
+        "Thyroid C cells",
+        "Corpus luteum"
+      ],
+      "answer": 3,
+      "explain": "hCG from trophoblast acts on LH receptors to maintain the corpus luteum and its progesterone secretion until placental steroid production is sufficient.",
+      "verified": false,
+      "open": {
+        "q": "Human chorionic gonadotropin maintains early pregnancy by stimulating the:",
+        "accept": [
+          "corpus luteum"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prolactin",
+      "q": "Prolactin secretion is normally under tonic inhibition by:",
+      "options": [
+        "Hypothalamic dopamine",
+        "GnRH",
+        "TRH alone",
+        "Oxytocin"
+      ],
+      "answer": 0,
+      "explain": "Dopamine from the hypothalamus tonically inhibits prolactin release. Suckling reduces dopaminergic inhibition and increases prolactin.",
+      "verified": false,
+      "open": {
+        "q": "Prolactin secretion is normally under tonic inhibition by:",
+        "accept": [
+          "hypothalamic dopamine"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Lactation",
+      "q": "During lactation, prolactin primarily stimulates:",
+      "options": [
+        "Milk ejection",
+        "Milk synthesis",
+        "Uterine contraction",
+        "Ovulation"
+      ],
+      "answer": 1,
+      "explain": "Prolactin acts on mammary alveolar cells to promote milk synthesis; oxytocin causes myoepithelial contraction and milk ejection.",
+      "verified": false,
+      "open": {
+        "q": "During lactation, prolactin primarily stimulates:",
+        "accept": [
+          "milk synthesis"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxytocin",
+      "q": "Milk ejection during breastfeeding is mediated by:",
+      "options": [
+        "Prolactin",
+        "Oestradiol",
+        "Oxytocin",
+        "FSH"
+      ],
+      "answer": 2,
+      "explain": "Suckling triggers hypothalamic oxytocin release from the posterior pituitary, causing contraction of mammary myoepithelial cells.",
+      "verified": false,
+      "open": {
+        "q": "Milk ejection during breastfeeding is mediated by:",
+        "accept": [
+          "oxytocin"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Polycystic ovary syndrome",
+      "q": "In many patients with polycystic ovary syndrome, increased ovarian androgen production is associated with:",
+      "options": [
+        "Complete absence of insulin",
+        "Excess FSH with absent LH",
+        "Reduced ovarian androgen synthesis",
+        "Increased LH drive and theca-cell activity"
+      ],
+      "answer": 3,
+      "explain": "Many patients with PCOS have increased LH pulse frequency and theca-cell androgen production; insulin resistance and hyperinsulinaemia can further amplify androgen excess.",
+      "verified": false,
+      "open": {
+        "q": "In many patients with polycystic ovary syndrome, increased ovarian androgen production is associated with:",
+        "accept": [
+          "increased lh drive and theca-cell activity"
+        ]
+      }
+    },
+    {
+      "id": "pe-gonadal-hormones-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hormonal contraception",
+      "q": "Combined oestrogen-progestin contraception prevents ovulation mainly by suppressing:",
+      "options": [
+        "FSH and LH secretion through negative feedback",
+        "ADH release",
+        "Prolactin secretion alone",
+        "Aldosterone secretion"
+      ],
+      "answer": 0,
+      "explain": "Combined hormonal contraception suppresses hypothalamic-pituitary gonadotropin release, preventing follicular maturation and the LH surge.",
+      "verified": false,
+      "open": {
+        "q": "Combined oestrogen-progestin contraception prevents ovulation mainly by suppressing:",
+        "accept": [
+          "fsh and lh secretion through negative feedback"
+        ]
+      }
     }
   ]
 }
