@@ -31,12 +31,12 @@
       "sub": "Epidemiological measures",
       "q": "The number of new cases of a disease occurring in a population over a specified period is measured by:",
       "options": [
-        "Incidence",
         "Prevalence",
         "Case fatality",
+        "Incidence",
         "Mortality proportion"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Incidence measures new cases occurring over a defined period, while prevalence measures all existing cases at a point or over a period.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Diagnostic test performance",
       "q": "A screening test correctly identifies 90 of 100 people who truly have a disease. Its sensitivity is:",
       "options": [
-        "90%",
         "10%",
+        "90%",
         "50%",
         "100%"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Sensitivity is the proportion of people with disease who test positive: true positives divided by all people with disease.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Diagnostic test performance",
       "q": "A test correctly returns a negative result in 180 of 200 people without disease. Its specificity is:",
       "options": [
-        "90%",
         "10%",
         "80%",
-        "95%"
+        "95%",
+        "90%"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Specificity is the proportion of people without disease who test negative: true negatives divided by all people without disease.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Predictive values",
       "q": "If disease prevalence increases while sensitivity and specificity remain unchanged, the positive predictive value generally:",
       "options": [
-        "Increases",
         "Decreases",
+        "Increases",
         "Remains exactly the same",
         "Becomes zero"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Positive predictive value depends on prevalence; with higher prevalence, a positive result is more likely to be a true positive.",
       "verified": false,
       "open": {
@@ -123,12 +123,12 @@
       "sub": "Hypothesis testing",
       "q": "A p-value is best interpreted as:",
       "options": [
-        "The probability, assuming the null hypothesis and model are true, of observing results at least as extreme as those obtained",
         "The probability that the null hypothesis is true",
         "The probability that the study result will replicate",
-        "The size of the treatment effect"
+        "The size of the treatment effect",
+        "The probability, assuming the null hypothesis and model are true, of observing results at least as extreme as those obtained"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A p-value describes the compatibility of the observed data with the null model; it is not the probability that the null hypothesis is true.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Confidence intervals",
       "q": "A 95% confidence interval is best understood as:",
       "options": [
-        "A range produced by a method that would contain the true parameter in 95% of repeated samples",
         "A range containing 95% of individual patient values",
         "A 95% probability that this fixed interval contains the parameter",
+        "A range produced by a method that would contain the true parameter in 95% of repeated samples",
         "A guarantee that the result is clinically important"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "In repeated sampling, 95% of intervals constructed by the same valid method would contain the fixed true parameter.",
       "verified": false,
       "open": {
