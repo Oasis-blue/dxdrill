@@ -1,6 +1,6 @@
 /* DxDrill service worker: lets the site open and run with no connection.
    Bump VERSION whenever you change files in js/, css/ or index.html so phones pick up the new code. */
-var VERSION = "dxdrill-v15.74";
+var VERSION = "dxdrill-v15.75";
 var IMG = "dxdrill-img";   /* pictures live in their own cache that is kept when VERSION changes, so a bad connection after an update does not lose them */
 var SHELL = [
   "./", "index.html", "help.html", "checker.html", "tf-checker.html", "manifest.webmanifest", "css/style.css",
@@ -13,26 +13,34 @@ var NETWORK_WAIT = 1500; /* on a slow connection, use the saved copy after 4 sec
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (cache) {
+    /* Keep install traffic small enough for mobile connections. */
+    function runLimited(items, limit, worker) {
+      var next = 0;
+      return Promise.all(new Array(Math.min(limit, items.length)).fill(0).map(function () {
+        return (function run() {
+          if (next >= items.length) return Promise.resolve();
+          var item = items[next++];
+          return Promise.resolve(worker(item)).then(run);
+        })();
+      }));
+    }
     /* Do not activate a new app shell if one of its scripts failed to cache. Otherwise the
        router can load without a page module (for example js/exam.js) and show a false
-       "file missing" error. Non-critical assets may still fail without blocking install. */
-    var shell = Promise.all(SHELL.map(function (u) {
+       "file missing" error. Download shell files in a small queue, not all at once. */
+    var shell = runLimited(SHELL, 3, function (u) {
       return cache.add(new Request(u, { cache: "reload" })).catch(function (err) {
-        if (/\.js$/i.test(u) || u === "index.html" || u === "css/style.css") throw err;
+        if (/\\.js$/i.test(u) || u === "index.html" || u === "css/style.css") throw err;
       });
-    }));
-    /* Every question and term file listed in data/manifest.json is saved too, so new topics need no change here. */
-    var data = fetch("data/manifest.json", { cache: "reload" }).then(function (r) { return r.json(); }).then(function (m) {
-      var urls = (m.questions || []).map(function (f) { return "data/questions/" + f + ".json"; })
-        .concat((m.terms || []).map(function (f) { return "data/" + f + ".json"; }));
-      return Promise.all(urls.map(function (u) { return cache.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
-    }).catch(function () {});
+    });
+    /* Question and term files are cached lazily by networkFirst() as the app loads them.
+       Pre-downloading all 518 files during install overwhelms slow mobile connections and
+       delays service-worker activation. */
     /* The scripts and fonts from other sites are saved on a best-effort basis. */
     var cdn = Promise.all([
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
     ].map(function (u) { return fetch(u).then(function (r) { if (r.ok) return cache.put(u, r); }).catch(function () {}); }));
-    return Promise.all([shell, data, cdn]);
+    return Promise.all([shell, cdn]);
   }).then(function () { return self.skipWaiting(); }).catch(function (err) {
     return self.clients.matchAll({ includeUncontrolled: true }).then(function (clients) {
       clients.forEach(function (client) {
