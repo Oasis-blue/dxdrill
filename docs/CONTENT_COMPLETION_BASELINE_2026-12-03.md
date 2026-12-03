@@ -555,3 +555,30 @@ The new material includes interpretation limits for common tests, not just memor
 | Terms files listed in manifest | 182 |
 
 Pathology now has 21 remaining MCQ/terms topic gaps and 26 remaining T/F gaps.
+
+
+## Batch 18 — fifth Pathology content batch
+
+Added five Haematology topics:
+
+- 40 MCQs and 25 terminology prompts across haemolytic anaemias/haemoglobinopathies, aplastic anaemia/leukaemias/lymphomas, myeloproliferative disorders/myeloma, blood groups/transfusion, and thrombosis.
+- 15 source-linked T/F stems (60 statements) across the same five topics.
+
+The MCQs have balanced answer positions and accepted open-answer synonyms. Terminology clues were checked for answer leakage. Generated material remains unverified.
+
+### Current coverage after batch 18
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 178 |
+| Topics still missing an MCQ file | 180 |
+| Terms topic files | 178 |
+| Topics still missing a terms file | 180 |
+| T/F stems in the banks | 695 |
+| Curriculum topics represented in T/F | 180 |
+| Topics still missing T/F coverage | 178 |
+| MCQ files listed in manifest | 206 |
+| Terms files listed in manifest | 187 |
+
+Pathology now has 16 remaining MCQ/terms topic gaps and 21 remaining T/F gaps.
