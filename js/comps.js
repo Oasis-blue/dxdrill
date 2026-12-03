@@ -278,8 +278,14 @@
     var c = K.cur, R = K.res;
     var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back to competitions</button></div><header><p class="eyebrow">Provisional result</p><h1>' + esc(c.name) + '</h1></header>';
     if (K.busy || !R) return head + '<p class="muted">Loading your score…</p>';
-    var score = '<section class="cmp"><h3>Your provisional score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal score only. The leaderboard, class rankings, correct answers and explanations will be available when the challenge closes.</p></section>';
-    return head + score;
+    var score = '<section class="cmp"><h3>Your provisional score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal score only. The leaderboard and class rankings will be available when the challenge closes.</p>' +
+      (c.review_while_open ? '<div class="row tight"><button class="btn primary" data-act="review"' + (K.busy ? " disabled" : "") + '>Review my answers</button></div>' : '<p class="muted">Answer review opens when the challenge closes.</p>') + '</section>';
+    var review = !K.review ? "" : '<section class="section stack"><h2>Your answers</h2>' + K.review.map(function (x) {
+      var L = ["A", "B", "C", "D"];
+      return '<div class="cmp"><span class="tag">Question ' + (x.idx + 1) + ' · ' + (x.was_correct ? "correct" : x.your_choice < 0 ? "out of time" : "wrong") + '</span><p>' + esc(x.q_text) + '</p>' +
+        x.q_options.map(function (o, i) { return '<div class="copt' + (i === x.right_answer ? " right" : "") + (i === x.your_choice ? " mine" : "") + '"><b>' + L[i] + '</b> ' + esc(o) + (i === x.your_choice ? " (your answer)" : "") + '</div>'; }).join("") +
+        (x.explain ? '<p class="why">' + esc(x.explain) + '</p>' : "") + '</div>'; }).join("") + '</section>';
+    return head + score + review;
   }
 
   function resultsHtml() {
