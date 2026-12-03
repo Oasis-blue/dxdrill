@@ -446,3 +446,31 @@ Added the six remaining Pharmacology topics:
 | **Total** | **205** | **205** | **196** |
 
 At this point, Anatomy, Physiology, Biochemistry, Behavioural Sciences and Pharmacology have no missing topic files for their applicable content types. The remaining file-coverage work is concentrated in Pathology, the clinical specialties, Community/Family Medicine, Radiology and Medical Ethics.
+
+
+## Batch 14 — first Pathology content batch
+
+Added five high-yield systemic Pathology topics:
+
+- 40 MCQs across cardiovascular, central nervous system, alimentary/hepatobiliary, endocrine and respiratory pathology.
+- 25 terminology prompts across the same five topics.
+- No additional T/F stems were needed because these five topics already had T/F coverage.
+
+The MCQs have balanced answer-key positions and accepted open-answer synonyms. The terminology clues were checked for answer leakage. All generated questions remain unverified.
+
+### Current coverage after batch 14
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 158 |
+| Topics still missing an MCQ file | 200 |
+| Terms topic files | 158 |
+| Topics still missing a terms file | 200 |
+| T/F stems in the banks | 641 |
+| Curriculum topics represented in T/F | 162 |
+| Topics still missing T/F coverage | 196 |
+| MCQ files listed in manifest | 182 |
+| Terms files listed in manifest | 167 |
+
+Pathology now has 36 remaining MCQ/terms topic gaps and 39 remaining T/F gaps.
