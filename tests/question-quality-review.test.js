@@ -19,7 +19,10 @@ const reviewedBanks = [
   "pb-blood-groups",
   "ba-molecular-biology",
   "ba-immunochemistry",
-  "ba-biomembranes"
+  "ba-biomembranes",
+  "bc-enzymes-and-bioenergetics",
+  "bc-inborn-errors-of-metabolism",
+  "ba-body-fluids-and-blood-clotting"
 ];
 
 for (const topic of reviewedBanks) {
