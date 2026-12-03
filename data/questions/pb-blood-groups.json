@@ -57,7 +57,13 @@
       ],
       "answer": 2,
       "explain": "The possible genotypes are IᴬIᴬ, Iᴬi, Iᴬi and ii; therefore one quarter of offspring are expected to have group O.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Two parents are both heterozygous for blood group A (Iᴬi). What is the probability that their child will have blood group O?",
+        "accept": [
+          "25%"
+        ]
+      }
     },
     {
       "id": "pb-blood-groups-004",
@@ -95,7 +101,13 @@
       ],
       "answer": 3,
       "explain": "Group O erythrocytes lack A and B transferase-modified antigens and retain H substance. Naturally occurring anti-A and/or anti-B antibodies are usually predominantly IgM.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which statement about the ABO blood group system is correct?",
+        "accept": [
+          "o red cells lack a and b antigens on their surface"
+        ]
+      }
     },
     {
       "id": "pb-blood-groups-006",
@@ -135,7 +147,7 @@
       "explain": "Group A red cells express A antigen, while plasma normally contains anti-B antibodies.",
       "verified": false,
       "open": {
-        "q": "A person with blood group A normally has which ABO antibody in plasma?",
+        "q": "A person with blood group A normally has which ABO antibody in plasma? ",
         "accept": [
           "anti-b"
         ]
@@ -179,7 +191,7 @@
       "explain": "Group AB red cells express both A and B antigens. Because the corresponding ABO antibodies are absent, AB individuals are universal recipients for ABO-compatible red-cell transfusion.",
       "verified": false,
       "open": {
-        "q": "Which ABO group has both A and B antigens on red cells and neither anti-A nor anti-B in plasma?",
+        "q": "Which ABO group has both A and B antigens on red cells and neither anti-A nor anti-B in plasma? ",
         "accept": [
           "ab"
         ]
@@ -421,7 +433,7 @@
       "explain": "O-negative red cells lack A, B and D antigens and are commonly used for emergency red-cell transfusion when the recipient's group is unknown, subject to local protocols.",
       "verified": false,
       "open": {
-        "q": "For emergency red-cell transfusion when the ABO group is unknown, which group is generally preferred?",
+        "q": "For emergency red-cell transfusion when the ABO group is unknown, which group is generally preferred? ",
         "accept": [
           "o negative"
         ]
@@ -443,7 +455,7 @@
       "explain": "AB plasma lacks anti-A and anti-B antibodies, making it broadly compatible with recipients of different ABO red-cell groups.",
       "verified": false,
       "open": {
-        "q": "Which ABO group is generally considered the universal plasma donor?",
+        "q": "Which ABO group is generally considered the universal plasma donor? ",
         "accept": [
           "ab"
         ]
@@ -531,7 +543,7 @@
       "explain": "The AB parent can pass A or B, while the O parent passes O. Children can therefore be group A (AO) or group B (BO), but not AB or O.",
       "verified": false,
       "open": {
-        "q": "If one parent is group AB and the other is group O, which ABO phenotypes are possible in their children?",
+        "q": "If one parent is group AB and the other is group O, which ABO phenotypes are possible in their children? ",
         "accept": [
           "a or b"
         ]
