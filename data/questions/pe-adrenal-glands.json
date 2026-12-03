@@ -8,12 +8,12 @@
       "sub": "Adrenal cortex",
       "q": "A patient with primary adrenal insufficiency has hypotension, hyponatraemia and hyperkalaemia. Which hormonal deficiency is chiefly responsible for the electrolyte abnormalities?",
       "options": [
-        "Cortisol",
         "Aldosterone",
+        "Cortisol",
         "Adrenaline",
         "Dehydroepiandrosterone"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Aldosterone promotes sodium reabsorption and potassium secretion in the distal nephron. Deficiency causes renal sodium loss, reduced extracellular fluid volume and impaired potassium excretion, producing hyponatraemia and hyperkalaemia."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Cortisol secretion",
       "q": "Which pattern is expected after prolonged administration of exogenous glucocorticoids?",
       "options": [
-        "Suppression of hypothalamic CRH and pituitary ACTH",
         "Increased CRH and ACTH secretion",
         "Selective stimulation of aldosterone with no feedback",
+        "Suppression of hypothalamic CRH and pituitary ACTH",
         "Increased adrenal androgen synthesis from ACTH stimulation"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Exogenous glucocorticoids exert negative feedback on hypothalamic CRH and pituitary ACTH. Prolonged suppression can cause adrenal cortical atrophy.",
       "verified": false
     },
@@ -54,12 +54,12 @@
       "sub": "Aldosterone regulation",
       "q": "In a healthy person, which factor is the principal direct regulator of aldosterone secretion during reduced effective circulating volume?",
       "options": [
-        "Angiotensin II",
         "Plasma glucose",
         "Thyroid-stimulating hormone",
-        "Prolactin"
+        "Prolactin",
+        "Angiotensin II"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Reduced renal perfusion promotes renin release and angiotensin II formation. Angiotensin II directly stimulates zona glomerulosa cells; increased plasma potassium is another major stimulus.",
       "verified": false
     },
@@ -70,12 +70,12 @@
       "sub": "Adrenal cortex zones",
       "q": "Which adrenal cortical zone is primarily responsible for secretion of cortisol?",
       "options": [
-        "Zona glomerulosa",
         "Zona fasciculata",
+        "Zona glomerulosa",
         "Zona reticularis",
         "Adrenal medulla"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The zona fasciculata is the principal source of glucocorticoids, especially cortisol. The zona glomerulosa produces mineralocorticoids and the zona reticularis adrenal androgens.",
       "verified": false
     },
@@ -106,17 +106,413 @@
       "sub": "Adrenal steroid metabolism and mineralocorticoid action",
       "q": "A 19-year-old man has hypertension, hypokalaemia, metabolic alkalosis and suppressed renin and aldosterone. Genetic testing reveals deficiency of renal 11β-hydroxysteroid dehydrogenase type 2. Which mechanism explains his findings?",
       "options": [
-        "Cortisol is not converted to cortisone in mineralocorticoid-sensitive tissues and can activate mineralocorticoid receptors",
         "Aldosterone synthesis is increased by excess ACTH",
         "Cortisol cannot bind glucocorticoid receptors",
+        "Cortisol is not converted to cortisone in mineralocorticoid-sensitive tissues and can activate mineralocorticoid receptors",
         "Renal sodium reabsorption is blocked in the collecting duct"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "11β-HSD2 normally converts cortisol to cortisone in mineralocorticoid-sensitive tissues, protecting the mineralocorticoid receptor from cortisol. Deficiency allows cortisol to activate the receptor, causing sodium retention, potassium and hydrogen loss, hypertension, and suppression of renin and aldosterone.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 77; original reworded practice item."
       ]
+    },
+    {
+      "id": "pe-adrenal-glands-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal cortex",
+      "q": "Which adrenal cortical zone secretes aldosterone? ",
+      "options": [
+        "Zona fasciculata",
+        "Zona reticularis",
+        "Adrenal medulla",
+        "Zona glomerulosa"
+      ],
+      "answer": 3,
+      "explain": "The zona glomerulosa secretes mineralocorticoids, principally aldosterone, under regulation by angiotensin II and plasma potassium.",
+      "verified": false,
+      "open": {
+        "q": "Which adrenal cortical zone secretes aldosterone?",
+        "accept": [
+          "zona glomerulosa"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal cortex",
+      "q": "Cortisol is produced predominantly by the:",
+      "options": [
+        "Zona fasciculata",
+        "Zona glomerulosa",
+        "Zona reticularis",
+        "Adrenal medulla"
+      ],
+      "answer": 0,
+      "explain": "The zona fasciculata is the middle and largest adrenal cortical zone and produces glucocorticoids, especially cortisol.",
+      "verified": false,
+      "open": {
+        "q": "Cortisol is produced predominantly by the:",
+        "accept": [
+          "zona fasciculata"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal androgens",
+      "q": "The adrenal cortical zone that produces significant amounts of adrenal androgens is the:",
+      "options": [
+        "Zona glomerulosa",
+        "Zona reticularis",
+        "Zona fasciculata",
+        "Medulla"
+      ],
+      "answer": 1,
+      "explain": "The zona reticularis produces adrenal androgens such as DHEA and androstenedione.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal cortical zone that produces significant amounts of adrenal androgens is the:",
+        "accept": [
+          "zona reticularis"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Aldosterone action",
+      "q": "Aldosterone increases sodium reabsorption mainly in the:",
+      "options": [
+        "Proximal convoluted tubule only",
+        "Thin descending limb",
+        "Late distal tubule and collecting duct",
+        "Glomerular capsule"
+      ],
+      "answer": 2,
+      "explain": "Aldosterone acts on principal cells in the late distal nephron, increasing ENaC and Na+/K+-ATPase activity and promoting sodium retention and potassium secretion.",
+      "verified": false,
+      "open": {
+        "q": "Aldosterone increases sodium reabsorption mainly in the:",
+        "accept": [
+          "late distal tubule and collecting duct"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Aldosterone stimulus",
+      "q": "The strongest physiological stimulus for aldosterone secretion is usually:",
+      "options": [
+        "Low plasma potassium",
+        "Reduced ACTH only",
+        "Raised plasma calcium",
+        "Angiotensin II and raised plasma potassium"
+      ],
+      "answer": 3,
+      "explain": "Angiotensin II and hyperkalaemia are the principal regulators of aldosterone secretion; ACTH has a smaller permissive effect.",
+      "verified": false,
+      "open": {
+        "q": "The strongest physiological stimulus for aldosterone secretion is usually:",
+        "accept": [
+          "angiotensin ii and raised plasma potassium"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cortisol",
+      "q": "Cortisol supports the response to stress partly by:",
+      "options": [
+        "Increasing gluconeogenesis and maintaining vascular responsiveness to catecholamines",
+        "Suppressing hepatic glucose production",
+        "Increasing insulin sensitivity in all tissues",
+        "Inhibiting lipolysis in every tissue"
+      ],
+      "answer": 0,
+      "explain": "Cortisol increases gluconeogenesis, mobilises substrates and maintains vascular responsiveness to catecholamines, helping sustain blood pressure during stress.",
+      "verified": false,
+      "open": {
+        "q": "Cortisol supports the response to stress partly by:",
+        "accept": [
+          "increasing gluconeogenesis and maintaining vascular responsiveness to catecholamines"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cortisol feedback",
+      "q": "Cortisol exerts negative feedback on the hypothalamic-pituitary-adrenal axis by reducing:",
+      "options": [
+        "TSH and prolactin only",
+        "CRH and ACTH secretion",
+        "Renin and erythropoietin only",
+        "Insulin and glucagon equally"
+      ],
+      "answer": 1,
+      "explain": "Circulating cortisol suppresses hypothalamic CRH and pituitary ACTH release, limiting further adrenal stimulation.",
+      "verified": false,
+      "open": {
+        "q": "Cortisol exerts negative feedback on the hypothalamic-pituitary-adrenal axis by reducing:",
+        "accept": [
+          "crh and acth secretion"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal medulla",
+      "q": "The adrenal medulla secretes mainly:",
+      "options": [
+        "Cortisol and aldosterone",
+        "Insulin and glucagon",
+        "Adrenaline and noradrenaline",
+        "T3 and T4"
+      ],
+      "answer": 2,
+      "explain": "Chromaffin cells in the adrenal medulla release catecholamines, predominantly adrenaline and noradrenaline, during sympathetic activation.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal medulla secretes mainly:",
+        "accept": [
+          "adrenaline and noradrenaline"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Chromaffin cells",
+      "q": "Adrenal chromaffin cells are stimulated directly by:",
+      "options": [
+        "Postganglionic parasympathetic fibres",
+        "Somatic motor neurons",
+        "Vagal sensory fibres",
+        "Preganglionic sympathetic cholinergic fibres"
+      ],
+      "answer": 3,
+      "explain": "Preganglionic sympathetic neurons release acetylcholine onto nicotinic receptors on chromaffin cells, triggering catecholamine secretion.",
+      "verified": false,
+      "open": {
+        "q": "Adrenal chromaffin cells are stimulated directly by:",
+        "accept": [
+          "preganglionic sympathetic cholinergic fibres"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Catecholamine action",
+      "q": "Adrenaline increases cardiac output primarily through stimulation of:",
+      "options": [
+        "Beta-1 adrenergic receptors",
+        "Alpha-2 receptors",
+        "Muscarinic M2 receptors",
+        "Nicotinic receptors at the neuromuscular junction"
+      ],
+      "answer": 0,
+      "explain": "Adrenaline stimulates cardiac beta-1 receptors, increasing heart rate and contractility and thereby increasing cardiac output.",
+      "verified": false,
+      "open": {
+        "q": "Adrenaline increases cardiac output primarily through stimulation of:",
+        "accept": [
+          "beta-1 adrenergic receptors"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Phaeochromocytoma",
+      "q": "A patient has episodic headache, sweating, palpitations and severe hypertension. The likely tumour secretes:",
+      "options": [
+        "Aldosterone only",
+        "Catecholamines",
+        "Cortisol only",
+        "Parathyroid hormone"
+      ],
+      "answer": 1,
+      "explain": "Phaeochromocytoma is a catecholamine-secreting chromaffin-cell tumour that can cause episodic headache, sweating, palpitations and hypertension.",
+      "verified": false,
+      "open": {
+        "q": "A patient has episodic headache, sweating, palpitations and severe hypertension. The likely tumour secretes:",
+        "accept": [
+          "catecholamines"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Addison disease",
+      "q": "Primary adrenal insufficiency commonly causes:",
+      "options": [
+        "High cortisol and low ACTH",
+        "High aldosterone and low renin",
+        "Low cortisol, low aldosterone and raised ACTH",
+        "High cortisol and high aldosterone"
+      ],
+      "answer": 2,
+      "explain": "Primary adrenal cortical failure reduces cortisol and often aldosterone, while loss of cortisol feedback raises ACTH and may cause hyperpigmentation.",
+      "verified": false,
+      "open": {
+        "q": "Primary adrenal insufficiency commonly causes:",
+        "accept": [
+          "low cortisol, low aldosterone and raised acth"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cushing syndrome",
+      "q": "A patient with central obesity, proximal muscle weakness, easy bruising and purple striae most likely has excess:",
+      "options": [
+        "Aldosterone",
+        "Adrenaline",
+        "DHEA alone",
+        "Cortisol"
+      ],
+      "answer": 3,
+      "explain": "Cushing syndrome reflects chronic glucocorticoid excess, producing characteristic fat redistribution, muscle catabolism, skin thinning and metabolic effects.",
+      "verified": false,
+      "open": {
+        "q": "A patient with central obesity, proximal muscle weakness, easy bruising and purple striae most likely has excess:",
+        "accept": [
+          "cortisol"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Conn syndrome",
+      "q": "An aldosterone-producing adrenal adenoma typically causes:",
+      "options": [
+        "Hypertension with hypokalaemia and metabolic alkalosis",
+        "Hypotension with hyperkalaemia",
+        "Hyponatraemia and metabolic acidosis",
+        "Hypoglycaemia and hypercalcaemia"
+      ],
+      "answer": 0,
+      "explain": "Primary hyperaldosteronism increases sodium retention and potassium and hydrogen ion loss, causing hypertension, hypokalaemia and metabolic alkalosis.",
+      "verified": false,
+      "open": {
+        "q": "An aldosterone-producing adrenal adenoma typically causes:",
+        "accept": [
+          "hypertension with hypokalaemia and metabolic alkalosis"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal crisis",
+      "q": "Abrupt withdrawal of long-term glucocorticoid therapy can precipitate adrenal crisis because:",
+      "options": [
+        "Aldosterone secretion becomes permanently excessive",
+        "The hypothalamic-pituitary-adrenal axis is suppressed",
+        "The adrenal medulla stops producing catecholamines",
+        "Renin secretion is completely abolished"
+      ],
+      "answer": 1,
+      "explain": "Chronic exogenous glucocorticoids suppress CRH and ACTH, causing adrenal cortical atrophy. Abrupt withdrawal can leave inadequate cortisol during stress.",
+      "verified": false,
+      "open": {
+        "q": "Abrupt withdrawal of long-term glucocorticoid therapy can precipitate adrenal crisis because:",
+        "accept": [
+          "the hypothalamic-pituitary-adrenal axis is suppressed"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Stress response",
+      "q": "During acute stress, adrenal medullary catecholamine secretion is increased by:",
+      "options": [
+        "Parasympathetic activation",
+        "Reduced splanchnic nerve activity",
+        "Sympathetic nervous system activation",
+        "Inhibition of nicotinic receptors"
+      ],
+      "answer": 2,
+      "explain": "Sympathetic activation increases preganglionic cholinergic stimulation of adrenal chromaffin cells, rapidly releasing catecholamines.",
+      "verified": false,
+      "open": {
+        "q": "During acute stress, adrenal medullary catecholamine secretion is increased by:",
+        "accept": [
+          "sympathetic nervous system activation"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal development",
+      "q": "The adrenal cortex develops embryologically from:",
+      "options": [
+        "Neural crest",
+        "Endoderm",
+        "Surface ectoderm",
+        "Mesoderm"
+      ],
+      "answer": 3,
+      "explain": "The adrenal cortex is derived from mesoderm, whereas the adrenal medulla is derived from neural crest cells.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal cortex develops embryologically from:",
+        "accept": [
+          "mesoderm"
+        ]
+      }
+    },
+    {
+      "id": "pe-adrenal-glands-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal medulla development",
+      "q": "The adrenal medulla is derived from:",
+      "options": [
+        "Neural crest cells",
+        "Intermediate mesoderm",
+        "Endoderm",
+        "Paraxial mesoderm"
+      ],
+      "answer": 0,
+      "explain": "Neural crest cells migrate into the developing adrenal gland and differentiate into chromaffin cells of the medulla.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal medulla is derived from:",
+        "accept": [
+          "neural crest cells"
+        ]
+      }
     }
   ]
 }
