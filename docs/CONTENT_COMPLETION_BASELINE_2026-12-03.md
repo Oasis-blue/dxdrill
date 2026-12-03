@@ -582,3 +582,30 @@ The MCQs have balanced answer positions and accepted open-answer synonyms. Termi
 | Terms files listed in manifest | 187 |
 
 Pathology now has 16 remaining MCQ/terms topic gaps and 21 remaining T/F gaps.
+
+
+## Batch 19 — sixth Pathology content batch
+
+Added five further Haematology/Immunology/Microbiology topics:
+
+- 40 MCQs and 25 terminology prompts across anaemias, haemostasis/bleeding disorders, HLA/autoimmunity/immunodeficiency, vaccines/serology, and mycobacteria/chlamydia/rickettsia/venereology.
+- 9 source-linked T/F stems (36 statements) for the three topics that previously lacked T/F coverage: HLA/autoimmunity, vaccines/serology, and the selected bacterial pathogens.
+
+The anaemia and haemostasis topics already had T/F coverage. MCQ answer positions are balanced, accepted synonyms are present, and terminology clues were checked for answer leakage. Generated material remains unverified.
+
+### Current coverage after batch 19
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 183 |
+| Topics still missing an MCQ file | 175 |
+| Terms topic files | 183 |
+| Topics still missing a terms file | 175 |
+| T/F stems in the banks | 704 |
+| Curriculum topics represented in T/F | 183 |
+| Topics still missing T/F coverage | 175 |
+| MCQ files listed in manifest | 212 |
+| Terms files listed in manifest | 192 |
+
+Pathology now has 11 remaining MCQ/terms topic gaps and 18 remaining T/F gaps.
