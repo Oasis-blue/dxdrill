@@ -121,3 +121,33 @@ New topic IDs:
 | **Total** | **358** | **229** | **259** | **208** |
 
 These are still missing-file/topic counts, not a measure of how complete or correct existing banks are. A separate depth and quality audit remains necessary.
+
+
+## Batch 3 — cardiovascular and gastrointestinal physiology terminology
+
+Added five missing Physiology terminology files:
+
+- `pb-platelets-and-haemostasis`
+- `pb-blood-groups`
+- `pi-motor-functions-of-the-gi-tract`
+- `pi-digestion-and-absorption`
+- `pi-accessory-organs`
+
+This batch adds 25 terms. The associated MCQ and T/F banks already existed, so those were not duplicated.
+
+### Current topic-file coverage after batch 3
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 104 |
+| Topics still missing a terms file | 254 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 113 |
+
+The missing-term count is now 254: 20 Physiology topics remain without terminology files, alongside the remaining gaps in the other subjects. Existing file depth and academic correctness still need their own audit.
