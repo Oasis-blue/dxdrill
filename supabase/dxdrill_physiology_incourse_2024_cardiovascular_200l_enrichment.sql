@@ -36,7 +36,7 @@ targets as (
    else 'The QRS complex reflects spread of depolarisation through the ventricles.' end),
   jsonb_build_object('statement',case i.sort_order
    when 1 then 'The baroreceptor reflex is one of the rapid compensatory responses to a fall in arterial pressure.'
-   when 2 then 'Plasma colloid osmotic pressure tends to draw fluid into capillaries.'
+   when 2 then 'Plasma colloid osmotic pressure tends to draw fluid into the interstitial space.'
    when 3 then 'The foramen ovale connects the fetal pulmonary trunk directly to the descending aorta.'
    when 4 then 'On standing suddenly, venous pooling can transiently reduce venous return.'
    when 5 then 'A rise in arterial pressure generally promotes renal sodium and water excretion.'
