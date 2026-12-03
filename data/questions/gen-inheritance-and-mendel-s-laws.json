@@ -8,12 +8,12 @@
       "sub": "Mendelian inheritance",
       "q": "In a cross between two heterozygotes (Aa × Aa), what proportion of offspring is expected to be homozygous recessive?",
       "options": [
+        "One quarter",
         "One half",
         "Three quarters",
-        "One quarter",
         "All offspring"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "The genotype ratio is 1 AA : 2 Aa : 1 aa. One of four expected offspring is aa, assuming complete dominance and independent segregation.",
       "verified": false,
       "open": {
@@ -33,11 +33,11 @@
       "q": "The law of segregation states that:",
       "options": [
         "Dominant alleles always mutate into recessive alleles",
+        "Alleles of a gene separate during gamete formation",
         "Genes on different chromosomes are inherited together",
-        "Every trait is controlled by one gene",
-        "Alleles of a gene separate during gamete formation"
+        "Every trait is controlled by one gene"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "The two alleles at a locus segregate during meiosis so each gamete receives one allele. Fertilisation restores the pair.",
       "verified": false,
       "open": {
@@ -55,12 +55,12 @@
       "sub": "Pedigree analysis",
       "q": "A disorder appears in every generation, affects both sexes, and an affected heterozygous parent can transmit it to half of offspring. This pattern most strongly suggests:",
       "options": [
-        "Autosomal dominant inheritance",
         "Autosomal recessive inheritance",
         "Mitochondrial inheritance",
+        "Autosomal dominant inheritance",
         "Y-linked inheritance"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Vertical transmission across generations and equal sex distribution are typical of autosomal dominant inheritance, although pedigree interpretation must consider penetrance and family size.",
       "verified": false,
       "open": {
@@ -78,11 +78,11 @@
       "q": "A mother with blood group O and a father with blood group AB can have children with which ABO phenotypes?",
       "options": [
         "AB only",
-        "A or B",
         "O only",
-        "A, B, AB or O"
+        "A, B, AB or O",
+        "A or B"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "The O mother contributes an i allele; the AB father contributes either IA or IB. Expected offspring are IAi (group A) or IBi (group B).",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Genetic probability",
       "q": "Two unaffected parents have a child with an autosomal recessive disorder. If both are confirmed carriers, the risk that their next child will be affected is:",
       "options": [
+        "25%",
         "0%",
         "50%",
-        "25%",
         "75%"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "For Aa × Aa, each pregnancy has an independent 1/4 probability of aa. The previous child's outcome does not change the next pregnancy's probability.",
       "verified": false,
       "open": {
@@ -114,6 +114,446 @@
           "25%",
           "one in four",
           "1/4"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Autosomal dominant",
+      "q": "A disorder that appears in successive generations and affects males and females equally is suggestive of:",
+      "options": [
+        "Y-linked inheritance",
+        "Autosomal dominant inheritance",
+        "Mitochondrial inheritance only",
+        "Autosomal recessive inheritance in every case"
+      ],
+      "answer": 1,
+      "explain": "Autosomal dominant conditions often show vertical transmission, with affected individuals in successive generations and both sexes affected.",
+      "verified": false,
+      "open": {
+        "q": "A disorder that appears in successive generations and affects males and females equally is suggestive of:",
+        "accept": [
+          "autosomal dominant inheritance"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Autosomal recessive",
+      "q": "Two unaffected carrier parents have what probability of an affected child in each pregnancy for a fully penetrant autosomal recessive condition? ",
+      "options": [
+        "50%",
+        "75%",
+        "25%",
+        "100%"
+      ],
+      "answer": 2,
+      "explain": "For two heterozygous carriers, each pregnancy has a 1 in 4 chance of an affected child, a 1 in 2 chance of a carrier child and a 1 in 4 chance of an unaffected non-carrier child.",
+      "verified": false,
+      "open": {
+        "q": "Two unaffected carrier parents have what probability of an affected child in each pregnancy for a fully penetrant autosomal recessive condition?",
+        "accept": [
+          "25%"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "X-linked recessive",
+      "q": "An affected male with an X-linked recessive condition transmits the mutant X chromosome to:",
+      "options": [
+        "All sons and no daughters",
+        "Half of sons only",
+        "All children",
+        "All daughters and no sons"
+      ],
+      "answer": 3,
+      "explain": "An affected male passes his X chromosome to all daughters and his Y chromosome to all sons; daughters are usually carriers if the mother is unaffected.",
+      "verified": false,
+      "open": {
+        "q": "An affected male with an X-linked recessive condition transmits the mutant X chromosome to:",
+        "accept": [
+          "all daughters and no sons"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "X-linked dominant",
+      "q": "An affected father with an X-linked dominant condition transmits the variant to:",
+      "options": [
+        "All daughters and no sons",
+        "All sons and no daughters",
+        "Half of daughters only",
+        "No children"
+      ],
+      "answer": 0,
+      "explain": "An affected father gives his X chromosome to every daughter and his Y chromosome to every son, so all daughters and no sons inherit the variant.",
+      "verified": false,
+      "open": {
+        "q": "An affected father with an X-linked dominant condition transmits the variant to:",
+        "accept": [
+          "all daughters and no sons"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Y-linked inheritance",
+      "q": "A Y-linked trait is transmitted from:",
+      "options": [
+        "Mother to all daughters",
+        "Father to all sons",
+        "Father to all daughters",
+        "Mother to all sons"
+      ],
+      "answer": 1,
+      "explain": "Y-linked variants pass from father to son because only males inherit the paternal Y chromosome.",
+      "verified": false,
+      "open": {
+        "q": "A Y-linked trait is transmitted from:",
+        "accept": [
+          "father to all sons"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Mitochondrial inheritance",
+      "q": "Mitochondrial DNA is usually inherited from the:",
+      "options": [
+        "Father",
+        "Both parents equally",
+        "Mother",
+        "Paternal grandfather only"
+      ],
+      "answer": 2,
+      "explain": "Most mitochondria in the embryo are derived from the oocyte, so mitochondrial DNA is usually maternally inherited.",
+      "verified": false,
+      "open": {
+        "q": "Mitochondrial DNA is usually inherited from the:",
+        "accept": [
+          "mother"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Penetrance",
+      "q": "Penetrance describes the:",
+      "options": [
+        "Severity of disease in an affected person",
+        "Number of genes on a chromosome",
+        "Rate of DNA replication",
+        "Proportion of individuals with a genotype who express the associated phenotype"
+      ],
+      "answer": 3,
+      "explain": "Penetrance is the proportion of people with a particular genotype who show the associated phenotype.",
+      "verified": false,
+      "open": {
+        "q": "Penetrance describes the:",
+        "accept": [
+          "proportion of individuals with a genotype who express the associated phenotype"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Expressivity",
+      "q": "Variable expressivity refers to:",
+      "options": [
+        "Different degrees or manifestations of a phenotype among people with the same genotype",
+        "Failure of a genotype to appear in any individual",
+        "Inheritance through mitochondria only",
+        "A change in chromosome number"
+      ],
+      "answer": 0,
+      "explain": "Variable expressivity means affected individuals with the same genotype can show different severity or features.",
+      "verified": false,
+      "open": {
+        "q": "Variable expressivity refers to:",
+        "accept": [
+          "different degrees or manifestations of a phenotype among people with the same genotype"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Codominance",
+      "q": "ABO blood group AB is an example of:",
+      "options": [
+        "Incomplete dominance",
+        "Codominance",
+        "Y-linked inheritance",
+        "Mitochondrial inheritance"
+      ],
+      "answer": 1,
+      "explain": "In codominance, both alleles are expressed in the heterozygote; individuals with genotype IAIB express both A and B antigens.",
+      "verified": false,
+      "open": {
+        "q": "ABO blood group AB is an example of:",
+        "accept": [
+          "codominance"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Incomplete dominance",
+      "q": "Incomplete dominance occurs when the heterozygote has:",
+      "options": [
+        "Only the dominant phenotype",
+        "Only the recessive phenotype",
+        "An intermediate phenotype",
+        "No phenotype"
+      ],
+      "answer": 2,
+      "explain": "In incomplete dominance, the heterozygote has an intermediate phenotype, as seen in some flower-colour examples.",
+      "verified": false,
+      "open": {
+        "q": "Incomplete dominance occurs when the heterozygote has:",
+        "accept": [
+          "an intermediate phenotype"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Mendel's segregation",
+      "q": "Mendel's law of segregation states that:",
+      "options": [
+        "All genes assort together",
+        "Dominant alleles are always more common",
+        "Mutations occur only during meiosis",
+        "The two alleles at a locus separate during gamete formation"
+      ],
+      "answer": 3,
+      "explain": "The two alleles of a gene segregate during gamete formation so each gamete receives one allele.",
+      "verified": false,
+      "open": {
+        "q": "Mendel's law of segregation states that:",
+        "accept": [
+          "the two alleles at a locus separate during gamete formation"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Independent assortment",
+      "q": "Mendel's law of independent assortment applies most directly to genes that:",
+      "options": [
+        "Are unlinked or sufficiently far apart on different chromosomes",
+        "Are always adjacent on the same chromosome",
+        "Are mitochondrial",
+        "Are present only on the Y chromosome"
+      ],
+      "answer": 0,
+      "explain": "Alleles of different genes assort independently when the loci are unlinked or sufficiently far apart to recombine freely.",
+      "verified": false,
+      "open": {
+        "q": "Mendel's law of independent assortment applies most directly to genes that:",
+        "accept": [
+          "are unlinked or sufficiently far apart on different chromosomes"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Linkage",
+      "q": "Genes located close together on the same chromosome tend to:",
+      "options": [
+        "Assort independently in every meiosis",
+        "Be inherited together more often",
+        "Never undergo recombination",
+        "Be expressed only in males"
+      ],
+      "answer": 1,
+      "explain": "Linked genes are physically close on the same chromosome and are less likely to be separated by crossing over.",
+      "verified": false,
+      "open": {
+        "q": "Genes located close together on the same chromosome tend to:",
+        "accept": [
+          "be inherited together more often"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Recombination frequency",
+      "q": "A recombination frequency of 1% corresponds approximately to:",
+      "options": [
+        "Ten centimorgans",
+        "One megabase in all cases",
+        "One centimorgan",
+        "One chromosome"
+      ],
+      "answer": 2,
+      "explain": "One percent recombination is approximately one map unit or centimorgan, although physical distance per centimorgan varies across the genome.",
+      "verified": false,
+      "open": {
+        "q": "A recombination frequency of 1% corresponds approximately to:",
+        "accept": [
+          "one centimorgan"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hardy-Weinberg",
+      "q": "For a two-allele locus under Hardy-Weinberg equilibrium, the genotype frequencies are represented by:",
+      "options": [
+        "p + q = 2",
+        "p² + q² = 2pq",
+        "p + q = 0",
+        "p² + 2pq + q² = 1"
+      ],
+      "answer": 3,
+      "explain": "For allele frequencies p and q, with p+q=1, expected genotype frequencies are p², 2pq and q².",
+      "verified": false,
+      "open": {
+        "q": "For a two-allele locus under Hardy-Weinberg equilibrium, the genotype frequencies are represented by:",
+        "accept": [
+          "p² + 2pq + q² = 1"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carrier frequency",
+      "q": "In a population at Hardy-Weinberg equilibrium, the heterozygote frequency is:",
+      "options": [
+        "2pq",
+        "p²",
+        "q²",
+        "p+q"
+      ],
+      "answer": 0,
+      "explain": "The heterozygote frequency for two alleles is 2pq; this is useful for estimating carrier frequency in recessive disorders.",
+      "verified": false,
+      "open": {
+        "q": "In a population at Hardy-Weinberg equilibrium, the heterozygote frequency is:",
+        "accept": [
+          "2pq"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Consanguinity",
+      "q": "Consanguinity increases the risk of autosomal recessive disease because related partners are more likely to:",
+      "options": [
+        "Have identical mitochondrial DNA in all cases",
+        "Share alleles inherited from a common ancestor",
+        "Carry dominant variants only",
+        "Produce aneuploid gametes"
+      ],
+      "answer": 1,
+      "explain": "Related individuals have an increased probability of carrying the same rare recessive allele inherited from a common ancestor.",
+      "verified": false,
+      "open": {
+        "q": "Consanguinity increases the risk of autosomal recessive disease because related partners are more likely to:",
+        "accept": [
+          "share alleles inherited from a common ancestor"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Anticipation",
+      "q": "Anticipation in some genetic disorders is associated with:",
+      "options": [
+        "Deletion of all mitochondrial DNA",
+        "Loss of an entire chromosome in every generation",
+        "Expansion of unstable nucleotide repeats across generations",
+        "Only environmental exposure"
+      ],
+      "answer": 2,
+      "explain": "Repeat expansion disorders can show anticipation, with earlier onset or increased severity in successive generations as repeat length expands.",
+      "verified": false,
+      "open": {
+        "q": "Anticipation in some genetic disorders is associated with:",
+        "accept": [
+          "expansion of unstable nucleotide repeats across generations"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Genomic imprinting",
+      "q": "Genomic imprinting refers to:",
+      "options": [
+        "Expression of both alleles equally in all tissues",
+        "Inheritance through the Y chromosome only",
+        "Random chromosome loss in meiosis",
+        "Parent-of-origin-specific gene expression due to epigenetic marking"
+      ],
+      "answer": 3,
+      "explain": "Imprinting causes expression to depend on whether an allele was inherited from the mother or father, through epigenetic marks such as DNA methylation.",
+      "verified": false,
+      "open": {
+        "q": "Genomic imprinting refers to:",
+        "accept": [
+          "parent-of-origin-specific gene expression due to epigenetic marking"
+        ]
+      }
+    },
+    {
+      "id": "gen-inheritance-and-mendel-s-laws-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pedigree analysis",
+      "q": "A pedigree is most useful for:",
+      "options": [
+        "Recognising inheritance patterns across generations",
+        "Measuring serum hormone concentration",
+        "Detecting all chromosomal deletions directly",
+        "Determining drug clearance"
+      ],
+      "answer": 0,
+      "explain": "Pedigrees organise family history and help infer inheritance patterns, estimate recurrence risks and identify relatives who may benefit from testing.",
+      "verified": false,
+      "open": {
+        "q": "A pedigree is most useful for:",
+        "accept": [
+          "recognising inheritance patterns across generations"
         ]
       }
     }
