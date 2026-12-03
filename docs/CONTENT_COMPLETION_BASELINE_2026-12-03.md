@@ -363,3 +363,37 @@ All MCQs have balanced answer-key positions and open-answer synonyms. New materi
 | Terms files listed in manifest | 146 |
 
 Pharmacology now has 16 remaining MCQ/terms topic gaps and 7 remaining T/F gaps.
+
+
+## Batch 11 — second Pharmacology content batch
+
+Added five systemic Pharmacology topics:
+
+- 40 MCQs and 25 terminology prompts across blood/coagulation drugs, cardiovascular drugs, diuretics, antibacterial drugs, and antifungal/antiviral/antiprotozoal drugs.
+- No additional T/F stems were needed because these five topics already had T/F coverage.
+
+## Batch 12 — third Pharmacology content batch
+
+Added another five Pharmacology topics:
+
+- 40 MCQs and 25 terminology prompts across antimalarial/anthelmintic drugs, cancer chemotherapy, anaesthetics/neuromuscular blockers, anticonvulsants/Parkinsonism drugs, and antipsychotic/antidepressant/anxiolytic drugs.
+- 9 source-linked T/F stems (36 statements) for the three topics that previously lacked T/F coverage: chemotherapy, anaesthetics, and psychotropic medicines.
+
+All new MCQs have balanced answer-key positions and accepted open-answer synonyms. Generated content remains unverified.
+
+### Current coverage after batch 12
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 147 |
+| Topics still missing an MCQ file | 211 |
+| Terms topic files | 147 |
+| Topics still missing a terms file | 211 |
+| T/F stems in the banks | 629 |
+| Curriculum topics represented in T/F | 158 |
+| Topics still missing T/F coverage | 200 |
+| MCQ files listed in manifest | 170 |
+| Terms files listed in manifest | 156 |
+
+Pharmacology now has 6 remaining MCQ/terms topic gaps and 4 remaining T/F gaps. The final Pharmacology batch should close those file-level gaps.
