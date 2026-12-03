@@ -88,7 +88,7 @@ Rapid fire, Question board and Everyone answers each have an **Answer format** s
 2. Open **Authentication → Sign In / Providers → Email** and turn **Confirm email** off. Supabase's built-in email sender allows only a few emails an hour, so with confirmation on, most of a class cannot sign up.
 3. Open **Authentication → URL Configuration** and set the Site URL to your GitHub Pages address.
 4. Upload this folder to GitHub again, then sign up on the live site.
-5. Make yourself admin: edit the last line of `setup.sql` with your email (remove the two dashes at the start) and run it. As admin you can rename classes from the Account page.
+5. Make yourself admin: after signing up, open the commented admin-bootstrap statement in `supabase/setup.sql` (search for `YOUR-EMAIL-HERE`). Replace the placeholder with your sign-up email, remove the leading `--` from that SQL statement, and run **that statement by itself** in Supabase SQL Editor. Do not rerun the full setup file just to promote the admin. As admin you can rename classes from the Account page.
 
 The project URL and publishable key are in `js/cloud.js`. The publishable key is meant to be public. Never put the `service_role` key anywhere in this folder.
 
