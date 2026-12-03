@@ -10,7 +10,10 @@ const reviewedBanks = [
   "gen-basic-genetic-counselling",
   "pp-contraception",
   "ra-musculoskeletal-system",
-  "ra-vascular-system"
+  "ra-vascular-system",
+  "ra-neuroanatomy",
+  "gen-cell-division",
+  "ra-genitourinary-tract"
 ];
 
 for (const topic of reviewedBanks) {
