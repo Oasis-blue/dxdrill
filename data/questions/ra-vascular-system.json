@@ -8,12 +8,12 @@
       "sub": "Angiography",
       "q": "In conventional catheter angiography, iodinated contrast is injected primarily to:",
       "options": [
+        "Opacify the vascular lumen under X-ray imaging",
         "Measure tissue oxygen extraction directly",
         "Display peripheral nerve conduction",
-        "Opacify the vascular lumen under X-ray imaging",
         "Determine regional bone mineral density"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Iodinated contrast attenuates X-rays and outlines the vascular lumen, allowing assessment of vessel patency, stenosis, occlusion and selected vascular lesions.",
       "verified": false,
       "open": {
@@ -32,11 +32,11 @@
       "q": "A duplex ultrasound examination combines:",
       "options": [
         "CT imaging with radionuclide uptake",
+        "B-mode imaging and Doppler assessment of blood flow",
         "MRI signal with X-ray attenuation",
-        "Fluoroscopy with thermal mapping",
-        "B-mode imaging and Doppler assessment of blood flow"
+        "Fluoroscopy with thermal mapping"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Duplex ultrasound combines structural B-mode imaging with Doppler information about blood-flow direction and velocity. It is commonly used to assess peripheral vascular disease.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Vascular anatomy",
       "q": "Which vessel is commonly assessed by Doppler ultrasound when evaluating suspected deep vein thrombosis in the lower limb?",
       "options": [
-        "Femoral vein",
         "Radial artery",
         "External carotid artery",
+        "Femoral vein",
         "Pulmonary artery"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Compression ultrasonography with Doppler assessment commonly evaluates the femoral and popliteal venous systems. Non-compressibility is an important sign of thrombus.",
       "verified": false,
       "open": {
@@ -77,11 +77,11 @@
       "q": "A sudden intraluminal filling defect in a contrast-enhanced artery may indicate:",
       "options": [
         "A normal venous valve",
-        "Arterial thrombus or embolus",
         "Atherosclerotic wall calcification",
-        "A benign soft-tissue mass"
+        "A benign soft-tissue mass",
+        "Arterial thrombus or embolus"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A filling defect represents an area where contrast does not opacify the expected lumen; in the appropriate setting this can indicate thrombus or embolus and requires clinical correlation.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Vascular imaging",
       "q": "Which imaging method uses magnetic fields and radiofrequency pulses rather than ionising radiation?",
       "options": [
+        "MR angiography",
         "CT angiography",
         "Digital subtraction angiography",
-        "MR angiography",
         "Plain radiography"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "MR angiography uses magnetic resonance techniques and does not use ionising radiation. Some protocols use gadolinium contrast, while others are non-contrast.",
       "verified": false,
       "open": {
@@ -113,6 +113,380 @@
         "accept": [
           "MR angiography",
           "magnetic resonance angiography"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Angiography",
+      "q": "Conventional catheter angiography visualises blood vessels by injecting:",
+      "options": [
+        "Barium into the arteries",
+        "Iodinated contrast into the vascular system",
+        "Air into the veins",
+        "Radioactive iodine into the joint"
+      ],
+      "answer": 1,
+      "explain": "Catheter angiography uses intravascular iodinated contrast and fluoroscopic imaging to delineate the arterial or venous lumen.",
+      "verified": false,
+      "open": {
+        "q": "Conventional catheter angiography visualises blood vessels by injecting:",
+        "accept": [
+          "iodinated contrast into the vascular system"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Digital subtraction",
+      "q": "Digital subtraction angiography improves vessel visibility by:",
+      "options": [
+        "Increasing bone density",
+        "Removing all motion",
+        "Subtracting a pre-contrast mask image from contrast images",
+        "Using ultrasound reflections"
+      ],
+      "answer": 2,
+      "explain": "DSA subtracts a mask image from subsequent contrast-filled images, suppressing background structures such as bone and highlighting vessels.",
+      "verified": false,
+      "open": {
+        "q": "Digital subtraction angiography improves vessel visibility by:",
+        "accept": [
+          "subtracting a pre-contrast mask image from contrast images"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Arterial stenosis",
+      "q": "A significant arterial stenosis on angiography is suggested by:",
+      "options": [
+        "Uniform vessel enlargement",
+        "Absence of all side branches",
+        "A normal contrast column",
+        "Focal luminal narrowing"
+      ],
+      "answer": 3,
+      "explain": "A stenosis appears as focal narrowing of the contrast-filled lumen and may produce delayed distal filling or collateral vessels.",
+      "verified": false,
+      "open": {
+        "q": "A significant arterial stenosis on angiography is suggested by:",
+        "accept": [
+          "focal luminal narrowing"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Aneurysm",
+      "q": "An arterial aneurysm is demonstrated as:",
+      "options": [
+        "Focal abnormal dilatation of the vessel",
+        "A uniform reduction in vessel calibre",
+        "A complete absence of the vessel wall",
+        "A normal branching pattern"
+      ],
+      "answer": 0,
+      "explain": "An aneurysm is a localised abnormal dilatation of an artery; angiography can define its size, neck and relation to branch vessels.",
+      "verified": false,
+      "open": {
+        "q": "An arterial aneurysm is demonstrated as:",
+        "accept": [
+          "focal abnormal dilatation of the vessel"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Arterial occlusion",
+      "q": "An acute arterial occlusion may appear on angiography as:",
+      "options": [
+        "Diffuse uniform dilatation",
+        "Abrupt cut-off of contrast opacification",
+        "A normal continuous contrast column",
+        "A widened venous sinus"
+      ],
+      "answer": 1,
+      "explain": "An occluded artery may show an abrupt contrast cut-off, with the level and distal collateral filling helping define the lesion.",
+      "verified": false,
+      "open": {
+        "q": "An acute arterial occlusion may appear on angiography as:",
+        "accept": [
+          "abrupt cut-off of contrast opacification"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Collateral circulation",
+      "q": "Prominent collateral vessels around a chronic arterial obstruction indicate:",
+      "options": [
+        "An acute normal variant in every patient",
+        "The artery has no haemodynamic significance",
+        "Alternative pathways have developed to supply distal tissues",
+        "Venous valves are absent"
+      ],
+      "answer": 2,
+      "explain": "Chronic obstruction can stimulate collateral vessel enlargement, providing alternative routes for distal perfusion.",
+      "verified": false,
+      "open": {
+        "q": "Prominent collateral vessels around a chronic arterial obstruction indicate:",
+        "accept": [
+          "alternative pathways have developed to supply distal tissues"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Aortic dissection",
+      "q": "In aortic dissection, angiographic imaging may demonstrate:",
+      "options": [
+        "A narrowed renal pelvis",
+        "A filling defect in the gallbladder",
+        "A collapsed bronchus",
+        "A true and false lumen separated by an intimal flap"
+      ],
+      "answer": 3,
+      "explain": "Aortic dissection creates a false lumen separated from the true lumen by an intimal flap; CT angiography is commonly used for diagnosis.",
+      "verified": false,
+      "open": {
+        "q": "In aortic dissection, angiographic imaging may demonstrate:",
+        "accept": [
+          "a true and false lumen separated by an intimal flap"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pulmonary angiography",
+      "q": "Pulmonary CT angiography is commonly used to investigate:",
+      "options": [
+        "Pulmonary embolism",
+        "Aortic coarctation only",
+        "Renal artery stenosis",
+        "Portal hypertension"
+      ],
+      "answer": 0,
+      "explain": "CT pulmonary angiography demonstrates filling defects in pulmonary arteries and is a major imaging test for suspected pulmonary embolism.",
+      "verified": false,
+      "open": {
+        "q": "Pulmonary CT angiography is commonly used to investigate:",
+        "accept": [
+          "pulmonary embolism"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renal angiography",
+      "q": "Renal artery angiography may be used to assess:",
+      "options": [
+        "Ureteric peristalsis",
+        "Renal artery stenosis",
+        "Bladder capacity",
+        "Glomerular filtration directly"
+      ],
+      "answer": 1,
+      "explain": "Renal angiography delineates renal arterial anatomy and can identify stenosis, aneurysm or vascular injury.",
+      "verified": false,
+      "open": {
+        "q": "Renal artery angiography may be used to assess:",
+        "accept": [
+          "renal artery stenosis"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carotid angiography",
+      "q": "Carotid angiography is useful for defining:",
+      "options": [
+        "Gallstone composition",
+        "Ureteric obstruction",
+        "Carotid stenosis and intracranial arterial anatomy",
+        "Gastric emptying"
+      ],
+      "answer": 2,
+      "explain": "Carotid and cerebral angiography can demonstrate stenosis, occlusion, aneurysm and vascular malformations.",
+      "verified": false,
+      "open": {
+        "q": "Carotid angiography is useful for defining:",
+        "accept": [
+          "carotid stenosis and intracranial arterial anatomy"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Portal venography",
+      "q": "Portal venography is used to visualise the:",
+      "options": [
+        "Pulmonary veins",
+        "Coronary arteries",
+        "Ureteric collecting system",
+        "Portal venous system"
+      ],
+      "answer": 3,
+      "explain": "Portal venography outlines the portal vein and its branches and may be used in selected assessments of portal hypertension or vascular anatomy.",
+      "verified": false,
+      "open": {
+        "q": "Portal venography is used to visualise the:",
+        "accept": [
+          "portal venous system"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Venography",
+      "q": "Contrast venography is an imaging method for assessing:",
+      "options": [
+        "Venous patency and thrombosis",
+        "Arterial wall calcification only",
+        "Bone marrow density",
+        "Lymph-node architecture"
+      ],
+      "answer": 0,
+      "explain": "Venography uses contrast to outline veins and can demonstrate filling defects or obstruction, although ultrasound is often preferred for limb DVT.",
+      "verified": false,
+      "open": {
+        "q": "Contrast venography is an imaging method for assessing:",
+        "accept": [
+          "venous patency and thrombosis"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Varicose veins",
+      "q": "A venous reflux study is used to assess:",
+      "options": [
+        "Arterial aneurysm size",
+        "Incompetent venous valves and retrograde flow",
+        "Capillary density",
+        "Cardiac ejection fraction"
+      ],
+      "answer": 1,
+      "explain": "Venous reflux assessment identifies valve incompetence and abnormal retrograde flow, helping plan treatment of chronic venous insufficiency.",
+      "verified": false,
+      "open": {
+        "q": "A venous reflux study is used to assess:",
+        "accept": [
+          "incompetent venous valves and retrograde flow"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "AV fistula",
+      "q": "An arteriovenous fistula on angiography shows:",
+      "options": [
+        "Delayed arterial filling only",
+        "No connection between vessels",
+        "Early venous filling during the arterial phase",
+        "A normal capillary blush only"
+      ],
+      "answer": 2,
+      "explain": "An arteriovenous fistula creates a direct artery-to-vein connection, causing early venous opacification during the arterial phase.",
+      "verified": false,
+      "open": {
+        "q": "An arteriovenous fistula on angiography shows:",
+        "accept": [
+          "early venous filling during the arterial phase"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vascular malformation",
+      "q": "A vascular malformation may be characterised by:",
+      "options": [
+        "A normal arterial tree only",
+        "A barium-filled bowel loop",
+        "A calcified intervertebral disc",
+        "Abnormal channels and early venous drainage"
+      ],
+      "answer": 3,
+      "explain": "Angiography can define feeding arteries, nidus or abnormal channels and draining veins in vascular malformations.",
+      "verified": false,
+      "open": {
+        "q": "A vascular malformation may be characterised by:",
+        "accept": [
+          "abnormal channels and early venous drainage"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Contrast reaction",
+      "q": "A severe immediate reaction to iodinated contrast may include:",
+      "options": [
+        "Bronchospasm and hypotension",
+        "Isolated hair loss",
+        "Delayed bone growth",
+        "Increased visual acuity"
+      ],
+      "answer": 0,
+      "explain": "Severe immediate contrast reactions can include urticaria, angioedema, bronchospasm and hypotension and require prompt emergency management.",
+      "verified": false,
+      "open": {
+        "q": "A severe immediate reaction to iodinated contrast may include:",
+        "accept": [
+          "bronchospasm and hypotension"
+        ]
+      }
+    },
+    {
+      "id": "ra-vascular-system-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Radiation protection",
+      "q": "During fluoroscopic angiography, staff exposure is reduced by:",
+      "options": [
+        "Standing close to the X-ray tube",
+        "Using shielding, distance and minimising fluoroscopy time",
+        "Removing collimation",
+        "Increasing frame rate unnecessarily"
+      ],
+      "answer": 1,
+      "explain": "Time, distance and shielding are core radiation-protection measures; collimation and appropriate dose settings further reduce exposure.",
+      "verified": false,
+      "open": {
+        "q": "During fluoroscopic angiography, staff exposure is reduced by:",
+        "accept": [
+          "using shielding, distance and minimising fluoroscopy time"
         ]
       }
     }
