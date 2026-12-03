@@ -8,12 +8,12 @@
       "sub": "Radiographic density",
       "q": "On a plain radiograph, which tissue normally appears most radiopaque?",
       "options": [
-        "Cortical bone",
         "Fat",
         "Air",
+        "Cortical bone",
         "Skeletal muscle"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Dense cortical bone attenuates more X-rays than soft tissues and air, so it appears relatively white.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Bone anatomy",
       "q": "The thin radiolucent line between the epiphysis and metaphysis in a growing long bone represents the:",
       "options": [
-        "Periosteum",
         "Physis",
+        "Periosteum",
         "Medullary cavity",
         "Articular surface"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The physis is the growth plate, a cartilaginous region between epiphysis and metaphysis that is visible before closure.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Fracture assessment",
       "q": "A fracture line extends through the cortex and across the full width of a bone, separating it into two main fragments. It is best described as:",
       "options": [
+        "Complete fracture",
         "Greenstick fracture",
         "Buckle fracture",
-        "Complete fracture",
         "Stress reaction"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "A complete fracture traverses the full thickness of the bone; incomplete patterns include greenstick and buckle injuries.",
       "verified": false,
       "open": {
@@ -79,10 +79,10 @@
       "options": [
         "Comminuted fracture",
         "Impacted fracture",
-        "Avulsion fracture",
-        "Greenstick fracture"
+        "Greenstick fracture",
+        "Avulsion fracture"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Greenstick fractures are incomplete bending injuries in which one cortex fails and the opposite cortex remains partly intact.",
       "verified": false,
       "open": {
@@ -100,18 +100,18 @@
       "sub": "Radiographic views",
       "q": "A standard lateral radiograph is obtained primarily to:",
       "options": [
-        "Obtain a perpendicular second view",
         "Measure bone density directly",
+        "A perpendicular second view",
         "Show only the medullary cavity",
         "Replace clinical examination"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Orthogonal projections help localise structures and fractures in three dimensions; AP/PA and lateral views are commonly paired.",
       "verified": false,
       "open": {
-        "q": "Why is a lateral radiograph paired with a frontal view?",
+        "q": "A standard lateral radiograph is obtained primarily to:",
         "accept": [
-          "obtain a perpendicular second view"
+          "a perpendicular second view"
         ]
       }
     },
@@ -123,17 +123,17 @@
       "q": "A widened joint space on a plain radiograph may reflect:",
       "options": [
         "Increased cortical thickness",
-        "Greater separation of opposing articular surfaces",
         "A narrowed medullary cavity",
-        "Loss of subchondral bone"
+        "Loss of subchondral bone",
+        "Wider separation of joint surfaces"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Joint-space width reflects the distance between opposing bony articular surfaces and is influenced by cartilage thickness and positioning.",
       "verified": false,
       "open": {
-        "q": "What does the apparent width of a joint space represent?",
+        "q": "A widened joint space on a plain radiograph may reflect:",
         "accept": [
-          "greater separation of opposing articular surfaces"
+          "wider separation of joint surfaces"
         ]
       }
     },
@@ -168,17 +168,17 @@
       "q": "A patient has a suspected scaphoid fracture after a fall on an outstretched hand. Initial plain radiographs are normal but clinical suspicion remains high. What is the safest next step?",
       "options": [
         "Discharge without follow-up",
+        "Immobilise and arrange follow-up imaging",
         "Begin unrestricted wrist loading",
-        "Assume a ligament sprain",
-        "Immobilise and arrange repeat or advanced imaging"
+        "Assume a ligament sprain"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Scaphoid fractures may be occult on initial radiographs; immobilisation and repeat imaging or MRI/CT are appropriate when suspicion remains high.",
       "verified": false,
       "open": {
-        "q": "What should be done when a suspected scaphoid fracture is not visible initially?",
+        "q": "A patient has a suspected scaphoid fracture after a fall on an outstretched hand. Initial plain radiographs are normal but clinical suspicion remains high. What is the safest next step?",
         "accept": [
-          "immobilise and arrange repeat or advanced imaging"
+          "immobilise and arrange follow-up imaging"
         ]
       }
     },
@@ -189,18 +189,18 @@
       "sub": "Plain radiograph",
       "q": "On a plain radiograph, cortical bone appears relatively radiopaque because it:",
       "options": [
-        "Greater attenuation of X-rays than soft tissue",
         "Complete transmission of the X-ray beam",
         "Lower attenuation than surrounding air",
-        "No interaction with diagnostic photons"
+        "No interaction with diagnostic photons",
+        "Greater X-ray attenuation"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Dense mineralised bone attenuates X-rays more strongly than most soft tissues and therefore appears radiopaque on a plain radiograph.",
       "verified": false,
       "open": {
         "q": "On a plain radiograph, cortical bone appears relatively radiopaque because it:",
         "accept": [
-          "greater attenuation of x-rays than soft tissue"
+          "greater x-ray attenuation"
         ]
       }
     },
@@ -211,12 +211,12 @@
       "sub": "Bone cortex",
       "q": "The cortex of a long bone is best assessed on a plain radiograph as:",
       "options": [
-        "A central radiolucent cavity",
         "A dense outer shell",
+        "A central radiolucent cavity",
         "A soft-tissue shadow",
         "A line of gas"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The cortical shell is a dense outer layer of compact bone and appears as a sharply defined radiopaque margin.",
       "verified": false,
       "open": {
@@ -235,16 +235,16 @@
       "options": [
         "A gap containing no tissue",
         "The synovial membrane alone",
-        "Cartilage and the radiolucent joint interval",
-        "The joint capsule as a white line"
+        "The joint capsule as a white line",
+        "Cartilage and joint interval"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Articular cartilage is not directly visible on plain radiographs. The radiolucent interval between subchondral bone ends approximates the cartilage and joint space.",
       "verified": false,
       "open": {
         "q": "The apparent joint space on a plain radiograph represents mainly:",
         "accept": [
-          "cartilage and the radiolucent joint interval"
+          "cartilage and joint interval"
         ]
       }
     },
@@ -257,16 +257,16 @@
       "options": [
         "Uniform widening of the joint space",
         "A visible tendon shadow",
-        "A widened medullary cavity only",
-        "Cortical discontinuity or a lucent fracture line"
+        "Cortical break or lucent line",
+        "A widened medullary cavity only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "A fracture may appear as a lucent line, cortical discontinuity, displacement or angulation. Two orthogonal views are usually needed.",
       "verified": false,
       "open": {
         "q": "A fracture is commonly identified on a radiograph by:",
         "accept": [
-          "cortical discontinuity or a lucent fracture line"
+          "cortical break or lucent line"
         ]
       }
     },
@@ -277,7 +277,7 @@
       "sub": "Periosteal reaction",
       "q": "A solid periosteal reaction on radiography may be seen in:",
       "options": [
-        "Healing injury or a slower-growing lesion",
+        "Healing or indolent bone process",
         "Normal articular cartilage",
         "A simple joint effusion only",
         "A normal growth plate"
@@ -288,7 +288,7 @@
       "open": {
         "q": "A solid periosteal reaction on radiography may be seen in:",
         "accept": [
-          "healing injury or a slower-growing lesion"
+          "healing or indolent bone process"
         ]
       }
     },
@@ -300,7 +300,7 @@
       "q": "Radiographic osteopenia is suggested by:",
       "options": [
         "Increased cortical thickness",
-        "Reduced density with cortical thinning",
+        "Low density and cortical thinning",
         "Diffuse soft-tissue calcification",
         "A widened joint space only"
       ],
@@ -310,7 +310,7 @@
       "open": {
         "q": "Radiographic osteopenia is suggested by:",
         "accept": [
-          "reduced density with cortical thinning"
+          "low density and cortical thinning"
         ]
       }
     },
@@ -323,7 +323,7 @@
       "options": [
         "Periarticular osteopenia alone",
         "Punched-out erosions without osteophytes",
-        "Narrowing, osteophytes and subchondral sclerosis",
+        "Narrowing, osteophytes and sclerosis",
         "Periosteal reaction along every bone"
       ],
       "answer": 2,
@@ -332,7 +332,7 @@
       "open": {
         "q": "Typical radiographic features of osteoarthritis include:",
         "accept": [
-          "narrowing, osteophytes and subchondral sclerosis"
+          "narrowing, osteophytes and sclerosis"
         ]
       }
     },
@@ -345,10 +345,10 @@
       "options": [
         "Large osteophytes with subchondral sclerosis",
         "An isolated calcaneal spur",
-        "A diffuse bone-forming lesion",
-        "Soft-tissue swelling and marginal erosions"
+        "Soft-tissue swelling and marginal erosions",
+        "A diffuse bone-forming lesion"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Rheumatoid synovitis can produce periarticular soft-tissue swelling, periarticular osteopenia and marginal erosions. Joint-space narrowing is usually uniform as cartilage is lost.",
       "verified": false,
       "open": {
@@ -365,7 +365,7 @@
       "sub": "Osteomyelitis",
       "q": "In established osteomyelitis, plain radiographs may show:",
       "options": [
-        "Periosteal new bone and focal bone destruction",
+        "Periosteal reaction and bone destruction",
         "Increased joint space alone",
         "A normal cortex in every case",
         "A calcified meniscus"
@@ -376,7 +376,7 @@
       "open": {
         "q": "In established osteomyelitis, plain radiographs may show:",
         "accept": [
-          "periosteal new bone and focal bone destruction"
+          "periosteal reaction and bone destruction"
         ]
       }
     },
@@ -388,17 +388,17 @@
       "q": "A lytic bone lesion is characterised radiographically by:",
       "options": [
         "A uniformly dense area of new bone",
-        "Increased lucency from bone destruction",
         "A normal trabecular pattern",
-        "Thickened articular cartilage"
+        "Thickened articular cartilage",
+        "Increased radiolucency from bone loss"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A lytic lesion appears relatively lucent because normal mineralised bone has been destroyed or replaced.",
       "verified": false,
       "open": {
         "q": "A lytic bone lesion is characterised radiographically by:",
         "accept": [
-          "increased lucency from bone destruction"
+          "increased radiolucency from bone loss"
         ]
       }
     },
@@ -410,17 +410,17 @@
       "q": "A sclerotic bone lesion appears:",
       "options": [
         "Greater radiolucency than air",
+        "Increased bone density",
         "Density identical to joint fluid",
-        "Greater radiopacity than adjacent bone",
         "A soft-tissue mass only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Sclerosis reflects increased bone density and appears more radiopaque than adjacent bone.",
       "verified": false,
       "open": {
         "q": "A sclerotic bone lesion appears:",
         "accept": [
-          "greater radiopacity than adjacent bone"
+          "increased bone density"
         ]
       }
     },
@@ -434,7 +434,7 @@
         "A dense cortical bridge",
         "A gas-filled space",
         "A calcified tendon",
-        "A radiolucent line at the growth plate"
+        "Radiolucent growth-plate line"
       ],
       "answer": 3,
       "explain": "The physis is hyaline cartilage and appears radiolucent relative to ossified bone until it closes after skeletal maturity.",
@@ -442,7 +442,7 @@
       "open": {
         "q": "In a growing child, the physis is seen on radiographs as:",
         "accept": [
-          "a radiolucent line at the growth plate"
+          "radiolucent growth-plate line"
         ]
       }
     },
@@ -453,12 +453,12 @@
       "sub": "Salter-Harris",
       "q": "A fracture extending through the growth plate and metaphysis is classified as:",
       "options": [
-        "Salter-Harris type II",
         "Salter-Harris type I",
+        "Salter-Harris type II",
         "Salter-Harris type III",
         "Salter-Harris type V"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Salter-Harris type II crosses the physis and extends into the metaphysis, often creating a metaphyseal fragment.",
       "verified": false,
       "open": {
@@ -475,18 +475,18 @@
       "sub": "Spinal alignment",
       "q": "A lateral cervical spine radiograph is assessed for:",
       "options": [
+        "Alignment and prevertebral soft tissues",
         "Renal pelvis diameter",
-        "Vertebral alignment and prevertebral soft tissues",
         "Gallbladder position",
         "Cardiac apex position"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Cervical spine trauma assessment includes vertebral alignment, body height, interspinous distance and prevertebral soft tissues; interpretation should follow an appropriate trauma imaging pathway.",
       "verified": false,
       "open": {
         "q": "A lateral cervical spine radiograph is assessed for:",
         "accept": [
-          "vertebral alignment and prevertebral soft tissues"
+          "alignment and prevertebral soft tissues"
         ]
       }
     },
@@ -520,17 +520,17 @@
       "q": "A subchondral lucency with a surrounding sclerotic margin in a joint may suggest:",
       "options": [
         "Acute appendicitis",
+        "Osteochondral defect",
         "Renal calculus",
-        "Pleural effusion",
-        "Osteochondritis dissecans"
+        "Pleural effusion"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Osteochondritis dissecans involves subchondral bone and overlying cartilage, often appearing as a focal osteochondral defect with a sclerotic margin.",
       "verified": false,
       "open": {
         "q": "A subchondral lucency with a surrounding sclerotic margin in a joint may suggest:",
         "accept": [
-          "osteochondritis dissecans"
+          "osteochondral defect"
         ]
       }
     },
@@ -541,18 +541,18 @@
       "sub": "Imaging views",
       "q": "For suspected long-bone fracture, radiographs should generally include:",
       "options": [
-        "Two perpendicular views; include adjacent joints when indicated",
         "One oblique view only",
         "Only the distal joint",
-        "A single magnified image"
+        "A single magnified image",
+        "Two perpendicular views, adjacent joints if indicated"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "At least two orthogonal views reduce the chance of missing displacement or fracture orientation. Adjacent joints should be included when clinically indicated.",
       "verified": false,
       "open": {
         "q": "For suspected long-bone fracture, radiographs should generally include:",
         "accept": [
-          "two perpendicular views; include adjacent joints when indicated"
+          "two perpendicular views, adjacent joints if indicated"
         ]
       }
     }
