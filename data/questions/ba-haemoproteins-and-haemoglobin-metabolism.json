@@ -9,11 +9,11 @@
       "q": "Which oxidation state of iron is required inside the protoporphyrin IX ring of hemoglobin and myoglobin to bind molecular oxygen reversibly?",
       "options": [
         "Ferric (Fe3+)",
-        "Ferrous (Fe2+)",
         "Elemental (Fe0)",
+        "Ferrous (Fe2+)",
         "Ferryl (Fe4+)"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Only ferrous iron (Fe2+) in heme can form a reversible coordination bond with oxygen; oxidation to ferric iron (Fe3+) produces methemoglobin, which cannot bind oxygen.",
       "verified": false,
       "open": {
@@ -34,12 +34,12 @@
       "sub": "Structure of Heme and Haemoproteins",
       "q": "Which specific histidine residue in the globin pocket forms a direct covalent coordination bond with the fifth coordination site of heme iron?",
       "options": [
-        "Distal histidine (E7)",
         "Proximal histidine (F8)",
+        "Distal histidine (E7)",
         "C-terminal histidine (HC3)",
         "N-terminal valine"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The proximal histidine (His F8) coordinates directly with the fifth coordination position of Fe2+, pulling the iron into the porphyrin plane upon oxygen binding to trigger allosteric subunit shifts.",
       "verified": false,
       "open": {
@@ -59,12 +59,12 @@
       "sub": "Structure of Heme and Haemoproteins",
       "q": "What is the primary structural role of the distal histidine (His E7) in myoglobin and hemoglobin?",
       "options": [
-        "Positions bound O₂ and limits CO binding",
         "Covalently anchors the vinyl side chains of protoporphyrin IX",
         "Binds 2,3-bisphosphoglycerate in the central cavity",
-        "Donates electrons to reduce ferric iron back to ferrous iron"
+        "Donates electrons to reduce ferric iron back to ferrous iron",
+        "Positions bound O₂ and limits CO binding"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The distal histidine (His E7) stabilizes bound bent O2 via hydrogen bonding while forcing carbon monoxide to bind at an angle, reducing CO affinity from ~25,000-fold in free heme to ~200-fold in intact hemoglobin.",
       "verified": false,
       "open": {
@@ -81,12 +81,12 @@
       "sub": "Structure of Heme and Haemoproteins",
       "q": "What is the polypeptide subunit composition of normal adult hemoglobin A (HbA)?",
       "options": [
-        "Two alpha and two beta chains",
         "Two alpha and two gamma chains",
+        "Two alpha and two beta chains",
         "Two alpha and two delta chains",
         "Four beta chains"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Adult hemoglobin A (HbA, ~97% of adult hemoglobin) is an alpha2-beta2 heterotetramer, whereas HbA2 is alpha2-delta2 (~2-3%) and fetal hemoglobin (HbF) is alpha2-gamma2.",
       "verified": false,
       "open": {
@@ -106,12 +106,12 @@
       "sub": "Structure of Heme and Haemoproteins",
       "q": "Besides hemoglobin and myoglobin, which group of heme-containing enzymes utilizes heme iron cycling between Fe2+ and Fe3+ to transfer single electrons in the mitochondrial respiratory chain?",
       "options": [
-        "Cytochromes",
         "Carbonic anhydrases",
         "Superoxide dismutases",
-        "Glutathione peroxidases"
+        "Glutathione peroxidases",
+        "Cytochromes"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Cytochromes (a, b, c) are haemoproteins whose iron reversibly alternates between ferrous (Fe2+) and ferric (Fe3+) states to carry electrons along the electron transport chain.",
       "verified": false,
       "open": {
@@ -155,12 +155,12 @@
       "sub": "Oxygen Transport and Allosteric Regulation",
       "q": "How do elevated H+ (low pH) and increased PaCO2 facilitate oxygen unloading in metabolically active peripheral tissues (the Bohr effect)?",
       "options": [
-        "H⁺ and CO₂ oxidize haem iron, preventing oxygen from binding",
         "H⁺ stabilizes the low-affinity T state, promoting oxygen unloading and a right shift",
+        "H⁺ and CO₂ oxidize haem iron, preventing oxygen from binding",
         "H⁺ and CO₂ increase haemoglobin affinity, shifting the dissociation curve to the left",
         "H⁺ displaces 2,3-BPG from haemoglobin, stabilizing the high-affinity R state"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "In metabolically active tissues, high CO2 and H+ protonate residues such as His146 on beta-chains, stabilizing ionic salt bridges of the deoxy T state and shifting the curve rightward (increasing P50) to unload O2.",
       "verified": false,
       "open": {
@@ -179,12 +179,12 @@
       "sub": "Oxygen Transport and Allosteric Regulation",
       "q": "Where does 2,3-bisphosphoglycerate (2,3-BPG) bind on adult deoxyhemoglobin to decrease its oxygen affinity?",
       "options": [
-        "Positively charged central β-chain cavity",
         "Directly to the sixth coordination site of each heme iron",
         "To the exterior surface of the alpha chains",
+        "Positively charged central β-chain cavity",
         "To the proximal histidine F8 residue"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Negatively charged 2,3-BPG binds positively charged lysine and histidine residues lining the central cavity between the beta chains of T-state deoxyhemoglobin, stabilizing the T state and promoting O2 unloading.",
       "verified": false,
       "open": {
@@ -201,12 +201,12 @@
       "sub": "Oxygen Transport and Allosteric Regulation",
       "q": "Why does fetal hemoglobin (HbF, alpha2-gamma2) have a higher oxygen affinity than maternal adult hemoglobin (HbA, alpha2-beta2)?",
       "options": [
-        "HbF binds 2,3-BPG less strongly",
         "HbF binds 2,3-BPG more strongly than HbA, giving it a lower oxygen affinity",
+        "HbF binds 2,3-BPG less strongly",
         "HbF contains no haem groups and therefore binds oxygen differently",
         "HbF has four beta chains and binds more oxygen molecules per tetramer"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Replacing positively charged His143 in beta chains with neutral Ser143 in gamma chains weakens 2,3-BPG binding to HbF, keeping HbF shifted toward the high-affinity R state to extract O2 across the placenta.",
       "verified": false,
       "open": {
@@ -225,10 +225,10 @@
       "options": [
         "Most CO₂ is carried dissolved freely in plasma without chemical conversion",
         "Most CO₂ binds to haem iron as carboxyhaemoglobin in venous blood",
-        "Mostly as bicarbonate via red-cell carbonic anhydrase",
-        "Most CO₂ binds to albumin after conversion into carbamino-albumin"
+        "Most CO₂ binds to albumin after conversion into carbamino-albumin",
+        "Mostly as bicarbonate via red-cell carbonic anhydrase"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "About 70-80% of CO2 enters RBCs, is hydrated by carbonic anhydrase to H2CO3, dissociates into H+ (buffered by deoxyhemoglobin) and HCO3-, and exits into plasma in exchange for Cl- via Band 3 (AE1); ~10-15% forms carbaminohemoglobin on N-terminal amino groups.",
       "verified": false,
       "open": {
@@ -245,12 +245,12 @@
       "sub": "Heme Biosynthesis and Porphyrias",
       "q": "In which two subcellular compartments do the eight enzymatic steps of heme biosynthesis occur?",
       "options": [
-        "Mitochondria and cytosol",
         "Nucleus and Golgi apparatus",
         "Rough endoplasmic reticulum and lysosomes",
+        "Mitochondria and cytosol",
         "Peroxisomes and plasma membrane"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The first step (ALA synthase) and final three steps (coproporphyrinogen oxidase, protoporphyrinogen oxidase, ferrochelatase) occur in mitochondria, while the four intermediate steps occur in the cytosol.",
       "verified": false,
       "open": {
@@ -269,12 +269,12 @@
       "sub": "Heme Biosynthesis and Porphyrias",
       "q": "Which enzyme catalyzes the rate-limiting step of heme synthesis by condensing glycine and succinyl-CoA into delta-aminolevulinic acid (ALA)?",
       "options": [
+        "ALA synthase",
         "ALA dehydratase",
         "Porphobilinogen deaminase",
-        "ALA synthase",
         "Ferrochelatase"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Delta-aminolevulinic acid synthase (ALAS1 in liver, ALAS2 in erythroid precursors) requires pyridoxal phosphate (vitamin B6) and catalyzes the committed, rate-limiting step of heme synthesis.",
       "verified": false,
       "open": {
@@ -318,10 +318,10 @@
       "options": [
         "Uroporphyrinogen III synthase",
         "ALA dehydratase",
-        "Protoporphyrinogen oxidase",
-        "Ferrochelatase"
+        "Ferrochelatase",
+        "Protoporphyrinogen oxidase"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Ferrochelatase (heme synthase) inserts Fe2+ into protoporphyrin IX; its inhibition by lead or genetic deficiency in erythropoietic protoporphyria causes accumulation of free erythrocyte protoporphyrin.",
       "verified": false,
       "open": {
@@ -341,11 +341,11 @@
       "q": "A 3-year-old child living in an old building with peeling paint presents with microcytic anemia, basophilic stippling of erythrocytes, abdominal colic, and elevated blood free erythrocyte protoporphyrin and urinary delta-ALA. Which two heme synthesis enzymes are inhibited?",
       "options": [
         "ALA synthase and PBG deaminase",
-        "Uroporphyrinogen III synthase and coproporphyrinogen oxidase",
         "ALA dehydratase and ferrochelatase",
+        "Uroporphyrinogen III synthase and coproporphyrinogen oxidase",
         "Heme oxygenase and biliverdin reductase"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Lead binds sulfhydryl groups and displaces zinc in cytoplasmic ALA dehydratase (elevating delta-ALA) and inhibits mitochondrial ferrochelatase (elevating protoporphyrin IX and causing sideroblastic anemia).",
       "verified": false,
       "open": {
@@ -366,10 +366,10 @@
       "options": [
         "Uroporphyrinogen decarboxylase",
         "Ferrochelatase",
-        "Porphobilinogen deaminase",
-        "ALA dehydratase"
+        "ALA dehydratase",
+        "Porphobilinogen deaminase"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Acute intermittent porphyria (AIP) is an autosomal dominant deficiency of porphobilinogen deaminase (hydroxymethylbilane synthase), causing accumulation of early non-photoreactive neurotoxic precursors (ALA and PBG).",
       "verified": false,
       "open": {
@@ -392,10 +392,10 @@
       "options": [
         "Uroporphyrinogen decarboxylase is expressed only in epidermal keratinocytes",
         "ALA and PBG are excreted exclusively in sweat",
-        "Porphyria cutanea tarda is caused by severe iron deficiency",
-        "Porphyrins generate ROS under light; ALA/PBG do not"
+        "Porphyrins generate ROS under light; ALA/PBG do not",
+        "Porphyria cutanea tarda is caused by severe iron deficiency"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Early precursors (ALA and PBG) are non-cyclic and non-fluorescent, causing neurovisceral symptoms only; downstream tetrapyrrole rings (uroporphyrin, coproporphyrin, protoporphyrin) absorb Soret-band light (~400 nm) and generate tissue-damaging singlet oxygen.",
       "verified": false,
       "open": {
@@ -413,11 +413,11 @@
       "q": "What is the exact molecular mutation responsible for sickle cell hemoglobin (HbS)?",
       "options": [
         "Substitution of lysine for glutamate at position 6 of the beta-globin chain",
+        "Substitution of valine for glutamate at position 6 of the beta-globin chain",
         "Deletion of both alpha-globin genes on chromosome 16",
-        "Substitution of tyrosine for proximal histidine F8",
-        "Substitution of valine for glutamate at position 6 of the beta-globin chain"
+        "Substitution of tyrosine for proximal histidine F8"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "In HbS (Glu6Val in beta-globin), replacing hydrophilic negatively charged glutamate with hydrophobic valine creates a sticky hydrophobic patch on deoxygenated HbS that polymerizes into rigid fibers.",
       "verified": false,
       "open": {
@@ -437,12 +437,12 @@
       "sub": "Hemoglobinopathies and Thalassemias",
       "q": "How does hydroxyurea reduce vaso-occlusive crises in patients with sickle cell disease?",
       "options": [
-        "Raises HbF, which inhibits deoxy-HbS polymerisation",
         "Directly chelates ferrous iron in HbS",
         "Converts valine-6 back to glutamate via post-translational modification",
-        "Inhibits red cell 2,3-bisphosphoglycerate synthesis"
+        "Inhibits red cell 2,3-bisphosphoglycerate synthesis",
+        "Raises HbF, which inhibits deoxy-HbS polymerisation"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Hydroxyurea induces gamma-globin expression and raises HbF levels; alpha2-gamma2 and hybrid alpha2-betaS-gamma tetramers cannot incorporate into deoxy-HbS polymers, preventing red cell sickling.",
       "verified": false,
       "open": {
@@ -462,12 +462,12 @@
       "sub": "Hemoglobinopathies and Thalassemias",
       "q": "In hemoglobin C disease (HbC), which amino acid replaces glutamate at position 6 of the beta-globin chain, leading to intracellular rod-shaped HbC crystals and target cells?",
       "options": [
+        "Lysine",
         "Valine",
         "Alanine",
-        "Lysine",
         "Aspartate"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "HbC results from a Glu6Lys substitution in beta-globin, reducing solubility and causing electrostatic crystallization of HbC within erythrocytes and mild chronic hemolytic anemia.",
       "verified": false,
       "open": {
@@ -486,12 +486,12 @@
       "sub": "Hemoglobinopathies and Thalassemias",
       "q": "Why does beta-thalassemia major typically become clinically apparent at 4 to 6 months of age rather than at birth?",
       "options": [
-        "HbF delays symptoms until γ-chain production falls",
         "Maternal IgG protects fetal red cells until 6 months",
         "Beta-globin genes are not inherited until after birth",
-        "Bone marrow erythropoiesis does not begin until 6 months"
+        "Bone marrow erythropoiesis does not begin until 6 months",
+        "HbF delays symptoms until γ-chain production falls"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Fetal hemoglobin uses gamma-globin rather than beta-globin; symptoms appear around 6 months when physiological hemoglobin switching from gamma to beta fails, leaving unpaired alpha-globin chains to precipitate.",
       "verified": false,
       "open": {
@@ -510,10 +510,10 @@
       "options": [
         "Hemoglobin H (beta4)",
         "Hemoglobin A2 (alpha2-delta2)",
-        "Hemoglobin S (alpha2-betaS2)",
-        "Hemoglobin Bart (gamma4)"
+        "Hemoglobin Bart (gamma4)",
+        "Hemoglobin S (alpha2-betaS2)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Complete absence of alpha-globin chains in utero forces excess fetal gamma chains to form gamma4 tetramers (Hb Bart), which lack cooperativity and hold oxygen so tightly that tissues suffer fatal hypoxia.",
       "verified": false,
       "open": {
@@ -534,12 +534,12 @@
       "sub": "Hemoglobinopathies and Thalassemias",
       "q": "What characteristic hemoglobin electrophoresis finding supports the diagnosis of beta-thalassemia minor (trait)?",
       "options": [
-        "Markedly elevated HbS (>80%)",
         "Raised HbA₂, often with mild HbF elevation",
+        "Markedly elevated HbS (>80%)",
         "Presence of Hb Bart",
         "Complete absence of HbA"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Reduced synthesis of one beta-globin allele allows excess alpha chains to pair with delta and gamma chains, raising HbA2 (alpha2-delta2) above 3.5%.",
       "verified": false,
       "open": {
@@ -557,11 +557,11 @@
       "q": "A 22-year-old patient treated with dapsone develops central cyanosis unresponsive to 100% supplemental oxygen, chocolate-brown arterial blood, and an oxygen saturation gap on pulse oximetry. Which enzyme system normally prevents this condition, and what is the first-line antidote?",
       "options": [
         "Superoxide dismutase; N-acetylcysteine",
+        "Cytochrome b5 reductase; methylene blue",
         "Carbonic anhydrase; sodium bicarbonate",
-        "Ferrochelatase; deferoxamine",
-        "Cytochrome b5 reductase; methylene blue"
+        "Ferrochelatase; deferoxamine"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Oxidizing drugs like dapsone, benzocaine, and nitrates oxidize heme Fe2+ to Fe3+ (methemoglobinemia); NADH-dependent cytochrome b5 reductase normally reduces Fe3+ back to Fe2+, and intravenous methylene blue accelerates NADPH-methemoglobin reductase to restore Fe2+.",
       "verified": false,
       "open": {
@@ -602,10 +602,10 @@
       "options": [
         "Proximal histidine (F8)",
         "Glutamate-6",
-        "Cysteine-93",
-        "N-terminal valine"
+        "N-terminal valine",
+        "Cysteine-93"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Glucose forms a reversible Schiff base with the N-terminal valine of beta-globin that undergoes an Amadori rearrangement into a stable ketoamine (HbA1c), reflecting average glycemia over the ~120-day erythrocyte lifespan.",
       "verified": false,
       "open": {
@@ -624,12 +624,12 @@
       "sub": "Heme Catabolism and Bilirubin Metabolism",
       "q": "Which microsomal enzyme in reticuloendothelial macrophages catalyzes the rate-limiting step of heme degradation, cleaving the porphyrin ring into biliverdin, ferrous iron, and carbon monoxide?",
       "options": [
-        "Biliverdin reductase",
         "Heme oxygenase",
+        "Biliverdin reductase",
         "UDP-glucuronosyltransferase",
         "Ferrochelatase"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Heme oxygenase uses NADPH and O2 to oxidize the alpha-methene bridge of heme, releasing green biliverdin, Fe2+ (recycled via transferrin/ferritin), and carbon monoxide.",
       "verified": false,
       "open": {
@@ -671,12 +671,12 @@
       "sub": "Heme Catabolism and Bilirubin Metabolism",
       "q": "Why is unconjugated bilirubin neurotoxic to neonates (kernicterus) when its plasma concentration exceeds albumin-binding capacity?",
       "options": [
-        "Unbound bilirubin crosses the immature BBB",
         "It is water-soluble and blocks cerebral ventricles",
+        "Unbound bilirubin crosses the immature BBB",
         "It directly activates cortical NMDA receptors",
         "It destroys myelin through autoimmune antibodies"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Free unbound unconjugated bilirubin is lipid-soluble and penetrates the neonatal blood-brain barrier, injuring mitochondria and neurons in the basal ganglia (globus pallidus) and subthalamic nuclei.",
       "verified": false,
       "open": {
@@ -695,10 +695,10 @@
       "options": [
         "Phototherapy induces hepatic UDP-glucuronosyltransferase transcription",
         "Blue light oxidises bilirubin directly into carbon dioxide",
-        "Blue light forms excretable bilirubin photoisomers",
-        "Phototherapy increases serum albumin synthesis"
+        "Phototherapy increases serum albumin synthesis",
+        "Blue light forms excretable bilirubin photoisomers"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Blue light converts native 4Z,15Z-bilirubin into polar photoisomers (4Z,15E-bilirubin and irreversible cyclized lumirubin) that bypass hepatic glucuronidation for biliary and renal excretion.",
       "verified": false,
       "open": {
@@ -762,10 +762,10 @@
       "options": [
         "Type I causes conjugated hyperbilirubinemia, whereas Type II causes unconjugated hyperbilirubinemia",
         "Type I is X-linked, whereas Type II is mitochondrial",
-        "Type I responds completely to phenobarbital, whereas Type II requires liver transplantation",
-        "Type I: no UGT1A1 and no phenobarbital response; type II: residual activity and response"
+        "Type I: no UGT1A1 and no phenobarbital response; type II: residual activity and response",
+        "Type I responds completely to phenobarbital, whereas Type II requires liver transplantation"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Crigler-Najjar type I lacks any functional UGT1A1 gene product so enzyme inducers like phenobarbital cannot increase conjugation, whereas type II retains ~10% residual UGT1A1 activity that can be induced by phenobarbital. Key detail: Type I has complete absence of UGT1A1 with fatal kernicterus risk and no response to phenobarbital, whereas Type II has partial UGT1A1 activity that improves with phenobarbital induction.",
       "verified": false,
       "open": {
@@ -784,11 +784,11 @@
       "q": "Which four substituent side chains are attached to the eight beta-carbons of the four pyrrole rings in protoporphyrin IX?",
       "options": [
         "Four ethyl, two acetyl, and two methyl groups",
-        "Four propionate, two vinyl, and two hydroxyl groups",
         "Four methyl, two vinyl, and two propionate groups",
+        "Four propionate, two vinyl, and two hydroxyl groups",
         "Eight methyl groups"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Protoporphyrin IX contains four methyl (-CH3), two vinyl (-CH=CH2), and two propionate (-CH2CH2COO-) side chains arranged asymmetrically (type IX isomer) around the tetrapyrrole macrocycle.",
       "verified": false,
       "open": {
@@ -809,10 +809,10 @@
       "options": [
         "High CO2 increases hemoglobin affinity for oxygen",
         "2,3-BPG increases oxygen binding in the lungs",
-        "Oxygenation promotes H⁺ and CO₂ release",
-        "Low temperature decreases hemoglobin oxygen affinity"
+        "Low temperature decreases hemoglobin oxygen affinity",
+        "Oxygenation promotes H⁺ and CO₂ release"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "The Haldane effect is the reciprocal of the Bohr effect: binding of O2 shifts hemoglobin to the R state, breaking salt bridges to release Bohr protons (which combine with HCO3- to form CO2) and decreasing carbamino-CO2 binding.",
       "verified": false,
       "open": {
@@ -831,10 +831,10 @@
       "options": [
         "Alcohol directly destroys bone marrow erythroblasts",
         "Fasting and alcohol induce PGC-1alpha and hepatic ALAS1 transcription, increasing flux through the blocked pathway and accumulating neurotoxic ALA and PBG",
-        "Fasting increases insulin levels which activate ALA synthase",
-        "Alcohol inhibits renal excretion of conjugated bilirubin"
+        "Alcohol inhibits renal excretion of conjugated bilirubin",
+        "Fasting increases insulin levels which activate ALA synthase"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Fasting induces hepatic PGC-1alpha, which coactivates transcription of ALAS1; carbohydrate loading (intravenous glucose) suppresses PGC-1alpha and downregulates ALAS1 during acute attacks.",
       "verified": false,
       "open": {
@@ -855,12 +855,12 @@
       "sub": "Hemoglobinopathies and Thalassemias",
       "q": "What physiological and environmental factors trigger polymerization of deoxy-HbS and vaso-occlusive sickling crises in patients with sickle cell disease?",
       "options": [
+        "Hypoxia, acidosis, dehydration and infection",
         "Alkalosis, hyperoxia, and overhydration",
         "High fetal hemoglobin and low 2,3-BPG",
-        "Hypothermia and low intracellular HbS concentration",
-        "Hypoxia, acidosis, dehydration and infection"
+        "Hypothermia and low intracellular HbS concentration"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Deoxygenation, acidosis (Bohr shift to T state), cellular dehydration (raising intracellular HbS concentration), and infection promote the deoxy T conformation of HbS required for polymer nucleation.",
       "verified": false,
       "open": {
@@ -877,12 +877,12 @@
       "sub": "Hemoglobin Derivatives and Dyshemoglobinemias",
       "q": "Why should methylene blue be avoided in a patient with methemoglobinemia who also has severe glucose 6-phosphate dehydrogenase (G6PD) deficiency?",
       "options": [
-        "Methylene blue irreversibly binds haemoglobin A2",
         "Needs NADPH; may worsen oxidative haemolysis",
+        "Methylene blue irreversibly binds haemoglobin A2",
         "G6PD-deficient patients lack cytochrome b5 reductase completely",
         "Methylene blue converts methaemoglobin into carboxyhaemoglobin"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Methylene blue acts as an electron shuttle using NADPH from the pentose phosphate pathway; in severe G6PD deficiency, NADPH is lacking and methylene blue acts as an oxidant causing hemolysis (ascorbic acid is used instead).",
       "verified": false,
       "open": {
@@ -900,11 +900,11 @@
       "q": "Which laboratory profile of serum bilirubin and urine findings characterizes pre-hepatic (hemolytic) jaundice?",
       "options": [
         "Markedly elevated conjugated bilirubin, positive urine bilirubin, and absent urine urobilinogen",
-        "Unconjugated bilirubin; absent urine bilirubin, raised urobilinogen",
         "Equal elevation of conjugated and unconjugated bilirubin with acholic stools",
+        "Unconjugated bilirubin; absent urine bilirubin, raised urobilinogen",
         "Normal serum bilirubin with massive bilirubinuria"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "In hemolytic jaundice, excess unconjugated bilirubin is albumin-bound (hence absent from urine), while increased hepatic conjugation and biliary excretion generate excess intestinal urobilinogen that is reabsorbed and excreted in urine.",
       "verified": false,
       "open": {
@@ -922,11 +922,11 @@
       "q": "Which peroxisomal haemoprotein rapidly decomposes toxic hydrogen peroxide (H2O2) into water and molecular oxygen?",
       "options": [
         "Myeloperoxidase",
-        "Cytochrome c oxidase",
         "Catalase",
+        "Cytochrome c oxidase",
         "Nitric oxide synthase"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Catalase is a tetrameric heme-containing enzyme abundant in peroxisomes and erythrocytes that catalyzes 2 H2O2 -> 2 H2O + O2 at one of the highest turnover rates of any known enzyme.",
       "verified": false,
       "open": {
@@ -946,10 +946,10 @@
       "options": [
         "Ferrochelatase",
         "Uroporphyrinogen decarboxylase",
-        "Porphobilinogen deaminase",
-        "ALA synthase"
+        "ALA synthase",
+        "Porphobilinogen deaminase"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Acute intermittent porphyria is caused by reduced porphobilinogen deaminase activity, leading to accumulation of ALA and porphobilinogen and neurovisceral attacks.",
       "verified": false,
       "open": {
@@ -967,11 +967,11 @@
       "q": "A patient develops blistering photosensitivity and increased urinary uroporphyrin. Which enzyme deficiency is most associated with porphyria cutanea tarda?",
       "options": [
         "Porphobilinogen deaminase",
-        "Uroporphyrinogen decarboxylase",
         "ALA dehydratase",
+        "Uroporphyrinogen decarboxylase",
         "Ferrochelatase"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Porphyria cutanea tarda is associated with reduced hepatic uroporphyrinogen decarboxylase activity, causing accumulation of highly carboxylated porphyrins and photosensitivity.",
       "verified": false,
       "open": {
@@ -988,12 +988,12 @@
       "sub": "Heme Synthesis and Porphyrias",
       "q": "Which enzyme catalyses the final step of haem synthesis by inserting ferrous iron into protoporphyrin IX?",
       "options": [
-        "Ferrochelatase",
         "ALA dehydratase",
+        "Ferrochelatase",
         "Porphobilinogen deaminase",
         "Uroporphyrinogen decarboxylase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Ferrochelatase inserts Fe2+ into protoporphyrin IX to form haem. Lead inhibits ferrochelatase as well as ALA dehydratase.",
       "verified": false,
       "open": {
@@ -1011,11 +1011,11 @@
       "q": "A patient exposed to an oxidising drug develops cyanosis that does not resolve fully with oxygen. Which haemoglobin derivative is increased?",
       "options": [
         "Carboxyhaemoglobin",
-        "Methaemoglobin",
         "Oxyhaemoglobin",
-        "Carbaminohaemoglobin"
+        "Carbaminohaemoglobin",
+        "Methaemoglobin"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Oxidation of haem iron from Fe2+ to Fe3+ forms methaemoglobin, which cannot bind oxygen normally and also increases the oxygen affinity of remaining ferrous haem sites.",
       "verified": false,
       "open": {
@@ -1030,20 +1030,20 @@
       "type": "mcq",
       "level": 2,
       "sub": "Haemoglobin Derivatives and Oxygen Transport",
-      "q": "Carbon monoxide poisoning impairs oxygen delivery primarily because carbon monoxide:",
+      "q": "Which test most directly measures carboxyhaemoglobin in a patient with suspected carbon monoxide poisoning?",
       "options": [
-        "Oxidises haem iron from Fe2+ to Fe3+",
-        "Decreases haemoglobin synthesis in the marrow",
-        "Displaces iron from the haem prosthetic group",
-        "High-affinity Hb binding reduces O₂ carriage and release"
+        "Multiwavelength blood co-oximetry",
+        "Standard two-wavelength pulse oximetry",
+        "Arterial PaO₂ measurement alone",
+        "Urine dipstick testing"
       ],
-      "answer": 3,
-      "explain": "Carbon monoxide binds haemoglobin with far greater affinity than oxygen, reducing available oxygen-binding sites and shifting the oxygen dissociation curve left, impairing tissue oxygen unloading.",
+      "answer": 0,
+      "explain": "Co-oximetry uses multiple wavelengths to distinguish oxyhaemoglobin, deoxyhaemoglobin, carboxyhaemoglobin and methaemoglobin. Standard pulse oximetry may misread carboxyhaemoglobin as oxyhaemoglobin, while PaO₂ can remain normal.",
       "verified": false,
       "open": {
-        "q": "Carbon monoxide poisoning impairs oxygen delivery primarily because carbon monoxide:",
+        "q": "Which test most directly measures carboxyhaemoglobin in a patient with suspected carbon monoxide poisoning?",
         "accept": [
-          "high-affinity hb binding reduces o₂ carriage and release"
+          "multiwavelength blood co-oximetry"
         ]
       }
     }
