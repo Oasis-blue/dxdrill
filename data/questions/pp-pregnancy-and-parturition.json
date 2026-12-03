@@ -23,12 +23,12 @@
       "sub": "Parturition",
       "q": "During labour, cervical stretch increases uterine contractions, which in turn produce further cervical stretch. Which feedback pattern does this illustrate?",
       "options": [
-        "Positive feedback",
         "Negative feedback",
+        "Positive feedback",
         "Feedforward inhibition",
         "Long-loop endocrine inhibition"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Cervical stretch stimulates neuroendocrine oxytocin release and strengthens uterine contractions. Stronger contractions increase cervical stretch, reinforcing the response until delivery interrupts the cycle."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Placental endocrine function",
       "q": "Which hormone produced by the placenta is important for maintaining the maternal endometrium and reducing uterine contractility during pregnancy?",
       "options": [
-        "Progesterone",
         "FSH",
         "LH",
+        "Progesterone",
         "Prolactin"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Placental progesterone maintains the decidualised endometrium and helps maintain uterine quiescence during pregnancy.",
       "verified": false
     },
@@ -54,12 +54,12 @@
       "sub": "Placental gas exchange",
       "q": "Which feature of the placenta permits efficient exchange of oxygen and carbon dioxide between maternal and fetal blood without their normal direct mixing?",
       "options": [
-        "A thin placental barrier with closely apposed maternal and fetal circulations",
         "A shared maternal-fetal capillary lumen",
         "Active pumping of fetal blood into maternal arteries",
-        "A complete absence of diffusion"
+        "A complete absence of diffusion",
+        "A thin placental barrier with closely apposed maternal and fetal circulations"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Maternal blood bathes chorionic villi while fetal capillaries lie within them. Gases diffuse across the placental barrier; the two blood supplies normally remain separate.",
       "verified": false
     },
@@ -106,12 +106,12 @@
       "sub": "Postpartum pituitary dysfunction",
       "q": "A woman experiences severe postpartum haemorrhage followed by failure to establish lactation, amenorrhoea and fatigue. Which mechanism best links these findings?",
       "options": [
-        "Ischaemic injury to the anterior pituitary causing multiple hormone deficiencies",
         "Autoimmune destruction of the posterior pituitary causing isolated oxytocin deficiency",
         "Excess placental progesterone secretion after delivery",
+        "Ischaemic injury to the anterior pituitary causing multiple hormone deficiencies",
         "Increased hypothalamic GnRH secretion suppressing prolactin"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Severe postpartum haemorrhage can cause pituitary ischaemia and infarction (Sheehan syndrome). Loss of prolactin impairs lactation, while gonadotrophin and TSH/ACTH deficiencies can cause amenorrhoea and fatigue.",
       "verified": false,
       "references": [
@@ -127,16 +127,390 @@
       "q": "A breastfeeding mother hears her infant cry and experiences milk ejection before the infant begins suckling. Which hormone mediates this response?",
       "options": [
         "Prolactin from the anterior pituitary",
-        "Oxytocin from the posterior pituitary",
         "Oestrogen from the placenta",
-        "Follicle-stimulating hormone from the anterior pituitary"
+        "Follicle-stimulating hormone from the anterior pituitary",
+        "Oxytocin from the posterior pituitary"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Sensory and higher-centre input can activate hypothalamic oxytocin neurons. Oxytocin is released from the posterior pituitary and contracts mammary myoepithelial cells, causing milk ejection. Prolactin mainly supports milk synthesis.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 82; original reworded practice item."
       ]
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "hCG",
+      "q": "Human chorionic gonadotropin is secreted by the:",
+      "options": [
+        "Syncytiotrophoblast",
+        "Maternal anterior pituitary",
+        "Corpus albicans",
+        "Fetal adrenal medulla"
+      ],
+      "answer": 0,
+      "explain": "Syncytiotrophoblast secretes hCG, which maintains the corpus luteum during early pregnancy and is the hormone detected by pregnancy tests.",
+      "verified": false,
+      "open": {
+        "q": "Human chorionic gonadotropin is secreted by the:",
+        "accept": [
+          "syncytiotrophoblast"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Corpus luteum",
+      "q": "In early pregnancy, hCG maintains the corpus luteum so it continues to secrete:",
+      "options": [
+        "FSH",
+        "Progesterone",
+        "Oxytocin",
+        "Prolactin"
+      ],
+      "answer": 1,
+      "explain": "hCG acts on LH receptors in the corpus luteum, maintaining progesterone production until the placenta assumes steroid synthesis.",
+      "verified": false,
+      "open": {
+        "q": "In early pregnancy, hCG maintains the corpus luteum so it continues to secrete:",
+        "accept": [
+          "progesterone"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Placental progesterone",
+      "q": "The major role of progesterone during pregnancy is to:",
+      "options": [
+        "Stimulate menstruation",
+        "Trigger ovulation",
+        "Maintain the endometrium and reduce uterine contractility",
+        "Increase cervical ripening throughout pregnancy"
+      ],
+      "answer": 2,
+      "explain": "Progesterone maintains the decidualised endometrium and helps keep the myometrium relatively quiescent during pregnancy.",
+      "verified": false,
+      "open": {
+        "q": "The major role of progesterone during pregnancy is to:",
+        "accept": [
+          "maintain the endometrium and reduce uterine contractility"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Placental oestrogen",
+      "q": "Oestrogens during pregnancy contribute to:",
+      "options": [
+        "Suppression of uterine growth",
+        "Complete inhibition of breast development",
+        "Reduction in maternal cardiac output",
+        "Uterine growth and increased uteroplacental blood flow"
+      ],
+      "answer": 3,
+      "explain": "Placental oestrogens promote uterine growth, breast ductal development and increased uteroplacental blood flow.",
+      "verified": false,
+      "open": {
+        "q": "Oestrogens during pregnancy contribute to:",
+        "accept": [
+          "uterine growth and increased uteroplacental blood flow"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Maternal blood volume",
+      "q": "Maternal plasma volume normally increases during pregnancy mainly to:",
+      "options": [
+        "Support uteroplacental circulation and maternal cardiovascular demands",
+        "Reduce cardiac output",
+        "Cause physiological dehydration",
+        "Prevent renal filtration"
+      ],
+      "answer": 0,
+      "explain": "Maternal plasma volume expands to support uteroplacental perfusion and accommodate increased cardiac output, although red-cell mass also rises.",
+      "verified": false,
+      "open": {
+        "q": "Maternal plasma volume normally increases during pregnancy mainly to:",
+        "accept": [
+          "support uteroplacental circulation and maternal cardiovascular demands"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological anaemia",
+      "q": "The fall in haemoglobin concentration often seen in normal pregnancy is mainly due to:",
+      "options": [
+        "Complete cessation of erythropoiesis",
+        "Plasma volume expansion exceeding the rise in red-cell mass",
+        "Increased red-cell destruction in every pregnancy",
+        "Reduced plasma volume"
+      ],
+      "answer": 1,
+      "explain": "Plasma volume increases proportionally more than red-cell mass, producing dilutional or physiological anaemia of pregnancy.",
+      "verified": false,
+      "open": {
+        "q": "The fall in haemoglobin concentration often seen in normal pregnancy is mainly due to:",
+        "accept": [
+          "plasma volume expansion exceeding the rise in red-cell mass"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Renal physiology",
+      "q": "Glomerular filtration rate in normal pregnancy generally:",
+      "options": [
+        "Falls to zero",
+        "Remains unchanged in all trimesters",
+        "Increases",
+        "Decreases by half"
+      ],
+      "answer": 2,
+      "explain": "Renal plasma flow and GFR increase during pregnancy, contributing to lower serum creatinine and increased clearance of some solutes.",
+      "verified": false,
+      "open": {
+        "q": "Glomerular filtration rate in normal pregnancy generally:",
+        "accept": [
+          "increases"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Respiratory physiology",
+      "q": "Progesterone increases maternal ventilation mainly by increasing:",
+      "options": [
+        "Airway resistance",
+        "Residual volume",
+        "Anatomical dead space only",
+        "Respiratory drive and tidal volume"
+      ],
+      "answer": 3,
+      "explain": "Progesterone stimulates the respiratory centre, increasing tidal volume and minute ventilation and producing a mild compensated respiratory alkalosis.",
+      "verified": false,
+      "open": {
+        "q": "Progesterone increases maternal ventilation mainly by increasing:",
+        "accept": [
+          "respiratory drive and tidal volume"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Parturition",
+      "q": "The positive-feedback loop that strengthens uterine contractions during labour involves:",
+      "options": [
+        "Oxytocin",
+        "Insulin",
+        "Calcitonin",
+        "Aldosterone"
+      ],
+      "answer": 0,
+      "explain": "Cervical stretch stimulates oxytocin release; oxytocin intensifies uterine contractions, which increase cervical stretch in a positive-feedback loop.",
+      "verified": false,
+      "open": {
+        "q": "The positive-feedback loop that strengthens uterine contractions during labour involves:",
+        "accept": [
+          "oxytocin"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ferguson reflex",
+      "q": "The Ferguson reflex is initiated by:",
+      "options": [
+        "Stretch of the urinary bladder",
+        "Stretch of the cervix by the presenting part",
+        "Low maternal blood glucose",
+        "Reduced placental perfusion"
+      ],
+      "answer": 1,
+      "explain": "Pressure of the fetal presenting part on the cervix stimulates afferent signals that promote oxytocin release and stronger contractions.",
+      "verified": false,
+      "open": {
+        "q": "The Ferguson reflex is initiated by:",
+        "accept": [
+          "stretch of the cervix by the presenting part"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prostaglandins",
+      "q": "Prostaglandins near term contribute to labour by:",
+      "options": [
+        "Inhibiting all myometrial activity",
+        "Maintaining the corpus luteum",
+        "Promoting cervical ripening and uterine contractions",
+        "Preventing cervical softening"
+      ],
+      "answer": 2,
+      "explain": "Prostaglandins promote cervical remodelling and increase myometrial contractility, contributing to the onset and progression of labour.",
+      "verified": false,
+      "open": {
+        "q": "Prostaglandins near term contribute to labour by:",
+        "accept": [
+          "promoting cervical ripening and uterine contractions"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Lactogenesis",
+      "q": "Prolactin is important in pregnancy and after delivery because it:",
+      "options": [
+        "Causes milk ejection",
+        "Maintains the corpus luteum",
+        "Triggers uterine involution",
+        "Stimulates milk synthesis"
+      ],
+      "answer": 3,
+      "explain": "Prolactin stimulates milk synthesis in mammary alveolar cells. High oestrogen and progesterone during pregnancy limit full milk secretion until after delivery.",
+      "verified": false,
+      "open": {
+        "q": "Prolactin is important in pregnancy and after delivery because it:",
+        "accept": [
+          "stimulates milk synthesis"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Milk ejection",
+      "q": "Milk ejection during breastfeeding is mediated by:",
+      "options": [
+        "Oxytocin",
+        "Prolactin",
+        "hCG",
+        "Progesterone"
+      ],
+      "answer": 0,
+      "explain": "Suckling triggers oxytocin release from the posterior pituitary, causing contraction of myoepithelial cells around mammary alveoli.",
+      "verified": false,
+      "open": {
+        "q": "Milk ejection during breastfeeding is mediated by:",
+        "accept": [
+          "oxytocin"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Placental lactogen",
+      "q": "Human placental lactogen contributes to maternal metabolic adaptation by:",
+      "options": [
+        "Increasing maternal insulin sensitivity markedly",
+        "Increasing maternal insulin resistance and lipolysis",
+        "Suppressing fetal nutrient supply",
+        "Blocking lipolysis"
+      ],
+      "answer": 1,
+      "explain": "Human placental lactogen promotes maternal insulin resistance and lipolysis, helping spare glucose and provide alternative fuels for the fetus.",
+      "verified": false,
+      "open": {
+        "q": "Human placental lactogen contributes to maternal metabolic adaptation by:",
+        "accept": [
+          "increasing maternal insulin resistance and lipolysis"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fetal circulation",
+      "q": "The ductus venosus allows fetal blood to:",
+      "options": [
+        "Bypass the lungs",
+        "Enter the umbilical arteries directly",
+        "Bypass much of the hepatic circulation",
+        "Flow from the right atrium to the left atrium"
+      ],
+      "answer": 2,
+      "explain": "The ductus venosus channels oxygenated umbilical venous blood past much of the liver into the inferior vena cava.",
+      "verified": false,
+      "open": {
+        "q": "The ductus venosus allows fetal blood to:",
+        "accept": [
+          "bypass much of the hepatic circulation"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fetal shunts",
+      "q": "The foramen ovale allows fetal blood to flow from the:",
+      "options": [
+        "Left atrium to right atrium",
+        "Pulmonary artery to aorta",
+        "Aorta to pulmonary veins",
+        "Right atrium to left atrium"
+      ],
+      "answer": 3,
+      "explain": "The foramen ovale directs relatively oxygenated blood from the right atrium into the left atrium, bypassing the non-functioning fetal lungs.",
+      "verified": false,
+      "open": {
+        "q": "The foramen ovale allows fetal blood to flow from the:",
+        "accept": [
+          "right atrium to left atrium"
+        ]
+      }
+    },
+    {
+      "id": "pp-pregnancy-and-parturition-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ductus arteriosus",
+      "q": "The ductus arteriosus connects the:",
+      "options": [
+        "Pulmonary trunk to descending aorta",
+        "Right atrium to left atrium",
+        "Umbilical vein to inferior vena cava",
+        "Portal vein to hepatic vein"
+      ],
+      "answer": 0,
+      "explain": "The ductus arteriosus diverts blood from the pulmonary trunk to the descending aorta, bypassing the high-resistance fetal pulmonary circulation.",
+      "verified": false,
+      "open": {
+        "q": "The ductus arteriosus connects the:",
+        "accept": [
+          "pulmonary trunk to descending aorta"
+        ]
+      }
     }
   ]
 }
