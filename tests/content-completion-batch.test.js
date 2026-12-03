@@ -146,3 +146,34 @@ test("Biochemistry terminology gaps are now filled for the five general topics",
     }
   }
 });
+
+test("Behavioural Sciences topics have MCQ, terminology and T/F starter banks", () => {
+  const behaviouralTopics = [
+    "bh-medical-psychology",
+    "bh-medical-sociology",
+    "bh-statistics-for-medicine"
+  ];
+  for (const topic of behaviouralTopics) {
+    assert.ok(manifest.questions.includes(topic));
+    assert.ok(manifest.terms.includes("terms-" + topic));
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.questions.length, 8);
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.every(q => q.open.accept.length >= 2 && q.verified !== true));
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.every(term => term.clues.length === 3 && term.forbidden.length >= 4 && term.forbidden.length <= 6));
+  }
+  const tfId = "tf-behavioural-sciences-batch-01";
+  assert.ok(manifest.questions.includes(tfId));
+  const tf = json(path.join(data, "questions", tfId + ".json"));
+  assert.equal(tf.questions.length, 9);
+  for (const stem of tf.questions) {
+    assert.ok(behaviouralTopics.includes(stem.topic));
+    assert.ok(stem.verified !== true);
+    assert.ok(stem.references.every(url => /^https:\/\//.test(url)));
+    assert.equal(stem.items.length, 4);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+  }
+});
