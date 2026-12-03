@@ -397,3 +397,52 @@ All new MCQs have balanced answer-key positions and accepted open-answer synonym
 | Terms files listed in manifest | 156 |
 
 Pharmacology now has 6 remaining MCQ/terms topic gaps and 4 remaining T/F gaps. The final Pharmacology batch should close those file-level gaps.
+
+
+## Batch 13 — final Pharmacology content batch
+
+Added the six remaining Pharmacology topics:
+
+- 48 MCQs (8 per topic).
+- 30 terminology prompts (5 per topic).
+- 12 source-linked T/F stems (48 statements) for the four topics that previously lacked T/F coverage: analgesics/NSAIDs, obstetric and gynaecological drugs, dermatological drugs, and pharmacoepidemiology/pharmacoeconomics.
+
+**All 25 Pharmacology and Therapeutics topics now have MCQ, terminology and T/F topic-file coverage.** The new MCQs have balanced answer positions and accepted open-answer synonyms. Generated content remains unverified.
+
+### Current coverage after batch 13
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 153 |
+| Topics still missing an MCQ file | 205 |
+| Terms topic files | 153 |
+| Topics still missing a terms file | 205 |
+| T/F stems in the banks | 641 |
+| Curriculum topics represented in T/F | 162 |
+| Topics still missing T/F coverage | 196 |
+| MCQ files listed in manifest | 177 |
+| Terms files listed in manifest | 162 |
+
+### Remaining gaps by subject after batch 13
+
+| Subject | Missing MCQ files | Missing terms files | Missing T/F coverage |
+|---|---:|---:|---:|
+| Anatomy | 15 | 15 | 0 |
+| Physiology | 0 | 0 | 0 |
+| Biochemistry | 0 | 0 | 0 |
+| Behavioural Sciences | 0 | 0 | 0 |
+| Pharmacology and Therapeutics | 0 | 0 | 0 |
+| Pathology | 41 | 41 | 39 |
+| Internal Medicine | 13 | 13 | 17 |
+| Surgery | 47 | 47 | 51 |
+| Obstetrics and Gynaecology | 19 | 19 | 19 |
+| Paediatrics and Child Health | 15 | 15 | 15 |
+| Psychiatry (Mental Health) | 12 | 12 | 12 |
+| Community Health and Primary Health Care | 20 | 20 | 20 |
+| Family Medicine | 5 | 5 | 5 |
+| Radiology | 12 | 12 | 12 |
+| Medical Ethics and Jurisprudence | 6 | 6 | 6 |
+| **Total** | **205** | **205** | **196** |
+
+At this point, Anatomy, Physiology, Biochemistry, Behavioural Sciences and Pharmacology have no missing topic files for their applicable content types. The remaining file-coverage work is concentrated in Pathology, the clinical specialties, Community/Family Medicine, Radiology and Medical Ethics.
