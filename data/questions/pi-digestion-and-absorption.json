@@ -8,12 +8,12 @@
       "sub": "Carbohydrate absorption",
       "q": "A patient has damage to the intestinal brush border but preserved pancreatic amylase secretion. Which step of carbohydrate digestion is most directly impaired?",
       "options": [
-        "Initial hydrolysis of starch in the intestinal lumen",
         "Final hydrolysis of disaccharides to absorbable monosaccharides",
+        "Initial hydrolysis of starch in the intestinal lumen",
         "Transport of glucose from the intestinal lumen into enterocytes by SGLT1",
         "Delivery of glucose from enterocytes into portal blood"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Pancreatic amylase produces oligosaccharides and disaccharides, but brush-border enzymes such as maltase, sucrase-isomaltase and lactase complete hydrolysis to monosaccharides. Brush-border injury therefore impairs this final digestive step."
     },
     {
@@ -23,12 +23,12 @@
       "sub": "Fat absorption",
       "q": "A patient with obstructed bile flow develops steatorrhoea despite adequate pancreatic lipase secretion. Which process is most directly impaired?",
       "options": [
-        "Emulsification and formation of mixed micelles that deliver lipid digestion products to the brush border",
         "Hydrolysis of triglycerides by pancreatic lipase",
+        "Emulsification and formation of mixed micelles that deliver lipid digestion products to the brush border",
         "Absorption of short-chain fatty acids directly into portal blood",
         "Synthesis of chylomicrons within enterocytes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Bile salts emulsify dietary fat and form mixed micelles that keep fatty acids and monoglycerides soluble in the intestinal lumen and deliver them to the brush border. Reduced bile delivery impairs lipid absorption and can cause steatorrhoea even when pancreatic lipase is present."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Carbohydrate absorption",
       "q": "A patient with brush-border damage has reduced absorption of glucose and galactose but relatively preserved fructose absorption. Which transporter is most likely impaired?",
       "options": [
-        "SGLT1",
         "GLUT5",
         "GLUT2",
+        "SGLT1",
         "Na+/K+-ATPase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Glucose and galactose enter enterocytes apically through sodium-dependent SGLT1. Fructose uses GLUT5; monosaccharides leave basolaterally mainly through GLUT2.",
       "verified": false,
       "open": {
@@ -61,12 +61,12 @@
       "sub": "Protein digestion",
       "q": "Which pancreatic zymogen is activated in the duodenal lumen by enteropeptidase?",
       "options": [
-        "Trypsinogen",
         "Pepsinogen",
         "Aminopeptidase",
-        "Dipeptidase"
+        "Dipeptidase",
+        "Trypsinogen"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Enteropeptidase on the duodenal brush border converts trypsinogen to trypsin. Trypsin then activates several other pancreatic zymogens.",
       "verified": false,
       "open": {
@@ -83,12 +83,12 @@
       "sub": "Intestinal absorption of proteins",
       "q": "Most dietary dipeptides and tripeptides enter small-intestinal enterocytes across the apical membrane through which transporter?",
       "options": [
-        "SGLT1, coupled to sodium",
         "PEPT1, coupled to the proton gradient",
+        "SGLT1, coupled to sodium",
         "GLUT5, by facilitated diffusion",
         "NPC1L1, by cholesterol-dependent uptake"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "PEPT1 is a proton-coupled oligopeptide transporter on the apical membrane of small-intestinal enterocytes. It absorbs many dipeptides and tripeptides, which are then hydrolysed intracellularly to amino acids. Free amino acids use several distinct sodium-dependent or sodium-independent transport systems.",
       "open": {
         "q": "Which apical transporter absorbs most dietary dipeptides and tripeptides into small-intestinal enterocytes?",
@@ -151,12 +151,12 @@
       "sub": "Vitamin B12 absorption",
       "q": "A patient undergoes surgical resection of the terminal ileum and later develops vitamin B12 deficiency. Which complex is normally taken up by specific receptors in this region?",
       "options": [
-        "Vitamin B12 bound to intrinsic factor",
         "Vitamin B12 bound to transcobalamin II",
         "Free vitamin B12 bound to albumin",
-        "Vitamin B12 bound to haptocorrin in the stomach"
+        "Vitamin B12 bound to haptocorrin in the stomach",
+        "Vitamin B12 bound to intrinsic factor"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "In the stomach, vitamin B12 is released from food and ultimately binds intrinsic factor secreted by parietal cells. The intrinsic factor–B12 complex binds cubilin-related receptors in the terminal ileum and is taken up by receptor-mediated endocytosis.",
       "verified": false,
       "open": {
@@ -175,12 +175,12 @@
       "sub": "Bile salt absorption",
       "q": "A patient with disease affecting the terminal ileum loses large quantities of bile salts in faeces. Which normal transport process is most directly impaired?",
       "options": [
-        "Passive diffusion of bile salts throughout the stomach",
         "Active sodium-dependent reabsorption of bile acids in the terminal ileum",
+        "Passive diffusion of bile salts throughout the stomach",
         "SGLT1-mediated uptake of bile salts in the jejunum",
         "Intrinsic factor-mediated uptake of bile salts in the colon"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Conjugated bile acids are efficiently reclaimed in the terminal ileum by the apical sodium-dependent bile acid transporter (ASBT). Ileal disease or resection disrupts enterohepatic circulation, reducing the bile salt pool and potentially causing fat malabsorption.",
       "verified": false,
       "open": {
@@ -222,12 +222,12 @@
       "sub": "Intestinal lipid transport",
       "q": "A patient has normal digestion of dietary triglycerides but impaired formation of chylomicrons in enterocytes. Which process is most directly reduced?",
       "options": [
-        "Export of long-chain dietary lipids into intestinal lymph",
         "Absorption of glucose through SGLT1",
         "Transport of short-chain fatty acids directly into portal blood",
+        "Export of long-chain dietary lipids into intestinal lymph",
         "Hydrolysis of triglycerides by pancreatic lipase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Long-chain fatty acids and monoacylglycerols are re-esterified within enterocytes and packaged with apolipoproteins into chylomicrons. Chylomicrons enter lacteals and travel through lymph before reaching the systemic circulation.",
       "verified": false
     },
@@ -239,11 +239,11 @@
       "q": "Which transporter is responsible for sodium-dependent uptake of glucose across the apical membrane of small-intestinal enterocytes?",
       "options": [
         "GLUT2",
-        "SGLT1",
         "GLUT5",
-        "Na+/K+ ATPase"
+        "Na+/K+ ATPase",
+        "SGLT1"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "SGLT1 couples glucose or galactose uptake to the inward sodium gradient at the apical membrane. GLUT2 supports basolateral exit into portal blood; GLUT5 transports fructose.",
       "verified": false
     },
@@ -254,12 +254,12 @@
       "sub": "Iron absorption",
       "q": "A patient with iron deficiency has increased intestinal iron absorption. Which regulatory change most directly facilitates release of stored iron from enterocytes into plasma?",
       "options": [
+        "Reduced hepcidin activity",
         "Increased hepcidin activity",
         "Reduced ferroportin activity",
-        "Reduced hepcidin activity",
         "Increased ferritin sequestration with no export"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Hepcidin from the liver promotes internalisation and degradation of ferroportin. Low hepcidin permits ferroportin-mediated iron export from enterocytes and macrophages into plasma.",
       "verified": false
     },
@@ -270,12 +270,12 @@
       "sub": "Calcium absorption",
       "q": "A patient with vitamin D deficiency develops reduced intestinal calcium absorption. At which site does most active dietary calcium absorption normally occur?",
       "options": [
-        "Duodenum",
         "Terminal ileum",
+        "Duodenum",
         "Colon",
         "Stomach"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The duodenum is the principal site for active, vitamin D-regulated calcium absorption. Vitamin D increases the expression of transport proteins involved in transcellular calcium uptake. Some calcium is also absorbed passively along the small intestine.",
       "verified": false,
       "open": {
@@ -297,12 +297,12 @@
       "sub": "Carbohydrate digestion and malabsorption",
       "q": "A patient develops bloating, flatulence and watery diarrhoea after drinking milk. Following an oral lactose load, breath hydrogen rises substantially above baseline. Which mechanism best explains this finding?",
       "options": [
-        "Unabsorbed lactose reaches colonic bacteria and is fermented, producing hydrogen",
         "Pancreatic amylase converts lactose directly into hydrogen gas",
         "Excess gastric acid causes hydrogen to diffuse into the alveoli",
+        "Unabsorbed lactose reaches colonic bacteria and is fermented, producing hydrogen",
         "The liver converts absorbed lactose into hydrogen"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "With brush-border lactase deficiency, lactose is not adequately hydrolysed into glucose and galactose. It remains in the intestinal lumen, where colonic bacteria ferment it and generate hydrogen (and other gases); some hydrogen is absorbed and exhaled.",
       "verified": false,
       "references": [
@@ -316,17 +316,215 @@
       "sub": "Gastric digestion",
       "q": "A patient with achlorhydria has markedly reduced gastric hydrochloric acid secretion. Which digestive process is most directly impaired?",
       "options": [
-        "Pepsinogen activation and pepsin activity in the stomach",
         "Pancreatic lipase secretion into the duodenum",
         "Brush-border digestion of lactose",
-        "Bile salt synthesis by hepatocytes"
+        "Bile salt synthesis by hepatocytes",
+        "Pepsinogen activation and pepsin activity in the stomach"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Hydrochloric acid provides the acidic environment needed to convert pepsinogen to pepsin and for pepsin to function. Protein digestion in the stomach is therefore impaired in achlorhydria.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 65; original reworded practice item."
       ]
+    },
+    {
+      "id": "pi-digestion-and-absorption-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbohydrate digestion",
+      "q": "The major enzyme responsible for starch digestion in the small-intestinal lumen is:",
+      "options": [
+        "Pancreatic amylase",
+        "Pepsin",
+        "Trypsin",
+        "Gastric lipase"
+      ],
+      "answer": 0,
+      "explain": "Pancreatic amylase hydrolyses internal α-1,4 glycosidic bonds in starch. Brush-border enzymes complete digestion to absorbable monosaccharides.",
+      "verified": false,
+      "open": {
+        "q": "The major enzyme responsible for starch digestion in the small-intestinal lumen is:",
+        "accept": [
+          "pancreatic amylase"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Brush-border enzymes",
+      "q": "Lactase deficiency causes osmotic diarrhoea because undigested lactose:",
+      "options": [
+        "Is absorbed rapidly in the stomach",
+        "Retains water in the intestinal lumen and is fermented by bacteria",
+        "Inhibits bile secretion",
+        "Directly destroys intestinal villi"
+      ],
+      "answer": 1,
+      "explain": "Unabsorbed lactose increases luminal osmotic load and is fermented by colonic bacteria, producing gas and organic acids.",
+      "verified": false,
+      "open": {
+        "q": "Lactase deficiency causes osmotic diarrhoea because undigested lactose:",
+        "accept": [
+          "retains water in the intestinal lumen and is fermented by bacteria"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Protein digestion",
+      "q": "Which enzyme initiates protein digestion in the stomach? ",
+      "options": [
+        "Trypsin",
+        "Chymotrypsin",
+        "Pepsin",
+        "Carboxypeptidase"
+      ],
+      "answer": 2,
+      "explain": "Pepsin is activated from pepsinogen in the acidic stomach and begins proteolysis of dietary proteins.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme initiates protein digestion in the stomach?",
+        "accept": [
+          "pepsin"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bile salts",
+      "q": "The principal digestive role of bile salts is to:",
+      "options": [
+        "Hydrolyse triglycerides directly",
+        "Digest proteins",
+        "Activate salivary amylase",
+        "Emulsify fats and form micelles"
+      ],
+      "answer": 3,
+      "explain": "Bile salts emulsify dietary lipids and form mixed micelles that deliver fatty acids and monoglycerides to the intestinal brush border.",
+      "verified": false,
+      "open": {
+        "q": "The principal digestive role of bile salts is to:",
+        "accept": [
+          "emulsify fats and form micelles"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fat absorption",
+      "q": "Long-chain fatty acids and monoglycerides are re-esterified mainly in enterocytes and packaged into:",
+      "options": [
+        "Chylomicrons",
+        "VLDL only",
+        "Albumin-bound complexes",
+        "Glycogen granules"
+      ],
+      "answer": 0,
+      "explain": "Long-chain lipids are re-esterified in enterocytes and assembled with apolipoproteins into chylomicrons, which enter intestinal lacteals.",
+      "verified": false,
+      "open": {
+        "q": "Long-chain fatty acids and monoglycerides are re-esterified mainly in enterocytes and packaged into:",
+        "accept": [
+          "chylomicrons"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vitamin B12 absorption",
+      "q": "Vitamin B12 is absorbed in the terminal ileum after binding to:",
+      "options": [
+        "Haptocorrin only",
+        "Intrinsic factor",
+        "Bile salt",
+        "Transferrin"
+      ],
+      "answer": 1,
+      "explain": "Vitamin B12 binds intrinsic factor, secreted by gastric parietal cells, and the complex is taken up by receptors in the terminal ileum.",
+      "verified": false,
+      "open": {
+        "q": "Vitamin B12 is absorbed in the terminal ileum after binding to:",
+        "accept": [
+          "intrinsic factor"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Iron absorption",
+      "q": "Dietary iron is absorbed predominantly in the:",
+      "options": [
+        "Terminal ileum",
+        "Colon",
+        "Duodenum and proximal jejunum",
+        "Stomach only"
+      ],
+      "answer": 2,
+      "explain": "Iron absorption occurs mainly in the duodenum and proximal jejunum. Gastric acid and vitamin C help maintain iron in an absorbable form.",
+      "verified": false,
+      "open": {
+        "q": "Dietary iron is absorbed predominantly in the:",
+        "accept": [
+          "duodenum and proximal jejunum"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Glucose transport",
+      "q": "Glucose enters the apical membrane of small-intestinal enterocytes mainly via:",
+      "options": [
+        "GLUT5",
+        "Na+/K+ ATPase",
+        "CFTR",
+        "SGLT1 sodium-glucose cotransporter"
+      ],
+      "answer": 3,
+      "explain": "SGLT1 uses the sodium gradient to cotransport glucose and galactose across the apical membrane. Basolateral exit occurs mainly via GLUT2.",
+      "verified": false,
+      "open": {
+        "q": "Glucose enters the apical membrane of small-intestinal enterocytes mainly via:",
+        "accept": [
+          "sglt1 sodium-glucose cotransporter"
+        ]
+      }
+    },
+    {
+      "id": "pi-digestion-and-absorption-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fructose transport",
+      "q": "Fructose is absorbed across the apical membrane of enterocytes mainly through:",
+      "options": [
+        "GLUT5",
+        "SGLT1",
+        "GLUT4",
+        "Peptide transporter 1"
+      ],
+      "answer": 0,
+      "explain": "GLUT5 mediates facilitated diffusion of fructose across the apical enterocyte membrane, independent of sodium.",
+      "verified": false,
+      "open": {
+        "q": "Fructose is absorbed across the apical membrane of enterocytes mainly through:",
+        "accept": [
+          "glut5"
+        ]
+      }
     }
   ]
 }
