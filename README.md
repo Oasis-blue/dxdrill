@@ -133,7 +133,7 @@ Signed-in students can create live peer challenges from the Live quiz page when 
 ## What this version does not do yet
 
 - Live rooms, the big screen, the quizmaster phone and accounts need the internet. Practice and Hall mode without a phone work offline.
-- Scores are sent from the browser, so a determined student could fake them. That is fine for practice leaderboards.
+- Practice points and practice leaderboards remain client-submitted and are not authoritative; do not use them for high-stakes rankings or prizes. Timed competitions and Live Rooms are server-marked, but they are not a guarantee against collusion, multiple accounts or other forms of organised cheating.
 - It has not been tested with a large crowd yet, and rooms update by polling every couple of seconds, so there is a small lag.
 - Questions are generated with AI and unverified until marked.
 
