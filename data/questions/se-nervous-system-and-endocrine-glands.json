@@ -8,12 +8,12 @@
       "sub": "Neural tube development",
       "q": "The central nervous system develops primarily from the:",
       "options": [
+        "Neural tube",
         "Neural crest",
         "Surface ectoderm",
-        "Neural tube",
         "Paraxial mesoderm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "The neural tube forms the brain and spinal cord; neural crest cells contribute extensively to peripheral nervous structures.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Neural crest",
       "q": "Which structure is derived from neural crest cells?",
       "options": [
-        "Dorsal root ganglion",
         "Cerebral cortex",
+        "Dorsal root ganglion",
         "Anterior pituitary",
         "Adrenal cortex"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Neural crest cells contribute to dorsal root and autonomic ganglia, Schwann cells and several other derivatives.",
       "verified": false,
       "open": {
@@ -56,10 +56,10 @@
       "options": [
         "Mesencephalon and metencephalon",
         "Metencephalon and myelencephalon",
-        "Pons and medulla",
-        "Telencephalon and diencephalon"
+        "Telencephalon and diencephalon",
+        "Pons and medulla"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "The forebrain vesicle divides into telencephalon and diencephalon, which form the cerebral hemispheres and major diencephalic structures.",
       "verified": false,
       "open": {
@@ -78,11 +78,11 @@
       "q": "The adenohypophysis develops from:",
       "options": [
         "Neuroectoderm of the diencephalon",
-        "Rathke pouch of oral ectoderm",
         "Neural crest of the pharyngeal arches",
-        "Intermediate mesoderm"
+        "Intermediate mesoderm",
+        "Rathke pouch of oral ectoderm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "The anterior pituitary develops from an upward ectodermal evagination of the primitive oral cavity called Rathke pouch.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Pituitary development",
       "q": "The neurohypophysis develops from a downgrowth of the:",
       "options": [
+        "Diencephalon",
         "Oral ectoderm",
         "Neural crest",
-        "Pharyngeal endoderm",
-        "Diencephalon"
+        "Pharyngeal endoderm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "The posterior pituitary develops from neuroectoderm extending downward from the floor of the diencephalon.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Adrenal development",
       "q": "The adrenal cortex develops primarily from:",
       "options": [
-        "Mesoderm",
         "Neural crest",
         "Endoderm",
+        "Mesoderm",
         "Neuroectoderm"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The adrenal cortex arises from mesodermal cells near the developing urogenital ridge, unlike the neural crest-derived medulla.",
       "verified": false,
       "open": {
@@ -171,10 +171,10 @@
       "options": [
         "Develops from the third pharyngeal pouch",
         "Migrates from the neural crest",
-        "Descends from the foramen caecum to its neck position",
-        "Forms from the ultimobranchial body alone"
+        "Forms from the ultimobranchial body alone",
+        "Descends from the foramen caecum to its neck position"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "The thyroid primordium begins near the foramen caecum and descends in the midline, leaving a thyroglossal duct that normally disappears.",
       "verified": false,
       "open": {
@@ -182,6 +182,402 @@
         "accept": [
           "midline thyroid descent",
           "thyroid migration tract"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neural tube",
+      "q": "The brain and spinal cord develop from the:",
+      "options": [
+        "Neural tube",
+        "Neural crest",
+        "Surface ectoderm",
+        "Endoderm"
+      ],
+      "answer": 0,
+      "explain": "The neural tube forms the central nervous system, including the brain and spinal cord.",
+      "verified": false,
+      "open": {
+        "q": "The brain and spinal cord develop from the:",
+        "accept": [
+          "neural tube"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neural crest",
+      "q": "Neural crest cells contribute to the:",
+      "options": [
+        "Ventricular ependymal lining only",
+        "Dorsal root ganglia and autonomic ganglia",
+        "Neural tube lumen",
+        "Anterior pituitary"
+      ],
+      "answer": 1,
+      "explain": "Neural crest cells migrate widely and form much of the peripheral nervous system, including sensory and autonomic ganglia and Schwann cells.",
+      "verified": false,
+      "open": {
+        "q": "Neural crest cells contribute to the:",
+        "accept": [
+          "dorsal root ganglia and autonomic ganglia"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neurulation",
+      "q": "Closure of the neural tube begins near the:",
+      "options": [
+        "Future sacral tip",
+        "Future forebrain pole only",
+        "Future cervical region",
+        "Future coccyx"
+      ],
+      "answer": 2,
+      "explain": "Neural tube closure begins near the future cervical region and proceeds cranially and caudally, leaving transient neuropores.",
+      "verified": false,
+      "open": {
+        "q": "Closure of the neural tube begins near the:",
+        "accept": [
+          "future cervical region"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neuropores",
+      "q": "Failure of cranial neuropore closure can result in:",
+      "options": [
+        "Spina bifida occulta only",
+        "Hirschsprung disease",
+        "Omphalocele",
+        "Anencephaly"
+      ],
+      "answer": 3,
+      "explain": "Failure of cranial neuropore closure leads to severe cranial neural tube defects, classically anencephaly.",
+      "verified": false,
+      "open": {
+        "q": "Failure of cranial neuropore closure can result in:",
+        "accept": [
+          "anencephaly"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Caudal neuropore",
+      "q": "Failure of caudal neuropore closure is associated with:",
+      "options": [
+        "Spina bifida",
+        "Cleft lip",
+        "Patent ductus arteriosus",
+        "Annular pancreas"
+      ],
+      "answer": 0,
+      "explain": "Failure of caudal neural tube closure can produce spina bifida, with severity depending on the extent of neural and vertebral involvement.",
+      "verified": false,
+      "open": {
+        "q": "Failure of caudal neuropore closure is associated with:",
+        "accept": [
+          "spina bifida"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Brain vesicles",
+      "q": "The three primary brain vesicles are:",
+      "options": [
+        "Telencephalon, diencephalon and metencephalon",
+        "Prosencephalon, mesencephalon and rhombencephalon",
+        "Cerebrum, pons and medulla",
+        "Forebrain, spinal cord and neural crest"
+      ],
+      "answer": 1,
+      "explain": "The primary brain vesicles are the prosencephalon (forebrain), mesencephalon (midbrain) and rhombencephalon (hindbrain).",
+      "verified": false,
+      "open": {
+        "q": "The three primary brain vesicles are:",
+        "accept": [
+          "prosencephalon, mesencephalon and rhombencephalon"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Telencephalon",
+      "q": "The telencephalon gives rise mainly to the:",
+      "options": [
+        "Thalamus only",
+        "Midbrain tectum",
+        "Cerebral hemispheres",
+        "Pons and cerebellum"
+      ],
+      "answer": 2,
+      "explain": "The telencephalon forms the cerebral hemispheres, including cerebral cortex, basal nuclei and lateral ventricles.",
+      "verified": false,
+      "open": {
+        "q": "The telencephalon gives rise mainly to the:",
+        "accept": [
+          "cerebral hemispheres"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Diencephalon",
+      "q": "The diencephalon gives rise to the:",
+      "options": [
+        "Cerebral cortex",
+        "Pons and cerebellum",
+        "Spinal cord",
+        "Thalamus and hypothalamus"
+      ],
+      "answer": 3,
+      "explain": "The diencephalon forms the thalamus, hypothalamus, epithalamus and related structures surrounding the third ventricle.",
+      "verified": false,
+      "open": {
+        "q": "The diencephalon gives rise to the:",
+        "accept": [
+          "thalamus and hypothalamus"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Metencephalon",
+      "q": "The metencephalon develops into the:",
+      "options": [
+        "Pons and cerebellum",
+        "Midbrain",
+        "Medulla only",
+        "Cerebral hemispheres"
+      ],
+      "answer": 0,
+      "explain": "The metencephalon forms the pons and cerebellum, while the myelencephalon forms the medulla oblongata.",
+      "verified": false,
+      "open": {
+        "q": "The metencephalon develops into the:",
+        "accept": [
+          "pons and cerebellum"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Myelencephalon",
+      "q": "The myelencephalon develops into the:",
+      "options": [
+        "Thalamus",
+        "Medulla oblongata",
+        "Cerebellum",
+        "Cerebral cortex"
+      ],
+      "answer": 1,
+      "explain": "The myelencephalon forms the medulla oblongata, the caudal part of the brainstem.",
+      "verified": false,
+      "open": {
+        "q": "The myelencephalon develops into the:",
+        "accept": [
+          "medulla oblongata"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neural tube lumen",
+      "q": "The lumen of the developing neural tube forms the:",
+      "options": [
+        "Subarachnoid space only",
+        "Dural venous sinuses",
+        "Ventricular system and central canal",
+        "Peripheral nerve fascicles"
+      ],
+      "answer": 2,
+      "explain": "The neural tube lumen persists as the brain ventricles and the central canal of the spinal cord.",
+      "verified": false,
+      "open": {
+        "q": "The lumen of the developing neural tube forms the:",
+        "accept": [
+          "ventricular system and central canal"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pituitary origin",
+      "q": "The anterior pituitary develops from:",
+      "options": [
+        "Neural crest",
+        "Diencephalic neuroectoderm",
+        "Endoderm of the foregut",
+        "Rathke pouch from oral ectoderm"
+      ],
+      "answer": 3,
+      "explain": "Rathke pouch, an upward extension of oral ectoderm, forms the adenohypophysis or anterior pituitary.",
+      "verified": false,
+      "open": {
+        "q": "The anterior pituitary develops from:",
+        "accept": [
+          "rathke pouch from oral ectoderm"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Posterior pituitary origin",
+      "q": "The posterior pituitary develops from:",
+      "options": [
+        "Neuroectoderm of the diencephalon",
+        "Rathke pouch",
+        "Neural crest",
+        "Endoderm"
+      ],
+      "answer": 0,
+      "explain": "The neurohypophysis develops as a downward extension of the diencephalon and remains connected to the hypothalamus.",
+      "verified": false,
+      "open": {
+        "q": "The posterior pituitary develops from:",
+        "accept": [
+          "neuroectoderm of the diencephalon"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal cortex origin",
+      "q": "The adrenal cortex is derived from:",
+      "options": [
+        "Neural crest",
+        "Mesoderm",
+        "Endoderm",
+        "Surface ectoderm"
+      ],
+      "answer": 1,
+      "explain": "The adrenal cortex develops from mesodermal coelomic epithelium, while the medulla is derived from neural crest cells.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal cortex is derived from:",
+        "accept": [
+          "mesoderm"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Adrenal medulla origin",
+      "q": "The adrenal medulla is derived from:",
+      "options": [
+        "Intermediate mesoderm",
+        "Endoderm",
+        "Neural crest cells",
+        "Paraxial mesoderm"
+      ],
+      "answer": 2,
+      "explain": "Neural crest cells migrate into the developing adrenal cortex and differentiate into chromaffin cells of the medulla.",
+      "verified": false,
+      "open": {
+        "q": "The adrenal medulla is derived from:",
+        "accept": [
+          "neural crest cells"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Thyroid origin",
+      "q": "The thyroid follicular epithelium develops from an endodermal diverticulum at the:",
+      "options": [
+        "Second pharyngeal pouch",
+        "Ultimobranchial body alone",
+        "Cervical sinus",
+        "Foramen caecum of the tongue"
+      ],
+      "answer": 3,
+      "explain": "The thyroid begins as an endodermal diverticulum in the floor of the primitive pharynx at the foramen caecum and descends in the neck.",
+      "verified": false,
+      "open": {
+        "q": "The thyroid follicular epithelium develops from an endodermal diverticulum at the:",
+        "accept": [
+          "foramen caecum of the tongue"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Parathyroid origin",
+      "q": "The inferior parathyroid glands develop from the:",
+      "options": [
+        "Third pharyngeal pouch",
+        "Fourth pharyngeal pouch",
+        "First pharyngeal pouch",
+        "Second pharyngeal pouch"
+      ],
+      "answer": 0,
+      "explain": "The inferior parathyroids arise from the dorsal wing of the third pharyngeal pouch and descend with the thymus.",
+      "verified": false,
+      "open": {
+        "q": "The inferior parathyroid glands develop from the:",
+        "accept": [
+          "third pharyngeal pouch"
+        ]
+      }
+    },
+    {
+      "id": "se-nervous-system-and-endocrine-glands-026",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Superior parathyroid",
+      "q": "The superior parathyroid glands develop from the:",
+      "options": [
+        "Third pharyngeal pouch",
+        "Fourth pharyngeal pouch",
+        "Second pharyngeal pouch",
+        "First pharyngeal pouch"
+      ],
+      "answer": 1,
+      "explain": "The superior parathyroids arise from the dorsal wing of the fourth pharyngeal pouch and usually have a more constant position than the inferior glands.",
+      "verified": false,
+      "open": {
+        "q": "The superior parathyroid glands develop from the:",
+        "accept": [
+          "fourth pharyngeal pouch"
         ]
       }
     }
