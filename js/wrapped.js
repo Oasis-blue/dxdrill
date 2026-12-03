@@ -100,6 +100,7 @@
     if (W.loading) { app.innerHTML='<div class="wrap stack wrapped-loading"><p class="lede">🌯 Unwrapping your 2026 learning story…</p></div>'; return; }
     if (W.error) { app.innerHTML='<div class="wrap stack"><header><p class="eyebrow">DxDrill Wrapped 2026</p><h1>Your year in learning</h1><p class="lede">'+DX.esc(W.error)+'</p></header><div class="row"><button class="btn primary" data-wrapped="retry">Try again</button>'+(W.error.indexOf("Sign in")===0?'<a class="btn" href="#account">Sign in</a>':'')+'</div></div>'; return; }
     if (!W.data) return;
+    if (!wrappedOpened) { wrappedOpened=true; celebrate(); }
     var list=slides(W.data), s=list[W.slide]||list[0];
     app.innerHTML='<div class="wrap stack wrapped-page"><header class="wrapped-heading"><p class="eyebrow">🌯 DxDrill Wrapped · 2026</p><h1>Your year in learning</h1><p class="lede">A personal recap of the activity synced to your account.</p></header><section class="wrapped-story wrapped-'+s.tone+'" aria-live="polite" aria-label="Story '+(W.slide+1)+' of '+list.length+'"><div class="wrapped-progress">'+list.map(function(_,i){return '<i class="'+(i<=W.slide?'done':'')+'"></i>';}).join('')+'</div><div class="wrapped-slide" key="'+W.slide+'"><div class="wrapped-emoji" aria-hidden="true">'+s.emoji+'</div><p class="eyebrow">'+DX.esc(s.k)+'</p>'+(s.n?'<div class="wrapped-number">'+DX.esc(s.n)+'</div>':'')+'<h2>'+DX.esc(s.h)+'</h2><p class="wrapped-copy">'+DX.esc(s.p)+'</p></div><div class="row wrapped-controls"><button class="btn" data-wrapped="prev" '+(W.slide===0?'disabled':'')+'>← Back</button><button class="btn primary" data-wrapped="next">'+(W.slide===list.length-1?'Replay ↻':'Next →')+'</button></div><p class="wrapped-hint">Swipe or use the buttons</p></section><div class="row wrapped-actions"><button class="btn primary" data-wrapped="share-image">Share this card as an image</button><button class="btn" data-wrapped="download-image">Download this card</button><button class="btn" data-wrapped="download-recap">Download full recap</button><button class="btn" data-wrapped="download-age">Download Academic Age</button><button class="btn" data-wrapped="share">Share text</button><a class="btn" href="#practice">Keep practising</a></div><p class="muted wrapped-note">Your recap uses account-synced activity only. Device-only practice that has not synced is not included. Response totals include repeat attempts; unique MCQ questions are counted separately.</p></div>';
   }
@@ -117,8 +118,53 @@
     canvas.toBlob(function(blob){if(blob)done(new File([blob],"dxdrill-wrapped-2026.png",{type:"image/png"}));else if(DX.toast)DX.toast("Could not create the image in this browser.","warning");},"image/png");
   }
   function downloadBlob(file){var url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);if(DX.toast)DX.toast("Your Wrapped image is ready.","success");}
-  function move(delta) { W.slide=Math.max(0,Math.min(slides(W.data).length-1,W.slide+delta)); paint(); }
-  DX.wrapped = { render:function(a){app=a; W.slide=0; W.data=null; load();}, leave:function(){} };
+  /* Lightweight celebratory confetti. It is decorative, never intercepts taps/swipes,
+     and is skipped for visitors who request reduced motion. */
+  var confettiRun = 0;
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var run = ++confettiRun, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+    canvas.width = Math.round(window.innerWidth*dpr); canvas.height = Math.round(window.innerHeight*dpr);
+    document.body.appendChild(canvas);
+    ctx.scale(dpr,dpr);
+    var w=window.innerWidth,h=window.innerHeight, pieces=[];
+    var palette=["#28c6d3","#f6c85f","#f27c8d","#8bdb9b","#a995f5","#ffffff"];
+    for(var i=0;i<115;i++){
+      pieces.push({x:Math.random()*w,y:-20-Math.random()*h*.45,
+        vx:(Math.random()-.5)*5,vy:2+Math.random()*4,
+        size:4+Math.random()*7,rot:Math.random()*Math.PI*2,
+        spin:(Math.random()-.5)*.22,color:palette[i%palette.length],
+        shape:Math.random()>.35?"rect":"circle"});
+    }
+    var frame=0, maxFrames=145;
+    function draw(){
+      if(run!==confettiRun){canvas.remove();return;}
+      ctx.clearRect(0,0,w,h);
+      pieces.forEach(function(p){
+        p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.rot+=p.spin;
+        if(p.x < -20) p.x=w+10; if(p.x>w+20) p.x=-10;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
+        if(p.shape==="circle"){ctx.beginPath();ctx.arc(0,0,p.size*.48,0,Math.PI*2);ctx.fill();}
+        else ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+        ctx.restore();
+      });
+      frame++;
+      if(frame<maxFrames) requestAnimationFrame(draw);
+      else {canvas.remove();if(run===confettiRun)confettiRun=0;}
+    }
+    requestAnimationFrame(draw);
+  }
+  var wrappedOpened = false, closingCelebrated = false;
+  function move(delta) {
+    var last=slides(W.data).length-1, next=Math.max(0,Math.min(last,W.slide+delta));
+    if(next===last && W.slide!==last && !closingCelebrated){closingCelebrated=true;celebrate();}
+    W.slide=next;paint();
+  }
+  DX.wrapped = { render:function(a){app=a; W.slide=0; W.data=null; wrappedOpened=false; closingCelebrated=false; load();}, leave:function(){} };
   document.addEventListener("click",function(e){
     var b=e.target.closest("[data-wrapped]"); if(!b)return;
     var act=b.getAttribute("data-wrapped");
