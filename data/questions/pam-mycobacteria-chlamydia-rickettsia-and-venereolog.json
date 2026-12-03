@@ -8,12 +8,12 @@
       "sub": "Mycobacteria",
       "q": "Mycobacterium tuberculosis is classically described as:",
       "options": [
-        "A Gram-positive spore-forming coccus",
-        "An obligate intracellular virus",
         "An acid-fast bacillus with a lipid-rich cell wall",
-        "A motile Gram-negative diplococcus"
+        "A non-acid-fast Gram-positive bacillus",
+        "A Gram-negative coccobacillus",
+        "A branching filamentous bacterium"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Mycobacteria have a lipid-rich cell envelope containing mycolic acids and retain acid-fast stains.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Tuberculosis",
       "q": "A positive tuberculin skin test indicates:",
       "options": [
+        "Active tuberculosis with high certainty",
         "Immune sensitisation to mycobacterial antigens, not necessarily active disease",
-        "Definite active pulmonary tuberculosis",
-        "No prior exposure to mycobacteria",
-        "A positive sputum culture in every case"
+        "Protective immunity that excludes future disease",
+        "Current bacillary burden in the lungs"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "TST reflects delayed-type hypersensitivity to mycobacterial antigens and cannot distinguish latent infection from active disease by itself.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Chlamydia",
       "q": "Chlamydia trachomatis is best described as:",
       "options": [
-        "A free-living spore-forming bacillus",
-        "A DNA virus",
-        "A fungus with hyphae",
-        "An obligate intracellular bacterium with a biphasic developmental cycle"
+        "A facultative intracellular Gram-negative bacillus",
+        "A cell-wall-deficient bacterium",
+        "An obligate intracellular bacterium with a biphasic developmental cycle",
+        "A small double-stranded DNA virus"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Chlamydia is an obligate intracellular bacterium with infectious elementary bodies and replicative reticulate bodies.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Rickettsial infections",
       "q": "Many Rickettsia species are transmitted by:",
       "options": [
-        "Contaminated drinking water only",
-        "Arthropod vectors such as ticks, fleas or lice",
-        "Airborne fungal spores",
-        "Human blood group antigens"
+        "Respiratory droplets from infected humans",
+        "Contaminated food and drinking water",
+        "Direct contact with infected soil",
+        "Arthropod vectors such as ticks, fleas or lice"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Rickettsiae are commonly transmitted by arthropod vectors and infect endothelial cells.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Syphilis",
       "q": "The causative organism of syphilis is:",
       "options": [
-        "Neisseria gonorrhoeae",
-        "Chlamydia pneumoniae",
-        "Mycoplasma tuberculosis",
-        "Treponema pallidum"
+        "Treponema pallidum",
+        "Borrelia recurrentis",
+        "Leptospira interrogans",
+        "Haemophilus ducreyi"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Syphilis is caused by the spirochaete Treponema pallidum.",
       "verified": false,
       "open": {
@@ -123,10 +123,10 @@
       "sub": "Syphilis serology",
       "q": "Non-treponemal tests such as VDRL and RPR are commonly used for:",
       "options": [
-        "Definitive species identification by culture",
+        "Confirming species identity by culture",
         "Screening and monitoring treatment response",
-        "Detecting bacterial spores",
-        "Measuring CD4 count"
+        "Detecting treponemal-specific antibodies only",
+        "Determining antimicrobial susceptibility"
       ],
       "answer": 1,
       "explain": "VDRL and RPR detect reagin antibodies and are useful for screening and monitoring titres after treatment.",
@@ -146,12 +146,12 @@
       "sub": "Gonorrhoea",
       "q": "Neisseria gonorrhoeae is typically:",
       "options": [
+        "A Gram-positive diplococcus",
+        "A Gram-negative coccobacillus",
         "A Gram-negative diplococcus",
-        "An acid-fast bacillus",
-        "A spirochaete",
-        "A Gram-positive branching filament"
+        "A spirochaete"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "N. gonorrhoeae is a Gram-negative diplococcus that infects mucosal epithelium.",
       "verified": false,
       "open": {
@@ -169,12 +169,12 @@
       "sub": "Clinical microbiology",
       "q": "A nucleic acid amplification test is useful in diagnosing chlamydial infection because it:",
       "options": [
-        "Requires visible growth on routine agar",
-        "Detects only host antibodies",
-        "Detects organism-specific nucleic acid with high sensitivity",
-        "Cannot be used on genital specimens"
+        "Detects host antibodies after seroconversion",
+        "Requires visible growth on selective culture medium",
+        "Identifies antimicrobial resistance without amplification",
+        "Detects organism-specific nucleic acid with high sensitivity"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "NAATs are highly sensitive and are commonly used to detect Chlamydia and gonorrhoea from appropriate clinical specimens.",
       "verified": false,
       "open": {
