@@ -8,12 +8,12 @@
       "sub": "Diabetes diagnosis",
       "q": "A persistently elevated glycated haemoglobin reflects:",
       "options": [
-        "Average glycaemic exposure over approximately the preceding 2–3 months",
         "Blood glucose at one exact moment only",
+        "Average glycaemic exposure over approximately the preceding 2–3 months",
         "Insulin secretion during the last 5 minutes",
         "Urinary glucose over one hour"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "HbA1c reflects non-enzymatic glycation of haemoglobin over the lifespan of circulating red cells and approximates average glycaemia over 2–3 months.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Glucose homeostasis",
       "q": "C-peptide is released when:",
       "options": [
-        "Endogenous proinsulin is cleaved to insulin",
         "Injected insulin is metabolised",
         "Glucagon is broken down",
-        "Glycogen is converted to glucose"
+        "Glycogen is converted to glucose",
+        "Endogenous proinsulin is cleaved to insulin"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Proinsulin cleavage produces insulin and C-peptide in equimolar amounts, so C-peptide can help assess endogenous insulin secretion.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Diabetes complications",
       "q": "Diabetic ketoacidosis is characterised by:",
       "options": [
-        "Hyperglycaemia, ketonaemia and metabolic acidosis",
         "Hypoglycaemia with metabolic alkalosis",
         "Hypercalcaemia with respiratory alkalosis",
+        "Hyperglycaemia, ketonaemia and metabolic acidosis",
         "Isolated glucosuria without ketones"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "DKA involves insulin deficiency, increased ketogenesis and metabolic acidosis, usually with hyperglycaemia.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Glucose tolerance",
       "q": "The oral glucose tolerance test is particularly useful when:",
       "options": [
-        "Diabetes or gestational diabetes is suspected but fasting glucose alone is not sufficient",
         "A patient has isolated hyperkalaemia",
         "A patient has suspected acute myocardial infarction",
+        "Diabetes or gestational diabetes is suspected but fasting glucose alone is not sufficient",
         "A patient has urinary tract infection"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "OGTT assesses glucose handling after a standard oral glucose load and is used in selected diagnostic settings, including gestational diabetes.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Insulin secretion",
       "q": "In a person with preserved beta-cell function, insulin secretion normally rises when blood glucose:",
       "options": [
-        "Increases",
         "Falls to zero",
         "Remains permanently absent",
-        "Is replaced by serum sodium"
+        "Is replaced by serum sodium",
+        "Increases"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Glucose metabolism in beta cells increases ATP, closes KATP channels and promotes calcium-dependent insulin release.",
       "verified": false,
       "open": {
@@ -169,12 +169,12 @@
       "sub": "Clinical pathology",
       "q": "A patient with suspected type 1 diabetes has low C-peptide and positive islet autoantibodies. This pattern supports:",
       "options": [
-        "Autoimmune beta-cell failure",
         "Insulin resistance with high endogenous insulin",
+        "Autoimmune beta-cell failure",
         "Isolated renal glucosuria",
         "Reactive hypoglycaemia"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Low C-peptide indicates reduced endogenous insulin production, while islet autoantibodies support autoimmune beta-cell destruction.",
       "verified": false,
       "open": {
