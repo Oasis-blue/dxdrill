@@ -102,7 +102,12 @@ test("first physiology terms batch is registered and structurally complete", () 
     "phys-micturition",
     "phys-dialysis-diuretics",
     "phys-renal-endocrine",
-    "phys-skin"
+    "phys-skin",
+    "phys-temperature",
+    "pe-hypothalamus-and-pituitary",
+    "pe-adrenal-glands",
+    "pe-pancreas",
+    "pe-gonadal-hormones"
   ];
   for (const topic of physiologyTopics) {
     assert.ok(manifest.terms.includes("terms-" + topic));
