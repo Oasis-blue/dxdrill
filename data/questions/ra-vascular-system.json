@@ -8,12 +8,12 @@
       "sub": "Angiography",
       "q": "In conventional catheter angiography, iodinated contrast is injected primarily to:",
       "options": [
-        "Outline the vessel lumen on X-ray imaging",
         "Measure tissue oxygen extraction directly",
         "Display peripheral nerve conduction",
-        "Measure regional bone density"
+        "Measure regional bone density",
+        "Outline the vessel lumen on X-ray imaging"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Iodinated contrast attenuates X-rays and outlines the vascular lumen, allowing assessment of patency, stenosis, occlusion and selected vascular lesions.",
       "verified": false,
       "open": {
@@ -31,18 +31,17 @@
       "q": "A duplex ultrasound examination combines:",
       "options": [
         "CT imaging with radionuclide uptake",
-        "B-mode imaging and Doppler assessment of blood flow",
         "MRI signal with X-ray attenuation",
+        "B-mode plus Doppler flow assessment",
         "Fluoroscopy with thermal mapping"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Duplex ultrasound combines structural B-mode imaging with Doppler information about blood-flow direction and velocity. It is commonly used to assess peripheral vascular disease.",
       "verified": false,
       "open": {
-        "q": "What two techniques are combined in duplex ultrasound?",
+        "q": "A duplex ultrasound examination combines:",
         "accept": [
-          "B-mode imaging and Doppler",
-          "structural ultrasound and Doppler flow"
+          "b-mode plus doppler flow assessment"
         ]
       }
     },
@@ -54,11 +53,11 @@
       "q": "Which vessel is commonly assessed by Doppler ultrasound when evaluating suspected deep vein thrombosis in the lower limb?",
       "options": [
         "Radial artery",
-        "External carotid artery",
         "Femoral vein",
+        "External carotid artery",
         "Pulmonary artery"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Compression ultrasonography with Doppler assessment commonly evaluates the femoral and popliteal venous systems. Non-compressibility is an important sign of thrombus.",
       "verified": false,
       "open": {
@@ -123,11 +122,11 @@
       "q": "Conventional catheter angiography visualises blood vessels by injecting:",
       "options": [
         "Barium suspension",
-        "Intravascular iodinated contrast",
         "Air or carbon dioxide in every study",
-        "Radioactive iodine solution"
+        "Radioactive iodine solution",
+        "Intravascular iodinated contrast"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Catheter angiography uses intravascular contrast and fluoroscopic imaging to delineate the arterial or venous lumen. Iodinated contrast is conventional; carbon dioxide is used only in selected settings.",
       "verified": false,
       "open": {
@@ -146,7 +145,7 @@
       "options": [
         "Increase bone density",
         "Remove all patient motion",
-        "Subtract a pre-contrast mask image",
+        "Subtract a pre-contrast mask",
         "Use reflected ultrasound waves"
       ],
       "answer": 2,
@@ -155,7 +154,7 @@
       "open": {
         "q": "Digital subtraction angiography improves vessel visibility by:",
         "accept": [
-          "subtract a pre-contrast mask image"
+          "subtract a pre-contrast mask"
         ]
       }
     },
@@ -166,18 +165,18 @@
       "sub": "Arterial stenosis",
       "q": "A significant arterial stenosis on angiography is suggested by:",
       "options": [
+        "Focal luminal narrowing",
         "Uniform vessel dilatation",
         "Loss of all side branches",
-        "Normal uninterrupted vessel calibre",
-        "Focal narrowing of the contrast-filled lumen"
+        "Normal uninterrupted vessel calibre"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "A stenosis appears as focal narrowing of the contrast-filled lumen and may cause delayed distal filling or collateral development.",
       "verified": false,
       "open": {
         "q": "A significant arterial stenosis on angiography is suggested by:",
         "accept": [
-          "focal narrowing of the contrast-filled lumen"
+          "focal luminal narrowing"
         ]
       }
     },
@@ -188,12 +187,12 @@
       "sub": "Aneurysm",
       "q": "An arterial aneurysm is demonstrated as:",
       "options": [
-        "Localised abnormal vessel dilatation",
         "A uniform reduction in vessel calibre",
+        "Localised abnormal vessel dilatation",
         "A complete absence of the vessel wall",
         "A normal branching pattern"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "An aneurysm is a localised abnormal dilatation of an artery; imaging defines its size, morphology and relation to branch vessels.",
       "verified": false,
       "open": {
@@ -211,17 +210,17 @@
       "q": "An acute arterial occlusion may appear on angiography as:",
       "options": [
         "Diffuse uniform dilatation",
-        "Abrupt cut-off of contrast opacification",
         "A normal continuous contrast column",
+        "Abrupt contrast cut-off",
         "A widened venous sinus"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "An occluded artery may show an abrupt contrast cut-off, with the level and distal collateral filling helping define the lesion.",
       "verified": false,
       "open": {
         "q": "An acute arterial occlusion may appear on angiography as:",
         "accept": [
-          "abrupt cut-off of contrast opacification"
+          "abrupt contrast cut-off"
         ]
       }
     },
@@ -234,7 +233,7 @@
       "options": [
         "A normal acute variant in every patient",
         "No haemodynamic significance",
-        "Enlarged alternative routes for distal perfusion",
+        "Collateral channels supplying distal tissue",
         "Absence of venous valves"
       ],
       "answer": 2,
@@ -243,7 +242,7 @@
       "open": {
         "q": "Prominent collateral vessels around a chronic arterial obstruction indicate:",
         "accept": [
-          "enlarged alternative routes for distal perfusion"
+          "collateral channels supplying distal tissue"
         ]
       }
     },
@@ -254,18 +253,18 @@
       "sub": "Aortic dissection",
       "q": "In aortic dissection, angiographic imaging may demonstrate:",
       "options": [
+        "An intimal flap dividing two lumina",
         "A narrowed renal pelvis",
         "A gallbladder filling defect",
-        "A collapsed bronchus",
-        "A true and false lumen divided by an intimal flap"
+        "A collapsed bronchus"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Aortic dissection creates a false lumen separated from the true lumen by an intimal flap. CT angiography is commonly used to define its extent.",
       "verified": false,
       "open": {
         "q": "In aortic dissection, angiographic imaging may demonstrate:",
         "accept": [
-          "a true and false lumen divided by an intimal flap"
+          "an intimal flap dividing two lumina"
         ]
       }
     },
@@ -276,12 +275,12 @@
       "sub": "Pulmonary angiography",
       "q": "Pulmonary CT angiography is commonly used to investigate:",
       "options": [
-        "Pulmonary embolism",
         "Aortic coarctation only",
         "Renal artery stenosis",
-        "Portal hypertension"
+        "Portal hypertension",
+        "Pulmonary embolism"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "CT pulmonary angiography demonstrates filling defects in pulmonary arteries and is a major imaging test for suspected pulmonary embolism.",
       "verified": false,
       "open": {
@@ -322,16 +321,16 @@
       "options": [
         "Gallstone composition",
         "Ureteric obstruction",
-        "Carotid stenosis and intracranial arterial anatomy",
-        "Gastric emptying"
+        "Gastric emptying",
+        "Carotid and intracranial arterial disease"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Carotid and cerebral angiographic imaging can demonstrate stenosis, occlusion, aneurysm and vascular malformations.",
       "verified": false,
       "open": {
         "q": "Carotid angiography is useful for defining:",
         "accept": [
-          "carotid stenosis and intracranial arterial anatomy"
+          "carotid and intracranial arterial disease"
         ]
       }
     },
@@ -343,11 +342,11 @@
       "q": "Portal venography is used to visualise the:",
       "options": [
         "Pulmonary veins",
+        "Portal venous system",
         "Coronary arteries",
-        "Ureteric collecting system",
-        "Portal venous system"
+        "Ureteric collecting system"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Portal venography outlines the portal vein and its branches and may be used in selected assessments of portal hypertension or vascular anatomy.",
       "verified": false,
       "open": {
@@ -387,17 +386,17 @@
       "q": "A venous reflux study is used to assess:",
       "options": [
         "Arterial aneurysm size",
-        "Incompetent venous valves and retrograde flow",
         "Capillary density",
+        "Venous valve incompetence and reflux",
         "Cardiac ejection fraction"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Venous reflux assessment identifies valve incompetence and abnormal retrograde flow, helping plan treatment of chronic venous insufficiency.",
       "verified": false,
       "open": {
         "q": "A venous reflux study is used to assess:",
         "accept": [
-          "incompetent venous valves and retrograde flow"
+          "venous valve incompetence and reflux"
         ]
       }
     },
@@ -409,17 +408,17 @@
       "q": "An arteriovenous fistula on angiography shows:",
       "options": [
         "Delayed arterial filling only",
+        "Early venous opacification",
         "No communication between vessels",
-        "Early venous filling during the arterial phase",
         "Normal capillary blush only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "An arteriovenous fistula creates a direct artery-to-vein communication, causing early venous opacification during the arterial phase.",
       "verified": false,
       "open": {
         "q": "An arteriovenous fistula on angiography shows:",
         "accept": [
-          "early venous filling during the arterial phase"
+          "early venous opacification"
         ]
       }
     },
@@ -433,7 +432,7 @@
         "Normal arterial branching only",
         "A barium-filled bowel loop",
         "A calcified intervertebral disc",
-        "Abnormal vascular channels with early venous drainage"
+        "Abnormal channels with early venous drainage"
       ],
       "answer": 3,
       "explain": "Angiography can define feeding arteries, a nidus or abnormal channels and draining veins in vascular malformations.",
@@ -441,7 +440,7 @@
       "open": {
         "q": "A vascular malformation may be characterised by:",
         "accept": [
-          "abnormal vascular channels with early venous drainage"
+          "abnormal channels with early venous drainage"
         ]
       }
     },
@@ -452,18 +451,18 @@
       "sub": "Contrast reaction",
       "q": "A severe immediate reaction to iodinated contrast may include:",
       "options": [
-        "Bronchospasm with hypotension",
         "Isolated hair loss",
         "Delayed bone growth",
+        "Bronchospasm and hypotension",
         "Increased visual acuity"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Severe immediate contrast reactions can include urticaria, angioedema, bronchospasm and hypotension and require prompt emergency management.",
       "verified": false,
       "open": {
         "q": "A severe immediate reaction to iodinated contrast may include:",
         "accept": [
-          "bronchospasm with hypotension"
+          "bronchospasm and hypotension"
         ]
       }
     },
@@ -474,18 +473,18 @@
       "sub": "Radiation protection",
       "q": "During fluoroscopic angiography, staff exposure is reduced by:",
       "options": [
+        "Shielding, distance and shorter screening time",
         "Standing close to the X-ray tube",
-        "Shielding, distance and shorter fluoroscopy time",
         "Removing collimation",
         "Increasing frame rate without need"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Time, distance and shielding are core radiation-protection measures. Collimation and appropriate dose settings further reduce exposure.",
       "verified": false,
       "open": {
         "q": "During fluoroscopic angiography, staff exposure is reduced by:",
         "accept": [
-          "shielding, distance and shorter fluoroscopy time"
+          "shielding, distance and shorter screening time"
         ]
       }
     },
@@ -496,12 +495,12 @@
       "sub": "Carotid stenosis",
       "q": "A high-grade internal carotid artery stenosis is clinically important because it increases risk of:",
       "options": [
+        "Ischaemic stroke",
         "Acute pancreatitis",
         "Renal colic",
-        "Ischaemic stroke",
         "Bowel obstruction"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Severe carotid stenosis can reduce cerebral perfusion and serve as a source of emboli, increasing the risk of transient ischaemic attack and stroke.",
       "verified": false,
       "open": {
@@ -520,16 +519,16 @@
       "options": [
         "Pulmonary venous dilatation",
         "Portal vein narrowing",
-        "A renal pelvic filling defect",
-        "Aortic narrowing with enlarged intercostal collaterals"
+        "Aortic narrowing with intercostal collaterals",
+        "A renal pelvic filling defect"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Coarctation produces focal aortic narrowing; chronic obstruction may lead to enlarged intercostal collateral arteries.",
       "verified": false,
       "open": {
         "q": "Angiography in aortic coarctation may show:",
         "accept": [
-          "aortic narrowing with enlarged intercostal collaterals"
+          "aortic narrowing with intercostal collaterals"
         ]
       }
     },
@@ -540,18 +539,18 @@
       "sub": "Peripheral arterial disease",
       "q": "Catheter angiography in peripheral arterial disease can help define:",
       "options": [
-        "The level and extent of arterial occlusion for revascularisation planning",
         "The histology of the arterial wall",
+        "Lesion extent and distal runoff",
         "The exact oxygen content of tissue",
         "The patient's cardiac ejection fraction"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Angiography maps the site, length and runoff of arterial lesions and can guide endovascular or surgical revascularisation.",
       "verified": false,
       "open": {
         "q": "Catheter angiography in peripheral arterial disease can help define:",
         "accept": [
-          "the level and extent of arterial occlusion for revascularisation planning"
+          "lesion extent and distal runoff"
         ]
       }
     }
