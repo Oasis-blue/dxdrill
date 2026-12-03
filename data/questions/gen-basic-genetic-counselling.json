@@ -8,12 +8,12 @@
       "sub": "Counselling principles",
       "q": "The most appropriate first step in genetic counselling for a family referred after a child is diagnosed with an inherited disorder is to:",
       "options": [
-        "Take a detailed pedigree and clarify the diagnosis",
         "Promise an unaffected outcome in the next pregnancy",
         "Recommend immediate testing of every relative",
+        "Take a detailed pedigree and clarify the diagnosis",
         "Assume a single inheritance pattern in all families"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Counselling begins with accurate diagnosis, a three-generation pedigree where feasible, and clarification of inheritance and family concerns. Testing is then selected according to the clinical question and consent.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Risk communication",
       "q": "When explaining a 25% autosomal recessive recurrence risk, the counsellor should emphasise that:",
       "options": [
-        "Exactly one of every four children must be affected",
         "Each pregnancy has an independent 25% risk",
+        "Exactly one of every four children must be affected",
         "The risk falls after an unaffected child is born",
         "Only male children are at risk"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Each pregnancy is an independent event with a 1-in-4 probability when both parents are carriers. Previous pregnancy outcomes do not change the probability for the next pregnancy.",
       "verified": false,
       "open": {
@@ -55,10 +55,10 @@
       "options": [
         "A relative gives permission instead",
         "The result is disclosed to the entire family",
-        "Voluntary informed consent",
-        "Testing is performed without explaining possible outcomes"
+        "Testing is performed without explaining possible outcomes",
+        "Voluntary informed consent"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "A competent adult should receive understandable pre-test information and decide voluntarily. Confidentiality and the possibility of uncertain or incidental findings should be discussed.",
       "verified": false,
       "open": {
@@ -77,11 +77,11 @@
       "q": "A three-generation pedigree is useful because it can help identify:",
       "options": [
         "Only infectious diseases",
+        "Possible inheritance patterns and at-risk relatives",
         "The exact pathogenic variant without laboratory testing",
-        "Whether a condition is treatable in every case",
-        "Possible inheritance patterns and at-risk relatives"
+        "Whether a condition is treatable in every case"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "A pedigree records relationships and relevant health information across generations. It can suggest inheritance patterns and guide targeted testing, but it cannot by itself identify the molecular variant.",
       "verified": false,
       "open": {
@@ -99,12 +99,12 @@
       "sub": "Screening and diagnosis",
       "q": "A positive newborn screening result for an inherited metabolic disease should generally be followed by:",
       "options": [
-        "Confirmatory testing and prompt assessment",
         "Begin lifelong treatment without diagnostic confirmation",
         "Take no action if the infant appears well",
-        "Wait until symptoms develop before testing"
+        "Wait until symptoms develop before testing",
+        "Confirmatory testing and prompt assessment"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A positive screen is not a definitive diagnosis. Prompt confirmatory testing and clinical assessment are important because early treatment may prevent harm.",
       "verified": false,
       "open": {
@@ -143,12 +143,12 @@
       "sub": "Non-directiveness",
       "q": "A non-directive approach means the counsellor should:",
       "options": [
+        "Give balanced information without directing the choice",
         "Choose the reproductive option for the family",
         "Withhold information about uncertain results",
-        "Give balanced information without directing the choice",
         "Recommend testing to every relative regardless of context"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Non-directive counselling respects autonomy. The counsellor explains relevant options and evidence without coercing a particular reproductive decision.",
       "verified": false,
       "open": {
@@ -167,16 +167,16 @@
       "options": [
         "Measure gene expression directly",
         "Determine the exact DNA sequence",
-        "Replace laboratory confirmation",
-        "Inheritance patterns and at-risk relatives"
+        "Inheritance patterns and family risk",
+        "Replace laboratory confirmation"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "A pedigree can suggest inheritance patterns and identify relatives who may be at risk, but molecular testing is needed to identify a specific pathogenic variant.",
       "verified": false,
       "open": {
         "q": "A three-generation pedigree helps the counsellor to:",
         "accept": [
-          "inheritance patterns and at-risk relatives"
+          "inheritance patterns and family risk"
         ]
       }
     },
@@ -187,12 +187,12 @@
       "sub": "Recurrence risk",
       "q": "For two carrier parents of an autosomal recessive disorder, the recurrence risk for an affected child in each pregnancy is:",
       "options": [
-        "25%",
         "50%",
+        "25%",
         "75%",
         "100%"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Each pregnancy is an independent event with a 25% probability of an affected child, 50% carrier and 25% unaffected non-carrier.",
       "verified": false,
       "open": {
@@ -210,11 +210,11 @@
       "q": "Carrier testing is most informative when:",
       "options": [
         "No family history or clinical context exists",
-        "The familial pathogenic variant is known",
         "The test result cannot change counselling",
-        "Only the partner's blood group is known"
+        "Only the partner's blood group is known",
+        "The familial pathogenic variant is known"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "When a familial pathogenic variant is identified, targeted testing can determine whether relatives carry the same variant and refine reproductive risk.",
       "verified": false,
       "open": {
@@ -253,18 +253,18 @@
       "sub": "Prenatal diagnosis",
       "q": "Chorionic villus sampling obtains tissue from the:",
       "options": [
+        "Placental villi",
         "Amniotic fluid",
         "Maternal cervical tissue",
-        "Umbilical cord blood",
-        "Placental chorionic villi"
+        "Umbilical cord blood"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Chorionic villus sampling obtains placental villi for diagnostic testing, usually in the first trimester. It is distinct from amniocentesis, which samples amniotic fluid.",
       "verified": false,
       "open": {
         "q": "Chorionic villus sampling obtains tissue from the:",
         "accept": [
-          "placental chorionic villi"
+          "placental villi"
         ]
       }
     },
@@ -298,17 +298,17 @@
       "q": "A screening test differs from a diagnostic test because screening:",
       "options": [
         "Always give a definitive diagnosis",
-        "Estimate risk rather than confirm disease",
         "Have no false-positive results",
+        "Estimate risk, not confirm disease",
         "Are performed only after birth"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Screening stratifies the likelihood of a condition and may produce false-positive or false-negative results. A diagnostic test is used to establish or exclude the condition.",
       "verified": false,
       "open": {
         "q": "A screening test differs from a diagnostic test because screening:",
         "accept": [
-          "estimate risk rather than confirm disease"
+          "estimate risk, not confirm disease"
         ]
       }
     },
@@ -320,17 +320,17 @@
       "q": "Before genetic testing, valid informed consent requires discussion of:",
       "options": [
         "Only the cost of the test",
+        "Purpose, limits, outcomes and implications",
         "Only the sample collection method",
-        "Purpose, limits, possible results and implications",
         "The clinician's preferred decision"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Valid consent requires understandable information about the test's purpose, limitations, possible outcomes, implications for relatives, confidentiality and the right to decline.",
       "verified": false,
       "open": {
         "q": "Before genetic testing, valid informed consent requires discussion of:",
         "accept": [
-          "purpose, limits, possible results and implications"
+          "purpose, limits, outcomes and implications"
         ]
       }
     },
@@ -344,7 +344,7 @@
         "Automatic disclosure to all relatives",
         "Public posting for research",
         "Routine disclosure to employers",
-        "Confidentiality, subject to justified exceptions"
+        "Confidentiality, with justified exceptions"
       ],
       "answer": 3,
       "explain": "Genetic information is sensitive health information. Confidentiality is the default; disclosure without consent requires careful ethical and legal justification.",
@@ -352,7 +352,7 @@
       "open": {
         "q": "Genetic information should generally be handled with:",
         "accept": [
-          "confidentiality, subject to justified exceptions"
+          "confidentiality, with justified exceptions"
         ]
       }
     },
@@ -363,18 +363,18 @@
       "sub": "Variants of uncertain significance",
       "q": "A variant of uncertain significance should be interpreted as:",
       "options": [
-        "A finding not yet classifiable as benign or pathogenic",
         "Proof of a genetic disorder",
         "A benign variant in every case",
+        "Not yet classifiable as benign or pathogenic",
         "A reason for irreversible treatment by itself"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A variant of uncertain significance lacks sufficient evidence for classification as pathogenic or benign. It should not alone direct irreversible clinical decisions.",
       "verified": false,
       "open": {
         "q": "A variant of uncertain significance should be interpreted as:",
         "accept": [
-          "a finding not yet classifiable as benign or pathogenic"
+          "not yet classifiable as benign or pathogenic"
         ]
       }
     },
@@ -386,7 +386,7 @@
       "q": "An incidental genetic finding is:",
       "options": [
         "A result that is always false",
-        "An unexpected result outside the test's main indication",
+        "An unexpected finding beyond the test indication",
         "A laboratory contamination event",
         "A confirmed benign polymorphism only"
       ],
@@ -396,7 +396,7 @@
       "open": {
         "q": "An incidental genetic finding is:",
         "accept": [
-          "an unexpected result outside the test's main indication"
+          "an unexpected finding beyond the test indication"
         ]
       }
     },
@@ -409,16 +409,16 @@
       "options": [
         "Repeating the same test in one patient daily",
         "Testing only newborns",
-        "Targeted testing of relatives for a known familial variant",
-        "Screening the entire population without a known variant"
+        "Screening the entire population without a known variant",
+        "Testing relatives for a known family variant"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Cascade testing offers relatives targeted testing for a pathogenic variant already identified in the family, allowing risk assessment and appropriate prevention or surveillance.",
       "verified": false,
       "open": {
         "q": "Cascade testing refers to:",
         "accept": [
-          "targeted testing of relatives for a known familial variant"
+          "testing relatives for a known family variant"
         ]
       }
     },
@@ -429,18 +429,18 @@
       "sub": "Reproductive options",
       "q": "A couple at increased risk of a genetic condition may discuss:",
       "options": [
+        "Non-directive reproductive options",
         "Only one mandated option",
         "Avoiding all medical care",
-        "Testing without consent",
-        "Balanced discussion of reproductive options"
+        "Testing without consent"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Counselling may cover natural conception with or without prenatal diagnosis, preimplantation genetic testing, donor gametes, adoption or not pursuing pregnancy, while respecting the couple's values.",
       "verified": false,
       "open": {
         "q": "A couple at increased risk of a genetic condition may discuss:",
         "accept": [
-          "balanced discussion of reproductive options"
+          "non-directive reproductive options"
         ]
       }
     },
@@ -451,18 +451,18 @@
       "sub": "Psychosocial support",
       "q": "Genetic counselling should address psychosocial concerns because results may affect:",
       "options": [
-        "Family relationships, identity and emotional wellbeing",
         "Medication response and drug dosing",
         "Acute infection risk and vaccination",
-        "Immediate procedural complications"
+        "Immediate procedural complications",
+        "Family relationships and emotional wellbeing"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Genetic results can affect self-image, family dynamics, reproductive planning and emotional wellbeing; appropriate psychosocial support is part of counselling.",
       "verified": false,
       "open": {
         "q": "Genetic counselling should address psychosocial concerns because results may affect:",
         "accept": [
-          "family relationships, identity and emotional wellbeing"
+          "family relationships and emotional wellbeing"
         ]
       }
     },
@@ -474,11 +474,11 @@
       "q": "When a genetic result has implications for relatives, counsellors should:",
       "options": [
         "Disclose results to relatives without considering consent",
-        "Help the patient share actionable family-risk information",
         "Avoid discussing relatives' possible risk",
+        "Help the patient share actionable family-risk information",
         "Share results with employers to alert them"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Counsellors can help patients communicate actionable familial risk and provide letters, while respecting confidentiality and discussing any exceptional disclosure duties carefully.",
       "verified": false,
       "open": {
@@ -495,12 +495,12 @@
       "sub": "Genetic discrimination",
       "q": "A genetic test result should not be used to:",
       "options": [
+        "Unfair discrimination",
         "Appropriate medical surveillance",
         "Informed reproductive planning",
-        "Unfair discrimination",
         "Confirming a clinical diagnosis"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Genetic information should not be used for unfair discrimination. Legal protections vary by jurisdiction, so counselling should avoid overstating any specific legal guarantee.",
       "verified": false,
       "open": {
@@ -518,11 +518,11 @@
       "q": "The purpose of population newborn screening is to:",
       "options": [
         "Diagnosis of every possible inherited disease",
+        "Early detection of selected treatable conditions",
         "Replacement of the newborn examination",
-        "Prediction of all adult-onset illnesses",
-        "Early detection of selected treatable conditions"
+        "Prediction of all adult-onset illnesses"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Newborn screening targets a defined group of conditions for which early intervention improves outcomes; an abnormal screen requires confirmatory testing.",
       "verified": false,
       "open": {
@@ -539,18 +539,18 @@
       "sub": "Result disclosure",
       "q": "When communicating a pathogenic result, the counsellor should explain:",
       "options": [
-        "Meaning, inheritance and family implications of the variant",
         "Only the gene's name",
         "A guarantee of disease severity",
+        "Variant meaning, inheritance and family risk",
         "That all relatives must undergo testing"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Result disclosure should explain what the variant means, its inheritance and penetrance, relevant management options and possible implications for relatives.",
       "verified": false,
       "open": {
         "q": "When communicating a pathogenic result, the counsellor should explain:",
         "accept": [
-          "meaning, inheritance and family implications of the variant"
+          "variant meaning, inheritance and family risk"
         ]
       }
     }
