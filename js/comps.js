@@ -105,6 +105,7 @@
     if (/not enough questions/i.test(m)) return "The hidden bank does not have enough questions for that. " + (/have (\d+)/.test(m) ? "It has " + m.match(/have (\d+)/)[1] + "." : "");
     if (/results not open/i.test(m)) return "Results open when the competition closes.";
     if (/4 options/i.test(m)) return m.replace(/^.*question/i, "Question");
+    if (/admin_create_competition|admin_daily_challenge_analytics|review_while_open/i.test(m) && /schema cache|does not exist|could not find|function/i.test(m)) return "Run supabase/update-55.sql in Supabase to enable the new challenge settings and analytics.";
     if (/schema cache|does not exist|comp_state|competitions/i.test(m)) return "Competitions are not switched on yet. Run supabase/update-4.sql in Supabase.";
     if (/not allowed/i.test(m)) return "Only the admin can do that.";
     return fb;
