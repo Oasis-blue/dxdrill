@@ -60,7 +60,7 @@
         "Increased TSH"
       ],
       "answer": 3,
-      "explain": "Reduced thyroid hormone removes negative feedback on the hypothalamus and anterior pituitary. In primary thyroid failure, TSH therefore rises.",
+      "explain": "In primary hypothyroidism, the thyroid gland cannot produce adequate T4, so circulating free T4 falls. With an intact hypothalamic-pituitary axis, reduced thyroid-hormone negative feedback increases hypothalamic TRH and pituitary TSH secretion. Thus, low free T4 with raised TSH points towards primary thyroid failure; low or inappropriately normal TSH suggests a central cause.",
       "verified": false
     },
     {
@@ -131,7 +131,7 @@
         "TRH"
       ],
       "answer": 3,
-      "explain": "Thyrotropin-releasing hormone (TRH) stimulates thyrotrophs in the anterior pituitary to release TSH.",
+      "explain": "Thyrotropin-releasing hormone (TRH) is secreted by hypothalamic neurons and reaches the anterior pituitary through the hypophyseal portal circulation. It binds receptors on thyrotrophs and stimulates synthesis and release of TSH. TSH then acts on the thyroid follicular cells to promote thyroid-hormone synthesis and secretion.",
       "verified": false,
       "open": {
         "q": "Which hypothalamic hormone stimulates secretion of thyroid-stimulating hormone from the anterior pituitary?",
@@ -153,7 +153,7 @@
         "Oxytocin"
       ],
       "answer": 0,
-      "explain": "CRH stimulates anterior pituitary corticotrophs to release ACTH, which promotes cortisol synthesis in the adrenal cortex.",
+      "explain": "Corticotropin-releasing hormone (CRH) from the hypothalamus stimulates anterior pituitary corticotrophs to release ACTH. ACTH travels in the blood to the adrenal cortex, where it promotes cortisol synthesis, especially in the zona fasciculata. Cortisol then exerts negative feedback on both CRH and ACTH.",
       "verified": false,
       "open": {
         "q": "Corticotropin-releasing hormone from the hypothalamus stimulates secretion of:",
@@ -175,7 +175,7 @@
         "ADH and oxytocin"
       ],
       "answer": 1,
-      "explain": "GnRH from hypothalamic neurons stimulates anterior pituitary gonadotrophs to secrete FSH and LH.",
+      "explain": "Gonadotropin-releasing hormone (GnRH) is released by hypothalamic neurons in a pulsatile pattern and stimulates anterior pituitary gonadotrophs to secrete follicle-stimulating hormone (FSH) and luteinising hormone (LH). The pulsatile pattern is important: continuous GnRH exposure can down-regulate pituitary receptors and suppress gonadotropin secretion.",
       "verified": false,
       "open": {
         "q": "Gonadotropin-releasing hormone stimulates release of:",
@@ -197,7 +197,7 @@
         "TSH"
       ],
       "answer": 2,
-      "explain": "Dopamine is the principal prolactin-inhibiting factor. Interruption of hypothalamic input or dopamine antagonism can increase prolactin.",
+      "explain": "Dopamine released by hypothalamic tuberoinfundibular neurons tonically inhibits prolactin secretion from anterior pituitary lactotrophs. Interruption of the pituitary stalk or use of dopamine-antagonist drugs removes this inhibition and can raise prolactin. This differs from most anterior pituitary hormones, which are primarily stimulated by hypothalamic releasing hormones.",
       "verified": false,
       "open": {
         "q": "Hypothalamic dopamine normally inhibits secretion of:",
@@ -219,7 +219,7 @@
         "Growth hormone"
       ],
       "answer": 3,
-      "explain": "Somatostatin suppresses growth hormone secretion from anterior pituitary somatotrophs and also inhibits TSH to a lesser extent.",
+      "explain": "Somatostatin from the hypothalamus inhibits growth hormone release from anterior pituitary somatotrophs and also has a smaller inhibitory effect on TSH. Growth hormone secretion is therefore regulated by stimulatory GHRH and inhibitory somatostatin, with additional feedback from circulating IGF-1.",
       "verified": false,
       "open": {
         "q": "Hypothalamic somatostatin inhibits release of:",
@@ -241,7 +241,7 @@
         "Calcitonin"
       ],
       "answer": 0,
-      "explain": "Growth hormone stimulates hepatic and local production of insulin-like growth factor 1 (IGF-1), which mediates many growth-promoting effects.",
+      "explain": "Growth hormone stimulates production of insulin-like growth factor 1 (IGF-1) in the liver and many peripheral tissues. IGF-1 mediates much of the growth-promoting effect on cartilage, bone and soft tissues, while GH also has direct metabolic effects, including increased lipolysis and reduced insulin sensitivity.",
       "verified": false,
       "open": {
         "q": "Growth hormone promotes linear growth mainly through stimulation of hepatic production of:",
@@ -263,7 +263,7 @@
         "Ovulation"
       ],
       "answer": 1,
-      "explain": "Prolactin stimulates milk synthesis in mammary alveolar cells. Oxytocin is responsible for milk ejection.",
+      "explain": "Prolactin stimulates milk synthesis by mammary alveolar epithelial cells, supporting lactation after delivery. Suckling reduces hypothalamic dopamine inhibition and increases prolactin release. Oxytocin has a different role: it contracts myoepithelial cells around alveoli and ducts to eject milk (the let-down reflex).",
       "verified": false,
       "open": {
         "q": "The principal physiological role of prolactin is:",
@@ -285,7 +285,7 @@
         "Pineal gland"
       ],
       "answer": 2,
-      "explain": "Oxytocin is synthesised in hypothalamic neurons, transported down axons and released from the posterior pituitary.",
+      "explain": "Oxytocin is synthesised mainly in magnocellular neurons of the paraventricular and supraoptic nuclei of the hypothalamus. It is transported down their axons and stored in nerve terminals in the posterior pituitary, from which it is released into blood. It promotes uterine contractions during labour and milk ejection during breastfeeding.",
       "verified": false,
       "open": {
         "q": "Oxytocin is synthesised mainly in the hypothalamus and released from the:",
@@ -307,7 +307,7 @@
         "Collecting-duct principal cells"
       ],
       "answer": 3,
-      "explain": "ADH binds V2 receptors on collecting-duct principal cells, activating cAMP signalling and insertion of aquaporin-2 channels into the apical membrane.",
+      "explain": "ADH (vasopressin) binds V2 receptors on collecting-duct principal cells, activating Gs, adenylyl cyclase and cAMP/PKA signalling. Aquaporin-2 channels are inserted into the apical membrane, increasing water permeability; water then moves down the medullary osmotic gradient and exits basolaterally through aquaporins. This conserves body water and concentrates urine.",
       "verified": false,
       "open": {
         "q": "Antidiuretic hormone increases water reabsorption primarily by inserting aquaporin-2 channels into:",
@@ -373,7 +373,7 @@
         "Thyrotroph"
       ],
       "answer": 2,
-      "explain": "Corticotrophs produce pro-opiomelanocortin-derived peptides, including ACTH, which stimulates the adrenal cortex.",
+      "explain": "ACTH is secreted by anterior pituitary corticotrophs. It is cleaved from the precursor pro-opiomelanocortin (POMC) and stimulates the adrenal cortex, particularly the zona fasciculata, to synthesise and release cortisol. ACTH secretion is driven by CRH and restrained by cortisol negative feedback.",
       "verified": false,
       "open": {
         "q": "Which anterior pituitary cell type secretes ACTH?",
@@ -395,7 +395,7 @@
         "Anterior pituitary"
       ],
       "answer": 3,
-      "explain": "The hypothalamic-hypophyseal portal system delivers releasing and inhibiting hormones from the median eminence to the anterior pituitary.",
+      "explain": "The hypophyseal portal circulation is a specialised vascular link between the hypothalamus and anterior pituitary. Releasing and inhibiting hormones enter capillaries in the median eminence, travel through portal veins and reach the anterior pituitary at high concentration, allowing precise control of its hormone secretion.",
       "verified": false,
       "open": {
         "q": "The hypophyseal portal circulation carries hypothalamic releasing hormones to the:",
@@ -417,7 +417,7 @@
         "Blocking adrenal steroid synthesis"
       ],
       "answer": 0,
-      "explain": "Cortisol exerts negative feedback on hypothalamic CRH and pituitary ACTH release, limiting further adrenal cortisol production.",
+      "explain": "Cortisol suppresses the hypothalamic-pituitary-adrenal axis through negative feedback. It reduces CRH release from the hypothalamus and ACTH synthesis and secretion from anterior pituitary corticotrophs. This limits adrenal stimulation; when cortisol is chronically high, ACTH suppression can lead to adrenal cortical atrophy.",
       "verified": false,
       "open": {
         "q": "Raised circulating cortisol normally reduces ACTH secretion by:",
@@ -439,7 +439,7 @@
         "Prolactin deficiency"
       ],
       "answer": 1,
-      "explain": "Excess GH after epiphyseal closure, commonly from a pituitary somatotroph adenoma, causes acromegaly with increased soft-tissue and acral growth.",
+      "explain": "Acromegaly in adults is most commonly caused by a growth-hormone-secreting pituitary somatotroph adenoma. Because the epiphyseal growth plates have fused, long bones cannot lengthen; instead, soft tissues and acral bones enlarge, producing features such as enlarged hands, feet and jaw. Excess GH also raises IGF-1 and can cause insulin resistance.",
       "verified": false,
       "open": {
         "q": "Acromegaly in an adult is most commonly caused by:",
@@ -461,7 +461,7 @@
         "Diabetes insipidus"
       ],
       "answer": 2,
-      "explain": "Excess GH before the growth plates fuse causes excessive linear growth and gigantism; after closure it causes acromegaly.",
+      "explain": "Excess growth hormone before epiphyseal growth plates close causes gigantism, because long bones can still lengthen. If GH excess begins after epiphyseal closure, it causes acromegaly, characterised by enlargement of acral parts and soft tissues rather than increased height. Both conditions are commonly associated with elevated IGF-1.",
       "verified": false,
       "open": {
         "q": "Excess growth hormone before epiphyseal closure causes:",
