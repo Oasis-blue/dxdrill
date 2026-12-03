@@ -8,12 +8,12 @@
       "sub": "Posterior pituitary",
       "q": "A patient develops polyuria and polydipsia after surgery that damages the hypothalamo-neurohypophyseal tract. Which hormone deficiency most directly accounts for the symptoms?",
       "options": [
-        "Oxytocin",
         "Antidiuretic hormone",
+        "Oxytocin",
         "Thyroid-stimulating hormone",
         "Adrenocorticotropic hormone"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Antidiuretic hormone (vasopressin) is synthesised in hypothalamic nuclei and transported down axons for storage and release from the posterior pituitary. Deficiency reduces collecting-duct water reabsorption and causes central diabetes insipidus."
     },
     {
@@ -23,12 +23,12 @@
       "sub": "Anterior pituitary regulation",
       "q": "A hypothalamic lesion interrupts delivery of hypophysiotropic hormones through the hypophyseal portal circulation. Which anterior pituitary hormone would be expected to increase because its secretion is normally under tonic hypothalamic inhibition?",
       "options": [
-        "Prolactin",
         "Growth hormone",
+        "Prolactin",
         "ACTH",
         "TSH"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Dopamine from the hypothalamus tonically inhibits prolactin secretion from anterior pituitary lactotrophs. Interruption of hypothalamic delivery removes this inhibition and can cause hyperprolactinaemia."
     },
     {
@@ -38,12 +38,12 @@
       "sub": "Growth hormone regulation",
       "q": "A rise in circulating IGF-1 after growth hormone administration normally feeds back to reduce further growth hormone secretion. Which site contributes to this negative feedback?",
       "options": [
-        "Hypothalamus and anterior pituitary",
         "Posterior pituitary only",
         "Adrenal medulla only",
+        "Hypothalamus and anterior pituitary",
         "Thyroid parafollicular cells"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "IGF-1 exerts negative feedback at the hypothalamus and anterior pituitary, reducing GHRH drive and growth hormone release while favouring somatostatin.",
       "verified": false
     },
@@ -54,12 +54,12 @@
       "sub": "Thyroid axis",
       "q": "A patient with primary hypothyroidism has low free T4. Which pattern of pituitary TSH is expected when the hypothalamic-pituitary axis is intact?",
       "options": [
-        "Increased TSH",
         "Decreased TSH",
         "Undetectable TSH with low TRH",
-        "No change in TSH"
+        "No change in TSH",
+        "Increased TSH"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Reduced thyroid hormone removes negative feedback on the hypothalamus and anterior pituitary. In primary thyroid failure, TSH therefore rises.",
       "verified": false
     },
@@ -86,12 +86,12 @@
       "sub": "Circadian regulation of ACTH",
       "q": "A healthy adult has a predictable rise in cortisol concentration before waking. Which mechanism most directly contributes to this daily pattern?",
       "options": [
-        "A circadian increase in hypothalamic CRH drive, followed by increased ACTH secretion",
         "A fall in plasma potassium that directly stimulates the adrenal cortex",
+        "A circadian increase in hypothalamic CRH drive, followed by increased ACTH secretion",
         "A nocturnal increase in aldosterone that is converted to cortisol",
         "A rise in circulating cortisol that stimulates further ACTH release"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The hypothalamic circadian system increases CRH drive before the usual waking time. ACTH secretion rises and stimulates the adrenal cortex, producing the morning cortisol peak; cortisol then provides negative feedback.",
       "verified": false,
       "references": [
@@ -117,6 +117,402 @@
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 75; original reworded practice item."
       ]
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hypothalamic hormones",
+      "q": "Which hypothalamic hormone stimulates secretion of thyroid-stimulating hormone from the anterior pituitary? ",
+      "options": [
+        "CRH",
+        "GnRH",
+        "GHRH",
+        "TRH"
+      ],
+      "answer": 3,
+      "explain": "Thyrotropin-releasing hormone (TRH) stimulates thyrotrophs in the anterior pituitary to release TSH.",
+      "verified": false,
+      "open": {
+        "q": "Which hypothalamic hormone stimulates secretion of thyroid-stimulating hormone from the anterior pituitary?",
+        "accept": [
+          "trh"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "CRH",
+      "q": "Corticotropin-releasing hormone from the hypothalamus stimulates secretion of:",
+      "options": [
+        "ACTH",
+        "TSH",
+        "Prolactin",
+        "Oxytocin"
+      ],
+      "answer": 0,
+      "explain": "CRH stimulates anterior pituitary corticotrophs to release ACTH, which promotes cortisol synthesis in the adrenal cortex.",
+      "verified": false,
+      "open": {
+        "q": "Corticotropin-releasing hormone from the hypothalamus stimulates secretion of:",
+        "accept": [
+          "acth"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "GnRH",
+      "q": "Gonadotropin-releasing hormone stimulates release of:",
+      "options": [
+        "TSH and ACTH",
+        "FSH and LH",
+        "GH and prolactin",
+        "ADH and oxytocin"
+      ],
+      "answer": 1,
+      "explain": "GnRH from hypothalamic neurons stimulates anterior pituitary gonadotrophs to secrete FSH and LH.",
+      "verified": false,
+      "open": {
+        "q": "Gonadotropin-releasing hormone stimulates release of:",
+        "accept": [
+          "fsh and lh"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dopamine",
+      "q": "Hypothalamic dopamine normally inhibits secretion of:",
+      "options": [
+        "Growth hormone",
+        "ACTH",
+        "Prolactin",
+        "TSH"
+      ],
+      "answer": 2,
+      "explain": "Dopamine is the principal prolactin-inhibiting factor. Interruption of hypothalamic input or dopamine antagonism can increase prolactin.",
+      "verified": false,
+      "open": {
+        "q": "Hypothalamic dopamine normally inhibits secretion of:",
+        "accept": [
+          "prolactin"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Somatostatin",
+      "q": "Hypothalamic somatostatin inhibits release of:",
+      "options": [
+        "ACTH",
+        "FSH",
+        "Oxytocin",
+        "Growth hormone"
+      ],
+      "answer": 3,
+      "explain": "Somatostatin suppresses growth hormone secretion from anterior pituitary somatotrophs and also inhibits TSH to a lesser extent.",
+      "verified": false,
+      "open": {
+        "q": "Hypothalamic somatostatin inhibits release of:",
+        "accept": [
+          "growth hormone"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Growth hormone",
+      "q": "Growth hormone promotes linear growth mainly through stimulation of hepatic production of:",
+      "options": [
+        "IGF-1",
+        "Cortisol",
+        "Aldosterone",
+        "Calcitonin"
+      ],
+      "answer": 0,
+      "explain": "Growth hormone stimulates hepatic and local production of insulin-like growth factor 1 (IGF-1), which mediates many growth-promoting effects.",
+      "verified": false,
+      "open": {
+        "q": "Growth hormone promotes linear growth mainly through stimulation of hepatic production of:",
+        "accept": [
+          "igf-1"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Prolactin",
+      "q": "The principal physiological role of prolactin is:",
+      "options": [
+        "Milk ejection",
+        "Milk production",
+        "Uterine contraction",
+        "Ovulation"
+      ],
+      "answer": 1,
+      "explain": "Prolactin stimulates milk synthesis in mammary alveolar cells. Oxytocin is responsible for milk ejection.",
+      "verified": false,
+      "open": {
+        "q": "The principal physiological role of prolactin is:",
+        "accept": [
+          "milk production"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxytocin",
+      "q": "Oxytocin is synthesised mainly in the hypothalamus and released from the:",
+      "options": [
+        "Anterior pituitary",
+        "Adrenal medulla",
+        "Posterior pituitary",
+        "Pineal gland"
+      ],
+      "answer": 2,
+      "explain": "Oxytocin is synthesised in hypothalamic neurons, transported down axons and released from the posterior pituitary.",
+      "verified": false,
+      "open": {
+        "q": "Oxytocin is synthesised mainly in the hypothalamus and released from the:",
+        "accept": [
+          "posterior pituitary"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ADH",
+      "q": "Antidiuretic hormone increases water reabsorption primarily by inserting aquaporin-2 channels into:",
+      "options": [
+        "Proximal tubule podocytes",
+        "Glomerular endothelial cells",
+        "Thick ascending limb cells",
+        "Collecting-duct principal cells"
+      ],
+      "answer": 3,
+      "explain": "ADH binds V2 receptors on collecting-duct principal cells, activating cAMP signalling and insertion of aquaporin-2 channels into the apical membrane.",
+      "verified": false,
+      "open": {
+        "q": "Antidiuretic hormone increases water reabsorption primarily by inserting aquaporin-2 channels into:",
+        "accept": [
+          "collecting-duct principal cells"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ADH deficiency",
+      "q": "Central diabetes insipidus results from:",
+      "options": [
+        "Deficient ADH synthesis or release",
+        "Excess aldosterone secretion",
+        "Excess insulin secretion",
+        "Increased thyroid hormone synthesis"
+      ],
+      "answer": 0,
+      "explain": "Central diabetes insipidus is caused by inadequate ADH production or release, resulting in inability to concentrate urine and excessive dilute urine output.",
+      "verified": false,
+      "open": {
+        "q": "Central diabetes insipidus results from:",
+        "accept": [
+          "deficient adh synthesis or release"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Posterior pituitary",
+      "q": "Which statement about the posterior pituitary is correct? ",
+      "options": [
+        "It synthesises TSH and ACTH",
+        "It stores and releases hypothalamic hormones",
+        "It contains thyroid follicles",
+        "It produces cortisol"
+      ],
+      "answer": 1,
+      "explain": "The posterior pituitary is neural tissue that stores and releases ADH and oxytocin made in hypothalamic nuclei; it does not synthesise these hormones.",
+      "verified": false,
+      "open": {
+        "q": "Which statement about the posterior pituitary is correct?",
+        "accept": [
+          "it stores and releases hypothalamic hormones"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Anterior pituitary",
+      "q": "Which anterior pituitary cell type secretes ACTH? ",
+      "options": [
+        "Somatotroph",
+        "Lactotroph",
+        "Corticotroph",
+        "Thyrotroph"
+      ],
+      "answer": 2,
+      "explain": "Corticotrophs produce pro-opiomelanocortin-derived peptides, including ACTH, which stimulates the adrenal cortex.",
+      "verified": false,
+      "open": {
+        "q": "Which anterior pituitary cell type secretes ACTH?",
+        "accept": [
+          "corticotroph"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pituitary portal system",
+      "q": "The hypophyseal portal circulation carries hypothalamic releasing hormones to the:",
+      "options": [
+        "Posterior pituitary",
+        "Adrenal medulla",
+        "Thyroid gland",
+        "Anterior pituitary"
+      ],
+      "answer": 3,
+      "explain": "The hypothalamic-hypophyseal portal system delivers releasing and inhibiting hormones from the median eminence to the anterior pituitary.",
+      "verified": false,
+      "open": {
+        "q": "The hypophyseal portal circulation carries hypothalamic releasing hormones to the:",
+        "accept": [
+          "anterior pituitary"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Negative feedback",
+      "q": "Raised circulating cortisol normally reduces ACTH secretion by:",
+      "options": [
+        "Negative feedback at hypothalamic and pituitary levels",
+        "Direct stimulation of CRH",
+        "Increasing prolactin secretion",
+        "Blocking adrenal steroid synthesis"
+      ],
+      "answer": 0,
+      "explain": "Cortisol exerts negative feedback on hypothalamic CRH and pituitary ACTH release, limiting further adrenal cortisol production.",
+      "verified": false,
+      "open": {
+        "q": "Raised circulating cortisol normally reduces ACTH secretion by:",
+        "accept": [
+          "negative feedback at hypothalamic and pituitary levels"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Acromegaly",
+      "q": "Acromegaly in an adult is most commonly caused by:",
+      "options": [
+        "ADH deficiency",
+        "GH-secreting pituitary adenoma",
+        "ACTH deficiency",
+        "Prolactin deficiency"
+      ],
+      "answer": 1,
+      "explain": "Excess GH after epiphyseal closure, commonly from a pituitary somatotroph adenoma, causes acromegaly with increased soft-tissue and acral growth.",
+      "verified": false,
+      "open": {
+        "q": "Acromegaly in an adult is most commonly caused by:",
+        "accept": [
+          "gh-secreting pituitary adenoma"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Gigantism",
+      "q": "Excess growth hormone before epiphyseal closure causes:",
+      "options": [
+        "Acromegaly only",
+        "Dwarfism",
+        "Gigantism",
+        "Diabetes insipidus"
+      ],
+      "answer": 2,
+      "explain": "Excess GH before the growth plates fuse causes excessive linear growth and gigantism; after closure it causes acromegaly.",
+      "verified": false,
+      "open": {
+        "q": "Excess growth hormone before epiphyseal closure causes:",
+        "accept": [
+          "gigantism"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Sheehan syndrome",
+      "q": "Postpartum pituitary necrosis after severe haemorrhage may cause:",
+      "options": [
+        "Excessive milk production",
+        "Isolated hyperthyroidism",
+        "Excess aldosterone secretion",
+        "Failure of lactation and anterior pituitary hormone deficiencies"
+      ],
+      "answer": 3,
+      "explain": "Severe postpartum haemorrhage can cause ischaemic necrosis of the enlarged anterior pituitary (Sheehan syndrome), leading to failure of lactation and variable pituitary hormone deficiencies.",
+      "verified": false,
+      "open": {
+        "q": "Postpartum pituitary necrosis after severe haemorrhage may cause:",
+        "accept": [
+          "failure of lactation and anterior pituitary hormone deficiencies"
+        ]
+      }
+    },
+    {
+      "id": "pe-hypothalamus-and-pituitary-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pituitary stalk",
+      "q": "Compression of the pituitary stalk can increase serum prolactin because it interrupts delivery of:",
+      "options": [
+        "Dopamine",
+        "TRH",
+        "GnRH",
+        "Oxytocin"
+      ],
+      "answer": 0,
+      "explain": "Stalk compression reduces hypothalamic dopamine delivery to lactotrophs, removing tonic inhibition and causing hyperprolactinaemia.",
+      "verified": false,
+      "open": {
+        "q": "Compression of the pituitary stalk can increase serum prolactin because it interrupts delivery of:",
+        "accept": [
+          "dopamine"
+        ]
+      }
     }
   ]
 }
