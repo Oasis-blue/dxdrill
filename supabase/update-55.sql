@@ -1,3 +1,5 @@
+begin;
+
 -- Update 55: per-challenge answer-review policy and Daily Challenge participation analytics.
 -- Existing competitions remain close-only because the new setting defaults to false.
 
@@ -143,3 +145,5 @@ grant execute on function public.admin_daily_challenge_analytics(int) to authent
 comment on column public.competitions.review_while_open is
   'When true, each student may review their own answers immediately after finishing; otherwise review stays locked until the competition closes.';
 \nnotify pgrst, 'reload schema';\n
+
+commit;
