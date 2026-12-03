@@ -8,12 +8,12 @@
       "sub": "Renal corpuscle",
       "q": "Where are renal corpuscles normally located?",
       "options": [
-        "Renal papilla",
         "Renal cortex",
+        "Renal papilla",
         "Inner medulla",
         "Renal pelvis"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Renal corpuscles, comprising glomeruli and Bowman's capsules, are located in the renal cortex.",
       "verified": false,
       "open": {
@@ -32,11 +32,11 @@
       "q": "Which cells form the visceral layer of Bowman's capsule?",
       "options": [
         "Mesangial cells",
+        "Podocytes",
         "Macula densa cells",
-        "Juxtaglomerular cells",
-        "Podocytes"
+        "Juxtaglomerular cells"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Podocytes are specialised epithelial cells whose interdigitating foot processes cover glomerular capillaries and contribute to the filtration barrier.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Renal tubules",
       "q": "Which nephron segment has a prominent brush border of microvilli?",
       "options": [
-        "Proximal convoluted tubule",
         "Thin descending limb",
         "Thick ascending limb",
-        "Distal convoluted tubule"
+        "Distal convoluted tubule",
+        "Proximal convoluted tubule"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The proximal convoluted tubule has a prominent apical brush border that increases surface area for extensive reabsorption.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "Renal tubules",
       "q": "A renal tubule has pale cells, a relatively clear lumen and no prominent brush border. Which segment is most likely?",
       "options": [
+        "Distal convoluted tubule",
         "Proximal convoluted tubule",
         "Thin descending limb",
-        "Distal convoluted tubule",
         "Collecting duct papilla"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Distal convoluted tubules have less prominent apical microvilli than proximal tubules, giving a clearer lumen on routine sections.",
       "verified": false,
       "open": {
@@ -123,12 +123,12 @@
       "sub": "Juxtaglomerular apparatus",
       "q": "Which specialised distal tubular cells sense tubular sodium chloride delivery?",
       "options": [
-        "Macula densa cells",
         "Podocytes",
+        "Macula densa cells",
         "Mesangial cells",
         "Principal cells"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Macula densa cells are specialised epithelial cells of the distal nephron that sense tubular NaCl delivery and participate in tubuloglomerular feedback.",
       "verified": false,
       "open": {
@@ -148,10 +148,10 @@
       "options": [
         "Macula densa cells",
         "Podocytes",
-        "Intercalated cells",
-        "Juxtaglomerular granular cells"
+        "Juxtaglomerular granular cells",
+        "Intercalated cells"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Juxtaglomerular granular cells are modified smooth-muscle cells that store and release renin in response to renal haemodynamic and sympathetic signals.",
       "verified": false,
       "open": {
@@ -170,11 +170,11 @@
       "q": "A patient develops heavy proteinuria due to injury of the glomerular filtration barrier. Which cell's foot processes are especially important in maintaining filtration selectivity?",
       "options": [
         "Mesangial cell",
-        "Podocyte",
         "Macula densa cell",
-        "Collecting duct principal cell"
+        "Collecting duct principal cell",
+        "Podocyte"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Podocyte foot processes and their slit diaphragms are essential components of the glomerular filtration barrier; their injury can cause protein leakage.",
       "verified": false,
       "open": {
@@ -236,12 +236,12 @@
       "sub": "Mesangial cells",
       "q": "Intraglomerular mesangial cells primarily provide:",
       "options": [
-        "Structural support and phagocytic functions",
         "Urine concentration by countercurrent exchange",
         "Renin secretion as their only role",
+        "Structural support and phagocytic functions",
         "Production of urothelium"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Mesangial cells support glomerular capillaries, remove trapped material and regulate capillary surface area through contractile activity.",
       "verified": false,
       "open": {
@@ -258,12 +258,12 @@
       "sub": "Proximal tubule",
       "q": "Which feature is prominent in proximal convoluted tubule cells? ",
       "options": [
-        "Brush border of microvilli",
         "Cilia projecting into the lumen",
         "Multiple layers of transitional cells",
-        "Absence of mitochondria"
+        "Absence of mitochondria",
+        "Brush border of microvilli"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Proximal tubule cells have a prominent brush border and abundant mitochondria, supporting extensive reabsorption of filtered solutes and water.",
       "verified": false,
       "open": {
@@ -302,12 +302,12 @@
       "sub": "Distal tubule",
       "q": "Compared with the proximal tubule, the distal convoluted tubule typically has:",
       "options": [
-        "A less prominent brush border",
         "A very dense brush border",
+        "A less prominent brush border",
         "Numerous goblet cells",
         "Stratified epithelium"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Distal convoluted tubule cells have fewer and shorter microvilli, giving the lumen a clearer appearance than the proximal tubule.",
       "verified": false,
       "open": {
@@ -324,12 +324,12 @@
       "sub": "Macula densa",
       "q": "The macula densa is part of the:",
       "options": [
-        "Distal tubule",
         "Proximal tubule",
         "Thin descending limb",
+        "Distal tubule",
         "Renal pelvis"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Macula densa cells in the distal nephron sense tubular sodium chloride delivery and participate in tubuloglomerular feedback and renin regulation.",
       "verified": false,
       "open": {
@@ -346,12 +346,12 @@
       "sub": "Juxtaglomerular cells",
       "q": "Renin is secreted by modified smooth-muscle cells in the wall of the:",
       "options": [
-        "Afferent arteriole",
         "Efferent arteriole only",
         "Renal vein",
-        "Interlobular collecting duct"
+        "Interlobular collecting duct",
+        "Afferent arteriole"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Juxtaglomerular (granular) cells are modified smooth-muscle cells, especially in the afferent arteriole, that release renin in response to appropriate stimuli.",
       "verified": false,
       "open": {
@@ -390,12 +390,12 @@
       "sub": "Intercalated cells",
       "q": "Alpha-intercalated cells in collecting ducts contribute to acid-base regulation by secreting:",
       "options": [
-        "Hydrogen ions",
         "Glucose",
+        "Hydrogen ions",
         "Albumin",
         "Bile salts"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Alpha-intercalated cells secrete hydrogen ions and reabsorb bicarbonate, helping correct acidosis.",
       "verified": false,
       "open": {
@@ -413,11 +413,11 @@
       "q": "The renal pelvis and ureter are lined by:",
       "options": [
         "Simple squamous epithelium",
-        "Urothelium (transitional epithelium)",
         "Simple columnar epithelium",
+        "Urothelium (transitional epithelium)",
         "Pseudostratified ciliated epithelium"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Urothelium is a specialised stretchable epithelium lining the renal calyces, pelvis, ureters and urinary bladder.",
       "verified": false,
       "open": {
@@ -435,11 +435,11 @@
       "q": "The ureter propels urine toward the bladder mainly through:",
       "options": [
         "Ciliary movement",
-        "Peristaltic contractions of smooth muscle",
         "Skeletal muscle contraction",
-        "Gravity alone"
+        "Gravity alone",
+        "Peristaltic contractions of smooth muscle"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Ureteric smooth muscle generates peristaltic waves that propel urine to the bladder, independent of body position.",
       "verified": false,
       "open": {
@@ -456,12 +456,12 @@
       "sub": "Urinary bladder",
       "q": "The superficial umbrella cells of the bladder epithelium are specialised to:",
       "options": [
-        "Permit rapid diffusion of urine",
         "Provide a stretchable, urine-resistant barrier",
+        "Permit rapid diffusion of urine",
         "Secrete hydrochloric acid",
         "Absorb glucose"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Umbrella cells form the superficial layer of urothelium. Their apical plaques and tight junctions help maintain a barrier while the bladder distends.",
       "verified": false,
       "open": {
@@ -478,12 +478,12 @@
       "sub": "Urethra",
       "q": "Which epithelium is typically found near the external opening of the urethra? ",
       "options": [
-        "Stratified squamous",
         "Transitional only",
+        "Stratified squamous",
         "Simple cuboidal",
         "Pseudostratified ciliated throughout"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The distal urethra transitions to stratified squamous epithelium near the external meatus, providing protection against abrasion.",
       "verified": false,
       "open": {
@@ -500,12 +500,12 @@
       "sub": "Renal medulla",
       "q": "The medullary rays seen in the renal cortex contain mainly:",
       "options": [
-        "Straight tubules and collecting ducts",
         "Renal corpuscles",
         "Glomerular capillary tufts",
+        "Straight tubules and collecting ducts",
         "Only proximal convoluted tubules"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Medullary rays are bundles of straight tubules and collecting ducts extending into the cortex from the medulla; renal corpuscles are absent from them.",
       "verified": false,
       "open": {
@@ -522,12 +522,12 @@
       "sub": "Renal papilla",
       "q": "The renal papilla projects into a:",
       "options": [
-        "Minor calyx",
         "Major calyx directly in every case",
         "Renal artery",
-        "Urinary bladder"
+        "Urinary bladder",
+        "Minor calyx"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The apex of a renal pyramid, the papilla, projects into a minor calyx where collecting ducts deliver urine.",
       "verified": false,
       "open": {
