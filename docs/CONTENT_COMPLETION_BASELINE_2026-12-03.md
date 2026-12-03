@@ -181,3 +181,33 @@ This batch adds 25 terms. The corresponding MCQ and T/F topic banks were already
 | Terms files listed in manifest | 118 |
 
 Physiology now has 15 remaining topics without terms files. These are not all of the Physiology gaps: the remaining 249 term-file gaps across the curriculum still need to be filled and reviewed.
+
+
+## Batch 5 — physiology terminology: nutrition, micturition, renal endocrine and skin
+
+Added five missing Physiology terminology files:
+
+- `pi-diets-bmr-and-malnutrition`
+- `phys-micturition`
+- `phys-dialysis-diuretics`
+- `phys-renal-endocrine`
+- `phys-skin`
+
+This batch adds 25 terms. The associated MCQ and T/F topic banks already existed.
+
+### Current coverage after batch 5
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 114 |
+| Topics still missing a terms file | 244 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 123 |
+
+Ten Physiology topics still lack terms files. The remaining Physiology terminology gaps are concentrated in temperature regulation and endocrine/reproductive physiology.
