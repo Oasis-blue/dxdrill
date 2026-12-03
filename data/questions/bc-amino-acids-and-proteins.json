@@ -1071,6 +1071,326 @@
           "tryptophan; pyridoxal phosphate"
         ]
       }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-046",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Amino acid chemistry",
+      "q": "An amino acid is placed in a solution at a pH below the pKa of its alpha-carboxyl group. Which change is favoured?",
+      "options": [
+        "The carboxyl group becomes protonated, reducing its negative charge",
+        "The amino group loses its proton and becomes neutral",
+        "The side chain must become negatively charged",
+        "The molecule loses its alpha-carbon"
+      ],
+      "answer": 0,
+      "explain": "When pH is below a group's pKa, the protonated form predominates. The alpha-carboxyl group therefore shifts from COO− toward COOH, removing its negative charge. The amino group is generally protonated under acidic conditions; the exact net charge also depends on any ionisable side chain.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-047",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Amino acid chemistry",
+      "q": "Which amino acid is achiral because its alpha-carbon carries two hydrogen atoms?",
+      "options": [
+        "Glycine",
+        "Alanine",
+        "Valine",
+        "Threonine"
+      ],
+      "answer": 0,
+      "explain": "Glycine has hydrogen as its side chain, so its alpha-carbon is attached to two identical hydrogen atoms and is not a stereogenic centre. The other listed amino acids have four different substituents at the alpha-carbon and are chiral.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-048",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Amino acid chemistry",
+      "q": "A protein contains a large proportion of lysine and arginine residues. At physiological pH, what is the expected tendency of the protein's surface?",
+      "options": [
+        "It may carry substantial positive charge because these side chains are basic",
+        "It must carry a large negative charge because both residues are acidic",
+        "It becomes electrically neutral at every pH",
+        "It cannot interact with nucleic acids"
+      ],
+      "answer": 0,
+      "explain": "Lysine's epsilon-amino group and arginine's guanidinium group are predominantly protonated at physiological pH, giving them positive charges. A protein rich in these residues may have a positively charged surface and can interact electrostatically with negatively charged molecules such as nucleic acids.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-049",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Amino acid chemistry",
+      "q": "Which amino acid contains an imidazole side chain that can accept or donate a proton near physiological pH?",
+      "options": [
+        "Histidine",
+        "Phenylalanine",
+        "Leucine",
+        "Asparagine"
+      ],
+      "answer": 0,
+      "explain": "Histidine contains an imidazole ring with a side-chain pKa near physiological pH. This allows it to act as a proton donor or acceptor in enzyme active sites and contribute to buffering. Phenylalanine and leucine have non-ionisable hydrophobic side chains, while asparagine has a polar amide.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-050",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Amino acid chemistry",
+      "q": "A mixture of amino acids is separated by electrophoresis at a pH equal to the isoelectric point of one component. What is expected for that amino acid?",
+      "options": [
+        "It has no net charge and shows minimal migration in the electric field",
+        "It has a net charge of +2 and moves to the cathode",
+        "It has a net charge of -2 and moves to the anode",
+        "It is completely non-ionised and insoluble"
+      ],
+      "answer": 0,
+      "explain": "At its isoelectric point, an amino acid has zero net charge, so it shows little or no net migration during electrophoresis. It still contains ionised groups, commonly as a zwitterion; zero net charge does not mean that all ionisable groups are uncharged.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-051",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "What is the main structural reason that rotation around a peptide C–N bond is restricted?",
+      "options": [
+        "Resonance gives the peptide bond partial double-bond character",
+        "The peptide bond is an ionic attraction between opposite charges",
+        "The alpha-carbon is always part of an aromatic ring",
+        "The bond contains a freely rotating phosphate group"
+      ],
+      "answer": 0,
+      "explain": "The nitrogen lone pair is delocalised toward the carbonyl group, giving the peptide C–N bond partial double-bond character. This makes the peptide group relatively planar and restricts rotation, while most conformational flexibility occurs around the bonds on either side of the alpha-carbon.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-052",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A peptide is written from its N-terminus to its C-terminus. What determines this conventional direction?",
+      "options": [
+        "The chain has a free amino group at one end and a free carboxyl group at the other",
+        "The chain always begins with glycine",
+        "The peptide bond can form only at the C-terminus",
+        "The side chains are arranged in alphabetical order"
+      ],
+      "answer": 0,
+      "explain": "A polypeptide has directionality because its two ends are chemically different: the N-terminus has a free amino group and the C-terminus has a free carboxyl group. By convention, sequences are written from N-terminus to C-terminus, which also matches the direction of ribosomal synthesis.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-053",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Which level of protein structure is defined by the amino-acid sequence encoded by the gene?",
+      "options": [
+        "Primary structure",
+        "Secondary structure",
+        "Tertiary structure",
+        "Quaternary structure"
+      ],
+      "answer": 0,
+      "explain": "Primary structure is the linear order of amino-acid residues joined by peptide bonds. It is specified by the coding sequence and constrains how the chain can fold into local secondary structures and the overall tertiary conformation.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-054",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "An alpha helix is stabilised mainly by which interaction?",
+      "options": [
+        "Hydrogen bonds between backbone carbonyl oxygen and amide hydrogen groups",
+        "Disulfide bonds between every fourth amino acid",
+        "Ionic bonds between adjacent peptide bonds",
+        "Hydrophobic interactions between the peptide backbone and water"
+      ],
+      "answer": 0,
+      "explain": "In an alpha helix, the backbone carbonyl oxygen of residue i hydrogen-bonds to the amide hydrogen of residue i+4. These regular intrachain hydrogen bonds stabilise the helical structure; side-chain interactions can influence helix stability but do not form its defining backbone pattern.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-055",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A protein contains two or more independently folded polypeptide subunits that associate to form a functional complex. Which structural level describes this arrangement?",
+      "options": [
+        "Quaternary structure",
+        "Primary structure",
+        "Secondary structure",
+        "A single-chain tertiary structure"
+      ],
+      "answer": 0,
+      "explain": "Quaternary structure describes the arrangement and interactions of multiple polypeptide subunits in one functional protein. A protein consisting of only one polypeptide chain can have primary, secondary and tertiary structure but does not have quaternary structure.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-056",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A mutation replaces a buried hydrophobic amino acid with a charged residue. Why might this disrupt the protein's tertiary structure?",
+      "options": [
+        "It can destabilise the hydrophobic core by placing an unfavourable charged group in a non-polar environment",
+        "It necessarily breaks every peptide bond in the chain",
+        "It converts all alpha helices into beta sheets",
+        "It removes the gene that encodes the protein"
+      ],
+      "answer": 0,
+      "explain": "Many soluble proteins fold with non-polar side chains buried away from water. Introducing a charged residue into this hydrophobic core can be energetically unfavourable and alter packing, folding or stability. The effect depends on the residue's location and the protein's structural context.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-057",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Which statement best describes protein denaturation by heat?",
+      "options": [
+        "It disrupts interactions maintaining higher-order structure without usually hydrolysing the peptide backbone",
+        "It converts every amino acid into its D-isomer",
+        "It necessarily cleaves all peptide bonds into free amino acids",
+        "It changes the genetic code of the producing cell"
+      ],
+      "answer": 0,
+      "explain": "Heat can disrupt hydrogen bonds, hydrophobic interactions and other non-covalent forces that maintain secondary and tertiary structure. Denaturation commonly reduces function, but it does not usually hydrolyse the covalent peptide bonds of the primary structure.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-058",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Which amino acid is especially likely to form a disulfide bond with another residue in an oxidising environment?",
+      "options": [
+        "Cysteine",
+        "Methionine",
+        "Serine",
+        "Threonine"
+      ],
+      "answer": 0,
+      "explain": "Two cysteine side chains can be oxidised to form a covalent disulfide bond, producing cystine. Methionine also contains sulphur but its thioether group does not form the usual protein disulfide cross-link; serine and threonine contain hydroxyl groups.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-059",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A laboratory separates proteins by size using a porous gel matrix. Which principle is being exploited?",
+      "options": [
+        "Smaller proteins enter more pores and therefore generally elute later than larger proteins",
+        "Larger proteins carry more negative charge and bind the gel irreversibly",
+        "Proteins are separated according to their amino-acid sequence",
+        "The gel hydrolyses proteins at different rates"
+      ],
+      "answer": 0,
+      "explain": "In size-exclusion (gel-filtration) chromatography, large proteins are excluded from many pores and travel a shorter path through the column, so they elute earlier. Smaller proteins enter more pores, spend longer in the matrix and elute later.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-060",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "In electrophoresis under denaturing SDS conditions, what is the principal basis for separation of most proteins?",
+      "options": [
+        "Polypeptide size, because SDS gives proteins a broadly similar charge-to-mass ratio",
+        "Native shape and catalytic activity",
+        "The exact number of disulfide bonds alone",
+        "The isoelectric point of each intact native protein"
+      ],
+      "answer": 0,
+      "explain": "SDS unfolds most proteins and coats them with negative charge roughly in proportion to their length. This minimises differences in native shape and charge-to-mass ratio, so migration through the gel is determined mainly by molecular size; smaller polypeptides migrate farther.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-061",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Which statement distinguishes a simple protein from a conjugated protein?",
+      "options": [
+        "A conjugated protein contains a non-protein prosthetic group in addition to its polypeptide component",
+        "A simple protein contains no peptide bonds",
+        "A conjugated protein must contain two polypeptide chains",
+        "A simple protein is always an enzyme"
+      ],
+      "answer": 0,
+      "explain": "Simple proteins yield only amino acids or their derivatives on hydrolysis, whereas conjugated proteins contain a non-protein component (prosthetic group) associated with the protein. Examples include glycoproteins, lipoproteins and haemoproteins.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-062",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Haemoglobin is classified as a conjugated protein because it contains which non-protein component?",
+      "options": [
+        "Heme",
+        "Glycogen",
+        "Cholesterol",
+        "DNA"
+      ],
+      "answer": 0,
+      "explain": "Haemoglobin is a haemoprotein: each globin subunit carries a haem prosthetic group containing iron. The iron in haem binds oxygen reversibly. The protein component alone is globin; the haem group is essential for oxygen transport.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-063",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A change in a protein's amino-acid sequence alters its folding and function. Which principle does this illustrate?",
+      "options": [
+        "Primary structure constrains higher levels of protein structure",
+        "Quaternary structure determines the genetic code",
+        "Secondary structure is independent of amino-acid sequence",
+        "Protein function depends only on molecular weight"
+      ],
+      "answer": 0,
+      "explain": "The amino-acid sequence determines the chemical interactions available to the chain and therefore strongly constrains its folding and function. The relationship is not a simple one-to-one prediction in every case, but changes in primary structure can alter secondary, tertiary or quaternary organisation.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-064",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "Which interaction is most directly responsible for stabilising a beta-pleated sheet?",
+      "options": [
+        "Hydrogen bonds between backbone groups on adjacent strands",
+        "Covalent bonds between all side-chain methyl groups",
+        "Phosphodiester bonds between peptide chains",
+        "Hydrogen bonds exclusively between aromatic side chains"
+      ],
+      "answer": 0,
+      "explain": "Beta sheets are stabilised by hydrogen bonds between backbone carbonyl and amide groups on neighbouring beta strands. The strands may be parallel or antiparallel. Side chains project alternately above and below the sheet and influence its packing.",
+      "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-065",
+      "type": "mcq",
+      "level": 0,
+      "sub": "Protein chemistry",
+      "q": "A protein loses its biological activity after exposure to an extreme pH, but peptide bonds remain intact. Which process best explains the loss of activity?",
+      "options": [
+        "Disruption of ionic interactions and other forces that maintain its native conformation",
+        "Complete hydrolysis of all peptide bonds",
+        "Conversion of every residue to a free amino acid",
+        "Removal of all carbon atoms from the side chains"
+      ],
+      "answer": 0,
+      "explain": "Extreme pH changes the protonation states of ionisable side chains and can disrupt salt bridges, hydrogen bonding and other interactions needed for the native fold. The protein may unfold or aggregate and lose activity even though its peptide backbone remains intact.",
+      "verified": false
     }
   ]
 }
