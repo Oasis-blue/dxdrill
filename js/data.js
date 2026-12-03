@@ -200,7 +200,7 @@ window.DX = window.DX || {};
       DX.questionsReady = false;
       DX.partial = true;
       /* Avoid saturating slow mobile connections. */
-      var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var connection = typeof navigator !== "undefined" ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null;
       var concurrentLoads = 4;
       if (connection && (connection.saveData || connection.effectiveType === "2g" || (Number(connection.downlink) > 0 && Number(connection.downlink) <= 0.5))) concurrentLoads = 1;
       else if (connection && (connection.effectiveType === "3g" || (Number(connection.downlink) > 0 && Number(connection.downlink) < 1))) concurrentLoads = 2;
