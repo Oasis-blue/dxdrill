@@ -8,12 +8,12 @@
       "sub": "Malaria",
       "q": "The most severe form of human malaria is commonly caused by:",
       "options": [
-        "Plasmodium malariae",
         "Plasmodium falciparum",
-        "Plasmodium ovale",
-        "Plasmodium vivax in every case"
+        "Plasmodium vivax",
+        "Plasmodium knowlesi",
+        "Plasmodium malariae"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "P. falciparum is responsible for most severe malaria and malaria-related deaths globally.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Malaria",
       "q": "Relapses in Plasmodium vivax infection are associated with:",
       "options": [
-        "Persistent dormant red-cell stages only",
-        "A bacterial spore stage",
-        "A latent stage in neutrophils",
-        "Dormant liver hypnozoites"
+        "Persistent blood-stage parasitaemia after incomplete clearance",
+        "Dormant liver hypnozoites",
+        "Repeated infection from a new mosquito bite",
+        "Dormant tissue cysts in skeletal muscle"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "P. vivax forms dormant hepatic hypnozoites that can reactivate and cause relapse.",
       "verified": false,
       "open": {
@@ -54,10 +54,10 @@
       "sub": "Malaria diagnosis",
       "q": "The thick blood film is particularly useful because it:",
       "options": [
-        "Is used only to identify red-cell morphology",
-        "Cannot detect parasitaemia",
+        "Allows species identification from red-cell morphology",
+        "Detects parasite antigens without microscopy",
         "Improves sensitivity for detecting malaria parasites",
-        "Detects antibodies rather than parasites"
+        "Detects antibodies from previous exposure"
       ],
       "answer": 2,
       "explain": "Thick films concentrate blood and improve parasite detection, while thin films help identify species and quantify parasitaemia.",
@@ -77,12 +77,12 @@
       "sub": "Babesiosis",
       "q": "Babesia infection is transmitted mainly by:",
       "options": [
-        "Ixodes ticks",
-        "Mosquitoes only",
+        "Anopheles mosquitoes",
+        "Phlebotomine sandflies",
         "Tsetse flies",
-        "Sandflies"
+        "Ixodes ticks"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Babesia is transmitted by Ixodes ticks and infects red blood cells.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "African trypanosomiasis",
       "q": "African sleeping sickness is caused by:",
       "options": [
-        "Leishmania donovani",
-        "Plasmodium falciparum",
         "Trypanosoma brucei",
-        "Schistosoma haematobium"
+        "Trypanosoma cruzi",
+        "Leishmania donovani",
+        "Trypanosoma evansi"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "T. brucei is transmitted by the tsetse fly and causes African trypanosomiasis.",
       "verified": false,
       "open": {
@@ -123,12 +123,12 @@
       "sub": "Leishmaniasis",
       "q": "The intracellular tissue form of Leishmania is the:",
       "options": [
-        "Amastigote",
         "Promastigote",
-        "Sporozoite",
-        "Merozoite"
+        "Amastigote",
+        "Trypomastigote",
+        "Epimastigote"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Leishmania amastigotes live within macrophages; promastigotes are the flagellated form in the sandfly and culture.",
       "verified": false,
       "open": {
@@ -146,12 +146,12 @@
       "sub": "Malaria pathology",
       "q": "Plasmodium parasites multiply within:",
       "options": [
-        "Neutrophils only",
-        "Platelets only",
-        "Renal tubular cells only",
-        "Hepatocytes and red blood cells"
+        "Macrophages and neutrophils",
+        "Hepatocytes only",
+        "Hepatocytes and red blood cells",
+        "Red blood cells only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explain": "Malaria involves an initial hepatic stage followed by repeated erythrocytic cycles.",
       "verified": false,
       "open": {
@@ -170,11 +170,11 @@
       "q": "A patient has fever with ring forms and banana-shaped gametocytes on a blood film. The most likely organism is:",
       "options": [
         "Plasmodium vivax",
-        "Plasmodium falciparum",
-        "Babesia microti",
-        "Trypanosoma brucei"
+        "Plasmodium ovale",
+        "Plasmodium malariae",
+        "Plasmodium falciparum"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "P. falciparum may show delicate ring forms and characteristic crescent or banana-shaped gametocytes.",
       "verified": false,
       "open": {
