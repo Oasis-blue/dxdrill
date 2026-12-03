@@ -8,19 +8,18 @@
       "sub": "Angiography",
       "q": "In conventional catheter angiography, iodinated contrast is injected primarily to:",
       "options": [
-        "Opacify the vascular lumen under X-ray imaging",
+        "Outline the vessel lumen on X-ray imaging",
         "Measure tissue oxygen extraction directly",
         "Display peripheral nerve conduction",
-        "Determine regional bone mineral density"
+        "Measure regional bone density"
       ],
       "answer": 0,
-      "explain": "Iodinated contrast attenuates X-rays and outlines the vascular lumen, allowing assessment of vessel patency, stenosis, occlusion and selected vascular lesions.",
+      "explain": "Iodinated contrast attenuates X-rays and outlines the vascular lumen, allowing assessment of patency, stenosis, occlusion and selected vascular lesions.",
       "verified": false,
       "open": {
         "q": "Why is iodinated contrast used in catheter angiography?",
         "accept": [
-          "to opacify blood vessels",
-          "outline the vascular lumen"
+          "outline the vessel lumen on x-ray imaging"
         ]
       }
     },
@@ -123,18 +122,18 @@
       "sub": "Angiography",
       "q": "Conventional catheter angiography visualises blood vessels by injecting:",
       "options": [
-        "Barium into the arteries",
-        "Iodinated contrast into the vascular system",
-        "Air into the veins",
-        "Radioactive iodine into the joint"
+        "Barium suspension",
+        "Intravascular iodinated contrast",
+        "Air or carbon dioxide in every study",
+        "Radioactive iodine solution"
       ],
       "answer": 1,
-      "explain": "Catheter angiography uses intravascular iodinated contrast and fluoroscopic imaging to delineate the arterial or venous lumen.",
+      "explain": "Catheter angiography uses intravascular contrast and fluoroscopic imaging to delineate the arterial or venous lumen. Iodinated contrast is conventional; carbon dioxide is used only in selected settings.",
       "verified": false,
       "open": {
         "q": "Conventional catheter angiography visualises blood vessels by injecting:",
         "accept": [
-          "iodinated contrast into the vascular system"
+          "intravascular iodinated contrast"
         ]
       }
     },
@@ -145,18 +144,18 @@
       "sub": "Digital subtraction",
       "q": "Digital subtraction angiography improves vessel visibility by:",
       "options": [
-        "Increasing bone density",
-        "Removing all motion",
-        "Subtracting a pre-contrast mask image from contrast images",
-        "Using ultrasound reflections"
+        "Increase bone density",
+        "Remove all patient motion",
+        "Subtract a pre-contrast mask image",
+        "Use reflected ultrasound waves"
       ],
       "answer": 2,
-      "explain": "DSA subtracts a mask image from subsequent contrast-filled images, suppressing background structures such as bone and highlighting vessels.",
+      "explain": "Digital subtraction angiography subtracts a pre-contrast mask image from contrast-filled images, reducing background structures and highlighting vessels. Motion can create subtraction artefacts.",
       "verified": false,
       "open": {
         "q": "Digital subtraction angiography improves vessel visibility by:",
         "accept": [
-          "subtracting a pre-contrast mask image from contrast images"
+          "subtract a pre-contrast mask image"
         ]
       }
     },
@@ -167,18 +166,18 @@
       "sub": "Arterial stenosis",
       "q": "A significant arterial stenosis on angiography is suggested by:",
       "options": [
-        "Uniform vessel enlargement",
-        "Absence of all side branches",
-        "A normal contrast column",
-        "Focal luminal narrowing"
+        "Uniform vessel dilatation",
+        "Loss of all side branches",
+        "Normal uninterrupted vessel calibre",
+        "Focal narrowing of the contrast-filled lumen"
       ],
       "answer": 3,
-      "explain": "A stenosis appears as focal narrowing of the contrast-filled lumen and may produce delayed distal filling or collateral vessels.",
+      "explain": "A stenosis appears as focal narrowing of the contrast-filled lumen and may cause delayed distal filling or collateral development.",
       "verified": false,
       "open": {
         "q": "A significant arterial stenosis on angiography is suggested by:",
         "accept": [
-          "focal luminal narrowing"
+          "focal narrowing of the contrast-filled lumen"
         ]
       }
     },
@@ -189,18 +188,18 @@
       "sub": "Aneurysm",
       "q": "An arterial aneurysm is demonstrated as:",
       "options": [
-        "Focal abnormal dilatation of the vessel",
+        "Localised abnormal vessel dilatation",
         "A uniform reduction in vessel calibre",
         "A complete absence of the vessel wall",
         "A normal branching pattern"
       ],
       "answer": 0,
-      "explain": "An aneurysm is a localised abnormal dilatation of an artery; angiography can define its size, neck and relation to branch vessels.",
+      "explain": "An aneurysm is a localised abnormal dilatation of an artery; imaging defines its size, morphology and relation to branch vessels.",
       "verified": false,
       "open": {
         "q": "An arterial aneurysm is demonstrated as:",
         "accept": [
-          "focal abnormal dilatation of the vessel"
+          "localised abnormal vessel dilatation"
         ]
       }
     },
@@ -233,18 +232,18 @@
       "sub": "Collateral circulation",
       "q": "Prominent collateral vessels around a chronic arterial obstruction indicate:",
       "options": [
-        "An acute normal variant in every patient",
-        "The artery has no haemodynamic significance",
-        "Alternative pathways have developed to supply distal tissues",
-        "Venous valves are absent"
+        "A normal acute variant in every patient",
+        "No haemodynamic significance",
+        "Enlarged alternative routes for distal perfusion",
+        "Absence of venous valves"
       ],
       "answer": 2,
-      "explain": "Chronic obstruction can stimulate collateral vessel enlargement, providing alternative routes for distal perfusion.",
+      "explain": "Chronic arterial obstruction can stimulate collateral enlargement, providing alternative routes for distal perfusion.",
       "verified": false,
       "open": {
         "q": "Prominent collateral vessels around a chronic arterial obstruction indicate:",
         "accept": [
-          "alternative pathways have developed to supply distal tissues"
+          "enlarged alternative routes for distal perfusion"
         ]
       }
     },
@@ -256,17 +255,17 @@
       "q": "In aortic dissection, angiographic imaging may demonstrate:",
       "options": [
         "A narrowed renal pelvis",
-        "A filling defect in the gallbladder",
+        "A gallbladder filling defect",
         "A collapsed bronchus",
-        "A true and false lumen separated by an intimal flap"
+        "A true and false lumen divided by an intimal flap"
       ],
       "answer": 3,
-      "explain": "Aortic dissection creates a false lumen separated from the true lumen by an intimal flap; CT angiography is commonly used for diagnosis.",
+      "explain": "Aortic dissection creates a false lumen separated from the true lumen by an intimal flap. CT angiography is commonly used to define its extent.",
       "verified": false,
       "open": {
         "q": "In aortic dissection, angiographic imaging may demonstrate:",
         "accept": [
-          "a true and false lumen separated by an intimal flap"
+          "a true and false lumen divided by an intimal flap"
         ]
       }
     },
@@ -327,7 +326,7 @@
         "Gastric emptying"
       ],
       "answer": 2,
-      "explain": "Carotid and cerebral angiography can demonstrate stenosis, occlusion, aneurysm and vascular malformations.",
+      "explain": "Carotid and cerebral angiographic imaging can demonstrate stenosis, occlusion, aneurysm and vascular malformations.",
       "verified": false,
       "open": {
         "q": "Carotid angiography is useful for defining:",
@@ -410,12 +409,12 @@
       "q": "An arteriovenous fistula on angiography shows:",
       "options": [
         "Delayed arterial filling only",
-        "No connection between vessels",
+        "No communication between vessels",
         "Early venous filling during the arterial phase",
-        "A normal capillary blush only"
+        "Normal capillary blush only"
       ],
       "answer": 2,
-      "explain": "An arteriovenous fistula creates a direct artery-to-vein connection, causing early venous opacification during the arterial phase.",
+      "explain": "An arteriovenous fistula creates a direct artery-to-vein communication, causing early venous opacification during the arterial phase.",
       "verified": false,
       "open": {
         "q": "An arteriovenous fistula on angiography shows:",
@@ -431,18 +430,18 @@
       "sub": "Vascular malformation",
       "q": "A vascular malformation may be characterised by:",
       "options": [
-        "A normal arterial tree only",
+        "Normal arterial branching only",
         "A barium-filled bowel loop",
         "A calcified intervertebral disc",
-        "Abnormal channels and early venous drainage"
+        "Abnormal vascular channels with early venous drainage"
       ],
       "answer": 3,
-      "explain": "Angiography can define feeding arteries, nidus or abnormal channels and draining veins in vascular malformations.",
+      "explain": "Angiography can define feeding arteries, a nidus or abnormal channels and draining veins in vascular malformations.",
       "verified": false,
       "open": {
         "q": "A vascular malformation may be characterised by:",
         "accept": [
-          "abnormal channels and early venous drainage"
+          "abnormal vascular channels with early venous drainage"
         ]
       }
     },
@@ -453,7 +452,7 @@
       "sub": "Contrast reaction",
       "q": "A severe immediate reaction to iodinated contrast may include:",
       "options": [
-        "Bronchospasm and hypotension",
+        "Bronchospasm with hypotension",
         "Isolated hair loss",
         "Delayed bone growth",
         "Increased visual acuity"
@@ -464,7 +463,7 @@
       "open": {
         "q": "A severe immediate reaction to iodinated contrast may include:",
         "accept": [
-          "bronchospasm and hypotension"
+          "bronchospasm with hypotension"
         ]
       }
     },
@@ -476,17 +475,17 @@
       "q": "During fluoroscopic angiography, staff exposure is reduced by:",
       "options": [
         "Standing close to the X-ray tube",
-        "Using shielding, distance and minimising fluoroscopy time",
+        "Shielding, distance and shorter fluoroscopy time",
         "Removing collimation",
-        "Increasing frame rate unnecessarily"
+        "Increasing frame rate without need"
       ],
       "answer": 1,
-      "explain": "Time, distance and shielding are core radiation-protection measures; collimation and appropriate dose settings further reduce exposure.",
+      "explain": "Time, distance and shielding are core radiation-protection measures. Collimation and appropriate dose settings further reduce exposure.",
       "verified": false,
       "open": {
         "q": "During fluoroscopic angiography, staff exposure is reduced by:",
         "accept": [
-          "using shielding, distance and minimising fluoroscopy time"
+          "shielding, distance and shorter fluoroscopy time"
         ]
       }
     },
@@ -519,18 +518,18 @@
       "sub": "Aortic coarctation",
       "q": "Angiography in aortic coarctation may show:",
       "options": [
-        "Diffuse dilatation of the pulmonary veins",
-        "A narrowed portal vein",
-        "A filling defect in the renal pelvis",
-        "A focal narrowing of the aorta with collateral intercostal vessels"
+        "Pulmonary venous dilatation",
+        "Portal vein narrowing",
+        "A renal pelvic filling defect",
+        "Aortic narrowing with enlarged intercostal collaterals"
       ],
       "answer": 3,
-      "explain": "Coarctation produces a focal aortic narrowing; chronic obstruction may lead to enlarged intercostal collateral arteries.",
+      "explain": "Coarctation produces focal aortic narrowing; chronic obstruction may lead to enlarged intercostal collateral arteries.",
       "verified": false,
       "open": {
         "q": "Angiography in aortic coarctation may show:",
         "accept": [
-          "a focal narrowing of the aorta with collateral intercostal vessels"
+          "aortic narrowing with enlarged intercostal collaterals"
         ]
       }
     },
