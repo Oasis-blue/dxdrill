@@ -10,6 +10,7 @@ const setup = fs.readFileSync(path.join(root, "supabase/setup.sql"), "utf8");
 const migration = fs.readFileSync(path.join(root, "supabase/update-52.sql"), "utf8");
 const migration53 = fs.readFileSync(path.join(root, "supabase/update-53.sql"), "utf8");
 const migration55 = fs.readFileSync(path.join(root, "supabase/update-55.sql"), "utf8");
+const migration56 = fs.readFileSync(path.join(root, "supabase/update-56.sql"), "utf8");
 const comps = fs.readFileSync(path.join(root, "js/comps.js"), "utf8");
 const rooms = fs.readFileSync(path.join(root, "js/rooms.js"), "utf8");
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
@@ -20,6 +21,8 @@ test("fresh setup contains the exact competition-integrity migration", () => {
   assert.ok(setup.includes(migration53.trim()));
   assert.match(setup, /Begin update 53/);
   assert.ok(setup.includes(migration55.trim()));
+  assert.ok(setup.includes(migration56.trim()));
+  assert.match(setup, /Begin update 56/);
   assert.match(setup, /Begin update 55/);
   assert.match(readme, /update 52 \(competition question-bank integrity and input validation\)/);
 });
@@ -90,4 +93,22 @@ test("competition creation and deletion preserve the integrity of historical att
   assert.match(migration53, /admin_delete_competition[\s\S]*?participant attempts[\s\S]*?preserve scores and answer reviews/i);
   assert.match(migration53, /opens_at = least\(opens_at, now\(\) - interval '1 second'\)[\s\S]*?closes_at = now\(\)/i);
   assert.match(readme, /update 53 \(ordered option preservation, duplicate-import rejection/i);
+});
+
+test("admin can inspect and safely edit unused pool questions and rename pools", () => {
+  assert.match(migration56, /admin_comp_pool_questions/);
+  assert.match(migration56, /admin_update_comp_question/);
+  assert.match(migration56, /admin_rename_comp_pool/);
+  assert.match(migration56, /competition_entries[\\s\\S]*?any\\(e\\.qids\\)/i);
+  assert.match(comps, /data-act="poolview"/);
+  assert.match(comps, /data-act="qsave"/);
+  assert.match(comps, /data-act="poolrename"/);
+});
+
+test("scheduled competitions can be edited only before any student attempts", () => {
+  assert.match(migration56, /admin_update_competition/);
+  assert.match(migration56, /competition_entries where competition_id = p_id/i);
+  assert.match(migration56, /Its question pool, timing and question count can no longer be edited/i);
+  assert.match(comps, /data-act="cedit"/);
+  assert.match(comps, /data-act="cupdate"/);
 });
