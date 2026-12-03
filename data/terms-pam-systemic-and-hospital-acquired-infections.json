@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Systemic infection pathology",
+      "term": "Sepsis",
+      "clues": [
+        "A life-threatening syndrome involving organ dysfunction due to a dysregulated response to infection",
+        "It can progress to shock and multiple organ failure",
+        "It may arise from bacterial, viral, fungal or parasitic infection"
+      ],
+      "forbidden": [
+        "SIRS",
+        "bacteraemia",
+        "shock",
+        "infection",
+        "syndrome"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Antimicrobial resistance",
+      "term": "Methicillin-resistant Staphylococcus aureus",
+      "clues": [
+        "A strain of a common Gram-positive pathogen with resistance to many beta-lactam antibiotics",
+        "It commonly carries a gene encoding an altered penicillin-binding protein",
+        "It can cause healthcare-associated and community-associated infections"
+      ],
+      "forbidden": [
+        "MRSA",
+        "MSSA",
+        "mecA",
+        "vancomycin",
+        "bacterium"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Healthcare-associated infection",
+      "term": "Biofilm",
+      "clues": [
+        "A structured community of microorganisms embedded in a self-produced extracellular matrix",
+        "It can form on catheters, prosthetic devices and other surfaces",
+        "It may increase persistence and antimicrobial tolerance"
+      ],
+      "forbidden": [
+        "planktonic",
+        "sepsis",
+        "antibiotic",
+        "matrix",
+        "bacteria"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Healthcare-associated infection",
+      "term": "Clostridioides difficile toxin",
+      "clues": [
+        "A bacterial protein toxin that disrupts host-cell cytoskeleton and epithelial integrity",
+        "It contributes to antibiotic-associated colitis",
+        "The organism can form spores that persist in the environment"
+      ],
+      "forbidden": [
+        "C. difficile",
+        "toxin A",
+        "toxin B",
+        "spore",
+        "diarrhoea"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Infection prevention and control",
+      "term": "Healthcare-associated infection",
+      "clues": [
+        "An infection acquired in association with healthcare delivery",
+        "It can affect patients, healthcare workers and visitors",
+        "Prevention includes hand hygiene, device-care bundles and environmental cleaning"
+      ],
+      "forbidden": [
+        "nosocomial",
+        "community-acquired",
+        "MRSA",
+        "infection",
+        "hospital"
+      ]
+    }
+  ]
+}
