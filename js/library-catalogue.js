@@ -167,6 +167,14 @@
     }
     var sts=Array.isArray(x.statements)?x.statements:[];
     if(!sts.length&&(x.correct_answer!=null||x.answer!=null)){var a=x.correct_answer!=null?x.correct_answer:x.answer,truth=typeof a==="boolean"?a:/^(true|t|yes|1)$/i.test(String(a).trim());sts=[{text:x.statement||x.stem||x.question||"",answer:truth,explanation:x.explanation||""}];}
+    /* Older imports used `statement` and string answers (`"true"`/`"false"`),
+       while the learner renderer expects `text` and Boolean answers. Normalize
+       both shapes here so legacy reviewed sets remain readable and score correctly. */
+    sts=sts.map(function(stm){var raw=stm&&stm.answer;return {
+      text:stm&&(stm.text||stm.statement||stm.stem)||"",
+      answer:typeof raw==="boolean"?raw:/^(true|t|yes|1)$/i.test(String(raw==null?"":raw).trim()),
+      explanation:stm&&stm.explanation||""
+    };});
     return {format:"true_false",stem:x.stem||x.question||"",statements:sts};
   }
   function answersHtml(item) {
