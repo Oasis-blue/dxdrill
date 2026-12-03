@@ -333,38 +333,49 @@
       '<dt>Answer review</dt><dd>' + (c.review_while_open ? "Immediately after finishing" : "After closing") + '</dd>' +
       (admin() ? '<dt>Question pool</dt><dd>' + esc(c.pool || "Whole bank") + '</dd>' : '') +
       '</dl></section>' : "";
-    var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
+    var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cedit" data-id="' + c.id + '">Edit</button><button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
       '<button class="btn ghost small" data-act="cdel" data-id="' + c.id + '">Delete</button></div>' +
       (K.confirm === c.id ? '<p class="note bad">Delete this competition and every result? This cannot be undone.</p><div class="row tight"><button class="btn small primary" data-act="cdelyes" data-id="' + c.id + '">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "");
     return '<article class="cmp' + (invited ? ' cmp-invited' : '') + '" data-competition-card="' + Number(c.id) + '"><p class="tag">' + (invited ? '<strong>Shared challenge</strong> · ' : '') + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p>' + countdown + '<div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button><button class="btn ghost small" data-act="share" data-id="' + c.id + '">Share</button></div>' + details + adm + '</article>';
   }
   function fv(id, d) { return K.form[id] !== undefined ? K.form[id] : d; }
   function localDT(ms) { var d = new Date(ms - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
-  function adminHtml() {
-    var pools = K.bank.map(function (b) { return '<option value="' + esc(b.pool) + '"' + (fv("cf-pool", "") === b.pool ? " selected" : "") + '>' + esc(b.pool) + ' (' + b.questions + ')</option>'; }).join("");
-    var total = K.bank.reduce(function (s, b) { return s + Number(b.questions); }, 0);
-    var bank = '<section class="section stack cform"><h2>Admin: hidden question bank</h2><p class="hint">Paste questions here, never on GitHub. Anything on GitHub is public. Use the same JSON the checker produces (the questions list). Only questions with exactly 4 options are used. A pool assigned to a scheduled/open competition is locked until it closes. Question IDs used in past attempts are preserved for review: create a new ID when revising a used question.</p>' +
-      (K.bank.length ? '<p class="hint">In the bank: ' + K.bank.map(function (b) { return esc(b.pool) + " " + b.questions; }).join(" · ") + ' (' + total + ' total)</p>' : '<p class="hint">The bank is empty.</p>') +
-      '<div class="field"><label class="label" for="ci-pool">Pool name</label><input type="text" id="ci-pool" maxlength="40" value="' + esc(fv("ci-pool", "general")) + '"></div>' +
-      '<div class="field"><label class="label" for="ci-text">Questions (JSON)</label><textarea id="ci-text" spellcheck="false">' + esc(fv("ci-text", "")) + '</textarea></div>' +
-      '<div class="row tight"><button class="btn small primary" data-act="import"' + (K.busy ? " disabled" : "") + '>Import</button>' +
-      K.bank.map(function (b) { return '<button class="btn ghost small" data-act="pooldel" data-pool="' + esc(b.pool) + '">Delete pool ' + esc(b.pool) + '</button>'; }).join("") + '</div>' +
-      (K.poolConfirm ? '<p class="note bad">Delete every question in the pool “' + esc(K.poolConfirm) + '”? A pool cannot be deleted while a scheduled/open competition depends on it or while past attempts still need its questions for review.</p><div class="row tight"><button class="btn small primary" data-act="pooldelyes">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "") + '</section>';
-    var now = Date.now();
-    var analytics = dailyAnalyticsHtml();
-    var create = '<section class="section stack cform"><h2>Admin: new competition</h2>' +
-      '<div class="field"><label class="label" for="cf-name">Name</label><input type="text" id="cf-name" maxlength="80" value="' + esc(fv("cf-name", "")) + '"></div>' +
-      '<div class="teamrow"><div class="field"><label class="label" for="cf-open">Opens</label><input type="datetime-local" id="cf-open" value="' + esc(fv("cf-open", localDT(now))) + '"></div>' +
-      '<div class="field"><label class="label" for="cf-close">Closes</label><input type="datetime-local" id="cf-close" value="' + esc(fv("cf-close", localDT(now + 2 * 86400000))) + '"></div></div>' +
-      '<div class="teamrow"><div class="field"><label class="label" for="cf-n">Questions</label><input type="number" id="cf-n" min="1" max="100" value="' + esc(fv("cf-n", "10")) + '"></div>' +
-      '<div class="field"><label class="label" for="cf-sec">Seconds each</label><input type="number" id="cf-sec" min="5" max="300" value="' + esc(fv("cf-sec", "30")) + '"></div></div>' +
-      '<div class="field"><label class="label" for="cf-pool">Draw from</label><select id="cf-pool"><option value="">Whole bank</option>' + pools + '</select></div>' +
-      '<div class="field"><label><input type="checkbox" id="cf-review-open"' + (fv("cf-review-open", "false") === "true" ? " checked" : "") + '> Allow students to review their own answers immediately after finishing</label><p class="hint">Optional. If enabled, completed students can see correct answers and explanations while others may still be taking the challenge. The leaderboard remains hidden until closing. Off by default.</p></div>' +
-      '<p class="hint">Students must start early enough to finish before it closes.</p>' +
-      '<div class="row tight"><button class="btn small primary" data-act="create"' + (K.busy ? " disabled" : "") + '>Create competition</button></div></section>';
-    return bank + create + analytics;
+  function poolEditorHtml() {
+    if (!K.poolSelected) return "";
+    var rows = K.poolQuestions || [], locked = rows.some(function(x){return x.pool_locked;});
+    var items = rows.map(function(x){
+      var used=x.used_in_attempt, disabled=used||locked, id=esc(x.question_id);
+      return '<article class="cmp"><div class="row tight" style="justify-content:space-between"><strong>'+id+'</strong><span class="tag">'+(used?'Used in past attempt · read-only':locked?'Pool locked by scheduled/open challenge':'Editable')+'</span></div>'+
+      '<div class="field"><label class="label">Question</label><textarea id="pq-q-'+id+'"'+(disabled?' disabled':'')+'>'+esc(x.question_text)+'</textarea></div>'+
+      x.question_options.map(function(o,i){return '<div class="field"><label class="label">Option '+ "ABCD"[i] +'</label><input id="pq-o-'+id+'-'+i+'" type="text" value="'+esc(o)+'"'+(disabled?' disabled':'')+'></div>';}).join("")+
+      '<div class="field"><label class="label">Correct answer</label><select id="pq-a-'+id+'"'+(disabled?' disabled':'')+'>'+x.question_options.map(function(o,i){return '<option value="'+i+'"'+(i===x.answer_index?' selected':'')+'>'+"ABCD"[i]+'</option>';}).join("")+'</select></div>'+
+      '<div class="field"><label class="label">Explanation</label><textarea id="pq-e-'+id+'"'+(disabled?' disabled':'')+'>'+esc(x.explanation||"")+'</textarea></div>'+
+      (!disabled?'<button class="btn small primary" data-act="qsave" data-qid="'+id+'">Save question</button>':'')+'</article>';
+    }).join("");
+    return '<section class="section stack cform"><div class="row tight" style="justify-content:space-between"><div><h3>Pool: '+esc(K.poolSelected)+'</h3><p class="hint">'+rows.length+' questions · '+(locked?'Editing locked until the assigned challenge closes.':'Questions used in attempts are read-only.')+'</p></div><button class="btn ghost small" data-act="poolclose">Close</button></div>'+
+    '<div class="field"><label class="label">Rename pool</label><input id="pool-rename" maxlength="40" value="'+esc(K.poolSelected)+'"'+(locked?' disabled':'')+'></div>'+(!locked?'<button class="btn small" data-act="poolrename">Save pool name</button>':'')+(items||'<p class="muted">No questions in this pool.</p>')+'</section>';
   }
-
+  function adminHtml() {
+    var pools=K.bank.map(function(b){return '<option value="'+esc(b.pool)+'"'+(fv("cf-pool","")===b.pool?' selected':'')+'>'+esc(b.pool)+' ('+b.questions+')</option>';}).join("");
+    var total=K.bank.reduce(function(n,b){return n+Number(b.questions);},0);
+    var bank='<section class="section stack cform"><h2>Admin: hidden question bank</h2><p class="hint">View and edit pools. Questions already used in attempts are protected; pools assigned to scheduled/open challenges are locked.</p>'+
+    (K.bank.length?'<p class="hint">In the bank: '+K.bank.map(function(b){return esc(b.pool)+" "+b.questions;}).join(" · ")+' ('+total+' total)</p>':'<p class="hint">The bank is empty.</p>')+
+    '<div class="stack">'+K.bank.map(function(b){return '<div class="row tight" style="justify-content:space-between"><span><strong>'+esc(b.pool)+'</strong> · '+b.questions+' questions</span><div class="row tight"><button class="btn ghost small" data-act="poolview" data-pool="'+esc(b.pool)+'">View / edit</button><button class="btn ghost small" data-act="pooldel" data-pool="'+esc(b.pool)+'">Delete</button></div></div>';}).join("")+'</div>'+
+    '<div class="field"><label class="label" for="ci-pool">Import into pool</label><input type="text" id="ci-pool" maxlength="40" value="'+esc(fv("ci-pool","general"))+'"></div>'+
+    '<div class="field"><label class="label" for="ci-text">Questions (JSON)</label><textarea id="ci-text" spellcheck="false">'+esc(fv("ci-text",""))+'</textarea></div>'+
+    '<div class="row tight"><button class="btn small primary" data-act="import">Import questions</button></div>'+
+    (K.poolConfirm?'<p class="note bad">Delete every question in “'+esc(K.poolConfirm)+'”? This is blocked while challenges or past attempts depend on it.</p><div class="row tight"><button class="btn small primary" data-act="pooldelyes">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>':'')+'</section>';
+    var now=Date.now(), analytics=dailyAnalyticsHtml(), editing=!!K.editCompId, ec=editing?K.comps.filter(function(x){return Number(x.id)===Number(K.editCompId);})[0]:null;
+    var create='<section class="section stack cform"><h2>'+(editing?'Edit competition':'Admin: new competition')+'</h2>'+
+    '<div class="field"><label class="label" for="cf-name">Name</label><input type="text" id="cf-name" maxlength="80" value="'+esc(fv("cf-name",ec?ec.name:""))+'"></div>'+
+    '<div class="teamrow"><div class="field"><label class="label" for="cf-open">Opens</label><input type="datetime-local" id="cf-open" value="'+esc(fv("cf-open",ec?localDT(new Date(ec.opens_at).getTime()):localDT(now)))+'"></div><div class="field"><label class="label" for="cf-close">Closes</label><input type="datetime-local" id="cf-close" value="'+esc(fv("cf-close",ec?localDT(new Date(ec.closes_at).getTime()):localDT(now+2*86400000)))+'"></div></div>'+
+    '<div class="teamrow"><div class="field"><label class="label" for="cf-n">Questions</label><input type="number" id="cf-n" min="1" max="100" value="'+esc(fv("cf-n",ec?String(ec.n_questions):"10"))+'"></div><div class="field"><label class="label" for="cf-sec">Seconds each</label><input type="number" id="cf-sec" min="5" max="300" value="'+esc(fv("cf-sec",ec?String(ec.seconds_per_q):"30"))+'"></div></div>'+
+    '<div class="field"><label class="label" for="cf-pool">Draw from</label><select id="cf-pool"><option value="">Whole bank</option>'+pools+'</select></div>'+
+    '<div class="field"><label><input type="checkbox" id="cf-review-open"'+(fv("cf-review-open",ec?(ec.review_while_open?"true":"false"):"false")==="true"?' checked':'')+'> Allow students to review their own answers immediately after finishing</label><p class="hint">The leaderboard remains hidden until closing.</p></div>'+
+    (editing?'<p class="hint">Only competitions with no student attempts can be edited. Once a student starts, settings are locked to protect their attempt.</p>':'<p class="hint">Students must start early enough to finish before it closes.</p>')+
+    '<div class="row tight"><button class="btn small primary" data-act="'+(editing?'cupdate':'create')+'">'+(editing?'Save changes':'Create competition')+'</button>'+(editing?'<button class="btn ghost small" data-act="ceditcancel">Cancel edit</button>':'')+'</div></section>';
+    return bank+poolEditorHtml()+create+analytics;
+  }
   function loadDailyAnalytics(force) {
     var A = K.analytics;
     if (!admin() || A.loading || (A.loaded && !force)) return;
@@ -490,6 +501,13 @@
     } else if (a === "cdel") { K.confirm = id; repaint();
     } else if (a === "cno") { K.confirm = null; K.poolConfirm = null; repaint();
     } else if (a === "cdelyes") { K.confirm = null; act(sb.rpc("admin_delete_competition", { p_id: id }), function () { K.comps = K.comps.filter(function (x) { return x.id !== id; }); K.msg = "Competition deleted."; });
+    } else if (a === "cedit") { var ce=comp(); if(ce){K.editCompId=ce.id;K.form={};K.form["cf-pool"]=ce.pool||"";K.form["cf-review-open"]=ce.review_while_open?"true":"false";repaint();}
+    } else if (a === "ceditcancel") { K.editCompId=null;K.form={};repaint();
+    } else if (a === "cupdate") { var ef=K.form,eid=K.editCompId,eo=ef["cf-open"],ec=ef["cf-close"];if(!eid||!eo||!ec||new Date(ec)<=new Date(eo)){K.err="Enter valid competition dates.";return repaint();}act(sb.rpc("admin_update_competition",{p_id:eid,p_name:(ef["cf-name"]||"").trim(),p_opens:new Date(eo).toISOString(),p_closes:new Date(ec).toISOString(),p_n:parseInt(ef["cf-n"],10),p_sec:parseInt(ef["cf-sec"],10),p_pool:ef["cf-pool"]||null,p_review_while_open:ef["cf-review-open"]==="true"}),function(){K.editCompId=null;K.form={};K.loaded=false;K.loading=false;K.msg="Competition updated.";});
+    } else if (a === "poolview") { var sp=b.getAttribute("data-pool");K.poolSelected=sp;K.poolQuestions=null;act(sb.rpc("admin_comp_pool_questions",{p_pool:sp}),function(r){K.poolQuestions=r.data||[];});
+    } else if (a === "poolclose") { K.poolSelected=null;K.poolQuestions=null;repaint();
+    } else if (a === "poolrename") { var np=(document.getElementById("pool-rename")||{}).value||"";act(sb.rpc("admin_rename_comp_pool",{p_old:K.poolSelected,p_new:np}),function(){K.poolSelected=np.trim();K.loaded=false;K.loading=false;K.msg="Pool renamed.";});
+    } else if (a === "qsave") { var qid=b.getAttribute("data-qid"),get=function(id){var el=document.getElementById(id);return el?el.value:"";},opts=[0,1,2,3].map(function(i){return get("pq-o-"+qid+"-"+i);});act(sb.rpc("admin_update_comp_question",{p_id:qid,p_q:get("pq-q-"+qid),p_options:opts,p_answer:parseInt(get("pq-a-"+qid),10),p_explain:get("pq-e-"+qid)}),function(){K.msg="Question saved.";sb.rpc("admin_comp_pool_questions",{p_pool:K.poolSelected}).then(function(r){if(!r.error)K.poolQuestions=r.data||[];repaint();});});
     } else if (a === "pooldel") { K.poolConfirm = b.getAttribute("data-pool"); repaint();
     } else if (a === "pooldelyes") {
       var pl = K.poolConfirm; K.poolConfirm = null;
