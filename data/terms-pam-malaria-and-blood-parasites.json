@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pam-malaria-and-blood-parasites",
+      "sub": "Malaria biology",
+      "term": "Sporozoite",
+      "clues": [
+        "The infective form injected by an infected female Anopheles mosquito",
+        "It travels to the liver and invades hepatocytes",
+        "It precedes the erythrocytic stage of malaria"
+      ],
+      "forbidden": [
+        "merozoite",
+        "gametocyte",
+        "hypnozoite",
+        "malaria",
+        "parasite"
+      ]
+    },
+    {
+      "topic": "pam-malaria-and-blood-parasites",
+      "sub": "Malaria biology",
+      "term": "Merozoite",
+      "clues": [
+        "A parasite form released from liver or red-cell stages",
+        "It invades erythrocytes and initiates another asexual blood-stage cycle",
+        "It is responsible for repeated red-cell infection"
+      ],
+      "forbidden": [
+        "sporozoite",
+        "gametocyte",
+        "hypnozoite",
+        "malaria",
+        "parasite"
+      ]
+    },
+    {
+      "topic": "pam-malaria-and-blood-parasites",
+      "sub": "Malaria biology",
+      "term": "Gametocyte",
+      "clues": [
+        "A sexual precursor stage circulating in human blood",
+        "It is taken up by a mosquito during a blood meal",
+        "It develops further in the mosquito vector"
+      ],
+      "forbidden": [
+        "merozoite",
+        "sporozoite",
+        "hypnozoite",
+        "malaria",
+        "parasite"
+      ]
+    },
+    {
+      "topic": "pam-malaria-and-blood-parasites",
+      "sub": "Leishmania biology",
+      "term": "Amastigote",
+      "clues": [
+        "A small intracellular form found within macrophages in human tissues",
+        "It is non-flagellated and replicates within host cells",
+        "It is the tissue form of a kinetoplastid parasite"
+      ],
+      "forbidden": [
+        "promastigote",
+        "trypanosome",
+        "malaria",
+        "macrophage",
+        "parasite"
+      ]
+    },
+    {
+      "topic": "pam-malaria-and-blood-parasites",
+      "sub": "Malaria biology",
+      "term": "Hypnozoite",
+      "clues": [
+        "A dormant hepatic stage that can persist after the initial blood-stage illness",
+        "It is found in selected Plasmodium species",
+        "Its reactivation can cause relapsing malaria"
+      ],
+      "forbidden": [
+        "sporozoite",
+        "merozoite",
+        "gametocyte",
+        "vivax",
+        "parasite"
+      ]
+    }
+  ]
+}
