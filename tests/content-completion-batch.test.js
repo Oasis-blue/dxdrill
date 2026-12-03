@@ -13,7 +13,12 @@ const topics = [
   "sh-respiratory-system",
   "sh-digestive-system",
   "sh-urinary-system",
-  "sh-endocrine-system"
+  "sh-endocrine-system",
+  "se-musculoskeletal-system-and-ossification",
+  "se-digestive-system",
+  "se-genitourinary-system",
+  "se-nervous-system-and-endocrine-glands",
+  "ra-musculoskeletal-system"
 ];
 
 function json(file) {
