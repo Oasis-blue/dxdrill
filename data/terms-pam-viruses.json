@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pam-viruses",
+      "sub": "Viral hepatitis",
+      "term": "Hepatitis B surface antigen",
+      "clues": [
+        "A viral envelope protein detectable in blood during current infection",
+        "Its persistence beyond the acute phase can indicate chronic infection",
+        "It is a key component of standard hepatitis B serological interpretation"
+      ],
+      "forbidden": [
+        "HBsAg",
+        "anti-HBs",
+        "HBcAg",
+        "HBeAg",
+        "virus"
+      ]
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Viral hepatitis",
+      "term": "Hepatitis B e antigen",
+      "clues": [
+        "A secreted viral protein associated with active replication in many HBV infections",
+        "Its presence often correlates with higher infectivity, though exceptions occur",
+        "It is interpreted with viral DNA and other serological markers"
+      ],
+      "forbidden": [
+        "HBeAg",
+        "HBsAg",
+        "anti-HBc",
+        "hepatitis",
+        "antigen"
+      ]
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Herpesvirus biology",
+      "term": "Herpesvirus latency",
+      "clues": [
+        "A state in which viral genomes persist in host cells with limited gene expression",
+        "Reactivation can occur after stress or immune suppression",
+        "Herpes simplex viruses persist in sensory neurons"
+      ],
+      "forbidden": [
+        "HSV",
+        "EBV",
+        "CMV",
+        "reactivation",
+        "virus"
+      ]
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Herpesvirus pathology",
+      "term": "Epstein-Barr virus",
+      "clues": [
+        "A human herpesvirus that infects B lymphocytes and epithelial cells",
+        "It uses CD21 as an important B-cell entry receptor",
+        "It is associated with infectious mononucleosis and selected malignancies"
+      ],
+      "forbidden": [
+        "EBV",
+        "CMV",
+        "HHV-8",
+        "CD4",
+        "virus"
+      ]
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Viral oncology",
+      "term": "Human papillomavirus",
+      "clues": [
+        "A non-enveloped double-stranded DNA virus that infects squamous epithelium",
+        "Persistent infection with oncogenic types is linked to cervical and oropharyngeal cancers",
+        "Its E6 and E7 proteins interfere with tumour suppressor pathways"
+      ],
+      "forbidden": [
+        "HPV",
+        "HSV",
+        "EBV",
+        "p53",
+        "virus"
+      ]
+    }
+  ]
+}
