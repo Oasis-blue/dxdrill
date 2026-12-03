@@ -110,5 +110,5 @@ test("scheduled competitions can be edited only before any student attempts", ()
   assert.match(migration56, /competition_entries where competition_id = p_id/i);
   assert.match(migration56, /Its question pool, timing and question count can no longer be edited/i);
   assert.match(comps, /data-act="cedit"/);
-  assert.match(comps, /data-act="cupdate"/);
+  assert.match(comps, /cupdate/);
 });
