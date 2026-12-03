@@ -38,12 +38,12 @@
       "sub": "Follicular development",
       "q": "Which pituitary hormone primarily stimulates granulosa-cell proliferation and aromatase activity during follicular development?",
       "options": [
-        "FSH",
         "LH",
         "ACTH",
+        "FSH",
         "Prolactin"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "FSH acts on granulosa cells to promote follicular growth and aromatase expression, allowing conversion of theca-derived androgens to oestrogens.",
       "verified": false
     },
@@ -55,11 +55,11 @@
       "q": "Under the influence of progesterone after ovulation, the endometrium enters which phase?",
       "options": [
         "Proliferative phase",
-        "Secretory phase",
         "Menstrual phase",
-        "Ischaemic phase before ovulation"
+        "Ischaemic phase before ovulation",
+        "Secretory phase"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Progesterone from the corpus luteum converts the oestrogen-primed endometrium into a secretory lining suitable for implantation.",
       "verified": false
     },
@@ -70,12 +70,12 @@
       "sub": "Oocyte maturation",
       "q": "At ovulation, the human secondary oocyte is normally arrested at which meiotic stage?",
       "options": [
+        "Metaphase II",
         "Prophase I",
         "Metaphase I",
-        "Metaphase II",
         "Telophase II"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "The primary oocyte completes meiosis I shortly before ovulation. The secondary oocyte begins meiosis II and arrests at metaphase II until fertilisation.",
       "verified": false
     },
@@ -86,17 +86,435 @@
       "sub": "Ovulation and gonadotropin feedback",
       "q": "A dominant ovarian follicle produces sustained high concentrations of estradiol late in the follicular phase. What endocrine event does this trigger in a normal cycle?",
       "options": [
-        "Positive feedback on the hypothalamus and anterior pituitary, producing the LH surge",
         "Suppression of LH to undetectable levels by negative feedback",
+        "Positive feedback on the hypothalamus and anterior pituitary, producing the LH surge",
         "Immediate regression of the dominant follicle",
         "A surge of progesterone from the corpus luteum before ovulation"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Sustained high estradiol from the mature dominant follicle switches from negative to positive feedback, increasing GnRH drive and pituitary responsiveness and producing the preovulatory LH surge that triggers ovulation.",
       "verified": false,
       "references": [
         "Hall JE. Guyton and Hall Textbook of Medical Physiology, 12th ed., Chapter 81; original reworded practice item."
       ]
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovarian cycle",
+      "q": "The follicular phase of the ovarian cycle is characterised by:",
+      "options": [
+        "Corpus luteum regression only",
+        "Peak progesterone secretion",
+        "Growth and maturation of ovarian follicles",
+        "Menstruation in every cycle"
+      ],
+      "answer": 2,
+      "explain": "During the follicular phase, FSH supports follicular growth and granulosa-cell activity; one follicle usually becomes dominant and produces increasing oestradiol.",
+      "verified": false,
+      "open": {
+        "q": "The follicular phase of the ovarian cycle is characterised by:",
+        "accept": [
+          "growth and maturation of ovarian follicles"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovulation",
+      "q": "Ovulation is triggered by a surge in:",
+      "options": [
+        "Progesterone",
+        "Prolactin",
+        "Oxytocin",
+        "LH"
+      ],
+      "answer": 3,
+      "explain": "Sustained high oestradiol from the dominant follicle produces positive feedback and the mid-cycle LH surge, triggering ovulation.",
+      "verified": false,
+      "open": {
+        "q": "Ovulation is triggered by a surge in:",
+        "accept": [
+          "lh"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Corpus luteum",
+      "q": "After ovulation, the ruptured follicle becomes the:",
+      "options": [
+        "Corpus luteum",
+        "Corpus albicans immediately",
+        "Primary follicle",
+        "Graafian follicle"
+      ],
+      "answer": 0,
+      "explain": "The ruptured follicle luteinises to form the corpus luteum, which secretes progesterone and oestrogen during the luteal phase.",
+      "verified": false,
+      "open": {
+        "q": "After ovulation, the ruptured follicle becomes the:",
+        "accept": [
+          "corpus luteum"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Luteal phase",
+      "q": "The dominant hormone during the luteal phase is:",
+      "options": [
+        "FSH",
+        "Progesterone",
+        "LH",
+        "Testosterone"
+      ],
+      "answer": 1,
+      "explain": "Progesterone from the corpus luteum converts the endometrium to a secretory state and supports implantation.",
+      "verified": false,
+      "open": {
+        "q": "The dominant hormone during the luteal phase is:",
+        "accept": [
+          "progesterone"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Menstruation",
+      "q": "If pregnancy does not occur, menstruation follows regression of the corpus luteum and a fall in:",
+      "options": [
+        "FSH and LH only",
+        "Prolactin only",
+        "Progesterone and oestrogen",
+        "ADH and oxytocin"
+      ],
+      "answer": 2,
+      "explain": "Without embryonic hCG, the corpus luteum regresses. Falling progesterone and oestrogen cause spiral-artery changes and shedding of the functional endometrium.",
+      "verified": false,
+      "open": {
+        "q": "If pregnancy does not occur, menstruation follows regression of the corpus luteum and a fall in:",
+        "accept": [
+          "progesterone and oestrogen"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oestrogen",
+      "q": "During the proliferative phase, oestrogen stimulates:",
+      "options": [
+        "Secretory transformation of endometrial glands",
+        "Regression of the endometrium",
+        "Cervical closure by smooth muscle",
+        "Regeneration and proliferation of the endometrium"
+      ],
+      "answer": 3,
+      "explain": "Oestrogen from developing follicles stimulates proliferation of the endometrial glands and stroma after menstruation.",
+      "verified": false,
+      "open": {
+        "q": "During the proliferative phase, oestrogen stimulates:",
+        "accept": [
+          "regeneration and proliferation of the endometrium"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Progesterone effect",
+      "q": "Progesterone causes endometrial glands to become:",
+      "options": [
+        "Secretory and tortuous",
+        "Atrophic and inactive",
+        "Keratinised",
+        "Ciliated"
+      ],
+      "answer": 0,
+      "explain": "Progesterone converts the proliferative endometrium into a secretory endometrium with tortuous glands and increased stromal oedema.",
+      "verified": false,
+      "open": {
+        "q": "Progesterone causes endometrial glands to become:",
+        "accept": [
+          "secretory and tortuous"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Basal body temperature",
+      "q": "The small rise in basal body temperature after ovulation is due mainly to:",
+      "options": [
+        "Oestradiol",
+        "Progesterone",
+        "FSH",
+        "Inhibin"
+      ],
+      "answer": 1,
+      "explain": "Progesterone has a thermogenic effect, producing a modest sustained rise in basal body temperature after ovulation.",
+      "verified": false,
+      "open": {
+        "q": "The small rise in basal body temperature after ovulation is due mainly to:",
+        "accept": [
+          "progesterone"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cervical mucus",
+      "q": "Near ovulation, cervical mucus becomes:",
+      "options": [
+        "Thick and hostile to sperm",
+        "Absent throughout the cycle",
+        "Clear, stretchy and more penetrable to sperm",
+        "Highly acidic due to progesterone"
+      ],
+      "answer": 2,
+      "explain": "Oestrogen makes cervical mucus thin, clear and stretchable (spinnbarkeit), facilitating sperm passage around ovulation.",
+      "verified": false,
+      "open": {
+        "q": "Near ovulation, cervical mucus becomes:",
+        "accept": [
+          "clear, stretchy and more penetrable to sperm"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "FSH",
+      "q": "At the start of a new ovarian cycle, FSH promotes:",
+      "options": [
+        "Regression of all follicles",
+        "Corpus luteum maintenance",
+        "Placental progesterone secretion",
+        "Recruitment and growth of ovarian follicles"
+      ],
+      "answer": 3,
+      "explain": "A rise in FSH recruits a cohort of antral follicles and stimulates granulosa-cell proliferation and aromatase activity.",
+      "verified": false,
+      "open": {
+        "q": "At the start of a new ovarian cycle, FSH promotes:",
+        "accept": [
+          "recruitment and growth of ovarian follicles"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dominant follicle",
+      "q": "The dominant follicle is selected partly because it:",
+      "options": [
+        "Is more sensitive to FSH and continues growing as FSH falls",
+        "Lacks granulosa cells",
+        "Cannot produce oestradiol",
+        "Secretes high progesterone before ovulation"
+      ],
+      "answer": 0,
+      "explain": "The dominant follicle has greater FSH sensitivity and aromatase activity, allowing it to continue growing as circulating FSH declines.",
+      "verified": false,
+      "open": {
+        "q": "The dominant follicle is selected partly because it:",
+        "accept": [
+          "is more sensitive to fsh and continues growing as fsh falls"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Inhibin",
+      "q": "Inhibin B from developing follicles primarily suppresses:",
+      "options": [
+        "LH",
+        "FSH",
+        "ACTH",
+        "TSH"
+      ],
+      "answer": 1,
+      "explain": "Granulosa cells secrete inhibin B during the follicular phase, selectively reducing pituitary FSH and helping follicular selection.",
+      "verified": false,
+      "open": {
+        "q": "Inhibin B from developing follicles primarily suppresses:",
+        "accept": [
+          "fsh"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovarian reserve",
+      "q": "Anti-Müllerian hormone (AMH) is produced mainly by:",
+      "options": [
+        "Theca cells of the corpus luteum",
+        "Ovarian stromal fibroblasts only",
+        "Granulosa cells of preantral and small antral follicles",
+        "Pituitary gonadotrophs"
+      ],
+      "answer": 2,
+      "explain": "AMH is secreted by granulosa cells of small growing follicles and is used clinically as a marker of ovarian reserve.",
+      "verified": false,
+      "open": {
+        "q": "Anti-Müllerian hormone (AMH) is produced mainly by:",
+        "accept": [
+          "granulosa cells of preantral and small antral follicles"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Menopause",
+      "q": "Menopause is defined clinically after:",
+      "options": [
+        "Three missed menstrual periods",
+        "Six weeks without ovulation",
+        "One elevated FSH result",
+        "12 consecutive months without menstruation"
+      ],
+      "answer": 3,
+      "explain": "Natural menopause is diagnosed retrospectively after 12 consecutive months of amenorrhoea without another pathological or physiological cause.",
+      "verified": false,
+      "open": {
+        "q": "Menopause is defined clinically after:",
+        "accept": [
+          "12 consecutive months without menstruation"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Menopause hormones",
+      "q": "After menopause, circulating FSH is usually:",
+      "options": [
+        "Increased because ovarian negative feedback declines",
+        "Suppressed by high inhibin",
+        "Undetectable",
+        "Unchanged in all women"
+      ],
+      "answer": 0,
+      "explain": "Loss of ovarian follicles reduces inhibin and oestradiol, weakening negative feedback and increasing pituitary FSH and LH.",
+      "verified": false,
+      "open": {
+        "q": "After menopause, circulating FSH is usually:",
+        "accept": [
+          "increased because ovarian negative feedback declines"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ovarian steroidogenesis",
+      "q": "Ovarian theca interna cells primarily produce androgens in response to:",
+      "options": [
+        "FSH",
+        "LH",
+        "Prolactin",
+        "Oxytocin"
+      ],
+      "answer": 1,
+      "explain": "LH stimulates theca interna cells to produce androgens, which granulosa cells convert to oestrogens under FSH stimulation.",
+      "verified": false,
+      "open": {
+        "q": "Ovarian theca interna cells primarily produce androgens in response to:",
+        "accept": [
+          "lh"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Granulosa cells",
+      "q": "FSH stimulates granulosa cells to increase activity of:",
+      "options": [
+        "5-alpha-reductase",
+        "Renin",
+        "Aromatase",
+        "Thyroid peroxidase"
+      ],
+      "answer": 2,
+      "explain": "FSH increases granulosa-cell aromatase, converting theca-derived androgens into oestradiol.",
+      "verified": false,
+      "open": {
+        "q": "FSH stimulates granulosa cells to increase activity of:",
+        "accept": [
+          "aromatase"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Luteolysis",
+      "q": "In a non-pregnant cycle, the corpus luteum regresses because:",
+      "options": [
+        "LH remains persistently high",
+        "Progesterone rises continuously",
+        "The pituitary releases oxytocin",
+        "There is no sustained embryonic hCG signal"
+      ],
+      "answer": 3,
+      "explain": "In the absence of embryonic hCG, luteal support wanes and the corpus luteum undergoes luteolysis, leading to falling progesterone.",
+      "verified": false,
+      "open": {
+        "q": "In a non-pregnant cycle, the corpus luteum regresses because:",
+        "accept": [
+          "there is no sustained embryonic hcg signal"
+        ]
+      }
+    },
+    {
+      "id": "pp-female-reproductive-system-and-ovarian-cycle-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fertilisation timing",
+      "q": "The oocyte released at ovulation is usually capable of fertilisation for approximately:",
+      "options": [
+        "12–24 hours",
+        "5–7 days",
+        "Two weeks",
+        "One month"
+      ],
+      "answer": 0,
+      "explain": "The secondary oocyte remains viable for roughly 12–24 hours after ovulation; sperm may survive in the female reproductive tract for several days.",
+      "verified": false,
+      "open": {
+        "q": "The oocyte released at ovulation is usually capable of fertilisation for approximately:",
+        "accept": [
+          "12–24 hours"
+        ]
+      }
     }
   ]
 }
