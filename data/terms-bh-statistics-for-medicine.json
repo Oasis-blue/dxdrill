@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "bh-statistics-for-medicine",
+      "sub": "Epidemiological measures",
+      "term": "Incidence",
+      "clues": [
+        "A measure of new cases arising in a population over a specified period",
+        "It may be expressed as a risk or as a rate using person-time",
+        "It helps describe the occurrence of disease"
+      ],
+      "forbidden": [
+        "prevalence",
+        "existing cases",
+        "new cases",
+        "person-time",
+        "epidemiology"
+      ]
+    },
+    {
+      "topic": "bh-statistics-for-medicine",
+      "sub": "Epidemiological measures",
+      "term": "Prevalence",
+      "clues": [
+        "The proportion of a population with a condition at a specified point or during a period",
+        "It includes both old and newly diagnosed cases that remain present",
+        "It is influenced by both incidence and duration of disease"
+      ],
+      "forbidden": [
+        "incidence",
+        "new cases",
+        "risk",
+        "person-time",
+        "epidemiology"
+      ]
+    },
+    {
+      "topic": "bh-statistics-for-medicine",
+      "sub": "Diagnostic test performance",
+      "term": "Sensitivity",
+      "clues": [
+        "The proportion of people with a condition who have a positive test result",
+        "It is calculated as true positives divided by all people who truly have the condition",
+        "A highly sensitive test has few false negatives"
+      ],
+      "forbidden": [
+        "specificity",
+        "true negative",
+        "false positive",
+        "prevalence",
+        "diagnosis"
+      ]
+    },
+    {
+      "topic": "bh-statistics-for-medicine",
+      "sub": "Diagnostic test performance",
+      "term": "Specificity",
+      "clues": [
+        "The proportion of people without a condition who have a negative test result",
+        "It is calculated as true negatives divided by all people who truly do not have the condition",
+        "A highly specific test has few false positives"
+      ],
+      "forbidden": [
+        "sensitivity",
+        "true positive",
+        "false negative",
+        "prevalence",
+        "diagnosis"
+      ]
+    },
+    {
+      "topic": "bh-statistics-for-medicine",
+      "sub": "Statistical inference",
+      "term": "Confidence interval",
+      "clues": [
+        "An interval estimate calculated from sample data using a specified method",
+        "Its confidence level describes long-run coverage under repeated sampling",
+        "Its width reflects precision and is influenced by sample size and variability"
+      ],
+      "forbidden": [
+        "p-value",
+        "mean",
+        "standard deviation",
+        "probability",
+        "sample"
+      ]
+    }
+  ]
+}
