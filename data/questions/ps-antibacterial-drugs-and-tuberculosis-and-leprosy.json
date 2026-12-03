@@ -1,0 +1,185 @@
+{
+  "topic": "ps-antibacterial-drugs-and-tuberculosis-and-leprosy",
+  "questions": [
+    {
+      "id": "phab-2026-001",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Beta-lactam antibiotics",
+      "q": "Penicillins and cephalosporins inhibit bacterial cell-wall synthesis by binding to:",
+      "options": [
+        "Penicillin-binding proteins involved in peptidoglycan cross-linking",
+        "The 30S ribosomal subunit",
+        "DNA gyrase",
+        "Dihydrofolate reductase"
+      ],
+      "answer": 0,
+      "explain": "Beta-lactams bind penicillin-binding proteins and inhibit transpeptidation, weakening peptidoglycan cell-wall formation.",
+      "verified": false,
+      "open": {
+        "q": "Which bacterial target is inhibited by beta-lactam antibiotics?",
+        "accept": [
+          "penicillin-binding proteins",
+          "transpeptidases"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-002",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Protein synthesis inhibitors",
+      "q": "Macrolide antibiotics inhibit bacterial protein synthesis by binding to the:",
+      "options": [
+        "50S ribosomal subunit",
+        "30S ribosomal subunit",
+        "70S initiation factor only",
+        "Bacterial cell wall"
+      ],
+      "answer": 0,
+      "explain": "Macrolides bind the 50S subunit and inhibit translocation during protein synthesis.",
+      "verified": false,
+      "open": {
+        "q": "Which ribosomal subunit is targeted by macrolides?",
+        "accept": [
+          "50S subunit"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-003",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Protein synthesis inhibitors",
+      "q": "Aminoglycosides exert their antibacterial effect mainly by:",
+      "options": [
+        "Binding the 30S ribosomal subunit and causing misreading of mRNA",
+        "Inhibiting folate synthesis",
+        "Blocking DNA gyrase",
+        "Inhibiting cell-wall transpeptidation"
+      ],
+      "answer": 0,
+      "explain": "Aminoglycosides bind the 30S ribosomal subunit, disrupting initiation and causing misreading of messenger RNA.",
+      "verified": false,
+      "open": {
+        "q": "How do aminoglycosides interfere with bacterial protein synthesis?",
+        "accept": [
+          "30S binding and mRNA misreading",
+          "inhibition at the 30S ribosome"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-004",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Antituberculous drugs",
+      "q": "Isoniazid acts against Mycobacterium tuberculosis mainly by inhibiting synthesis of:",
+      "options": [
+        "Mycolic acids in the mycobacterial cell wall",
+        "Peptidoglycan cross-links",
+        "Bacterial folate",
+        "Ergosterol"
+      ],
+      "answer": 0,
+      "explain": "Isoniazid is a prodrug activated by mycobacterial KatG and inhibits mycolic acid synthesis.",
+      "verified": false,
+      "open": {
+        "q": "Which cell-wall component synthesis is inhibited by isoniazid?",
+        "accept": [
+          "mycolic acid",
+          "mycolic acids"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-005",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Antituberculous drugs",
+      "q": "Rifampicin inhibits bacterial transcription by binding to:",
+      "options": [
+        "DNA-dependent RNA polymerase",
+        "DNA gyrase",
+        "Dihydropteroate synthase",
+        "The 50S ribosomal subunit"
+      ],
+      "answer": 0,
+      "explain": "Rifampicin binds the beta subunit of bacterial DNA-dependent RNA polymerase and inhibits RNA synthesis.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme is inhibited by rifampicin?",
+        "accept": [
+          "bacterial RNA polymerase"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Antibacterial resistance",
+      "q": "Beta-lactamase enzymes contribute to bacterial resistance by:",
+      "options": [
+        "Hydrolysing the beta-lactam ring",
+        "Methylating the 30S ribosome",
+        "Blocking bacterial folate uptake",
+        "Increasing drug efflux only"
+      ],
+      "answer": 0,
+      "explain": "Beta-lactamases hydrolyse the beta-lactam ring, reducing the antibiotic's ability to bind its target.",
+      "verified": false,
+      "open": {
+        "q": "How do beta-lactamases inactivate susceptible antibiotics?",
+        "accept": [
+          "beta-lactam ring hydrolysis",
+          "hydrolysis of the beta-lactam ring"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-007",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Leprosy therapy",
+      "q": "Dapsone has antibacterial activity mainly through inhibition of:",
+      "options": [
+        "Dihydropteroate synthase in folate synthesis",
+        "DNA-dependent RNA polymerase",
+        "Mycolic acid synthesis",
+        "The 50S ribosomal subunit"
+      ],
+      "answer": 0,
+      "explain": "Dapsone is a sulfone that inhibits dihydropteroate synthase and folate synthesis in susceptible organisms.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme is inhibited by dapsone?",
+        "accept": [
+          "dihydropteroate synthase"
+        ]
+      }
+    },
+    {
+      "id": "phab-2026-008",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Clinical pharmacology",
+      "q": "A patient develops tendon pain while receiving a fluoroquinolone. Which bacterial target does this drug class inhibit?",
+      "options": [
+        "DNA gyrase and topoisomerase IV",
+        "30S ribosomal subunit",
+        "Dihydrofolate reductase",
+        "Peptidoglycan transpeptidase"
+      ],
+      "answer": 0,
+      "explain": "Fluoroquinolones inhibit bacterial DNA gyrase and topoisomerase IV; tendon injury is a recognised class safety concern.",
+      "verified": false,
+      "open": {
+        "q": "Which bacterial enzymes are targeted by fluoroquinolones?",
+        "accept": [
+          "DNA gyrase and topoisomerase IV"
+        ]
+      }
+    }
+  ]
+}
