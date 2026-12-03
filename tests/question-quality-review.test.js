@@ -32,7 +32,7 @@ for (const topic of reviewedBanks) {
         question.id + " needs a useful explanation");
       assert.ok(question.open && Array.isArray(question.open.accept) && question.open.accept.length > 0,
         question.id + " needs an open-answer companion");
-      const normalisedStem = question.q.trim().toLowerCase().replace(/\\s+/g, " ");
+      const normalisedStem = question.q.trim().toLowerCase().split(" ").filter(Boolean).join(" ");
       assert.ok(!stems.has(normalisedStem), question.id + " duplicates a stem in this bank");
       stems.add(normalisedStem);
 
