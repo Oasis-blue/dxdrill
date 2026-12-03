@@ -8,12 +8,12 @@
       "sub": "Radiographic density",
       "q": "On a plain radiograph, which tissue normally appears most radiopaque?",
       "options": [
+        "Cortical bone",
         "Fat",
         "Air",
-        "Skeletal muscle",
-        "Cortical bone"
+        "Skeletal muscle"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Dense cortical bone attenuates more X-rays than soft tissues and air, so it appears relatively white.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Fracture assessment",
       "q": "A fracture line extends through the cortex and across the full width of a bone, separating it into two main fragments. It is best described as:",
       "options": [
-        "Complete fracture",
         "Greenstick fracture",
         "Buckle fracture",
+        "Complete fracture",
         "Stress reaction"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A complete fracture traverses the full thickness of the bone; incomplete patterns include greenstick and buckle injuries.",
       "verified": false,
       "open": {
@@ -79,10 +79,10 @@
       "options": [
         "Comminuted fracture",
         "Impacted fracture",
-        "Greenstick fracture",
-        "Avulsion fracture"
+        "Avulsion fracture",
+        "Greenstick fracture"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Greenstick fractures are incomplete bending injuries in which one cortex fails and the opposite cortex remains partly intact.",
       "verified": false,
       "open": {
@@ -124,11 +124,11 @@
       "q": "A widened joint space on a plain radiograph may reflect:",
       "options": [
         "Increased cortical thickness",
-        "A narrowed medullary cavity",
         "Increased separation of opposing articular surfaces",
+        "A narrowed medullary cavity",
         "Complete loss of subchondral bone"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Joint-space width reflects the distance between opposing bony articular surfaces and is influenced by cartilage thickness and positioning.",
       "verified": false,
       "open": {
@@ -147,11 +147,11 @@
       "q": "A sharply marginated lucent lesion with a narrow zone of transition is generally more suggestive of:",
       "options": [
         "An aggressive rapidly destructive process",
-        "A slow-growing process",
         "An acute displaced fracture",
+        "A slow-growing process",
         "Normal cortical bone"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "A narrow zone of transition and well-defined margin often suggest slower growth, although imaging must be interpreted with clinical context.",
       "verified": false,
       "open": {
@@ -182,6 +182,380 @@
         "accept": [
           "immobilise and obtain repeat or advanced imaging",
           "splint and arrange MRI or repeat radiographs"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Plain radiograph",
+      "q": "On a plain radiograph, cortical bone appears relatively radiopaque because it:",
+      "options": [
+        "Attenuates more X-rays than surrounding soft tissue",
+        "Transmits all X-rays",
+        "Contains air",
+        "Has a lower atomic number than fat"
+      ],
+      "answer": 0,
+      "explain": "Dense mineralised bone attenuates X-rays strongly and appears radiopaque (white) compared with soft tissues.",
+      "verified": false,
+      "open": {
+        "q": "On a plain radiograph, cortical bone appears relatively radiopaque because it:",
+        "accept": [
+          "attenuates more x-rays than surrounding soft tissue"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bone cortex",
+      "q": "The cortex of a long bone is best assessed on a plain radiograph as:",
+      "options": [
+        "A central radiolucent cavity",
+        "A dense outer shell",
+        "A soft-tissue shadow",
+        "A line of gas"
+      ],
+      "answer": 1,
+      "explain": "The cortical shell is a dense outer layer of compact bone and appears as a sharply defined radiopaque margin.",
+      "verified": false,
+      "open": {
+        "q": "The cortex of a long bone is best assessed on a plain radiograph as:",
+        "accept": [
+          "a dense outer shell"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Joint space",
+      "q": "The apparent joint space on a plain radiograph represents mainly:",
+      "options": [
+        "A gap between the bones with no tissue",
+        "The synovial membrane only",
+        "Articular cartilage and intervening joint space, which are radiolucent",
+        "The joint capsule as a white line"
+      ],
+      "answer": 2,
+      "explain": "Hyaline articular cartilage is not directly visible on plain radiographs; the radiolucent interval between subchondral bone ends approximates the joint space.",
+      "verified": false,
+      "open": {
+        "q": "The apparent joint space on a plain radiograph represents mainly:",
+        "accept": [
+          "articular cartilage and intervening joint space, which are radiolucent"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Fracture",
+      "q": "A fracture is commonly identified on a radiograph by:",
+      "options": [
+        "A uniformly increased joint space",
+        "A visible tendon shadow",
+        "A widened medullary cavity only",
+        "A cortical break or lucent fracture line"
+      ],
+      "answer": 3,
+      "explain": "A fracture may appear as a lucent line, cortical discontinuity, displacement or angulation; two views are usually required.",
+      "verified": false,
+      "open": {
+        "q": "A fracture is commonly identified on a radiograph by:",
+        "accept": [
+          "a cortical break or lucent fracture line"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Periosteal reaction",
+      "q": "A solid periosteal reaction on radiography may be seen in:",
+      "options": [
+        "Healing fracture or slower-growing lesion",
+        "Normal articular cartilage",
+        "A simple joint effusion only",
+        "A normal growth plate"
+      ],
+      "answer": 0,
+      "explain": "Periosteal new bone can form in response to injury or disease. A solid, uninterrupted reaction is often associated with a slower process than aggressive interrupted patterns.",
+      "verified": false,
+      "open": {
+        "q": "A solid periosteal reaction on radiography may be seen in:",
+        "accept": [
+          "healing fracture or slower-growing lesion"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osteoporosis",
+      "q": "Radiographic osteopenia is suggested by:",
+      "options": [
+        "Increased cortical thickness",
+        "Reduced bone density and cortical thinning",
+        "Diffuse soft-tissue calcification",
+        "A widened joint space only"
+      ],
+      "answer": 1,
+      "explain": "Osteoporosis can produce reduced radiographic bone density, cortical thinning and increased trabecular lucency, although plain films are insensitive for early disease.",
+      "verified": false,
+      "open": {
+        "q": "Radiographic osteopenia is suggested by:",
+        "accept": [
+          "reduced bone density and cortical thinning"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osteoarthritis",
+      "q": "Typical radiographic features of osteoarthritis include:",
+      "options": [
+        "Uniform periarticular osteopenia only",
+        "Punched-out erosions without osteophytes",
+        "Joint-space narrowing, osteophytes and subchondral sclerosis",
+        "Periosteal reaction along every bone"
+      ],
+      "answer": 2,
+      "explain": "Osteoarthritis is characterised by cartilage loss causing joint-space narrowing, marginal osteophytes and subchondral sclerosis or cysts.",
+      "verified": false,
+      "open": {
+        "q": "Typical radiographic features of osteoarthritis include:",
+        "accept": [
+          "joint-space narrowing, osteophytes and subchondral sclerosis"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Rheumatoid arthritis",
+      "q": "A typical early radiographic feature of rheumatoid arthritis is:",
+      "options": [
+        "Large osteophytes with subchondral sclerosis",
+        "Isolated calcaneal spur",
+        "Diffuse bone-forming lesion",
+        "Periarticular soft-tissue swelling and marginal erosions"
+      ],
+      "answer": 3,
+      "explain": "Rheumatoid arthritis causes synovitis, periarticular osteopenia and marginal erosions; joint-space narrowing is usually uniform as cartilage is lost.",
+      "verified": false,
+      "open": {
+        "q": "A typical early radiographic feature of rheumatoid arthritis is:",
+        "accept": [
+          "periarticular soft-tissue swelling and marginal erosions"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osteomyelitis",
+      "q": "In established osteomyelitis, plain radiographs may show:",
+      "options": [
+        "Periosteal reaction and focal bone destruction",
+        "Only increased joint space",
+        "A normal cortex in every case",
+        "A calcified meniscus"
+      ],
+      "answer": 0,
+      "explain": "Established osteomyelitis can cause cortical destruction, periosteal reaction and sequestrum formation, although early radiographs may be normal.",
+      "verified": false,
+      "open": {
+        "q": "In established osteomyelitis, plain radiographs may show:",
+        "accept": [
+          "periosteal reaction and focal bone destruction"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Lytic lesion",
+      "q": "A lytic bone lesion is characterised radiographically by:",
+      "options": [
+        "A uniformly dense area of new bone",
+        "An area of increased radiolucency from bone destruction",
+        "A normal trabecular pattern",
+        "A thickened articular cartilage shadow"
+      ],
+      "answer": 1,
+      "explain": "Lytic lesions appear relatively lucent because normal mineralised bone has been destroyed or replaced.",
+      "verified": false,
+      "open": {
+        "q": "A lytic bone lesion is characterised radiographically by:",
+        "accept": [
+          "an area of increased radiolucency from bone destruction"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Sclerotic lesion",
+      "q": "A sclerotic bone lesion appears:",
+      "options": [
+        "More radiolucent than air",
+        "Identical to joint fluid",
+        "More radiopaque than surrounding bone",
+        "Only as a soft-tissue mass"
+      ],
+      "answer": 2,
+      "explain": "Sclerosis reflects increased bone mineralisation or density and appears more radiopaque than adjacent bone.",
+      "verified": false,
+      "open": {
+        "q": "A sclerotic bone lesion appears:",
+        "accept": [
+          "more radiopaque than surrounding bone"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Growth plate",
+      "q": "In a growing child, the physis is seen on radiographs as:",
+      "options": [
+        "A dense cortical bridge",
+        "A gas-filled space",
+        "A calcified tendon",
+        "A radiolucent cartilaginous line between epiphysis and metaphysis"
+      ],
+      "answer": 3,
+      "explain": "The growth plate is hyaline cartilage and is radiolucent relative to ossified bone until it closes after skeletal maturity.",
+      "verified": false,
+      "open": {
+        "q": "In a growing child, the physis is seen on radiographs as:",
+        "accept": [
+          "a radiolucent cartilaginous line between epiphysis and metaphysis"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Salter-Harris",
+      "q": "A fracture extending through the growth plate and metaphysis is classified as:",
+      "options": [
+        "Salter-Harris type II",
+        "Salter-Harris type I",
+        "Salter-Harris type III",
+        "Salter-Harris type V"
+      ],
+      "answer": 0,
+      "explain": "Salter-Harris type II crosses the physis and extends into the metaphysis, often creating a metaphyseal fragment.",
+      "verified": false,
+      "open": {
+        "q": "A fracture extending through the growth plate and metaphysis is classified as:",
+        "accept": [
+          "salter-harris type ii"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Spinal alignment",
+      "q": "A lateral cervical spine radiograph is assessed for:",
+      "options": [
+        "The diameter of the renal pelvis",
+        "Alignment of the vertebral bodies and posterior vertebral lines",
+        "The position of the gallbladder",
+        "The cardiac apex"
+      ],
+      "answer": 1,
+      "explain": "Cervical spine trauma assessment includes alignment, vertebral body height, interspinous distance and prevertebral soft tissues.",
+      "verified": false,
+      "open": {
+        "q": "A lateral cervical spine radiograph is assessed for:",
+        "accept": [
+          "alignment of the vertebral bodies and posterior vertebral lines"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Chest bone",
+      "q": "A fracture of the clavicle is most commonly assessed initially with:",
+      "options": [
+        "Barium swallow",
+        "Intravenous urography",
+        "Plain radiography",
+        "Mammography"
+      ],
+      "answer": 2,
+      "explain": "Clavicle fractures are usually evaluated with plain radiographs, which demonstrate site, displacement and shortening.",
+      "verified": false,
+      "open": {
+        "q": "A fracture of the clavicle is most commonly assessed initially with:",
+        "accept": [
+          "plain radiography"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Osteochondritis",
+      "q": "A subchondral lucency with a surrounding sclerotic margin in a joint may suggest:",
+      "options": [
+        "Acute appendicitis",
+        "Renal calculus",
+        "Pleural effusion",
+        "Osteochondritis dissecans"
+      ],
+      "answer": 3,
+      "explain": "Osteochondritis dissecans involves subchondral bone and overlying cartilage, often appearing as a focal osteochondral defect with a sclerotic margin.",
+      "verified": false,
+      "open": {
+        "q": "A subchondral lucency with a surrounding sclerotic margin in a joint may suggest:",
+        "accept": [
+          "osteochondritis dissecans"
+        ]
+      }
+    },
+    {
+      "id": "ra-musculoskeletal-system-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Imaging views",
+      "q": "For suspected long-bone fracture, radiographs should generally include:",
+      "options": [
+        "Two orthogonal views and adjacent joints when appropriate",
+        "Only one oblique view",
+        "Only the joint distal to the injury",
+        "A single magnified image"
+      ],
+      "answer": 0,
+      "explain": "At least two orthogonal views reduce the chance of missing displacement or fracture orientation; adjacent joints should be included when clinically indicated.",
+      "verified": false,
+      "open": {
+        "q": "For suspected long-bone fracture, radiographs should generally include:",
+        "accept": [
+          "two orthogonal views and adjacent joints when appropriate"
         ]
       }
     }
