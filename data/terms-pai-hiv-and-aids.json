@@ -1,0 +1,89 @@
+{
+  "terms": [
+    {
+      "topic": "pai-hiv-and-aids",
+      "sub": "HIV virology",
+      "term": "gp120",
+      "clues": [
+        "An envelope glycoprotein that binds the CD4 receptor on susceptible host cells",
+        "It also interacts with a chemokine co-receptor during viral entry",
+        "It is a major target of neutralising antibody responses"
+      ],
+      "forbidden": [
+        "gp41",
+        "CD4",
+        "CCR5",
+        "integrase",
+        "envelope"
+      ]
+    },
+    {
+      "topic": "pai-hiv-and-aids",
+      "sub": "HIV virology",
+      "term": "gp41",
+      "clues": [
+        "An envelope glycoprotein that mediates fusion between the viral envelope and host-cell membrane",
+        "It acts after attachment of the virus to host receptors",
+        "It is a target of selected entry-inhibiting medicines"
+      ],
+      "forbidden": [
+        "gp120",
+        "CD4",
+        "reverse transcriptase",
+        "capsid",
+        "fusion"
+      ]
+    },
+    {
+      "topic": "pai-hiv-and-aids",
+      "sub": "HIV laboratory diagnosis",
+      "term": "p24 antigen",
+      "clues": [
+        "A structural protein forming the core of the virus",
+        "It can be detected in some antigen-based diagnostic assays",
+        "Its detection may precede antibody development in early infection"
+      ],
+      "forbidden": [
+        "gp120",
+        "gp41",
+        "CD4",
+        "antibody",
+        "capsid"
+      ]
+    },
+    {
+      "topic": "pai-hiv-and-aids",
+      "sub": "HIV replication",
+      "term": "Provirus",
+      "clues": [
+        "A viral DNA copy integrated into the host cell genome",
+        "It is generated after reverse transcription and integration",
+        "It can persist in long-lived infected cells"
+      ],
+      "forbidden": [
+        "RNA",
+        "integrase",
+        "reverse transcriptase",
+        "plasma",
+        "virus"
+      ]
+    },
+    {
+      "topic": "pai-hiv-and-aids",
+      "sub": "HIV clinical pathology",
+      "term": "Opportunistic infection",
+      "clues": [
+        "An infection that occurs more readily or severely when host immune defences are impaired",
+        "It may be caused by organisms that rarely cause severe disease in immunocompetent people",
+        "Its occurrence can indicate advanced immunodeficiency"
+      ],
+      "forbidden": [
+        "CD4",
+        "Pneumocystis",
+        "AIDS",
+        "pathogen",
+        "infection"
+      ]
+    }
+  ]
+}
