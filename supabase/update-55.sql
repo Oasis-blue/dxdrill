@@ -122,17 +122,17 @@ begin
       c.name,
       (c.opens_at at time zone 'Africa/Lagos')::date,
       count(e.id)::bigint,
-      count(e.id) filter (where e.finished_at is not null)::bigint,
+      (count(e.id) filter (where e.finished_at is not null))::bigint,
       case when count(e.id) = 0 then 0::numeric
-        else round(100.0 * count(e.id) filter (where e.finished_at is not null) / count(e.id), 1)
+        else round(100.0 * (count(e.id) filter (where e.finished_at is not null)) / count(e.id), 1)
       end,
-      case when count(e.id) filter (where e.finished_at is not null) = 0 then null::numeric
+      case when (count(e.id) filter (where e.finished_at is not null)) = 0 then null::numeric
         else round(100.0 * avg(e.score::numeric / c.n_questions) filter (where e.finished_at is not null), 1)
       end
     from public.competitions c
     left join public.competition_entries e on e.competition_id = c.id
     where c.name ilike 'Daily Challenge:%'
-      and c.opens_at >= now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 730))
+      and c.opens_at >= now() - make_interval(days => least(greatest(coalesce(p_days, 90), 1), 730))\n      and c.opens_at <= now()
     group by c.id, c.name, c.opens_at
     order by c.opens_at desc;
 end $$;
@@ -142,3 +142,4 @@ grant execute on function public.admin_daily_challenge_analytics(int) to authent
 
 comment on column public.competitions.review_while_open is
   'When true, each student may review their own answers immediately after finishing; otherwise review stays locked until the competition closes.';
+\nnotify pgrst, 'reload schema';\n
