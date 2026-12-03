@@ -24,7 +24,8 @@ pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radi
       return r.text().then(function (txt) {
         var ms = Date.now() - t0; clearTimeout(timer);
         var cls = !r.ok ? "bad" : ms > 4000 ? "slow" : "ok";
-        tr.children[1].innerHTML = '<span class="' + cls + '">' + r.status + "</span>"; tr.children[2].textContent = ms + " ms"; tr.children[3].textContent = Math.round(txt.length / 1024) + " KB";\n        tr.children[4].textContent = ["cache: " + (r.headers.get("cf-cache-status") || r.headers.get("x-cache") || "n/a"), "age: " + (r.headers.get("age") || "n/a"), "server: " + (r.headers.get("server") || "n/a")].join(" · ");
+        tr.children[1].innerHTML = '<span class="' + cls + '">' + r.status + "</span>"; tr.children[2].textContent = ms + " ms"; tr.children[3].textContent = Math.round(txt.length / 1024) + " KB";
+        tr.children[4].textContent = ["cache: " + (r.headers.get("cf-cache-status") || r.headers.get("x-cache") || "n/a"), "age: " + (r.headers.get("age") || "n/a"), "server: " + (r.headers.get("server") || "n/a")].join(" · ");
         return txt;
       });
     }).catch(function (e) {
