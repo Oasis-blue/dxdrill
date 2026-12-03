@@ -10,8 +10,8 @@
       "options": [
         "CD8-positive cytotoxic T cells",
         "CD4-positive helper T cells",
-        "B cells only",
-        "Neutrophils"
+        "Natural killer cells",
+        "B lymphocytes"
       ],
       "answer": 0,
       "explain": "HLA class I molecules present intracellularly derived peptides to CD8 T cells.",
@@ -31,12 +31,12 @@
       "sub": "HLA molecules",
       "q": "HLA class II molecules are expressed mainly on:",
       "options": [
-        "All erythrocytes",
-        "Skeletal muscle fibres only",
+        "All nucleated cells",
         "Professional antigen-presenting cells",
-        "Mature red cells"
+        "Activated T lymphocytes only",
+        "Mature erythrocytes"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "HLA class II is expressed on professional APCs including dendritic cells, macrophages and B lymphocytes.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Autoimmunity",
       "q": "Loss of self-tolerance can result in:",
       "options": [
-        "Permanent absence of all antibodies",
+        "Failure to recognise foreign antigens",
+        "Loss of complement-mediated lysis",
         "Immune responses directed against self-antigens",
-        "Selective loss of red-cell nuclei",
-        "Failure of platelet aggregation only"
+        "Failure of neutrophil chemotaxis"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Autoimmunity occurs when immune tolerance fails and adaptive immune responses target self-antigens.",
       "verified": false,
       "open": {
@@ -77,9 +77,9 @@
       "sub": "HLA associations",
       "q": "HLA-B27 is strongly associated with:",
       "options": [
-        "Type 1 diabetes only",
-        "Myasthenia gravis only",
-        "Graves disease only",
+        "Coeliac disease",
+        "Rheumatoid arthritis",
+        "Type 1 diabetes mellitus",
         "Ankylosing spondylitis and related spondyloarthropathies"
       ],
       "answer": 3,
@@ -100,12 +100,12 @@
       "sub": "Immunodeficiency",
       "q": "Severe combined immunodeficiency is characterised by:",
       "options": [
-        "Isolated platelet dysfunction",
         "Profound impairment of T-cell function with variable B-cell and NK-cell defects",
-        "Excessive complement activity",
-        "Increased immunoglobulin production in all cases"
+        "Isolated absence of circulating immunoglobulin",
+        "Defective neutrophil oxidative burst",
+        "Deficiency of terminal complement components"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "SCID is a group of inherited disorders with severe defects in cellular immunity and often humoral immunity.",
       "verified": false,
       "open": {
@@ -123,12 +123,12 @@
       "sub": "Complement disorders",
       "q": "Deficiency of terminal complement components C5-C9 increases susceptibility particularly to:",
       "options": [
-        "Candida skin infections only",
-        "Influenza A only",
-        "Malaria",
-        "Neisseria infections"
+        "Recurrent infections with encapsulated bacteria",
+        "Neisseria infections",
+        "Invasive fungal infections",
+        "Mycobacterial infections"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "The membrane attack complex is important in killing Neisseria; terminal complement deficiencies predispose to recurrent meningococcal and gonococcal infection.",
       "verified": false,
       "open": {
@@ -146,10 +146,10 @@
       "sub": "Autoimmune disease",
       "q": "Myasthenia gravis is commonly associated with autoantibodies against:",
       "options": [
-        "Presynaptic dopamine receptors",
-        "Insulin receptors",
+        "Presynaptic voltage-gated calcium channels",
+        "Muscle-specific kinase",
         "Postsynaptic acetylcholine receptors",
-        "HLA class I molecules"
+        "Voltage-gated potassium channels"
       ],
       "answer": 2,
       "explain": "Most cases involve antibodies to postsynaptic nicotinic acetylcholine receptors at the neuromuscular junction; other targets include MuSK.",
@@ -169,12 +169,12 @@
       "sub": "Clinical immunology",
       "q": "A patient has recurrent Neisseria infections and a laboratory finding of absent terminal complement activity. The most likely defect is:",
       "options": [
-        "C5-C9 deficiency",
-        "IgE excess",
-        "Isolated IgA deficiency",
-        "Neutrophil oxidative burst deficiency"
+        "C3 deficiency",
+        "C1 esterase inhibitor deficiency",
+        "Factor D deficiency",
+        "C5-C9 deficiency"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Terminal complement components form the membrane attack complex and are important for defence against Neisseria.",
       "verified": false,
       "open": {
