@@ -155,11 +155,15 @@
     Promise.all([
       sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool").order("opens_at", { ascending: false }).limit(20),
       sb.from("competition_entries").select("competition_id,finished_at").eq("user_id", C().user.id),
-      admin() ? sb.rpc("admin_comp_bank") : Promise.resolve({ data: [] })
+      admin() ? sb.rpc("admin_comp_bank") : Promise.resolve({ data: [] }),
+      sharedCompetitionId() ? sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
     ]).then(function (r) {
       if (r[0].error) throw r[0].error;
       if (r[1].error) throw r[1].error;
-      K.comps = r[0].data || []; K.mine = {};
+      if (r[3] && r[3].error) throw r[3].error;
+      K.comps = r[0].data || [];
+      if (r[3] && r[3].data && !K.comps.some(function (x) { return Number(x.id) === Number(r[3].data.id); })) K.comps.unshift(r[3].data);
+      K.mine = {};
       (r[1].data || []).forEach(function (x) { K.mine[x.competition_id] = { finished: !!x.finished_at }; });
       K.bank = (r[2] && r[2].data) || [];
       K.loaded = true; K.loading = false; K.err = ""; repaint();
