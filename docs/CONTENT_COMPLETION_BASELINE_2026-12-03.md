@@ -67,3 +67,57 @@ A file existing does not prove that it has enough questions or terms. The next a
 5. T/F: four or five independent statements per stem, mixed true/false keys, a statement-specific explanation for every item, and real source URLs.
 6. Never mark generated material verified. A separate review pass must check each claim against the relevant reference and the course's preferred texts.
 7. After each batch, validate JSON, IDs, topic IDs, manifest membership, answer ranges, and offline cache behaviour before moving to the next subject.
+
+
+## Batch 2 — systemic embryology and radiological anatomy
+
+Added a second Anatomy batch:
+
+- Five MCQ topic files, eight questions each (40 MCQs).
+- Five terminology files, five describe-it terms each (25 terms).
+- No additional T/F stems were necessary for these five topics because all five already had T/F coverage in the existing bank.
+
+New topic IDs:
+- `se-musculoskeletal-system-and-ossification`
+- `se-digestive-system`
+- `se-genitourinary-system`
+- `se-nervous-system-and-endocrine-glands`
+- `ra-musculoskeletal-system`
+
+### Current coverage after batch 2
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 129 |
+| Topics still missing an MCQ file | 229 |
+| Terms topic files | 99 |
+| Topics still missing a terms file | 259 |
+| T/F stems in the two existing T/F banks plus batch 1 | 605 |
+| Curriculum topics represented in T/F | 150 |
+| Topics still missing T/F coverage | 208 |
+| MCQ files listed in manifest | 149 |
+| Terms files listed in manifest | 108 |
+
+### Current remaining gaps by subject
+
+| Subject | Topics | Missing MCQ files | Missing terms files | Missing T/F coverage |
+|---|---:|---:|---:|---:|
+| Anatomy | 51 | 15 | 15 | 0 |
+| Physiology | 51 | 0 | 25 | 0 |
+| Biochemistry | 17 | 0 | 5 | 0 |
+| Behavioural Sciences | 3 | 3 | 3 | 3 |
+| Pharmacology and Therapeutics | 25 | 21 | 21 | 9 |
+| Pathology | 54 | 41 | 41 | 39 |
+| Internal Medicine | 17 | 13 | 13 | 17 |
+| Surgery | 51 | 47 | 47 | 51 |
+| Obstetrics and Gynaecology | 19 | 19 | 19 | 19 |
+| Paediatrics and Child Health | 15 | 15 | 15 | 15 |
+| Psychiatry (Mental Health) | 12 | 12 | 12 | 12 |
+| Community Health and Primary Health Care | 20 | 20 | 20 | 20 |
+| Family Medicine | 5 | 5 | 5 | 5 |
+| Radiology | 12 | 12 | 12 | 12 |
+| Medical Ethics and Jurisprudence | 6 | 6 | 6 | 6 |
+| **Total** | **358** | **229** | **259** | **208** |
+
+These are still missing-file/topic counts, not a measure of how complete or correct existing banks are. A separate depth and quality audit remains necessary.
