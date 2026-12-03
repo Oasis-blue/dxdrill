@@ -1,0 +1,571 @@
+{
+  "questions": [
+    {
+      "id": "tf-medgen-001",
+      "type": "tf",
+      "topic": "ms-general",
+      "level": 1,
+      "sub": "Sepsis recognition",
+      "q": "About sepsis recognition:",
+      "items": [
+        {
+          "text": "Sepsis is life-threatening organ dysfunction caused by a dysregulated host response to infection.",
+          "answer": true,
+          "explain": "This is the current consensus definition of sepsis."
+        },
+        {
+          "text": "Sepsis is a clinical diagnosis and should not be ruled in or out by one biomarker alone.",
+          "answer": true,
+          "explain": "The 2026 Surviving Sepsis Campaign emphasises clinical assessment rather than reliance on a single biomarker."
+        },
+        {
+          "text": "Blood cultures should ideally be collected before antimicrobials when this can be done without delaying urgent treatment.",
+          "answer": true,
+          "explain": "Cultures help identify pathogens, but obtaining them should not delay time-critical treatment."
+        },
+        {
+          "text": "A normal temperature excludes sepsis.",
+          "answer": false,
+          "explain": "Sepsis may occur without fever, particularly in older or immunocompromised patients."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.survivingsepsis.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.worldallergyorganizationjournal.org/article/S1939-4551(20)30375-6/fulltext"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medgen-002",
+      "type": "tf",
+      "topic": "ms-general",
+      "level": 2,
+      "sub": "Anaphylaxis",
+      "q": "About anaphylaxis:",
+      "items": [
+        {
+          "text": "Intramuscular adrenaline is first-line treatment for anaphylaxis.",
+          "answer": true,
+          "explain": "Adrenaline is the first-line treatment and should not be replaced by antihistamines."
+        },
+        {
+          "text": "Anaphylaxis can occur without obvious skin manifestations.",
+          "answer": true,
+          "explain": "Skin findings are common but may be absent in severe reactions."
+        },
+        {
+          "text": "Antihistamines alone are adequate first-line treatment for anaphylactic shock.",
+          "answer": false,
+          "explain": "They do not treat airway obstruction or circulatory collapse and must not delay adrenaline."
+        },
+        {
+          "text": "Rapid assessment of airway, breathing and circulation is essential.",
+          "answer": true,
+          "explain": "Anaphylaxis can rapidly compromise the airway and circulation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.survivingsepsis.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.worldallergyorganizationjournal.org/article/S1939-4551(20)30375-6/fulltext"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medgen-003",
+      "type": "tf",
+      "topic": "ms-general",
+      "level": 2,
+      "sub": "Shock and syncope",
+      "q": "About shock and syncope:",
+      "items": [
+        {
+          "text": "Hypovolaemic shock can result from severe haemorrhage or fluid loss.",
+          "answer": true,
+          "explain": "Reduced circulating volume lowers venous return and cardiac output."
+        },
+        {
+          "text": "Cardiogenic shock results from failure of the heart to pump effectively.",
+          "answer": true,
+          "explain": "Pump failure causes inadequate tissue perfusion."
+        },
+        {
+          "text": "Syncope is a transient loss of consciousness caused by temporary global cerebral hypoperfusion.",
+          "answer": true,
+          "explain": "It has rapid onset, short duration and spontaneous recovery."
+        },
+        {
+          "text": "A prolonged postictal state is typical of uncomplicated syncope.",
+          "answer": false,
+          "explain": "Prolonged confusion after an event suggests seizure or another neurological cause rather than simple syncope."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.survivingsepsis.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+        "https://www.worldallergyorganizationjournal.org/article/S1939-4551(20)30375-6/fulltext"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medcv-001",
+      "type": "tf",
+      "topic": "ms-cardiology",
+      "level": 1,
+      "sub": "Acute coronary syndrome",
+      "q": "About acute coronary syndrome:",
+      "items": [
+        {
+          "text": "Acute coronary syndrome includes unstable angina and myocardial infarction.",
+          "answer": true,
+          "explain": "ACS describes a spectrum of acute myocardial ischaemic conditions."
+        },
+        {
+          "text": "Cardiac troponin is used to identify myocardial injury.",
+          "answer": true,
+          "explain": "Troponin is the preferred biomarker for myocardial injury."
+        },
+        {
+          "text": "Myocardial infarction requires a troponin rise or fall with evidence of acute myocardial ischaemia.",
+          "answer": true,
+          "explain": "A biomarker elevation alone indicates myocardial injury, not necessarily infarction."
+        },
+        {
+          "text": "A normal first ECG always excludes acute coronary syndrome.",
+          "answer": false,
+          "explain": "ECG findings can evolve and a normal initial tracing does not exclude ACS."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-%28CVDs%29",
+        "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+        "https://doi.org/10.1093/eurheartj/ehag100"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medcv-002",
+      "type": "tf",
+      "topic": "ms-cardiology",
+      "level": 2,
+      "sub": "Atrial fibrillation",
+      "q": "About atrial fibrillation:",
+      "items": [
+        {
+          "text": "Atrial fibrillation commonly produces an irregularly irregular pulse.",
+          "answer": true,
+          "explain": "Disorganised atrial activation leads to irregular ventricular conduction."
+        },
+        {
+          "text": "Atrial fibrillation increases the risk of thromboembolic stroke.",
+          "answer": true,
+          "explain": "Atrial stasis can promote thrombus formation and systemic embolism."
+        },
+        {
+          "text": "Stroke prevention decisions in atrial fibrillation should consider the patient's thromboembolic and bleeding risks.",
+          "answer": true,
+          "explain": "Anticoagulation decisions require individualised risk assessment."
+        },
+        {
+          "text": "Atrial fibrillation always produces a regular pulse.",
+          "answer": false,
+          "explain": "The ventricular rhythm is typically irregularly irregular unless conduction or pacing changes the pattern."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-%28CVDs%29",
+        "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+        "https://doi.org/10.1093/eurheartj/ehag100"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medcv-003",
+      "type": "tf",
+      "topic": "ms-cardiology",
+      "level": 2,
+      "sub": "Heart failure and hypertension",
+      "q": "About heart failure and hypertension:",
+      "items": [
+        {
+          "text": "Heart failure can present with breathlessness, orthopnoea and peripheral oedema.",
+          "answer": true,
+          "explain": "Congestion and reduced cardiac output produce typical symptoms and signs."
+        },
+        {
+          "text": "Natriuretic peptides can support the assessment of suspected heart failure.",
+          "answer": true,
+          "explain": "BNP or NT-proBNP can help in the diagnostic evaluation."
+        },
+        {
+          "text": "Long-standing uncontrolled hypertension increases the risk of stroke, heart failure and kidney disease.",
+          "answer": true,
+          "explain": "Hypertension damages vascular, cardiac and renal systems."
+        },
+        {
+          "text": "A normal ejection fraction excludes every form of heart failure.",
+          "answer": false,
+          "explain": "Heart failure can occur with preserved ejection fraction."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-%28CVDs%29",
+        "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+        "https://doi.org/10.1093/eurheartj/ehag100"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medre-001",
+      "type": "tf",
+      "topic": "ms-respiratory-medicine",
+      "level": 1,
+      "sub": "Asthma and COPD",
+      "q": "About obstructive airway disease:",
+      "items": [
+        {
+          "text": "Asthma is characterised by variable respiratory symptoms and variable expiratory airflow limitation.",
+          "answer": true,
+          "explain": "Variable airflow limitation is central to asthma diagnosis."
+        },
+        {
+          "text": "COPD is associated with persistent airflow limitation.",
+          "answer": true,
+          "explain": "COPD causes chronic respiratory symptoms and persistent airflow obstruction."
+        },
+        {
+          "text": "Post-bronchodilator spirometry is used to confirm persistent airflow obstruction in COPD.",
+          "answer": true,
+          "explain": "Spirometry is required to establish the diagnosis in the appropriate clinical context."
+        },
+        {
+          "text": "Asthma and COPD are identical disorders with identical pathophysiology.",
+          "answer": false,
+          "explain": "They differ in mechanisms, clinical patterns and treatment approaches, although overlap can occur."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-%28copd%29",
+        "https://www.who.int/news-room/fact-sheets/detail/asthma",
+        "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medre-002",
+      "type": "tf",
+      "topic": "ms-respiratory-medicine",
+      "level": 2,
+      "sub": "Tuberculosis and pneumonia",
+      "q": "About respiratory infections:",
+      "items": [
+        {
+          "text": "Pulmonary tuberculosis may present with chronic cough, weight loss, fever and night sweats.",
+          "answer": true,
+          "explain": "These are common symptoms of pulmonary TB."
+        },
+        {
+          "text": "Tuberculosis is transmitted mainly through inhalation of airborne particles from a person with infectious pulmonary disease.",
+          "answer": true,
+          "explain": "Airborne transmission occurs when infectious particles are inhaled."
+        },
+        {
+          "text": "Pneumonia can cause fever, cough, breathlessness and focal chest signs.",
+          "answer": true,
+          "explain": "Clinical findings depend on the organism, severity and affected lung region."
+        },
+        {
+          "text": "A negative single sputum test always excludes pulmonary tuberculosis.",
+          "answer": false,
+          "explain": "Test sensitivity varies; repeat or alternative investigations may be required."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-%28copd%29",
+        "https://www.who.int/news-room/fact-sheets/detail/asthma",
+        "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medre-003",
+      "type": "tf",
+      "topic": "ms-respiratory-medicine",
+      "level": 2,
+      "sub": "Pulmonary embolism and pleural disease",
+      "q": "About pulmonary vascular and pleural disease:",
+      "items": [
+        {
+          "text": "Pulmonary embolism commonly arises from thrombi in the deep veins of the lower limbs or pelvis.",
+          "answer": true,
+          "explain": "Most pulmonary emboli originate from venous thromboembolism."
+        },
+        {
+          "text": "Pleural effusion may cause stony dullness to percussion and reduced breath sounds.",
+          "answer": true,
+          "explain": "Pleural fluid dampens percussion and breath sounds."
+        },
+        {
+          "text": "A pneumothorax may produce hyperresonance and reduced breath sounds on the affected side.",
+          "answer": true,
+          "explain": "Air in the pleural space produces these examination findings."
+        },
+        {
+          "text": "A normal oxygen saturation excludes pulmonary embolism.",
+          "answer": false,
+          "explain": "Oxygen saturation may be normal in some patients with PE."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-%28copd%29",
+        "https://www.who.int/news-room/fact-sheets/detail/asthma",
+        "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medgi-001",
+      "type": "tf",
+      "topic": "ms-gastroenterology-and-hepatology",
+      "level": 1,
+      "sub": "Gastrointestinal bleeding",
+      "q": "About gastrointestinal bleeding:",
+      "items": [
+        {
+          "text": "Haematemesis suggests bleeding proximal to the ligament of Treitz in most clinical contexts.",
+          "answer": true,
+          "explain": "Vomiting blood usually indicates an upper GI source."
+        },
+        {
+          "text": "Melaena commonly results from digestion of blood within the gastrointestinal tract.",
+          "answer": true,
+          "explain": "Digested blood produces black, tarry stool."
+        },
+        {
+          "text": "Portal hypertension can lead to oesophageal and gastric varices.",
+          "answer": true,
+          "explain": "Portosystemic collateral vessels can enlarge and bleed."
+        },
+        {
+          "text": "A patient with cirrhosis and massive haematemesis can be assumed to have uncomplicated gastritis.",
+          "answer": false,
+          "explain": "Variceal haemorrhage is a major life-threatening possibility."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/hepatitis",
+        "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "https://www.crohnscolitisfoundation.org/what-is-ibd"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medgi-002",
+      "type": "tf",
+      "topic": "ms-gastroenterology-and-hepatology",
+      "level": 2,
+      "sub": "Hepatology",
+      "q": "About chronic liver disease:",
+      "items": [
+        {
+          "text": "Cirrhosis can cause portal hypertension and impaired hepatic synthetic function.",
+          "answer": true,
+          "explain": "Fibrosis and nodular regeneration distort hepatic architecture and blood flow."
+        },
+        {
+          "text": "Ascites is a common complication of advanced cirrhosis.",
+          "answer": true,
+          "explain": "Portal hypertension and sodium retention contribute to ascites."
+        },
+        {
+          "text": "Hepatitis viruses can cause acute or chronic liver inflammation.",
+          "answer": true,
+          "explain": "Several hepatitis viruses can produce acute infection and some cause chronic disease."
+        },
+        {
+          "text": "A normal serum albumin always excludes advanced cirrhosis.",
+          "answer": false,
+          "explain": "Albumin may remain normal in some patients and is not sufficient alone to exclude cirrhosis."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/hepatitis",
+        "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "https://www.crohnscolitisfoundation.org/what-is-ibd"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-medgi-003",
+      "type": "tf",
+      "topic": "ms-gastroenterology-and-hepatology",
+      "level": 2,
+      "sub": "Pancreatitis and inflammatory bowel disease",
+      "q": "About pancreatitis and IBD:",
+      "items": [
+        {
+          "text": "Acute pancreatitis commonly presents with severe epigastric pain that may radiate to the back.",
+          "answer": true,
+          "explain": "This is a characteristic symptom pattern."
+        },
+        {
+          "text": "Serum lipase is commonly used in the assessment of acute pancreatitis.",
+          "answer": true,
+          "explain": "Lipase is a preferred biochemical marker in many clinical settings."
+        },
+        {
+          "text": "Crohn disease can affect any part of the gastrointestinal tract.",
+          "answer": true,
+          "explain": "Crohn disease may involve the GI tract from mouth to anus."
+        },
+        {
+          "text": "Ulcerative colitis typically produces skip lesions throughout the small bowel.",
+          "answer": false,
+          "explain": "Ulcerative colitis usually begins in the rectum and extends continuously through the colon."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/hepatitis",
+        "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+        "https://www.crohnscolitisfoundation.org/what-is-ibd"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-meden-001",
+      "type": "tf",
+      "topic": "ms-endocrinology-and-diabetes",
+      "level": 1,
+      "sub": "Diabetes emergencies",
+      "q": "About acute diabetic complications:",
+      "items": [
+        {
+          "text": "Diabetic ketoacidosis is characterised by ketonaemia and metabolic acidosis.",
+          "answer": true,
+          "explain": "Insulin deficiency increases ketone production and causes acidosis."
+        },
+        {
+          "text": "Hyperosmolar hyperglycaemic state commonly features profound hyperglycaemia and hyperosmolality with little significant ketosis.",
+          "answer": true,
+          "explain": "HHS usually has less ketosis than DKA."
+        },
+        {
+          "text": "Both DKA and HHS can cause severe dehydration.",
+          "answer": true,
+          "explain": "Osmotic diuresis produces major fluid losses."
+        },
+        {
+          "text": "A patient with suspected DKA does not require assessment of electrolytes.",
+          "answer": false,
+          "explain": "Electrolyte abnormalities, especially potassium disturbances, are important in DKA."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "https://www.thyroid.org/thyroid-function-tests/",
+        "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-meden-002",
+      "type": "tf",
+      "topic": "ms-endocrinology-and-diabetes",
+      "level": 2,
+      "sub": "Thyroid disorders",
+      "q": "About thyroid function:",
+      "items": [
+        {
+          "text": "Raised TSH with low free T4 is consistent with overt primary hypothyroidism.",
+          "answer": true,
+          "explain": "Primary thyroid failure reduces free T4 and increases TSH."
+        },
+        {
+          "text": "Suppressed TSH with elevated thyroid hormone concentrations is consistent with thyrotoxicosis.",
+          "answer": true,
+          "explain": "Excess thyroid hormone suppresses pituitary TSH secretion."
+        },
+        {
+          "text": "Thyroid storm is a life-threatening decompensation of thyrotoxicosis.",
+          "answer": true,
+          "explain": "It presents with severe systemic manifestations such as fever and delirium."
+        },
+        {
+          "text": "A normal TSH always excludes central hypothyroidism.",
+          "answer": false,
+          "explain": "Central hypothyroidism may have low free T4 with an inappropriately normal or low TSH."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "https://www.thyroid.org/thyroid-function-tests/",
+        "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-meden-003",
+      "type": "tf",
+      "topic": "ms-endocrinology-and-diabetes",
+      "level": 2,
+      "sub": "Adrenal disorders",
+      "q": "About adrenal insufficiency:",
+      "items": [
+        {
+          "text": "Primary adrenal insufficiency can cause hypotension, weight loss and hyperpigmentation.",
+          "answer": true,
+          "explain": "Low cortisol and often low aldosterone produce systemic and electrolyte effects; high ACTH can cause pigmentation."
+        },
+        {
+          "text": "Primary adrenal insufficiency commonly causes elevated ACTH due to reduced cortisol feedback.",
+          "answer": true,
+          "explain": "Loss of negative feedback increases pituitary ACTH secretion."
+        },
+        {
+          "text": "Adrenal crisis is a medical emergency.",
+          "answer": true,
+          "explain": "Acute cortisol deficiency can cause severe hypotension and metabolic disturbance."
+        },
+        {
+          "text": "Hyperpigmentation is a typical feature of secondary adrenal insufficiency.",
+          "answer": false,
+          "explain": "It is more characteristic of primary adrenal insufficiency because ACTH is elevated."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "https://www.thyroid.org/thyroid-function-tests/",
+        "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease"
+      ],
+      "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    }
+  ]
+}
