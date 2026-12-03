@@ -156,7 +156,7 @@
       sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool,review_while_open").order("opens_at", { ascending: false }).limit(20),
       sb.from("competition_entries").select("competition_id,finished_at").eq("user_id", C().user.id),
       admin() ? sb.rpc("admin_comp_bank") : Promise.resolve({ data: [] }),
-      sharedCompetitionId() ? sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
+      sharedCompetitionId() ? sb.from("competitions").select("id,name,opens_at,closes_at,n_questions,seconds_per_q,pool,review_while_open").eq("id", sharedCompetitionId()).maybeSingle() : Promise.resolve({ data: null })
     ]).then(function (r) {
       if (r[0].error) throw r[0].error;
       if (r[1].error) throw r[1].error;
