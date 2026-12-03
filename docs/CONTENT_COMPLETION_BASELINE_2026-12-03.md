@@ -474,3 +474,30 @@ The MCQs have balanced answer-key positions and accepted open-answer synonyms. T
 | Terms files listed in manifest | 167 |
 
 Pathology now has 36 remaining MCQ/terms topic gaps and 39 remaining T/F gaps.
+
+
+## Batch 15 — second Pathology content batch
+
+Added five further systemic Pathology topics:
+
+- 40 MCQs and 25 terminology prompts across reproductive organs, musculoskeletal system, skin, urinary system and lymphoreticular system.
+- 12 source-linked T/F stems (48 statements) for the four topics that previously lacked T/F coverage: reproductive organs, musculoskeletal system, skin and lymphoreticular system.
+
+The urinary-system topic already had T/F coverage, so it was not duplicated. MCQ answer positions are balanced; terminology clues were checked for answer leakage. All generated material remains unverified.
+
+### Current coverage after batch 15
+
+| Measure | Current |
+|---|---:|
+| MDCN curriculum topics | 358 |
+| MCQ topic files | 163 |
+| Topics still missing an MCQ file | 195 |
+| Terms topic files | 163 |
+| Topics still missing a terms file | 195 |
+| T/F stems in the banks | 653 |
+| Curriculum topics represented in T/F | 166 |
+| Topics still missing T/F coverage | 192 |
+| MCQ files listed in manifest | 188 |
+| Terms files listed in manifest | 172 |
+
+Pathology now has 31 remaining MCQ/terms topic gaps and 35 remaining T/F gaps.
