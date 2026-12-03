@@ -8,12 +8,12 @@
       "sub": "CT brain",
       "q": "On a non-contrast CT scan of the head, acute intracranial blood is usually:",
       "options": [
+        "Hyperdense relative to brain tissue",
         "Hypodense relative to brain tissue",
         "Similar in density to CSF",
-        "Visible only after contrast injection",
-        "Hyperdense relative to brain tissue"
+        "Visible only after contrast injection"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Acute blood is commonly hyperattenuating (bright) on non-contrast CT because of its haemoglobin and protein content. Appearance varies with timing, haematocrit and clinical context.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "Neuroimaging",
       "q": "Which imaging modality is generally more sensitive than CT for early ischaemic changes in the brain?",
       "options": [
-        "MRI with diffusion-weighted imaging",
         "Skull radiography",
+        "MRI with diffusion-weighted imaging",
         "Carotid Doppler ultrasonography",
         "Routine chest radiography"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Diffusion-weighted MRI can detect cytotoxic oedema early in acute cerebral ischaemia. CT remains important for rapid assessment, especially to exclude haemorrhage.",
       "verified": false,
       "open": {
@@ -55,11 +55,11 @@
       "q": "The lateral ventricles communicate with the third ventricle through the:",
       "options": [
         "Cerebral aqueduct",
-        "Interventricular foramina of Monro",
         "Foramen magnum",
+        "Interventricular foramina of Monro",
         "Central canal"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Each lateral ventricle communicates with the third ventricle through an interventricular foramen (foramen of Monro). Obstruction can cause non-communicating hydrocephalus.",
       "verified": false,
       "open": {
@@ -80,10 +80,10 @@
       "options": [
         "L1–L2 interspace",
         "T10–T11 interspace",
-        "L3–L4 or L4–L5",
-        "S2–S3 interspace"
+        "S2–S3 interspace",
+        "L3–L4 or L4–L5"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "In most adults the conus medullaris ends around L1–L2. Lumbar puncture is therefore commonly performed at L3–L4 or L4–L5 within the lumbar cistern.",
       "verified": false,
       "open": {
@@ -102,18 +102,370 @@
       "sub": "Neuroimaging",
       "q": "The midline structure separating the two cerebral hemispheres is the:",
       "options": [
+        "Falx cerebri",
         "Corpus callosum",
         "Tentorium cerebelli",
-        "Optic chiasm",
-        "Falx cerebri"
+        "Optic chiasm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "The falx cerebri is a dural fold that descends into the longitudinal fissure between the cerebral hemispheres. The corpus callosum connects the hemispheres.",
       "verified": false,
       "open": {
         "q": "Which dural fold lies between the cerebral hemispheres?",
         "accept": [
           "falx cerebri"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "CT density",
+      "q": "On a non-contrast CT scan, acute intracranial haemorrhage is usually:",
+      "options": [
+        "Hypodense relative to CSF",
+        "Hyperdense relative to brain parenchyma",
+        "Invisible in all cases",
+        "Identical in density to air"
+      ],
+      "answer": 1,
+      "explain": "Acute blood is usually hyperdense on non-contrast CT because of its high protein and haemoglobin concentration.",
+      "verified": false,
+      "open": {
+        "q": "On a non-contrast CT scan, acute intracranial haemorrhage is usually:",
+        "accept": [
+          "hyperdense relative to brain parenchyma"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "CT windowing",
+      "q": "A brain window is optimised to assess:",
+      "options": [
+        "Cortical bone only",
+        "Lung parenchyma",
+        "Brain parenchyma and grey-white matter differentiation",
+        "Abdominal fat"
+      ],
+      "answer": 2,
+      "explain": "Brain window settings optimise contrast among brain parenchyma, oedema, haemorrhage and CSF, though bone is better assessed with a bone window.",
+      "verified": false,
+      "open": {
+        "q": "A brain window is optimised to assess:",
+        "accept": [
+          "brain parenchyma and grey-white matter differentiation"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Epidural haematoma",
+      "q": "An acute epidural haematoma classically appears on CT as a:",
+      "options": [
+        "Crescent-shaped collection crossing sutures",
+        "Diffuse low-density ventricular enlargement",
+        "Ring of air around the brain",
+        "Biconvex (lens-shaped) hyperdense collection"
+      ],
+      "answer": 3,
+      "explain": "An epidural haematoma is typically a biconvex hyperdense extra-axial collection limited by cranial sutures.",
+      "verified": false,
+      "open": {
+        "q": "An acute epidural haematoma classically appears on CT as a:",
+        "accept": [
+          "biconvex (lens-shaped) hyperdense collection"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Subdural haematoma",
+      "q": "A subdural haematoma classically appears as a:",
+      "options": [
+        "Crescent-shaped extra-axial collection",
+        "Biconvex lens-shaped collection",
+        "Round intraventricular calcification",
+        "Symmetric basal ganglia density"
+      ],
+      "answer": 0,
+      "explain": "Subdural blood accumulates between dura and arachnoid and forms a crescentic collection that can cross sutures but is limited by dural reflections.",
+      "verified": false,
+      "open": {
+        "q": "A subdural haematoma classically appears as a:",
+        "accept": [
+          "crescent-shaped extra-axial collection"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Subarachnoid haemorrhage",
+      "q": "Acute subarachnoid haemorrhage on non-contrast CT may be seen as hyperdensity in the:",
+      "options": [
+        "Diploic space only",
+        "Basal cisterns and cortical sulci",
+        "Ventricular choroid plexus only",
+        "Maxillary sinuses"
+      ],
+      "answer": 1,
+      "explain": "Acute subarachnoid blood can appear hyperdense within basal cisterns, fissures and cortical sulci.",
+      "verified": false,
+      "open": {
+        "q": "Acute subarachnoid haemorrhage on non-contrast CT may be seen as hyperdensity in the:",
+        "accept": [
+          "basal cisterns and cortical sulci"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ischaemic stroke",
+      "q": "Early CT signs of middle cerebral artery infarction may include:",
+      "options": [
+        "A biconvex extra-axial collection",
+        "Diffuse skull thickening",
+        "Loss of grey-white differentiation and sulcal effacement",
+        "A widened sella"
+      ],
+      "answer": 2,
+      "explain": "Early ischaemic changes include loss of grey-white differentiation, insular ribbon loss and sulcal effacement from cytotoxic oedema.",
+      "verified": false,
+      "open": {
+        "q": "Early CT signs of middle cerebral artery infarction may include:",
+        "accept": [
+          "loss of grey-white differentiation and sulcal effacement"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Hydrocephalus",
+      "q": "Hydrocephalus on CT is suggested by:",
+      "options": [
+        "Reduced size of all ventricles",
+        "A crescentic subdural collection",
+        "Calcification of the falx alone",
+        "Enlargement of the ventricular system"
+      ],
+      "answer": 3,
+      "explain": "Hydrocephalus produces ventricular enlargement; periventricular hypoattenuation may indicate transependymal CSF flow in acute cases.",
+      "verified": false,
+      "open": {
+        "q": "Hydrocephalus on CT is suggested by:",
+        "accept": [
+          "enlargement of the ventricular system"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Midline shift",
+      "q": "Midline shift on CT after trauma indicates:",
+      "options": [
+        "Mass effect from an intracranial lesion or swelling",
+        "Normal ageing in every patient",
+        "A normal variant of the falx",
+        "Isolated sinusitis"
+      ],
+      "answer": 0,
+      "explain": "Midline shift reflects displacement of intracranial structures by mass effect, such as a haematoma, tumour or cerebral oedema.",
+      "verified": false,
+      "open": {
+        "q": "Midline shift on CT after trauma indicates:",
+        "accept": [
+          "mass effect from an intracranial lesion or swelling"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Basal ganglia",
+      "q": "The basal ganglia are located:",
+      "options": [
+        "In the posterior fossa only",
+        "Deep within the cerebral hemispheres",
+        "Within the spinal canal",
+        "Outside the cranial cavity"
+      ],
+      "answer": 1,
+      "explain": "The basal ganglia are deep grey-matter nuclei within the cerebral hemispheres and are identifiable on axial CT and MRI.",
+      "verified": false,
+      "open": {
+        "q": "The basal ganglia are located:",
+        "accept": [
+          "deep within the cerebral hemispheres"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Posterior fossa",
+      "q": "The cerebellum and brainstem are located in the:",
+      "options": [
+        "Anterior cranial fossa",
+        "Middle cranial fossa",
+        "Posterior cranial fossa",
+        "Orbit"
+      ],
+      "answer": 2,
+      "explain": "The posterior cranial fossa contains the cerebellum, pons and medulla and is assessed carefully on axial imaging.",
+      "verified": false,
+      "open": {
+        "q": "The cerebellum and brainstem are located in the:",
+        "accept": [
+          "posterior cranial fossa"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ventricular system",
+      "q": "The third ventricle lies between the:",
+      "options": [
+        "Cerebellar hemispheres",
+        "Frontal lobes",
+        "Caudate nuclei only",
+        "Thalami"
+      ],
+      "answer": 3,
+      "explain": "The third ventricle is a midline cavity of the diencephalon situated between the two thalami.",
+      "verified": false,
+      "open": {
+        "q": "The third ventricle lies between the:",
+        "accept": [
+          "thalami"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cerebral oedema",
+      "q": "Diffuse cerebral oedema may cause:",
+      "options": [
+        "Effacement of sulci and compression of ventricles",
+        "Widening of sulci",
+        "Enlargement of all CSF spaces",
+        "Increased visibility of cortical sulci"
+      ],
+      "answer": 0,
+      "explain": "Cerebral oedema increases brain volume, compressing ventricles and effacing sulci and basal cisterns.",
+      "verified": false,
+      "open": {
+        "q": "Diffuse cerebral oedema may cause:",
+        "accept": [
+          "effacement of sulci and compression of ventricles"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Skull fracture",
+      "q": "A depressed skull fracture is best assessed using:",
+      "options": [
+        "Barium swallow",
+        "Bone window CT",
+        "Plain abdominal radiograph",
+        "Mammography"
+      ],
+      "answer": 1,
+      "explain": "CT with bone-window reconstructions demonstrates fracture lines, displacement and depression of skull fragments.",
+      "verified": false,
+      "open": {
+        "q": "A depressed skull fracture is best assessed using:",
+        "accept": [
+          "bone window ct"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cerebral infarction",
+      "q": "A territorial infarct on CT follows the distribution of:",
+      "options": [
+        "A cranial suture",
+        "A venous sinus only",
+        "A cerebral artery",
+        "The ventricular system"
+      ],
+      "answer": 2,
+      "explain": "A territorial infarct conforms to the vascular territory of an artery, such as the middle cerebral artery.",
+      "verified": false,
+      "open": {
+        "q": "A territorial infarct on CT follows the distribution of:",
+        "accept": [
+          "a cerebral artery"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Meningioma",
+      "q": "A typical extra-axial meningioma may show:",
+      "options": [
+        "A crescentic subdural blood collection",
+        "Diffuse ventricular enlargement only",
+        "A central intramedullary cord lesion",
+        "A broad dural attachment and adjacent hyperostosis"
+      ],
+      "answer": 3,
+      "explain": "Meningiomas are extra-axial tumours that often have a broad dural base, homogeneous enhancement and adjacent hyperostosis.",
+      "verified": false,
+      "open": {
+        "q": "A typical extra-axial meningioma may show:",
+        "accept": [
+          "a broad dural attachment and adjacent hyperostosis"
+        ]
+      }
+    },
+    {
+      "id": "ra-neuroanatomy-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "CT contrast",
+      "q": "Intravenous contrast in CT is particularly useful for assessing:",
+      "options": [
+        "Enhancement patterns of tumours, vessels and inflammatory lesions",
+        "The presence of all acute blood only",
+        "Bone mineral density alone",
+        "Air in the paranasal sinuses only"
+      ],
+      "answer": 0,
+      "explain": "Iodinated contrast helps evaluate vascular structures, tumour enhancement, abscesses and inflammatory changes; non-contrast CT is preferred initially for suspected acute haemorrhage.",
+      "verified": false,
+      "open": {
+        "q": "Intravenous contrast in CT is particularly useful for assessing:",
+        "accept": [
+          "enhancement patterns of tumours, vessels and inflammatory lesions"
         ]
       }
     }
