@@ -1167,3 +1167,15 @@ body:has(.practice-run-actions) #totop{display:none!important}
 .catalogue-loading-note{margin:17px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.55}
 @keyframes catalogue-loading-sweep{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){.catalogue-loading-track span{width:100%;animation:none;opacity:.65}}
+
+
+/* The Wrapped burrito is an inviting, keyboard-accessible shortcut. */
+.wrapped-promo-burrito{position:relative;flex:0 0 auto;display:grid;justify-items:center;gap:5px;color:inherit;text-decoration:none;border-radius:18px;padding:5px;outline-offset:5px;cursor:pointer}
+.wrapped-promo-burrito .wrapped-promo-art{display:block;transition:transform .2s ease;transform-origin:50% 65%}
+.wrapped-promo-burrito:hover .wrapped-promo-art,.wrapped-promo-burrito:focus-visible .wrapped-promo-art{animation:wrapped-burrito-wiggle .55s ease-in-out infinite}
+.wrapped-promo-burrito:active .wrapped-promo-art{transform:scale(.86) rotate(-12deg)}
+.wrapped-promo-tap-hint{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--accent);opacity:0;transform:translateY(-3px);transition:opacity .18s ease,transform .18s ease;white-space:nowrap}
+.wrapped-promo-burrito:hover .wrapped-promo-tap-hint,.wrapped-promo-burrito:focus-visible .wrapped-promo-tap-hint{opacity:1;transform:translateY(0)}
+@keyframes wrapped-burrito-wiggle{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(7deg)}}
+@media(max-width:480px){.wrapped-promo-burrito{margin-inline:-5px}.wrapped-promo-tap-hint{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wrapped-promo-burrito .wrapped-promo-art,.wrapped-promo-tap-hint{animation:none!important;transition:none}}
