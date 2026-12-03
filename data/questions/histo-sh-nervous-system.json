@@ -25,12 +25,12 @@
       "sub": "Histology: Nervous system",
       "q": "What are the small dark round nuclei scattered in the pink background?",
       "options": [
-        "Glial cells",
         "Purkinje cells",
+        "Glial cells",
         "Schwann cells",
         "Lymphocytes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Glial nuclei are small and numerous in grey matter.",
       "image": "histo-sh-nervous-system-01.jpg",
       "verified": false,
@@ -43,12 +43,12 @@
       "sub": "Histology: Nervous system",
       "q": "Which feature identifies cerebellar cortex rather than cerebral cortex?",
       "options": [
-        "Purkinje-cell row between molecular and granular layers",
         "Six layers with pyramidal cells",
         "Central canal lined by ependyma",
+        "Purkinje-cell row between molecular and granular layers",
         "Dorsal and ventral horns"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Cerebellar cortex has three layers with Purkinje cells; cerebral cortex has six.",
       "image": "histo-sh-nervous-system-01.jpg",
       "verified": false,
@@ -61,12 +61,12 @@
       "sub": "Histology: Nervous system",
       "q": "Which tissue is shown in this slide?",
       "options": [
-        "Cerebral cortex (grey matter)",
         "Cerebellar cortex",
         "Spinal cord grey matter",
-        "Peripheral nerve in cross-section"
+        "Peripheral nerve in cross-section",
+        "Cerebral cortex (grey matter)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A pink neuropil with scattered glial nuclei and a few large neuron cell bodies is typical of grey matter.",
       "image": "histo-sh-nervous-system-02.jpg",
       "verified": false,
@@ -96,12 +96,12 @@
       "sub": "Histology: Nervous system",
       "q": "A peripheral nerve is examined in cross-section. Which cell forms the myelin sheath around an individual peripheral axon segment?",
       "options": [
-        "Schwann cell",
         "Oligodendrocyte",
+        "Schwann cell",
         "Satellite cell",
         "Ependymal cell"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Schwann cells myelinate peripheral nervous system axons, with each myelinating Schwann cell forming one internode of a single axon.",
       "verified": false
     },
@@ -112,12 +112,12 @@
       "sub": "Histology: Nervous system",
       "q": "Which glial cell contributes to the blood–brain barrier by providing end-feet around CNS capillaries?",
       "options": [
-        "Astrocyte",
         "Microglial cell",
         "Oligodendrocyte",
+        "Astrocyte",
         "Ependymal cell"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Astrocytic end-feet surround CNS capillaries and help maintain the blood–brain barrier and the neural microenvironment; endothelial tight junctions form its principal physical seal.",
       "verified": false
     },
@@ -128,12 +128,12 @@
       "sub": "Histology: Nervous system",
       "q": "Which cells line the ventricles of the brain and the central canal of the spinal cord?",
       "options": [
-        "Ependymal cells",
         "Microglia",
         "Satellite cells",
-        "Oligodendrocytes"
+        "Oligodendrocytes",
+        "Ependymal cells"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Ependymal cells form the epithelial-like lining of the ventricular system and central canal. Specialised ependymal cells contribute to the choroid plexus.",
       "verified": false
     },
@@ -152,6 +152,358 @@
       "answer": 0,
       "explain": "Satellite glial cells surround neuronal cell bodies in peripheral ganglia and regulate their local chemical environment. Schwann cells are associated mainly with axons.",
       "verified": false
+    },
+    {
+      "id": "histo-sh-nervous-system-10",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Neuron",
+      "q": "The basic structural and functional unit of nervous tissue is the:",
+      "options": [
+        "Astrocyte",
+        "Neuron",
+        "Oligodendrocyte",
+        "Microglial cell"
+      ],
+      "answer": 1,
+      "explain": "Neurons are excitable cells specialised to receive, integrate and transmit information through electrical and chemical signalling.",
+      "verified": false,
+      "open": {
+        "q": "The basic structural and functional unit of nervous tissue is the:",
+        "accept": [
+          "neuron"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-11",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Nissl substance",
+      "q": "Nissl substance is absent from the:",
+      "options": [
+        "Cell body",
+        "Dendrites",
+        "Axon hillock",
+        "Perikaryon"
+      ],
+      "answer": 2,
+      "explain": "Nissl substance consists of rough endoplasmic reticulum and ribosomes. It is present in the soma and dendrites but absent from the axon hillock and axon.",
+      "verified": false,
+      "open": {
+        "q": "Nissl substance is absent from the:",
+        "accept": [
+          "axon hillock"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-12",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Astrocytes",
+      "q": "Astrocytes contribute to CNS homeostasis by:",
+      "options": [
+        "Producing peripheral myelin",
+        "Forming the ependymal lining",
+        "Phagocytosing all synaptic vesicles",
+        "Regulating extracellular ions and supporting the blood-brain barrier"
+      ],
+      "answer": 3,
+      "explain": "Astrocytes buffer extracellular potassium, regulate neurotransmitter uptake, provide metabolic support and help maintain blood-brain barrier properties.",
+      "verified": false,
+      "open": {
+        "q": "Astrocytes contribute to CNS homeostasis by:",
+        "accept": [
+          "regulating extracellular ions and supporting the blood-brain barrier"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-13",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oligodendrocytes",
+      "q": "One oligodendrocyte can myelinate:",
+      "options": [
+        "Segments of multiple CNS axons",
+        "Only one PNS internode",
+        "A single skeletal muscle fibre",
+        "Only sensory dendrites"
+      ],
+      "answer": 0,
+      "explain": "A single oligodendrocyte can extend processes to myelinate segments of several CNS axons, unlike a Schwann cell, which forms one PNS internode.",
+      "verified": false,
+      "open": {
+        "q": "One oligodendrocyte can myelinate:",
+        "accept": [
+          "segments of multiple cns axons"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-14",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Microglia",
+      "q": "Microglia are the resident immune cells of the CNS and are derived from:",
+      "options": [
+        "Neural tube neuroblasts",
+        "Yolk-sac macrophage lineage",
+        "Surface ectoderm",
+        "Endoderm"
+      ],
+      "answer": 1,
+      "explain": "Microglia originate from embryonic yolk-sac macrophage precursors and provide immune surveillance and phagocytosis in the CNS.",
+      "verified": false,
+      "open": {
+        "q": "Microglia are the resident immune cells of the CNS and are derived from:",
+        "accept": [
+          "yolk-sac macrophage lineage"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-15",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Ependymal cells",
+      "q": "Ependymal cells line the:",
+      "options": [
+        "Subarachnoid space only",
+        "Dural venous sinuses",
+        "Ventricles of the brain and central canal of the spinal cord",
+        "Peripheral nerve fascicles"
+      ],
+      "answer": 2,
+      "explain": "Ependymal cells form the epithelial-like lining of the ventricular system and central canal; specialised choroid plexus ependymal cells participate in CSF production.",
+      "verified": false,
+      "open": {
+        "q": "Ependymal cells line the:",
+        "accept": [
+          "ventricles of the brain and central canal of the spinal cord"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-16",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Myelin",
+      "q": "The nodes of Ranvier are:",
+      "options": [
+        "Sites of neurotransmitter synthesis",
+        "Synaptic clefts",
+        "The neuronal cell body membrane",
+        "Gaps between adjacent myelin internodes"
+      ],
+      "answer": 3,
+      "explain": "Nodes of Ranvier are short exposed axonal segments between myelin internodes where voltage-gated sodium channels are concentrated, enabling saltatory conduction.",
+      "verified": false,
+      "open": {
+        "q": "The nodes of Ranvier are:",
+        "accept": [
+          "gaps between adjacent myelin internodes"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-17",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Peripheral myelin",
+      "q": "In the PNS, myelin is produced by:",
+      "options": [
+        "Schwann cells",
+        "Astrocytes",
+        "Microglia",
+        "Ependymal cells"
+      ],
+      "answer": 0,
+      "explain": "Schwann cells wrap peripheral axons to form myelin. Each myelinating Schwann cell forms one internode on one axon.",
+      "verified": false,
+      "open": {
+        "q": "In the PNS, myelin is produced by:",
+        "accept": [
+          "schwann cells"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-18",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Synapse",
+      "q": "A chemical synapse transmits signals through:",
+      "options": [
+        "Direct fusion of adjacent nuclei",
+        "Neurotransmitter release into a synaptic cleft",
+        "Movement of red cells between neurons",
+        "Diffusion of myelin proteins"
+      ],
+      "answer": 1,
+      "explain": "At chemical synapses, presynaptic calcium entry triggers vesicle fusion and neurotransmitter release, which acts on receptors on the postsynaptic cell.",
+      "verified": false,
+      "open": {
+        "q": "A chemical synapse transmits signals through:",
+        "accept": [
+          "neurotransmitter release into a synaptic cleft"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-19",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Grey matter",
+      "q": "Grey matter contains relatively high concentrations of:",
+      "options": [
+        "Only myelinated axons",
+        "Only collagen fibres",
+        "Neuronal cell bodies, dendrites and synapses",
+        "Only cerebrospinal fluid"
+      ],
+      "answer": 2,
+      "explain": "Grey matter contains neuronal somata, dendrites, synapses and glial cells; white matter is rich in myelinated axons.",
+      "verified": false,
+      "open": {
+        "q": "Grey matter contains relatively high concentrations of:",
+        "accept": [
+          "neuronal cell bodies, dendrites and synapses"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-20",
+      "type": "mcq",
+      "level": 2,
+      "sub": "White matter",
+      "q": "The pale appearance of CNS white matter is mainly due to:",
+      "options": [
+        "Abundant neuronal nuclei",
+        "High collagen content",
+        "Accumulated melanin",
+        "Lipid-rich myelin around axons"
+      ],
+      "answer": 3,
+      "explain": "Myelin is lipid-rich and gives white matter its pale appearance. White matter consists mainly of myelinated axonal tracts.",
+      "verified": false,
+      "open": {
+        "q": "The pale appearance of CNS white matter is mainly due to:",
+        "accept": [
+          "lipid-rich myelin around axons"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-21",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dorsal root ganglion",
+      "q": "Neurons in a typical dorsal root ganglion are:",
+      "options": [
+        "Pseudounipolar sensory neurons",
+        "Multipolar motor neurons",
+        "Bipolar autonomic neurons",
+        "Anaxonic interneurons only"
+      ],
+      "answer": 0,
+      "explain": "Dorsal root ganglia contain pseudounipolar sensory neuron cell bodies, with satellite cells surrounding each soma.",
+      "verified": false,
+      "open": {
+        "q": "Neurons in a typical dorsal root ganglion are:",
+        "accept": [
+          "pseudounipolar sensory neurons"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-22",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Autonomic ganglion",
+      "q": "Autonomic ganglia typically contain:",
+      "options": [
+        "Pseudounipolar sensory neuron cell bodies only",
+        "Multipolar postganglionic neuron cell bodies",
+        "Oligodendrocytes",
+        "Ependymal cells"
+      ],
+      "answer": 1,
+      "explain": "Autonomic ganglia contain multipolar postganglionic neurons and satellite cells; synapses occur between preganglionic and postganglionic neurons.",
+      "verified": false,
+      "open": {
+        "q": "Autonomic ganglia typically contain:",
+        "accept": [
+          "multipolar postganglionic neuron cell bodies"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-23",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Choroid plexus",
+      "q": "The choroid plexus is responsible for producing most:",
+      "options": [
+        "Myelin",
+        "Neurotransmitter vesicles",
+        "Cerebrospinal fluid",
+        "Dural collagen"
+      ],
+      "answer": 2,
+      "explain": "Choroid plexus epithelium, derived from modified ependymal cells, secretes most CSF into the ventricles.",
+      "verified": false,
+      "open": {
+        "q": "The choroid plexus is responsible for producing most:",
+        "accept": [
+          "cerebrospinal fluid"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-24",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Blood-brain barrier",
+      "q": "The principal structural basis of the blood-brain barrier is:",
+      "options": [
+        "Fenestrations in all CNS capillaries",
+        "A thick layer of skeletal muscle",
+        "The arachnoid trabeculae",
+        "Tight junctions between CNS capillary endothelial cells"
+      ],
+      "answer": 3,
+      "explain": "Continuous endothelial tight junctions restrict paracellular movement across CNS capillaries. Pericytes and astrocytes help maintain barrier function.",
+      "verified": false,
+      "open": {
+        "q": "The principal structural basis of the blood-brain barrier is:",
+        "accept": [
+          "tight junctions between cns capillary endothelial cells"
+        ]
+      }
+    },
+    {
+      "id": "histo-sh-nervous-system-25",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Wallerian degeneration",
+      "q": "After a peripheral axon is cut, the segment distal to the injury undergoes:",
+      "options": [
+        "Wallerian degeneration",
+        "Chromatolysis only",
+        "Demyelination without axonal change",
+        "Immediate regeneration without degeneration"
+      ],
+      "answer": 0,
+      "explain": "The distal axon and its myelin degenerate after injury. Schwann cells and macrophages clear debris and help create a pathway for regeneration.",
+      "verified": false,
+      "open": {
+        "q": "After a peripheral axon is cut, the segment distal to the injury undergoes:",
+        "accept": [
+          "wallerian degeneration"
+        ]
+      }
     }
   ]
 }
