@@ -1,0 +1,189 @@
+{
+  "topic": "ps-chemotherapy-of-malignant-disease",
+  "questions": [
+    {
+      "id": "phchm-2026-001",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Antimetabolites",
+      "q": "Methotrexate inhibits DNA synthesis mainly by inhibiting:",
+      "options": [
+        "Dihydrofolate reductase",
+        "Topoisomerase II",
+        "Microtubule polymerisation",
+        "BCR-ABL tyrosine kinase"
+      ],
+      "answer": 0,
+      "explain": "Methotrexate inhibits dihydrofolate reductase, reducing tetrahydrofolate availability for nucleotide synthesis.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme is inhibited by methotrexate?",
+        "accept": [
+          "DHFR",
+          "dihydrofolate reductase"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-002",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Alkylating agents",
+      "q": "Cisplatin exerts cytotoxicity mainly by:",
+      "options": [
+        "Forming DNA cross-links",
+        "Blocking beta-tubulin assembly",
+        "Inhibiting aromatase",
+        "Blocking folate transport"
+      ],
+      "answer": 0,
+      "explain": "Cisplatin forms DNA adducts and cross-links that interfere with replication and transcription.",
+      "verified": false,
+      "open": {
+        "q": "How does cisplatin damage tumour cells?",
+        "accept": [
+          "DNA cross-link formation",
+          "formation of platinum-DNA adducts"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-003",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Microtubule inhibitors",
+      "q": "Vincristine inhibits cell division mainly by:",
+      "options": [
+        "Disrupting microtubule polymerisation",
+        "Inhibiting DNA topoisomerase II",
+        "Blocking thymidylate synthase",
+        "Inhibiting dihydrofolate reductase"
+      ],
+      "answer": 0,
+      "explain": "Vinca alkaloids bind tubulin and inhibit microtubule assembly, disrupting mitotic spindle formation.",
+      "verified": false,
+      "open": {
+        "q": "What cellular structure is disrupted by vincristine?",
+        "accept": [
+          "microtubule assembly",
+          "mitotic spindle microtubules"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-004",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Anthracyclines",
+      "q": "Doxorubicin can cause dose-related cardiotoxicity and also acts partly through:",
+      "options": [
+        "DNA intercalation and topoisomerase II inhibition",
+        "Selective beta-1 receptor blockade",
+        "Inhibition of bacterial RNA polymerase",
+        "Direct inhibition of HMG-CoA reductase"
+      ],
+      "answer": 0,
+      "explain": "Anthracyclines intercalate DNA, inhibit topoisomerase II and generate reactive oxygen species; cardiotoxicity is an important class concern.",
+      "verified": false,
+      "open": {
+        "q": "Which mechanisms contribute to doxorubicin cytotoxicity?",
+        "accept": [
+          "DNA intercalation and topoisomerase II inhibition",
+          "topoisomerase II inhibition"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-005",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Targeted therapy",
+      "q": "Imatinib is used in BCR-ABL-positive chronic myeloid leukaemia because it:",
+      "options": [
+        "Inhibits the abnormal BCR-ABL tyrosine kinase",
+        "Blocks DNA gyrase",
+        "Activates p-glycoprotein",
+        "Inhibits all microtubule formation"
+      ],
+      "answer": 0,
+      "explain": "Imatinib is a targeted tyrosine kinase inhibitor that blocks BCR-ABL signalling.",
+      "verified": false,
+      "open": {
+        "q": "Which molecular target is inhibited by imatinib in chronic myeloid leukaemia?",
+        "accept": [
+          "BCR-ABL",
+          "BCR-ABL tyrosine kinase"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cancer pharmacology",
+      "q": "A major reason many cytotoxic chemotherapy drugs cause myelosuppression is that they:",
+      "options": [
+        "Damage rapidly dividing haematopoietic precursor cells",
+        "Selectively target only malignant cells",
+        "Block mature erythrocyte haemoglobin",
+        "Inhibit renal filtration"
+      ],
+      "answer": 0,
+      "explain": "Many cytotoxic agents affect rapidly dividing normal tissues, including bone-marrow precursor cells, leading to myelosuppression.",
+      "verified": false,
+      "open": {
+        "q": "Why can cytotoxic chemotherapy cause myelosuppression?",
+        "accept": [
+          "injury to rapidly dividing marrow precursors",
+          "damage to haematopoietic progenitor cells"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-007",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Chemotherapy scheduling",
+      "q": "Chemotherapy given before definitive surgery to reduce tumour size is described as:",
+      "options": [
+        "Neoadjuvant therapy",
+        "Adjuvant therapy",
+        "Palliative care only",
+        "Maintenance immunisation"
+      ],
+      "answer": 0,
+      "explain": "Neoadjuvant treatment is administered before the primary local treatment, often to reduce tumour burden or improve operability.",
+      "verified": false,
+      "open": {
+        "q": "What is chemotherapy given before surgery called?",
+        "accept": [
+          "neoadjuvant chemotherapy",
+          "preoperative systemic therapy"
+        ]
+      }
+    },
+    {
+      "id": "phchm-2026-008",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Clinical pharmacology",
+      "q": "A patient receiving cytotoxic chemotherapy develops fever with severe neutropenia. This is concerning primarily because:",
+      "options": [
+        "Neutropenia increases the risk of serious infection",
+        "Chemotherapy prevents all bacterial growth",
+        "Neutropenia causes immediate haemolysis in every patient",
+        "Fever indicates tumour response only"
+      ],
+      "answer": 0,
+      "explain": "Neutropenia can impair host defence and fever in this setting requires urgent clinical assessment for infection.",
+      "verified": false,
+      "open": {
+        "q": "Why is fever during severe chemotherapy-associated neutropenia a high-risk finding?",
+        "accept": [
+          "risk of serious infection",
+          "febrile neutropenia"
+        ]
+      }
+    }
+  ]
+}
