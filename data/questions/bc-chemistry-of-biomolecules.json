@@ -1853,7 +1853,13 @@
       ],
       "answer": 0,
       "explain": "Mutarotation is the gradual change in optical rotation as alpha- and beta-anomers interconvert in aqueous solution through the small open-chain population. The equilibrium mixture has a characteristic constant rotation; it does not involve conversion between D and L series or cleavage of glucose.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A solution containing glucose is allowed to stand until the optical rotation becomes constant. Which process accounts for the change in optical rotation?",
+        "accept": [
+          "interconversion of alpha and beta anomers through the open-chain form"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-077",
@@ -1869,7 +1875,13 @@
       ],
       "answer": 1,
       "explain": "An aldose carbonyl reacts with an internal hydroxyl group to form a hemiacetal; a ketose forms a hemiketal. This cyclisation creates the anomeric carbon, which can adopt alpha or beta configuration. A full acetal/ketal requires replacement of the anomeric hydroxyl by another substituent.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A monosaccharide forms a cyclic structure when its carbonyl group reacts intramolecularly with a hydroxyl group. What type of functional derivative is produced?",
+        "accept": [
+          "a hemiacetal or hemiketal"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-078",
@@ -1885,7 +1897,13 @@
       ],
       "answer": 2,
       "explain": "In a glycoside, the anomeric hydroxyl is replaced by an -OR group, producing an acetal (or ketal) linkage. The anomeric centre is therefore locked and cannot readily open to the carbonyl form responsible for reducing behaviour. Glycosides may contain one sugar unit.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which feature distinguishes a glycoside from a reducing monosaccharide?",
+        "accept": [
+          "its anomeric hydroxyl is replaced by a group forming an acetal linkage"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-079",
@@ -1901,7 +1919,13 @@
       ],
       "answer": 3,
       "explain": "The branching enzyme creates alpha-1,6 linkages by transferring a segment of an alpha-1,4 chain to a new position. Reduced branching produces less-branched glycogen with longer chains and fewer non-reducing ends, limiting the number of sites available for rapid synthesis and breakdown.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient has a defect in the enzyme that adds glucose residues at alpha-1,6 branch points during glycogen synthesis. Which structural consequence is expected?",
+        "accept": [
+          "glycogen will contain fewer branch points and longer outer chains"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-080",
@@ -1917,7 +1941,13 @@
       ],
       "answer": 0,
       "explain": "Starch contains alpha-1,4 and alpha-1,6 linkages that human amylases and debranching enzymes can digest. Cellulose is built from glucose joined by beta-1,4 linkages; humans lack cellulase, so cellulose passes largely as dietary fibre.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Why can humans digest starch but not cellulose efficiently?",
+        "accept": [
+          "humans lack enzymes that hydrolyse the beta-1,4 linkages of cellulose"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-081",
@@ -1933,7 +1963,13 @@
       ],
       "answer": 1,
       "explain": "Proteoglycans consist of a core protein bearing one or more long, usually unbranched glycosaminoglycan chains. Their highly charged sugars attract water and contribute to the hydrated extracellular matrix. This differs from the shorter, often branched oligosaccharides typical of many glycoproteins.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which statement best describes the carbohydrate component of a proteoglycan?",
+        "accept": [
+          "long glycosaminoglycan chains attached to a core protein"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-082",
@@ -1949,7 +1985,13 @@
       ],
       "answer": 2,
       "explain": "The H antigen is the precursor structure on which A- or B-specific sugars are added by the corresponding glycosyltransferases. Without H substance, A and B antigens cannot be expressed normally; this is the biochemical basis of the Bombay phenotype.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A mutation prevents formation of the carbohydrate antigen that serves as the H substance on red cells. Which blood-group feature is directly affected?",
+        "accept": [
+          "expression of a and b antigens, because h substance is their precursor"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-083",
@@ -1965,7 +2007,13 @@
       ],
       "answer": 3,
       "explain": "Iodine adds across carbon-carbon double bonds. The iodine value is the grams of iodine absorbed by 100 g of fat, so a higher value indicates more double bonds and greater unsaturation. It does not directly measure hydrolysis or chain length.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A fat sample has a high iodine value compared with another sample of the same mass. What does this indicate?",
+        "accept": [
+          "a greater degree of carbon-carbon double-bond unsaturation"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-084",
@@ -1981,7 +2029,13 @@
       ],
       "answer": 0,
       "explain": "Cis double bonds introduce kinks into hydrocarbon chains. These bends prevent the molecules from packing as tightly as saturated chains, weakening intermolecular interactions and lowering the temperature needed to disrupt the ordered structure. This is why many unsaturated oils are liquid at room temperature.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Two triacylglycerol samples contain fatty acids of similar chain length. One is richer in cis-unsaturated fatty acids. Why does it generally have a lower melting point?",
+        "accept": [
+          "cis double bonds introduce bends that reduce close packing"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-085",
@@ -1997,7 +2051,13 @@
       ],
       "answer": 1,
       "explain": "Saponification is alkaline hydrolysis of the ester bonds in triacylglycerols. It releases glycerol and fatty-acid carboxylate salts, which are soaps. Acid hydrolysis can release free fatty acids, but alkaline conditions convert them to their salts.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "During alkaline hydrolysis of a triacylglycerol, which products are formed?",
+        "accept": [
+          "glycerol and salts of fatty acids"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-086",
@@ -2013,7 +2073,13 @@
       ],
       "answer": 2,
       "explain": "Catalytic hydrogenation adds hydrogen across carbon-carbon double bonds, increasing saturation and usually raising the melting point. Partial hydrogenation leaves some double bonds and can cause cis-to-trans isomerisation, depending on conditions.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A manufacturer partially hydrogenates an unsaturated vegetable oil. Which chemical change is intended?",
+        "accept": [
+          "addition of hydrogen across some carbon-carbon double bonds"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-087",
@@ -2029,7 +2095,13 @@
       ],
       "answer": 3,
       "explain": "Waxes are esters of long-chain fatty acids with long-chain monohydric alcohols other than glycerol. Triacylglycerols instead contain three fatty acids esterified to the three hydroxyl groups of glycerol. Waxes commonly have protective and water-resistant functions.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which structural feature identifies a wax rather than a triacylglycerol?",
+        "accept": [
+          "a fatty acid esterified to a long-chain monohydric alcohol"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-088",
@@ -2045,7 +2117,13 @@
       ],
       "answer": 0,
       "explain": "The backbone is the key distinction: glycerophospholipids are built on glycerol, while sphingophospholipids are built on sphingosine, an amino alcohol. Both classes contain phosphate-containing polar head groups and hydrophobic regions, making them amphipathic membrane lipids.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which statement correctly distinguishes a glycerophospholipid from a sphingophospholipid?",
+        "accept": [
+          "glycerophospholipids use glycerol as the backbone, whereas sphingophospholipids use sphingosine"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-089",
@@ -2061,7 +2139,13 @@
       ],
       "answer": 1,
       "explain": "A cerebroside is a glycosphingolipid consisting of ceramide (sphingosine plus a fatty acid) linked to one sugar, commonly glucose or galactose. Sphingomyelin has a phosphocholine or phosphoethanolamine head group instead of a single sugar.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A membrane lipid contains sphingosine, one fatty acid and a single monosaccharide head group. Which class does it belong to?",
+        "accept": [
+          "cerebroside"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-090",
@@ -2077,7 +2161,13 @@
       ],
       "answer": 2,
       "explain": "Gangliosides are complex glycosphingolipids whose oligosaccharide head groups contain one or more sialic acid residues. Cerebrosides have a much simpler head group consisting of a single monosaccharide. These carbohydrate differences contribute to cell recognition and membrane signalling.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which feature distinguishes a ganglioside from a cerebroside?",
+        "accept": [
+          "gangliosides contain one or more sialic acid residues in a complex oligosaccharide head group"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-091",
@@ -2093,7 +2183,13 @@
       ],
       "answer": 3,
       "explain": "Phosphatidylcholine, also called lecithin, is a glycerophospholipid whose polar head group is choline. The phosphate links the diacylglycerol portion to choline through a phosphodiester bond. The other named phospholipids have serine, inositol or glycerol-containing head groups.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which phospholipid is formed when phosphatidic acid is linked to choline through a phosphodiester bond?",
+        "accept": [
+          "phosphatidylcholine"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-092",
@@ -2109,7 +2205,13 @@
       ],
       "answer": 0,
       "explain": "Cardiolipin (diphosphatidylglycerol) is enriched in the inner mitochondrial membrane. Its unusual structure and interactions help stabilise respiratory-chain complexes and other proteins involved in oxidative phosphorylation. It is not the major storage form of cholesterol or a sphingolipid.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient with impaired phospholipid synthesis has reduced production of a lipid that is abundant in the inner mitochondrial membrane and supports respiratory-chain organisation. Which lipid is most relevant?",
+        "accept": [
+          "cardiolipin"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-093",
@@ -2125,7 +2227,13 @@
       ],
       "answer": 1,
       "explain": "Eicosanoids are locally acting lipid mediators derived mainly from 20-carbon polyunsaturated fatty acids such as arachidonic acid. The group includes prostaglandins, thromboxanes and leukotrienes, which regulate processes including inflammation, vascular tone and platelet function.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which description best fits an eicosanoid?",
+        "accept": [
+          "a signalling molecule derived from 20-carbon polyunsaturated fatty acids"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-094",
@@ -2141,7 +2249,13 @@
       ],
       "answer": 2,
       "explain": "Cyclooxygenase converts arachidonic acid into intermediates used to form prostaglandins and thromboxanes. Leukotrienes are produced through the lipoxygenase pathway, so cyclooxygenase inhibition does not directly block their synthesis.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A drug inhibits cyclooxygenase activity. Which mediator synthesis is most directly reduced?",
+        "accept": [
+          "prostaglandins and thromboxanes"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-095",
@@ -2157,7 +2271,13 @@
       ],
       "answer": 3,
       "explain": "Cholesterol has one polar hydroxyl group, which can orient near the aqueous surface, and a largely hydrophobic fused-ring structure with a hydrocarbon tail that associates with membrane interiors. This amphipathic character allows it to fit between phospholipids in membranes.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Why is cholesterol classified as an amphipathic lipid?",
+        "accept": [
+          "it has a small polar hydroxyl group and a large hydrophobic steroid nucleus and hydrocarbon tail"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-096",
@@ -2173,7 +2293,13 @@
       ],
       "answer": 0,
       "explain": "Sphingomyelin is a sphingophospholipid with a phosphocholine (or sometimes phosphoethanolamine) head group. Cerebrosides carry a single sugar, gangliosides carry sialic-acid-containing oligosaccharides, and cardiolipin is a glycerophospholipid.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which pair correctly matches a sphingolipid with its characteristic polar head group?",
+        "accept": [
+          "sphingomyelin — phosphocholine"
+        ]
+      }
     },
     {
       "id": "bc-chemistry-of-biomolecules-097",
@@ -2189,7 +2315,13 @@
       ],
       "answer": 1,
       "explain": "Triacylglycerols are neutral, highly hydrophobic storage lipids with no substantial polar head group. They therefore coalesce into oil droplets rather than forming bilayers. Amphipathic phospholipids, by contrast, have polar heads and hydrophobic tails and readily form bilayers in aqueous environments.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which feature explains why triacylglycerols are stored as neutral lipid droplets rather than forming bilayers in water?",
+        "accept": [
+          "they are predominantly non-polar and lack a substantial hydrophilic head group"
+        ]
+      }
     }
   ]
 }
