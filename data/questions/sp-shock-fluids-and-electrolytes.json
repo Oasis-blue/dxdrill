@@ -9,9 +9,9 @@
       "q": "A trauma patient is pale, tachycardic and hypotensive after a major bleed. The primary physiological problem is:",
       "options": [
         "Reduced circulating blood volume",
-        "Increased systemic vascular resistance alone",
-        "Excess total body water",
-        "Primary respiratory alkalosis"
+        "Reduced myocardial contractility",
+        "Severe distributive vasodilation",
+        "Obstructed ventricular filling"
       ],
       "answer": 0,
       "explain": "Haemorrhage reduces circulating volume and venous return, lowering stroke volume and cardiac output. Compensatory tachycardia and vasoconstriction occur, but ongoing blood loss requires haemorrhage control and resuscitation.",
@@ -31,12 +31,12 @@
       "sub": "Fluid resuscitation",
       "q": "In a patient with suspected major haemorrhage, initial fluid therapy should prioritise:",
       "options": [
+        "Large-volume hypotonic fluid without blood",
         "Early blood product resuscitation and haemorrhage control",
-        "Large volumes of hypotonic dextrose",
-        "Colloid infusion without blood products",
-        "Oral fluids while awaiting imaging"
+        "Colloid infusion without haemorrhage control",
+        "Oral fluid while bleeding continues"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "In major haemorrhage, control of bleeding and early blood component resuscitation are central. Excessive crystalloid can worsen dilutional coagulopathy, hypothermia and tissue oedema.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Electrolytes",
       "q": "A patient receiving repeated blood transfusions develops perioral tingling and a prolonged QT interval. Which electrolyte disturbance should be considered?",
       "options": [
-        "Hypocalcaemia",
         "Hypercalcaemia",
         "Hypermagnesaemia",
+        "Hypocalcaemia",
         "Hyperphosphataemia"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Citrate in stored blood binds ionised calcium. Large-volume transfusion can cause hypocalcaemia, which may impair myocardial function and coagulation.",
       "verified": false,
       "open": {
@@ -77,12 +77,12 @@
       "sub": "Shock monitoring",
       "q": "Which parameter is a useful bedside indicator of organ perfusion during resuscitation?",
       "options": [
-        "Urine output",
-        "Hair growth rate",
-        "Nail-bed pigmentation",
-        "Daily height measurement"
+        "Mean arterial pressure",
+        "Serum lactate concentration",
+        "Capillary refill time",
+        "Urine output"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Urine output reflects renal perfusion and is commonly monitored during shock resuscitation alongside mental state, pulse, blood pressure, lactate and capillary refill.",
       "verified": false,
       "open": {
@@ -100,9 +100,9 @@
       "q": "A rising serum lactate in a shocked patient most commonly suggests:",
       "options": [
         "Tissue hypoperfusion and anaerobic metabolism",
-        "Improved oxygen delivery to tissues",
-        "Primary respiratory alkalosis",
-        "Isolated renal bicarbonate retention"
+        "Increased oxygen delivery to tissues",
+        "Reduced hepatic lactate clearance only",
+        "Primary respiratory alkalosis"
       ],
       "answer": 0,
       "explain": "Inadequate oxygen delivery promotes anaerobic metabolism and lactate production. Lactate trends can help assess response, but must be interpreted with the clinical picture and other causes of hyperlactataemia.",
