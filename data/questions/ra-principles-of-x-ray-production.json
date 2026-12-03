@@ -8,12 +8,12 @@
       "sub": "X-ray tube",
       "q": "In an X-ray tube, the principal source of electrons is the:",
       "options": [
+        "Heated cathode filament",
         "Rotating anode disc",
         "Collimator blades",
-        "Heated cathode filament",
         "Image receptor"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Thermionic emission from the heated cathode filament releases electrons, which are accelerated across the tube towards the anode target.",
       "verified": false,
       "open": {
@@ -32,11 +32,11 @@
       "q": "Most diagnostic X-rays produced when high-speed electrons strike the target arise from:",
       "options": [
         "Nuclear fission reactions",
+        "Bremsstrahlung interactions",
         "Radioactive iodine decay",
-        "Magnetic resonance transitions",
-        "Bremsstrahlung interactions"
+        "Magnetic resonance transitions"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Bremsstrahlung radiation is produced when accelerated electrons are decelerated in the electric field of target nuclei. Characteristic radiation also contributes to the X-ray spectrum.",
       "verified": false,
       "open": {
@@ -54,12 +54,12 @@
       "sub": "Image quality",
       "q": "Increasing the tube voltage (kVp), with other factors held constant, generally increases the:",
       "options": [
-        "Higher beam energy and penetration",
         "Smaller focal spot and faster anode rotation",
         "Greater bone density and tissue mass",
+        "Higher beam energy and penetration",
         "Longer exposure and larger detector pixels"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Higher kVp increases the energy and penetrating ability of the X-ray beam and also affects image contrast. Exposure settings must be selected to balance image quality and dose.",
       "verified": false,
       "open": {
@@ -78,11 +78,11 @@
       "q": "The primary purpose of collimation is to:",
       "options": [
         "Increase scatter reaching the detector",
-        "Limit the exposed field",
         "Magnify anatomical structures uniformly",
-        "Convert the beam into ultrasound"
+        "Convert the beam into ultrasound",
+        "Limit the exposed field"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Collimation limits the irradiated field, reducing unnecessary patient exposure and scatter radiation while improving image contrast.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "X-ray interactions",
       "q": "The photoelectric effect is more likely when X-ray photons interact with:",
       "options": [
+        "Inner-shell electron absorption",
         "Neutron capture by the nucleus",
         "Tissue heating by acoustic waves",
-        "Inner-shell electron absorption",
         "Alignment of water dipoles"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "In the photoelectric effect, an incident photon transfers all its energy to a bound electron, ejecting it. The probability increases with higher atomic number and lower photon energy.",
       "verified": false,
       "open": {
@@ -113,6 +113,446 @@
         "accept": [
           "it is completely absorbed",
           "all photon energy is transferred to an electron"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-006",
+      "type": "mcq",
+      "level": 2,
+      "sub": "X-ray production",
+      "q": "Diagnostic X-rays are produced when high-speed electrons:",
+      "options": [
+        "Pass through the patient without interaction",
+        "Are suddenly decelerated at the anode target",
+        "Combine with neutrons in the cathode",
+        "Are emitted from the collimator"
+      ],
+      "answer": 1,
+      "explain": "X-rays are generated mainly when high-speed electrons from the cathode are decelerated in the anode target (bremsstrahlung) or interact with inner-shell electrons (characteristic radiation).",
+      "verified": false,
+      "open": {
+        "q": "Diagnostic X-rays are produced when high-speed electrons:",
+        "accept": [
+          "are suddenly decelerated at the anode target"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-007",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cathode",
+      "q": "The cathode of an X-ray tube contains a filament that:",
+      "options": [
+        "Absorbs all scattered radiation",
+        "Produces characteristic X-rays directly",
+        "Emits electrons by thermionic emission",
+        "Measures the exposure"
+      ],
+      "answer": 2,
+      "explain": "Heating the tungsten filament causes thermionic emission of electrons, which are accelerated toward the positive anode.",
+      "verified": false,
+      "open": {
+        "q": "The cathode of an X-ray tube contains a filament that:",
+        "accept": [
+          "emits electrons by thermionic emission"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-008",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Anode",
+      "q": "The anode in a conventional X-ray tube is usually made of tungsten because tungsten has:",
+      "options": [
+        "Low atomic number and low density",
+        "A low melting point",
+        "High electrical resistance only",
+        "High atomic number and high melting point"
+      ],
+      "answer": 3,
+      "explain": "Tungsten has a high atomic number, high melting point and good thermal properties, making it suitable for efficient X-ray production.",
+      "verified": false,
+      "open": {
+        "q": "The anode in a conventional X-ray tube is usually made of tungsten because tungsten has:",
+        "accept": [
+          "high atomic number and high melting point"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-009",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bremsstrahlung",
+      "q": "Bremsstrahlung radiation is produced when incident electrons:",
+      "options": [
+        "Are decelerated in the electric field of target nuclei",
+        "Displace K-shell electrons only",
+        "Pass through the filament",
+        "Are absorbed by the patient"
+      ],
+      "answer": 0,
+      "explain": "Bremsstrahlung ('braking') radiation results from deceleration of incident electrons near target nuclei and produces a continuous spectrum.",
+      "verified": false,
+      "open": {
+        "q": "Bremsstrahlung radiation is produced when incident electrons:",
+        "accept": [
+          "are decelerated in the electric field of target nuclei"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Characteristic radiation",
+      "q": "Characteristic X-rays are produced when:",
+      "options": [
+        "An electron is slowed near a nucleus without shell interaction",
+        "An outer-shell electron fills an inner-shell vacancy",
+        "A neutron leaves the nucleus",
+        "The filament is heated"
+      ],
+      "answer": 1,
+      "explain": "An incident electron ejects an inner-shell electron; an outer-shell electron falls into the vacancy and emits an X-ray with energy characteristic of the target element.",
+      "verified": false,
+      "open": {
+        "q": "Characteristic X-rays are produced when:",
+        "accept": [
+          "an outer-shell electron fills an inner-shell vacancy"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Tube voltage",
+      "q": "Increasing tube potential (kVp) generally increases:",
+      "options": [
+        "The focal spot size only",
+        "The number of anode rotations only",
+        "The maximum and average energy of the X-ray photons",
+        "The patient's intrinsic contrast"
+      ],
+      "answer": 2,
+      "explain": "Higher kVp accelerates electrons to greater kinetic energy, increasing maximum photon energy and generally increasing beam penetration.",
+      "verified": false,
+      "open": {
+        "q": "Increasing tube potential (kVp) generally increases:",
+        "accept": [
+          "the maximum and average energy of the x-ray photons"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Tube current",
+      "q": "Increasing tube current (mA) while keeping exposure time and kVp constant increases:",
+      "options": [
+        "The maximum photon energy",
+        "The speed of light",
+        "The atomic number of the target",
+        "The number of X-ray photons produced"
+      ],
+      "answer": 3,
+      "explain": "Tube current controls the number of electrons striking the anode per unit time and therefore the quantity of X-ray photons.",
+      "verified": false,
+      "open": {
+        "q": "Increasing tube current (mA) while keeping exposure time and kVp constant increases:",
+        "accept": [
+          "the number of x-ray photons produced"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Exposure time",
+      "q": "The product of tube current and exposure time is:",
+      "options": [
+        "mAs",
+        "kVp",
+        "HVL",
+        "DLP"
+      ],
+      "answer": 0,
+      "explain": "mAs is the product of tube current and exposure time and is a major determinant of X-ray photon quantity.",
+      "verified": false,
+      "open": {
+        "q": "The product of tube current and exposure time is:",
+        "accept": [
+          "mas"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Filtration",
+      "q": "Added filtration in an X-ray beam primarily removes:",
+      "options": [
+        "All high-energy photons",
+        "Low-energy photons",
+        "Characteristic radiation only",
+        "Scattered photons from the detector"
+      ],
+      "answer": 1,
+      "explain": "Filtration preferentially removes low-energy photons that would be absorbed by the patient and contribute little to image formation.",
+      "verified": false,
+      "open": {
+        "q": "Added filtration in an X-ray beam primarily removes:",
+        "accept": [
+          "low-energy photons"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Half-value layer",
+      "q": "The half-value layer is the thickness of an absorber that reduces beam intensity to:",
+      "options": [
+        "One quarter",
+        "One tenth",
+        "One half",
+        "Zero"
+      ],
+      "answer": 2,
+      "explain": "HVL measures beam quality or penetrating ability and is defined as the absorber thickness that reduces intensity to 50% of its initial value.",
+      "verified": false,
+      "open": {
+        "q": "The half-value layer is the thickness of an absorber that reduces beam intensity to:",
+        "accept": [
+          "one half"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Collimation",
+      "q": "Collimation reduces patient dose mainly by:",
+      "options": [
+        "Increasing tube current",
+        "Increasing scatter production",
+        "Removing the anode",
+        "Restricting the X-ray field to the area of interest"
+      ],
+      "answer": 3,
+      "explain": "Collimation limits the irradiated volume, reducing tissue exposure and scatter radiation while often improving image contrast.",
+      "verified": false,
+      "open": {
+        "q": "Collimation reduces patient dose mainly by:",
+        "accept": [
+          "restricting the x-ray field to the area of interest"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Scatter radiation",
+      "q": "The principal interaction responsible for scatter radiation in diagnostic imaging is:",
+      "options": [
+        "Compton scattering",
+        "Photoelectric absorption",
+        "Pair production",
+        "Nuclear fission"
+      ],
+      "answer": 0,
+      "explain": "Compton interactions deflect photons and transfer part of their energy to electrons, producing scattered radiation that can reduce image contrast.",
+      "verified": false,
+      "open": {
+        "q": "The principal interaction responsible for scatter radiation in diagnostic imaging is:",
+        "accept": [
+          "compton scattering"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Photoelectric effect",
+      "q": "The photoelectric effect is more likely at:",
+      "options": [
+        "Higher photon energies and lower atomic numbers",
+        "Lower photon energies and higher atomic numbers",
+        "All energies equally",
+        "Only in air"
+      ],
+      "answer": 1,
+      "explain": "Photoelectric absorption is favoured by lower photon energy and higher atomic number, contributing to subject contrast and increased absorption in bone.",
+      "verified": false,
+      "open": {
+        "q": "The photoelectric effect is more likely at:",
+        "accept": [
+          "lower photon energies and higher atomic numbers"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Inverse square law",
+      "q": "If the distance from an X-ray source is doubled, beam intensity becomes approximately:",
+      "options": [
+        "One half",
+        "Twice as high",
+        "One quarter",
+        "Four times as high"
+      ],
+      "answer": 2,
+      "explain": "For a point source, intensity varies inversely with the square of distance; doubling distance reduces intensity to one quarter.",
+      "verified": false,
+      "open": {
+        "q": "If the distance from an X-ray source is doubled, beam intensity becomes approximately:",
+        "accept": [
+          "one quarter"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Focal spot",
+      "q": "A smaller focal spot generally improves:",
+      "options": [
+        "Patient thickness",
+        "Beam energy",
+        "Detector sensitivity",
+        "Spatial resolution"
+      ],
+      "answer": 3,
+      "explain": "A smaller effective focal spot reduces geometric unsharpness and improves spatial resolution, although it limits heat loading.",
+      "verified": false,
+      "open": {
+        "q": "A smaller focal spot generally improves:",
+        "accept": [
+          "spatial resolution"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Grid",
+      "q": "An anti-scatter grid is placed between the patient and detector to:",
+      "options": [
+        "Absorb scattered photons before they reach the detector",
+        "Increase scatter production",
+        "Increase patient motion",
+        "Remove low-energy primary photons only"
+      ],
+      "answer": 0,
+      "explain": "The grid preferentially absorbs obliquely travelling scattered photons, improving image contrast but requiring increased exposure.",
+      "verified": false,
+      "open": {
+        "q": "An anti-scatter grid is placed between the patient and detector to:",
+        "accept": [
+          "absorb scattered photons before they reach the detector"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Digital detector",
+      "q": "In digital radiography, detector exposure is commonly related to:",
+      "options": [
+        "The patient's blood pressure",
+        "The amount of X-ray energy reaching the detector",
+        "The focal length of the lens",
+        "The number of visible light bulbs"
+      ],
+      "answer": 1,
+      "explain": "Digital detectors convert incident X-ray energy into a signal used to create the image; exposure indicators help monitor detector exposure.",
+      "verified": false,
+      "open": {
+        "q": "In digital radiography, detector exposure is commonly related to:",
+        "accept": [
+          "the amount of x-ray energy reaching the detector"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Radiation dose",
+      "q": "The SI unit of absorbed radiation dose is the:",
+      "options": [
+        "Sievert",
+        "Becquerel",
+        "Gray",
+        "Coulomb"
+      ],
+      "answer": 2,
+      "explain": "The gray (Gy) is the SI unit of absorbed dose, equal to one joule of radiation energy absorbed per kilogram of matter.",
+      "verified": false,
+      "open": {
+        "q": "The SI unit of absorbed radiation dose is the:",
+        "accept": [
+          "gray"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-024",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Effective dose",
+      "q": "The sievert is used to express:",
+      "options": [
+        "Absorbed energy only without weighting",
+        "Radioactive activity",
+        "Tube current",
+        "Equivalent or effective radiation dose accounting for biological weighting"
+      ],
+      "answer": 3,
+      "explain": "The sievert incorporates radiation and tissue weighting factors to estimate biological risk, unlike absorbed dose measured in gray.",
+      "verified": false,
+      "open": {
+        "q": "The sievert is used to express:",
+        "accept": [
+          "equivalent or effective radiation dose accounting for biological weighting"
+        ]
+      }
+    },
+    {
+      "id": "ra-principles-of-x-ray-production-025",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ALARA",
+      "q": "The ALARA principle means radiation exposure should be:",
+      "options": [
+        "As low as reasonably achievable",
+        "As large as radiologically acceptable",
+        "Always equal to the maximum permitted dose",
+        "Avoided only in children"
+      ],
+      "answer": 0,
+      "explain": "ALARA requires minimising radiation exposure consistent with obtaining the necessary diagnostic information, using justification and optimisation.",
+      "verified": false,
+      "open": {
+        "q": "The ALARA principle means radiation exposure should be:",
+        "accept": [
+          "as low as reasonably achievable"
         ]
       }
     }
