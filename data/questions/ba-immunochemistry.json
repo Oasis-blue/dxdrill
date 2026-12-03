@@ -8,20 +8,18 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "What is the basic four-chain polypeptide monomer structure of an immunoglobulin molecule?",
       "options": [
-        "Two identical heavy chains and two identical light chains",
         "Four identical heavy chains",
         "One heavy chain and three light chains",
+        "Two heavy and two light chains",
         "Two alpha chains and two beta chains"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A standard monomeric immunoglobulin consists of two identical heavy chains (~50-70 kDa) and two identical light chains (~25 kDa) held together by interchain disulfide bonds and non-covalent interactions, forming a Y-shaped molecule with two antigen-binding (Fab) regions and one crystallizable (Fc) stem.",
       "verified": false,
       "open": {
-        "q": "How many heavy chains and how many light chains make up a standard immunoglobulin monomer?",
+        "q": "What is the basic four-chain polypeptide monomer structure of an immunoglobulin molecule?",
         "accept": [
-          "Two heavy chains and two light chains",
-          "2 heavy and 2 light chains",
-          "Two heavy and two light"
+          "two heavy and two light chains"
         ]
       }
     },
@@ -32,20 +30,18 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "Which two light-chain isotypes exist in human immunoglobulins, and how are they distributed within a single antibody molecule?",
       "options": [
+        "Two κ chains or two λ chains",
         "Alpha and beta chains, both in one antibody",
-        "Two kappa chains or two lambda chains, but not a mixture",
         "Gamma and mu chains in each Fab arm",
         "Epsilon and delta chains linked only by peptide bonds"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Humans have kappa and lambda light chains (~60% kappa and ~40% lambda in serum); within any single immunoglobulin molecule, both light chains are of the same isotype (either both kappa or both lambda).",
       "verified": false,
       "open": {
-        "q": "Name the two light-chain isotypes found in human immunoglobulins.",
+        "q": "Which two light-chain isotypes exist in human immunoglobulins, and how are they distributed within a single antibody molecule?",
         "accept": [
-          "Kappa and lambda",
-          "Lambda and kappa",
-          "Kappa, lambda"
+          "two κ chains or two λ chains"
         ]
       }
     },
@@ -58,17 +54,18 @@
       "options": [
         "IgA",
         "IgM",
-        "IgG",
-        "IgE"
+        "IgE",
+        "IgG"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "IgG is the predominant serum immunoglobulin, has a long serum half-life (~21 days for IgG1/IgG2/IgG4 due to neonatal Fc receptor [FcRn] recycling), activates complement (IgG1, IgG3), opsonizes microbes, and is the only class actively transported across the placenta.",
       "verified": false,
       "open": {
-        "q": "Which immunoglobulin class is the most abundant in human serum and crosses the placenta?",
+        "q": "Which human immunoglobulin class (isotype) is the most abundant in normal adult serum (~70-75% of total serum Ig), crosses the placenta via FcRn, and provides secondary immune memory?",
         "accept": [
           "IgG",
-          "Immunoglobulin G"
+          "Immunoglobulin G",
+          "igg"
         ]
       }
     },
@@ -80,17 +77,18 @@
       "q": "Which immunoglobulin class is the primary antibody of mucosal secretions (saliva, tears, colostrum, breast milk, respiratory and intestinal mucus) and exists as a dimer joined by a J-chain with a secretory component?",
       "options": [
         "IgD",
+        "IgA",
         "IgE",
-        "IgG",
-        "IgA"
+        "IgG"
       ],
-      "answer": 3,
+      "answer": 1,
       "explain": "Secretory IgA (sIgA) is transported across epithelial cells via the polymeric immunoglobulin receptor (pIgR), retaining a cleaved portion of the receptor called the secretory component that shields it from proteolytic digestion in mucosal secretions.",
       "verified": false,
       "open": {
-        "q": "Name the polypeptide attached to secretory IgA during epithelial transcytosis that protects it from proteolysis in mucosal secretions.",
+        "q": "Which immunoglobulin class is the primary antibody of mucosal secretions (saliva, tears, colostrum, breast milk, respiratory and intestinal mucus) and exists as a dimer joined by a J-chain with a secretory component?",
         "accept": [
-          "Secretory component"
+          "Secretory component",
+          "iga"
         ]
       }
     },
@@ -101,19 +99,18 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "Why is pentameric IgM (joined by a J-chain) particularly efficient at activating the classical complement pathway despite having lower affinity per individual binding site than affinity-matured IgG?",
       "options": [
-        "Multivalent IgM engages multiple C1q heads when bound to antigen",
         "It crosses the placenta in high concentrations",
         "It binds directly to mast-cell Fc-epsilon-RI receptors",
-        "It lacks constant heavy-chain domains"
+        "It lacks constant heavy-chain domains",
+        "Multivalent IgM clusters C1q"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Activating C1q requires binding at least two globular heads of the C1q hexamer; a single pentameric IgM molecule bound to multivalent surface antigens can engage C1q effectively, whereas monomeric IgG requires multiple closely spaced IgG molecules.",
       "verified": false,
       "open": {
-        "q": "Which complement subcomponent binds to the Fc region of antigen-complexed IgM or IgG to initiate the classical complement pathway?",
+        "q": "Why is pentameric IgM (joined by a J-chain) particularly efficient at activating the classical complement pathway despite having lower affinity per individual binding site than affinity-matured IgG?",
         "accept": [
-          "C1q",
-          "C1"
+          "multivalent igm clusters c1q"
         ]
       }
     },
@@ -133,10 +130,11 @@
       "explain": "IgE has the lowest serum concentration and shortest free half-life (~2 days), but cell-bound IgE on mast cells/basophils persists for weeks to months; cross-linking of bound IgE by multivalent allergen triggers degranulation and release of histamine, leukotrienes, and prostaglandins.",
       "verified": false,
       "open": {
-        "q": "Which immunoglobulin class binds Fc-epsilon-RI on mast cells and basophils to mediate immediate allergic reactions?",
+        "q": "Which immunoglobulin class mediates Type I (immediate) hypersensitivity and allergic reactions by binding high-affinity Fc-epsilon-RI receptors on tissue mast cells and blood basophils?",
         "accept": [
           "IgE",
-          "Immunoglobulin E"
+          "Immunoglobulin E",
+          "ige"
         ]
       }
     },
@@ -147,19 +145,20 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "Which immunoglobulin isotype is co-expressed with surface IgM on the membrane of mature naive B lymphocytes as a B-cell antigen receptor (BCR)?",
       "options": [
+        "IgD",
         "IgE",
         "IgA",
-        "IgD",
         "IgG4"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Naive mature B cells display membrane-bound IgM and IgD on their surface, sharing identical antigen specificity via alternative splicing of VDJ to either C-mu or C-delta heavy-chain exons.",
       "verified": false,
       "open": {
-        "q": "Which membrane immunoglobulin is co-expressed with IgM on mature naive B cells?",
+        "q": "Which immunoglobulin isotype is co-expressed with surface IgM on the membrane of mature naive B lymphocytes as a B-cell antigen receptor (BCR)?",
         "accept": [
           "IgD",
-          "Immunoglobulin D"
+          "Immunoglobulin D",
+          "igd"
         ]
       }
     },
@@ -171,17 +170,18 @@
       "q": "How does papain digestion of an IgG molecule differ from pepsin digestion?",
       "options": [
         "Papain cleaves below the hinge region to yield two monovalent Fab fragments and one intact Fc fragment, whereas pepsin cleaves below the disulfide bonds in the hinge to yield one bivalent F(ab')2 fragment and degraded Fc peptides",
-        "Pepsin yields three identical Fab fragments",
         "Papain separates heavy chains from light chains without cleaving peptide bonds",
+        "Pepsin yields three identical Fab fragments",
         "Neither enzyme cleaves antibody molecules"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Papain cleaves N-terminal to the inter-heavy-chain disulfide bond (producing two Fab fragments and one Fc fragment), whereas pepsin cleaves C-terminal to the inter-chain disulfide bond, keeping both Fab arms linked as a bivalent F(ab')2 fragment while digesting the Fc region.",
       "verified": false,
       "open": {
-        "q": "Which proteolytic enzyme cleaves IgG beneath the inter-heavy-chain hinge disulfide bond to leave a bivalent F(ab')2 fragment?",
+        "q": "How does papain digestion of an IgG molecule differ from pepsin digestion?",
         "accept": [
-          "Pepsin"
+          "Pepsin",
+          "pepsin yields three identical fab fragments"
         ]
       }
     },
@@ -193,7 +193,7 @@
       "q": "Which enzymes (RAG1 and RAG2) initiate V(D)J recombination in developing B and T lymphocytes by introducing double-strand DNA breaks at recombination signal sequences (RSS)?",
       "options": [
         "DNA ligase IV and Artemis",
-        "Recombination-activating gene proteins RAG1 and RAG2",
+        "RAG1 and RAG2",
         "Activation-induced cytidine deaminase (AID)",
         "Terminal deoxynucleotidyl transferase (TdT) alone"
       ],
@@ -201,10 +201,9 @@
       "explain": "RAG1 and RAG2 form the V(D)J recombinase complex that nicks DNA adjacent to heptamer-spacer-nonamer RSS elements and forms hairpin coding ends, which are then opened by Artemis and joined by non-homologous end joining (XRCC4, DNA ligase IV).",
       "verified": false,
       "open": {
-        "q": "Name the two recombination-activating gene proteins that initiate V(D)J recombination in developing lymphocytes.",
+        "q": "Which enzymes (RAG1 and RAG2) initiate V(D)J recombination in developing B and T lymphocytes by introducing double-strand DNA breaks at recombination signal sequences (RSS)?",
         "accept": [
-          "RAG1 and RAG2",
-          "RAG-1 and RAG-2"
+          "rag1 and rag2"
         ]
       }
     },
@@ -216,18 +215,17 @@
       "q": "How does terminal deoxynucleotidyl transferase (TdT) increase junctional diversity during V(D)J rearrangement?",
       "options": [
         "Deletes constant-region exons",
-        "Adds non-templated nucleotides at V(D)J coding junctions",
         "Performs class switching in germinal centres",
-        "Methylates non-functional heavy-chain alleles"
+        "Methylates non-functional heavy-chain alleles",
+        "Adds non-templated bases at V(D)J junctions"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "TdT adds random nucleotides without a template at coding joints during heavy- and light-chain rearrangement, creating extensive junctional diversity in the hypervariable CDR3 antigen-binding loop.",
       "verified": false,
       "open": {
-        "q": "What enzyme adds non-templated N-nucleotides at V(D)J junctions to increase antibody and TCR diversity?",
+        "q": "How does terminal deoxynucleotidyl transferase (TdT) increase junctional diversity during V(D)J rearrangement?",
         "accept": [
-          "TdT",
-          "Terminal deoxynucleotidyl transferase"
+          "adds non-templated bases at v(d)j junctions"
         ]
       }
     },
@@ -240,18 +238,16 @@
       "options": [
         "DNA polymerase I",
         "RAG1",
-        "Activation-induced cytidine deaminase (AID)",
+        "Activation-induced cytidine deaminase",
         "Reverse transcriptase"
       ],
       "answer": 2,
       "explain": "AID deaminates cytosine (C) to uracil (U) in single-stranded DNA of immunoglobulin variable regions (driving somatic hypermutation and higher-affinity antibodies) and switch (S) regions (driving deletion/recombination to IgG, IgA, or IgE).",
       "verified": false,
       "open": {
-        "q": "Name the enzyme that deaminates cytosine to uracil in immunoglobulin genes to drive somatic hypermutation and class-switch recombination.",
+        "q": "Which enzyme is required for BOTH somatic hypermutation (affinity maturation) and class-switch recombination (isotype switching) in activated B cells within germinal centers?",
         "accept": [
-          "AID",
-          "Activation-induced cytidine deaminase",
-          "Activation-induced deaminase"
+          "activation-induced cytidine deaminase"
         ]
       }
     },
@@ -262,19 +258,18 @@
       "sub": "Genetic Generation of Antibody Diversity",
       "q": "A 9-month-old boy presents with recurrent severe bacterial sinopulmonary infections, absent serum IgG, IgA, and IgE, elevated or normal serum IgM, and lymph node germinal centers lacking class-switched B cells. Mutation in the gene encoding which enzyme causes Hyper-IgM syndrome type 2 (HIGM2)?",
       "options": [
+        "Activation-induced cytidine deaminase",
         "Bruton tyrosine kinase (BTK)",
         "Adenosine deaminase (ADA)",
-        "RAG2",
-        "Activation-induced cytidine deaminase (AID)"
+        "RAG2"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Hyper-IgM syndrome can result from X-linked CD40L (CD154) deficiency on T cells, CD40 deficiency on B cells, or autosomal recessive AID (AICDA) / UNG deficiency, blocking class-switch recombination so B cells produce only IgM.",
       "verified": false,
       "open": {
-        "q": "Which immunoglobulin class is typically elevated or normal while IgG, IgA, and IgE are markedly decreased in Hyper-IgM syndrome?",
+        "q": "A 9-month-old boy presents with recurrent severe bacterial sinopulmonary infections, absent serum IgG, IgA, and IgE, elevated or normal serum IgM, and lymph node germinal centers lacking class-switched B cells. Mutation in the gene encoding which enzyme causes Hyper-IgM syndrome type 2 (HIGM2)?",
         "accept": [
-          "IgM",
-          "Immunoglobulin M"
+          "activation-induced cytidine deaminase"
         ]
       }
     },
@@ -285,7 +280,7 @@
       "sub": "Antigen-Antibody Interactions and Affinity",
       "q": "Which non-covalent intermolecular forces mediate antigen-antibody binding at the paratope-epitope interface?",
       "options": [
-        "Hydrogen bonds, ionic interactions, hydrophobic forces and van der Waals forces",
+        "Non-covalent intermolecular forces",
         "Covalent peptide bonds formed during each binding event",
         "Phosphodiester bonds between antigen and Fab",
         "Glycosidic bonds between heavy and light chains"
@@ -294,10 +289,9 @@
       "explain": "Antigen-antibody binding is reversible and relies on complementary spatial topography enabling hydrogen bonding, electrostatic attractions, van der Waals contacts, and hydrophobic interactions (releasing ordered water molecules).",
       "verified": false,
       "open": {
-        "q": "Are antigen-antibody interactions in physiological complexes primarily covalent or non-covalent?",
+        "q": "Which non-covalent intermolecular forces mediate antigen-antibody binding at the paratope-epitope interface?",
         "accept": [
-          "Non-covalent",
-          "Noncovalent"
+          "non-covalent intermolecular forces"
         ]
       }
     },
@@ -309,17 +303,17 @@
       "q": "How does antibody affinity differ from antibody avidity?",
       "options": [
         "They are identical terms",
-        "Affinity: single-site strength; avidity: total multivalent binding strength",
         "Avidity measures only T-cell receptor binding",
+        "Affinity: one-site; avidity: total binding strength",
         "Affinity applies only to pentameric IgM"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "A pentameric IgM molecule may have modest intrinsic affinity per binding site early in an immune response, but its ten sites give high functional avidity when binding multivalent pathogens.",
       "verified": false,
       "open": {
-        "q": "What term describes the overall binding strength between a multivalent antibody and a multivalent antigen?",
+        "q": "How does antibody affinity differ from antibody avidity?",
         "accept": [
-          "Avidity"
+          "affinity: one-site; avidity: total binding strength"
         ]
       }
     },
@@ -330,20 +324,21 @@
       "sub": "Antigen-Antibody Interactions and Affinity",
       "q": "What is cross-reactivity in immunochemistry?",
       "options": [
-        "Binding to a different antigen with a similar epitope",
         "Antibody precipitation at 100 C",
+        "Binding to a different antigen with a similar epitope",
         "Simultaneous IgG and IgE synthesis by one plasma cell",
         "Complement inactivation by heparin"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Cross-reactivity occurs when two distinct antigens share identical or structurally similar epitopes (molecular mimicry), such as streptococcal M protein sharing epitopes with cardiac myosin in acute rheumatic fever.",
       "verified": false,
       "open": {
-        "q": "What term describes the reaction of an antibody with a second antigen that shares structural similarity or a common epitope with the inducing antigen?",
+        "q": "What is cross-reactivity in immunochemistry?",
         "accept": [
           "Cross-reactivity",
           "Cross reactivity",
-          "Cross-reaction"
+          "Cross-reaction",
+          "binding to a different antigen with a similar epitope"
         ]
       }
     },
@@ -355,17 +350,17 @@
       "q": "What is a hapten?",
       "options": [
         "A large protein that is immunogenic on its own",
-        "A small molecule that becomes immunogenic when linked to a carrier protein",
         "A complement regulator on red cells",
-        "An MHC class I heavy chain"
+        "An MHC class I heavy chain",
+        "Small molecule immunogenic only when carrier-bound"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Haptens (such as dinitrophenol, urushiol in poison ivy, or penicillin metabolites) are antigenic (bind antibody) but not immunogenic alone because they lack the size/T-cell help needed to trigger adaptive activation without a carrier protein.",
       "verified": false,
       "open": {
-        "q": "Name a small molecule that binds antibody specifically but requires covalent attachment to a carrier protein to induce an immune response.",
+        "q": "What is a hapten?",
         "accept": [
-          "Hapten"
+          "small molecule immunogenic only when carrier-bound"
         ]
       }
     },
@@ -385,11 +380,12 @@
       "explain": "MHC Class I molecules (composed of a polymorphic alpha heavy chain non-covalently associated with beta-2-microglobulin) are expressed on virtually all nucleated cells, load proteasome-generated peptides via TAP1/TAP2 transporters in the ER, and present them to CD8+ T cells.",
       "verified": false,
       "open": {
-        "q": "Which class of MHC molecules is recognized by CD8+ cytotoxic T lymphocytes?",
+        "q": "Which class of Major Histocompatibility Complex (MHC / HLA) molecules presents endogenous cytosolic peptides (such as viral or tumor antigens degraded by the immunoproteasome) to CD8+ cytotoxic T lymphocytes?",
         "accept": [
           "MHC Class I",
           "Class I MHC",
-          "MHC I"
+          "MHC I",
+          "mhc class i (hla-a, hla-b, hla-c)"
         ]
       }
     },
@@ -401,7 +397,7 @@
       "q": "How does the invariant chain (Ii / CD74) prevent premature binding of endogenous ER peptides to newly synthesized MHC Class II molecules?",
       "options": [
         "Phosphorylates the MHC class II peptide-binding groove",
-        "CLIP blocks the MHC II groove until HLA-DM exchanges it for antigen peptide",
+        "CLIP blocks the groove until HLA-DM replaces it",
         "Exports MHC class II to the proteasome",
         "Cleaves beta-2-microglobulin"
       ],
@@ -409,9 +405,9 @@
       "explain": "Newly synthesized MHC Class II alpha-beta heterodimers associate with the invariant chain (CD74), whose CLIP segment blocks endogenous peptide binding in the ER; after fusion with endocytic vesicles containing degraded exogenous antigens, HLA-DM catalyzes exchange of CLIP for antigenic peptide.",
       "verified": false,
       "open": {
-        "q": "Name the peptide fragment of the invariant chain that occupies the MHC Class II binding cleft until exchanged for exogenous antigen peptide by HLA-DM.",
+        "q": "How does the invariant chain (Ii / CD74) prevent premature binding of endogenous ER peptides to newly synthesized MHC Class II molecules?",
         "accept": [
-          "CLIP"
+          "clip blocks the groove until hla-dm replaces it"
         ]
       }
     },
@@ -424,16 +420,16 @@
       "options": [
         "Calnexin",
         "Cathepsin S",
-        "TAP (Transporter associated with Antigen Processing, TAP1/TAP2)",
-        "Perforin"
+        "Perforin",
+        "TAP1/TAP2 transporter"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Deficiency in TAP1 or TAP2 (bare lymphocyte syndrome type I) impairs peptide translocation into the ER, causing unstable empty MHC Class I complexes, low cell-surface MHC Class I expression, and reduced CD8+ T-cell counts.",
       "verified": false,
       "open": {
-        "q": "State the acronym for the ER membrane peptide transporter (TAP1/TAP2) that imports cytosolic peptides for MHC Class I loading.",
+        "q": "Which ATP-dependent peptide transporter in the endoplasmic reticulum membrane pumps proteasomal peptide fragments from the cytosol into the ER lumen for loading onto MHC Class I molecules?",
         "accept": [
-          "TAP"
+          "tap1/tap2 transporter"
         ]
       }
     },
@@ -444,19 +440,20 @@
       "sub": "Antigen Processing and MHC Molecules",
       "q": "Which professional antigen-presenting cells (APCs) constitutively express high levels of MHC Class II, costimulatory ligands (CD80/CD86), and perform cross-presentation of exogenous antigens onto MHC Class I?",
       "options": [
+        "Dendritic cells",
         "Mature erythrocytes",
         "Resting skeletal myocytes",
-        "Cortical thymocytes",
-        "Dendritic cells"
+        "Cortical thymocytes"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Dendritic cells are the premier professional APCs that capture antigens in peripheral tissues, migrate to lymph nodes, upregulate CCR7 and CD80/CD86, and activate naive CD4+ and CD8+ T cells (including via cross-presentation).",
       "verified": false,
       "open": {
-        "q": "Name the professional antigen-presenting cell type most potent at activating naive T lymphocytes.",
+        "q": "Which professional antigen-presenting cells (APCs) constitutively express high levels of MHC Class II, costimulatory ligands (CD80/CD86), and perform cross-presentation of exogenous antigens onto MHC Class I?",
         "accept": [
           "Dendritic cells",
-          "Dendritic cell"
+          "Dendritic cell",
+          "dendritic cells"
         ]
       }
     },
@@ -467,19 +464,20 @@
       "sub": "Complement System and Immunoregulation",
       "q": "Which central complement protein (C3) is cleaved by C3 convertases into C3b (a major opsonin) and C3a (an anaphylatoxin)?",
       "options": [
-        "C3",
         "C1q",
         "C9",
-        "Factor H"
+        "Factor H",
+        "C3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "C3 cleavage is the convergence point of the classical, lectin, and alternative complement pathways; surface-bound C3b opsonizes microbes for phagocytosis via CR1/CR3, while C3a and C5a recruit neutrophils and trigger mast cell degranulation.",
       "verified": false,
       "open": {
-        "q": "Which complement component is cleaved into C3a and C3b at the central hub of all three complement activation pathways?",
+        "q": "Which central complement protein (C3) is cleaved by C3 convertases into C3b (a major opsonin) and C3a (an anaphylatoxin)?",
         "accept": [
           "C3",
-          "Complement C3"
+          "Complement C3",
+          "c3"
         ]
       }
     },
@@ -491,18 +489,17 @@
       "q": "Which terminal complement complex (C5b-9) inserts into target microbial or cell membranes to form a transmembrane pore causing osmotic lysis?",
       "options": [
         "C1 esterase inhibitor",
-        "Membrane attack complex (MAC)",
         "Mannose-binding lectin",
+        "Membrane attack complex",
         "Properdin"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Cleavage of C5 generates C5b, which sequentially recruits C6, C7, C8, and multiple copies of C9 to polymerize into the membrane attack complex (MAC, C5b-9) pore.",
       "verified": false,
       "open": {
-        "q": "Name the terminal cytolytic complement complex (C5b-9) that forms pores in target cell membranes.",
+        "q": "Which terminal complement complex (C5b-9) inserts into target microbial or cell membranes to form a transmembrane pore causing osmotic lysis?",
         "accept": [
-          "Membrane attack complex",
-          "MAC"
+          "membrane attack complex"
         ]
       }
     },
@@ -513,18 +510,19 @@
       "sub": "Complement System and Immunoregulation",
       "q": "A 21-year-old woman experiences recurrent episodes of painless, non-pruritic swelling of the lips, eyelids, tongue, hands, and gastrointestinal mucosa (causing severe abdominal pain) that do not respond to antihistamines or epinephrine. Deficiency of which complement regulatory protein causes hereditary angioedema?",
       "options": [
+        "C1 inhibitor (C1-INH)",
         "Decay-accelerating factor (CD55)",
         "Complement receptor 1 (CR1)",
-        "C1 inhibitor (C1-INH)",
         "Factor I"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "C1 inhibitor (C1-INH) regulates both the classical complement pathway (C1r/C1s) and the contact/kallikrein-kinin system; its deficiency leads to uninhibited kallikrein activity and excess bradykinin, causing vascular permeability and angioedema.",
       "verified": false,
       "open": {
-        "q": "Which vasoactive peptide accumulates due to C1 inhibitor deficiency to cause swelling in hereditary angioedema?",
+        "q": "A 21-year-old woman experiences recurrent episodes of painless, non-pruritic swelling of the lips, eyelids, tongue, hands, and gastrointestinal mucosa (causing severe abdominal pain) that do not respond to antihistamines or epinephrine. Deficiency of which complement regulatory protein causes hereditary angioedema?",
         "accept": [
-          "Bradykinin"
+          "Bradykinin",
+          "c1 inhibitor (c1-inh)"
         ]
       }
     },
@@ -536,7 +534,7 @@
       "q": "Why does paroxysmal nocturnal hemoglobinuria (PNH) cause complement-mediated intravascular hemolysis of red blood cells?",
       "options": [
         "IgE overproduction against erythrocytes",
-        "Loss of GPI-anchored CD55 and CD59 due to a PIGA mutation",
+        "PIGA loss removes CD55 and CD59",
         "Excess C1 inhibitor production",
         "A beta-globin gene mutation"
       ],
@@ -544,10 +542,9 @@
       "explain": "PIGA mutation impairs GPI anchor synthesis, stripping protective GPI-linked CD55 (accelerates decay of C3/C5 convertases) and CD59 (blocks C9 polymerization into MAC) from blood cells, causing intravascular hemolysis, thrombosis, and cytopenias.",
       "verified": false,
       "open": {
-        "q": "Name the GPI-anchored cell-surface protein that directly inhibits assembly of the terminal membrane attack complex (MAC) by blocking C9 binding.",
+        "q": "Why does paroxysmal nocturnal hemoglobinuria (PNH) cause complement-mediated intravascular hemolysis of red blood cells?",
         "accept": [
-          "CD59",
-          "MIRL"
+          "piga loss removes cd55 and cd59"
         ]
       }
     },
@@ -559,18 +556,19 @@
       "q": "Which complement pathway is antibody-independent and initiated when mannose-binding lectin (MBL) or ficolins bind pathogen surface carbohydrate patterns and activate MBL-associated serine proteases (MASPs)?",
       "options": [
         "Classical pathway",
-        "Lectin pathway",
         "Alternative pathway",
+        "Lectin pathway",
         "Terminal lytic pathway"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The lectin pathway is triggered by microbial mannose/fucose/N-acetylglucosamine arrays bound by MBL or ficolins, activating MASP-1 and MASP-2 to cleave C4 and C2 into the classical-like C3 convertase (C4b2a).",
       "verified": false,
       "open": {
-        "q": "Name the complement pathway initiated by mannose-binding lectin binding to microbial carbohydrates.",
+        "q": "Which complement pathway is antibody-independent and initiated when mannose-binding lectin (MBL) or ficolins bind pathogen surface carbohydrate patterns and activate MBL-associated serine proteases (MASPs)?",
         "accept": [
           "Lectin pathway",
-          "The lectin pathway"
+          "The lectin pathway",
+          "lectin pathway"
         ]
       }
     },
@@ -582,18 +580,17 @@
       "q": "How does the alternative complement pathway maintain low-level baseline 'tick-over' activation and amplify C3b deposition on microbial surfaces?",
       "options": [
         "Antigen-bound IgG or IgM activates the classical pathway",
-        "C3bBb forms spontaneously; properdin stabilises it, while Factors H and I regulate it",
         "Antibodies activate the lectin pathway through C1q",
+        "C3bBb amplifies C3; properdin stabilises it",
         "Factor D directly cleaves C5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The alternative pathway provides an amplification loop via C3bBb (stabilized by properdin); host cells avoid lysis via sialic acid/polyanion binding of Factor H (cofactor for Factor I cleavage of C3b) and membrane CR1/DAF/MCP.",
       "verified": false,
       "open": {
-        "q": "Which positive regulator protein stabilizes the alternative pathway C3 convertase (C3bBb) on microbial surfaces?",
+        "q": "How does the alternative complement pathway maintain low-level baseline 'tick-over' activation and amplify C3b deposition on microbial surfaces?",
         "accept": [
-          "Properdin",
-          "Factor P"
+          "c3bbb amplifies c3; properdin stabilises it"
         ]
       }
     },
@@ -604,21 +601,18 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "In an enzyme-linked immunosorbent assay (ELISA), what is the function of the enzyme conjugated to the detection antibody (such as horseradish peroxidase [HRP] or alkaline phosphatase [AP])?",
       "options": [
+        "Generates a detectable colour or fluorescence signal",
         "Binds directly to the plastic well",
-        "Converts substrate into a detectable coloured or fluorescent product",
         "Denatures the primary antibody",
         "Eliminates the need for washing"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Enzyme amplification enables sensitive spectrophotometric or fluorometric quantification of target antigens (e.g., HIV p24, HBsAg, cytokines) or specific antibodies (e.g., anti-HIV, autoimmune antibodies).",
       "verified": false,
       "open": {
-        "q": "Name one enzyme commonly conjugated to detection antibodies in ELISA assays.",
+        "q": "In an enzyme-linked immunosorbent assay (ELISA), what is the function of the enzyme conjugated to the detection antibody (such as horseradish peroxidase [HRP] or alkaline phosphatase [AP])?",
         "accept": [
-          "Horseradish peroxidase",
-          "HRP",
-          "Alkaline phosphatase",
-          "AP"
+          "generates a detectable colour or fluorescence signal"
         ]
       }
     },
@@ -630,19 +624,17 @@
       "q": "Why is a 'blocking' step (using bovine serum albumin [BSA], casein, or non-fat milk) performed after coating a microtiter plate or blotting membrane in ELISA and Western blotting?",
       "options": [
         "Elutes antigens from the plate",
-        "Blocks unoccupied surface sites to reduce non-specific antibody binding",
         "Removes heavy chains from immunoglobulins",
-        "Neutralises all enzyme substrates"
+        "Neutralises all enzyme substrates",
+        "Blocks free surface sites to reduce nonspecific binding"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Polystyrene ELISA plates and nitrocellulose/PVDF membranes bind proteins non-specifically; blocking saturates free sites so antibodies bind only to the specific immobilized target.",
       "verified": false,
       "open": {
-        "q": "What is the purpose of adding a blocking agent such as BSA or casein in ELISA and Western blotting?",
+        "q": "Why is a 'blocking' step (using bovine serum albumin [BSA], casein, or non-fat milk) performed after coating a microtiter plate or blotting membrane in ELISA and Western blotting?",
         "accept": [
-          "Prevent non-specific binding",
-          "Block unoccupied binding sites",
-          "Reduce background"
+          "blocks free surface sites to reduce nonspecific binding"
         ]
       }
     },
@@ -653,19 +645,20 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "How does a 'sandwich' ELISA differ from an 'indirect' ELISA?",
       "options": [
-        "Sandwich ELISA detects antigen; indirect ELISA detects patient antibodies",
         "Sandwich ELISA detects only patient antibodies; indirect ELISA measures antigen with two capture antibodies",
+        "Sandwich ELISA detects antigen; indirect ELISA detects patient antibodies",
         "Both detect nucleic acids using fluorescent probes",
         "Indirect ELISA requires no antigen-antibody binding"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Sandwich ELISA excels at quantifying specific antigens in complex fluids (like serum or urine), whereas indirect ELISA is widely used to screen for specific antibodies (such as viral serologies or autoantibodies).",
       "verified": false,
       "open": {
-        "q": "Which ELISA format uses a surface-bound capture antibody and a second enzyme-linked detection antibody to quantify a specific antigen?",
+        "q": "How does a 'sandwich' ELISA differ from an 'indirect' ELISA?",
         "accept": [
           "Sandwich ELISA",
-          "Sandwich"
+          "Sandwich",
+          "sandwich elisa detects antigen; indirect elisa detects patient antibodies"
         ]
       }
     },
@@ -676,20 +669,18 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "In a Western blot (immunoblot) used as a confirmatory test for HIV or Lyme disease, what does it detect after gel electrophoresis and membrane transfer?",
       "options": [
-        "Specific proteins appear as bands after electrophoresis and membrane transfer",
         "Intact bacteria are visualised by light microscopy",
         "Messenger RNA splice variants are identified",
-        "Intracellular calcium flux is measured"
+        "Intracellular calcium flux is measured",
+        "Detects specific proteins as bands"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Western blotting separates complex antigen mixtures by SDS-PAGE size, transfers them to a membrane, and probes with patient serum (or specific antibodies) to identify reactivity against individual proteins of defined molecular mass.",
       "verified": false,
       "open": {
-        "q": "Name the immunoblotting technique used to detect specific proteins or antibodies against individual protein bands separated by gel electrophoresis.",
+        "q": "In a Western blot (immunoblot) used as a confirmatory test for HIV or Lyme disease, what does it detect after gel electrophoresis and membrane transfer?",
         "accept": [
-          "Western blot",
-          "Western blotting",
-          "Immunoblot"
+          "detects specific proteins as bands"
         ]
       }
     },
@@ -700,20 +691,18 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "What is the principle of a lateral flow immunochromatographic rapid diagnostic test (such as a rapid malaria antigen test, pregnancy hCG test, or HIV rapid test)?",
       "options": [
-        "Capillary flow carries sample and labelled antibodies across test/control lines",
         "High-voltage electrophoresis and laser sequencing",
+        "Capillary flow carries labelled complexes across test lines",
         "Live-cell culture over seven days",
         "Radioactive gamma-emission measurement"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Capillary action moves analyte through a conjugate pad containing antibody-coated gold/latex nanoparticles toward immobilized capture antibodies at the Test line and anti-species antibodies at the Control line.",
       "verified": false,
       "open": {
-        "q": "On a lateral flow rapid diagnostic strip test, what does appearance of the Control (C) line verify?",
+        "q": "What is the principle of a lateral flow immunochromatographic rapid diagnostic test (such as a rapid malaria antigen test, pregnancy hCG test, or HIV rapid test)?",
         "accept": [
-          "Proper fluid flow and functional test reagents",
-          "Valid test / sample migration",
-          "Test validity"
+          "capillary flow carries labelled complexes across test lines"
         ]
       }
     },
@@ -724,7 +713,7 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "How does flow cytometry analyze individual cells in suspension stained with fluorochrome-conjugated monoclonal antibodies?",
       "options": [
-        "Laser-based single-cell analysis of light scatter and fluorescence",
+        "Single-cell light-scatter and fluorescence analysis",
         "Cells are separated by molecular weight in a gel",
         "Antibody charge is measured in a capillary",
         "Cells are counted only by light microscopy"
@@ -733,10 +722,9 @@
       "explain": "Flow cytometry measures thousands of single cells per second using forward scatter (size), side scatter (granularity), and multi-color fluorescence (immunophenotyping CD markers in leukemias, lymphomas, and HIV CD4 counts).",
       "verified": false,
       "open": {
-        "q": "In flow cytometry, what does forward scatter (FSC) primarily correlate with?",
+        "q": "How does flow cytometry analyze individual cells in suspension stained with fluorochrome-conjugated monoclonal antibodies?",
         "accept": [
-          "Cell size",
-          "Size"
+          "single-cell light-scatter and fluorescence analysis"
         ]
       }
     },
@@ -748,18 +736,19 @@
       "q": "How does direct immunofluorescence differ from indirect immunofluorescence?",
       "options": [
         "Direct immunofluorescence uses a single fluorophore-conjugated primary antibody specific for the target antigen, whereas indirect immunofluorescence uses an unlabeled primary antibody followed by a fluorophore-conjugated secondary antibody (providing signal amplification)",
-        "Direct immunofluorescence requires radioisotopes",
         "Indirect immunofluorescence cannot use fluorescent dyes",
+        "Direct immunofluorescence requires radioisotopes",
         "Direct immunofluorescence detects only DNA"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Indirect immunofluorescence amplifies signal because multiple fluorophore-labeled secondary antibodies can bind a single primary antibody, and it avoids labeling every primary antibody (e.g., used in antinuclear antibody [ANA] testing on HEp-2 cells).",
       "verified": false,
       "open": {
-        "q": "Why does indirect immunofluorescence generally provide greater sensitivity than direct immunofluorescence?",
+        "q": "How does direct immunofluorescence differ from indirect immunofluorescence?",
         "accept": [
           "Signal amplification by multiple labeled secondary antibodies",
-          "Amplification from secondary antibodies"
+          "Amplification from secondary antibodies",
+          "direct immunofluorescence requires radioisotopes"
         ]
       }
     },
@@ -770,19 +759,18 @@
       "sub": "Monoclonal Antibodies and Immunotherapy",
       "q": "In Kohler and Milstein's hybridoma technology for generating monoclonal antibodies, why are fused hybridoma cells grown in HAT (hypoxanthine-aminopterin-thymidine) selection medium?",
       "options": [
-        "Hybridomas survive via B-cell HGPRT salvage activity and myeloma immortality",
         "It selects the highest-affinity IgG without cell fusion",
+        "B-cell HGPRT plus myeloma immortality",
         "It allows HGPRT-deficient myeloma cells to survive",
         "It induces class switching in unfused myeloma cells"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "HGPRT-deficient myeloma cells cannot use hypoxanthine/thymidine when aminopterin blocks de novo purine/pyrimidine synthesis, whereas primary B cells have a short lifespan in culture; hybridomas combine B-cell HGPRT with myeloma immortality.",
       "verified": false,
       "open": {
-        "q": "Which salvage pathway enzyme is deficient in the myeloma fusion partner used in HAT selection during hybridoma generation?",
+        "q": "In Kohler and Milstein's hybridoma technology for generating monoclonal antibodies, why are fused hybridoma cells grown in HAT (hypoxanthine-aminopterin-thymidine) selection medium?",
         "accept": [
-          "HGPRT",
-          "Hypoxanthine-guanine phosphoribosyltransferase"
+          "b-cell hgprt plus myeloma immortality"
         ]
       }
     },
@@ -793,19 +781,18 @@
       "sub": "Monoclonal Antibodies and Immunotherapy",
       "q": "How do chimeric, humanized, and fully human monoclonal antibodies differ in sequence composition and immunogenicity (HAMA response)?",
       "options": [
-        "Chimeric: mouse variable/human constant; humanised: mainly mouse CDRs; fully human: human sequence",
         "Chimeric: fully human; humanised: fully mouse; fully human: mouse variable/human constant",
         "Chimeric: mouse constant/human variable; humanised: human CDRs only; fully human: mouse framework",
-        "All three formats have identical sequences and immunogenicity"
+        "All three formats have identical sequences and immunogenicity",
+        "Chimeric: mouse variable; humanised: mouse CDRs; human: human sequence"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Reducing non-human sequence from chimeric (-ximab) to humanized (-zumab) to fully human (-umab) decreases human anti-mouse antibody (HAMA) responses, prolongs half-life, and improves Fc effector compatibility. Chimeric antibodies combine mouse variable regions with human constant regions; humanised antibodies retain mainly the mouse antigen-binding CDRs on a human framework; fully human antibodies have human sequences. In general, reducing non-human sequence reduces immunogenicity.",
       "verified": false,
       "open": {
-        "q": "In a humanized monoclonal antibody, which antigen-contacting loops from the non-human antibody are grafted onto a human antibody framework?",
+        "q": "How do chimeric, humanized, and fully human monoclonal antibodies differ in sequence composition and immunogenicity (HAMA response)?",
         "accept": [
-          "CDRs",
-          "Complementarity-determining regions"
+          "chimeric: mouse variable; humanised: mouse cdrs; human: human sequence"
         ]
       }
     },
@@ -817,18 +804,17 @@
       "q": "How do immune checkpoint inhibitor monoclonal antibodies such as pembrolizumab or nivolumab (anti-PD-1) and ipilimumab (anti-CTLA-4) enhance anti-tumor immunity?",
       "options": [
         "Directly phosphorylate tumour-cell DNA",
-        "Block inhibitory T-cell checkpoints, restoring anti-tumour T-cell activity",
         "Permanently deplete all B lymphocytes",
+        "Blocks inhibitory T-cell checkpoints",
         "Inhibit complement C3 convertase"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Tumors often upregulate PD-L1 to engage PD-1 on tumor-infiltrating T cells and induce T-cell exhaustion; blocking PD-1 or CTLA-4 restores T-cell proliferation and effector function.",
       "verified": false,
       "open": {
-        "q": "Which T-cell inhibitory receptor is targeted by pembrolizumab and nivolumab?",
+        "q": "How do immune checkpoint inhibitor monoclonal antibodies such as pembrolizumab or nivolumab (anti-PD-1) and ipilimumab (anti-CTLA-4) enhance anti-tumor immunity?",
         "accept": [
-          "PD-1",
-          "Programmed death-1"
+          "blocks inhibitory t-cell checkpoints"
         ]
       }
     },
@@ -839,7 +825,7 @@
       "sub": "Monoclonal Antibodies and Immunotherapy",
       "q": "What is Antibody-Dependent Cellular Cytotoxicity (ADCC) mediated by therapeutic IgG1 monoclonal antibodies such as trastuzumab (anti-HER2) or rituximab (anti-CD20)?",
       "options": [
-        "IgG1 Fc binds NK-cell CD16, triggering perforin/granzyme release",
+        "IgG Fc engages NK-cell CD16 to trigger cytotoxicity",
         "IgG1 blocks all glucose uptake in the target cell",
         "NK cells recognise the antigen directly without antibody",
         "ADCC occurs only without Fc receptors"
@@ -848,11 +834,9 @@
       "explain": "NK cells express activating Fc-gamma-RIIIa (CD16) and recognize antibody-coated target cells, releasing perforin and granzymes (and Fas ligand) to kill opsonized tumor or infected cells.",
       "verified": false,
       "open": {
-        "q": "Which cytotoxic lymphocyte population primarily mediates Antibody-Dependent Cellular Cytotoxicity (ADCC) via Fc-gamma-RIIIa (CD16)?",
+        "q": "What is Antibody-Dependent Cellular Cytotoxicity (ADCC) mediated by therapeutic IgG1 monoclonal antibodies such as trastuzumab (anti-HER2) or rituximab (anti-CD20)?",
         "accept": [
-          "Natural killer cells",
-          "NK cells",
-          "NK"
+          "igg fc engages nk-cell cd16 to trigger cytotoxicity"
         ]
       }
     },
@@ -863,7 +847,7 @@
       "sub": "Precipitation, Agglutination, and Nephelometry",
       "q": "In a quantitative precipitin curve (Heidelberger curve) mixing a fixed amount of antibody with increasing concentrations of soluble multivalent antigen, what occurs in the 'prozone' (antibody excess) and 'postzone' (antigen excess) compared with the 'zone of equivalence'?",
       "options": [
-        "Precipitation peaks at equivalence; antigen or antibody excess prevents lattice formation",
+        "Antigen or antibody excess prevents lattice formation",
         "Precipitation is greatest in extreme antigen excess",
         "Lattice formation occurs only in postzone",
         "Antibodies precipitate without antigen in prozone"
@@ -872,11 +856,9 @@
       "explain": "Multivalent cross-linking requires balanced proportions of multivalent antigen and bivalent/multivalent antibody (equivalence zone); excess antibody saturates individual antigen sites while excess antigen saturates individual antibody sites, preventing large lattice formation.",
       "verified": false,
       "open": {
-        "q": "In an antigen-antibody precipitation reaction, what region yields the largest amount of insoluble cross-linked immune precipitate?",
+        "q": "In a quantitative precipitin curve (Heidelberger curve) mixing a fixed amount of antibody with increasing concentrations of soluble multivalent antigen, what occurs in the 'prozone' (antibody excess) and 'postzone' (antigen excess) compared with the 'zone of equivalence'?",
         "accept": [
-          "Zone of equivalence",
-          "Equivalence zone",
-          "Equivalence"
+          "antigen or antibody excess prevents lattice formation"
         ]
       }
     },
@@ -887,18 +869,18 @@
       "sub": "Precipitation, Agglutination, and Nephelometry",
       "q": "How do agglutination assays differ from precipitation assays in immunochemistry?",
       "options": [
-        "Agglutination clumps particles; precipitation forms complexes from soluble antigens",
         "Precipitation uses red cells, whereas agglutination uses soluble proteins",
         "Agglutination requires no antibody",
+        "Particle clumping versus soluble-antigen precipitation",
         "Precipitation measures cell size"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Agglutination is widely used in ABO/Rh blood typing, Coombs (antiglobulin) tests, and latex agglutination assays because clumping of particles is visually obvious at low analyte concentrations.",
       "verified": false,
       "open": {
-        "q": "What term describes the clumping of particulate antigens (such as erythrocytes or antibody-coated latex beads) cross-linked by antibodies?",
+        "q": "How do agglutination assays differ from precipitation assays in immunochemistry?",
         "accept": [
-          "Agglutination"
+          "particle clumping versus soluble-antigen precipitation"
         ]
       }
     },
@@ -909,18 +891,18 @@
       "sub": "Precipitation, Agglutination, and Nephelometry",
       "q": "How do nephelometry and turbidimetry quantify specific serum proteins (such as C-reactive protein, immunoglobulins, or complement C3/C4) formed into immune complexes?",
       "options": [
-        "Nephelometry detects scattered light; turbidimetry detects reduced transmitted light",
         "Both measure electrical conductivity of urine",
+        "Scattered light versus reduced transmitted light",
         "Nephelometry requires iodine-125 labelling",
         "Turbidimetry counts fluorescent cells"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Immune complexes scatter incident light; nephelometry detects scattered light off-axis (high sensitivity at low concentrations), while turbidimetry detects decreased transmitted light along the incident beam.",
       "verified": false,
       "open": {
-        "q": "Which optical method measures light scattered at an angle by antigen-antibody complexes in solution?",
+        "q": "How do nephelometry and turbidimetry quantify specific serum proteins (such as C-reactive protein, immunoglobulins, or complement C3/C4) formed into immune complexes?",
         "accept": [
-          "Nephelometry"
+          "scattered light versus reduced transmitted light"
         ]
       }
     },
@@ -931,20 +913,18 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "What are Bence Jones proteins detected in serum or urine protein electrophoresis and immunofixation in multiple myeloma?",
       "options": [
-        "Free monoclonal immunoglobulin light chains excreted in urine",
         "Intact pentameric IgM molecules",
         "Complement C5b-9 complexes",
-        "Glycosylated haemoglobin chains"
+        "Glycosylated haemoglobin chains",
+        "Free monoclonal immunoglobulin light chains"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "In multiple myeloma (malignant plasma cell dyscrasia), monoclonal plasma cells often secrete excess free kappa or lambda light chains (~22-25 kDa) that pass through the glomerulus and appear as Bence Jones proteinuria (classically precipitating upon heating to ~40-60 C and redissolving near 100 C, though immunofixation is the diagnostic standard).",
       "verified": false,
       "open": {
-        "q": "What type of immunoglobulin polypeptide are Bence Jones proteins?",
+        "q": "What are Bence Jones proteins detected in serum or urine protein electrophoresis and immunofixation in multiple myeloma?",
         "accept": [
-          "Free light chains",
-          "Immunoglobulin light chains",
-          "Light chains"
+          "free monoclonal immunoglobulin light chains"
         ]
       }
     },
@@ -955,18 +935,18 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "How does the neonatal Fc receptor (FcRn) extend the serum half-life of IgG and albumin?",
       "options": [
-        "FcRn binds IgG/albumin in acidic endosomes and recycles them",
         "FcRn synthesises IgG and albumin in endothelial cells",
         "FcRn cleaves IgG into Fab and Fc fragments",
+        "FcRn recycles IgG and albumin from acidic endosomes",
         "FcRn prevents IgG from binding antigen"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "pH-dependent binding to FcRn (high affinity at acidic endosomal pH ~6.0, release at physiological pH ~7.4) rescues IgG and albumin from catabolism, giving IgG1, IgG2, and IgG4 a ~3-week half-life (whereas IgG3 lacks high-affinity FcRn binding and has a ~7-day half-life).",
       "verified": false,
       "open": {
-        "q": "State the acronym for the neonatal Fc receptor responsible for recycling IgG and extending its serum half-life.",
+        "q": "How does the neonatal Fc receptor (FcRn) extend the serum half-life of IgG and albumin?",
         "accept": [
-          "FcRn"
+          "fcrn recycles igg and albumin from acidic endosomes"
         ]
       }
     },
@@ -977,21 +957,18 @@
       "sub": "Antigen Processing and MHC Molecules",
       "q": "What is the structural difference between MHC Class I and MHC Class II peptide-binding grooves that determines the length of peptides each can bind?",
       "options": [
-        "MHC I has a closed-ended groove for short peptides; MHC II has an open-ended groove that accommodates longer peptides",
         "MHC I binds long peptides in an open groove; MHC II binds short peptides in a closed groove",
+        "MHC I binds short; MHC II binds longer peptides",
         "Both classes have identical grooves and bind peptides of the same length",
         "MHC I binds carbohydrates, whereas MHC II binds lipids"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Because the MHC Class I cleft is closed at both ends, peptides typically bulge slightly and measure 8-10 residues, whereas the open-ended MHC Class II cleft allows longer peptides to extend out of both ends.",
       "verified": false,
       "open": {
-        "q": "Typical peptides bound by MHC Class I molecules are generally how many amino acids long?",
+        "q": "What is the structural difference between MHC Class I and MHC Class II peptide-binding grooves that determines the length of peptides each can bind?",
         "accept": [
-          "8 to 10",
-          "8-10",
-          "8-11",
-          "8 to 11"
+          "mhc i binds short; mhc ii binds longer peptides"
         ]
       }
     },
@@ -1003,19 +980,20 @@
       "q": "Why are HLA (MHC) genes described as the most polymorphic genes in the human genome, and what is codominant expression?",
       "options": [
         "Numerous allelic variants exist across the population (maximizing peptide repertoire coverage across individuals), and codominant expression means an individual expresses both maternal and paternal HLA alleles simultaneously on their cells",
-        "Each person inherits only one HLA allele for life",
         "HLA genes do not vary between individuals",
-        "Only one parental allele is expressed in any cell"
+        "Only one parental allele is expressed in any cell",
+        "Each person inherits only one HLA allele for life"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Extreme polymorphism at HLA-A, -B, -C, -DP, -DQ, and -DR combined with codominant expression of both parental haplotypes broadens the range of pathogen peptides a person can present to T cells (though it also drives transplantation rejection).",
       "verified": false,
       "open": {
-        "q": "What term describes simultaneous cell-surface expression of both maternal and paternal alleles of MHC/HLA genes?",
+        "q": "Why are HLA (MHC) genes described as the most polymorphic genes in the human genome, and what is codominant expression?",
         "accept": [
           "Codominant expression",
           "Codominance",
-          "Codominant"
+          "Codominant",
+          "each person inherits only one hla allele for life"
         ]
       }
     },
@@ -1035,9 +1013,10 @@
       "explain": "C5a is a potent anaphylatoxin and chemotactic factor for neutrophils and monocytes via C5aR1, whereas C3a has weaker anaphylatoxic activity and C3b functions primarily as an opsonin.",
       "verified": false,
       "open": {
-        "q": "Which complement split product is the most potent anaphylatoxin and neutrophil chemoattractant?",
+        "q": "Which anaphylatoxin is the most potent mediator of neutrophil chemotaxis, vascular permeability, and mast cell degranulation among complement cleavage fragments?",
         "accept": [
-          "C5a"
+          "C5a",
+          "c5a"
         ]
       }
     },
@@ -1048,21 +1027,22 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "In a direct Coombs test (direct antiglobulin test, DAT), what is being detected on the surface of a patient's red blood cells?",
       "options": [
-        "IgG and/or complement bound to the patient's red cells in vivo",
         "Serum ferritin",
         "Bacterial endotoxin in cerebrospinal fluid",
-        "Free plasma haemoglobin"
+        "Free plasma haemoglobin",
+        "IgG and/or complement bound to the patient's red cells in vivo"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Adding anti-human globulin (Coombs reagent) to washed patient RBCs causes agglutination if IgG or complement is already bound to the RBC surface in vivo (direct Coombs); the indirect Coombs test detects unbound anti-RBC antibodies in serum.",
       "verified": false,
       "open": {
-        "q": "What reagent causes agglutination in a positive direct Coombs test when IgG or complement is bound to patient red blood cells?",
+        "q": "In a direct Coombs test (direct antiglobulin test, DAT), what is being detected on the surface of a patient's red blood cells?",
         "accept": [
           "Anti-human globulin",
           "Antihuman globulin",
           "Coombs reagent",
-          "Anti-IgG and anti-C3"
+          "Anti-IgG and anti-C3",
+          "igg and/or complement bound to the patient's red cells in vivo"
         ]
       }
     },
@@ -1073,20 +1053,21 @@
       "sub": "Immunochemical Assays and Diagnostics",
       "q": "What is the 'hook effect' (prozone phenomenon in immunometric/sandwich assays) when an analyte such as hCG or prolactin is present at extremely high concentration?",
       "options": [
-        "Excess antigen saturates both assay antibodies, causing a falsely low signal",
         "Antibodies bind to glass instead of plastic",
         "Substrate concentration permanently exceeds enzyme Vmax",
+        "Excess antigen saturates both assay antibodies, causing a falsely low signal",
         "The sample temperature falls below 0 C"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "At very high antigen concentrations in a one-step sandwich assay, excess antigen independently saturates capture and tracer antibodies, preventing sandwich formation and causing a falsely depressed reading unless the sample is diluted.",
       "verified": false,
       "open": {
-        "q": "How is a falsely low result caused by the hook effect in an immunoassay resolved?",
+        "q": "What is the 'hook effect' (prozone phenomenon in immunometric/sandwich assays) when an analyte such as hCG or prolactin is present at extremely high concentration?",
         "accept": [
           "Diluting the sample",
           "Sample dilution",
-          "Dilute the serum/sample"
+          "Dilute the serum/sample",
+          "excess antigen saturates both assay antibodies, causing a falsely low signal"
         ]
       }
     },
@@ -1106,9 +1087,10 @@
       "explain": "Bispecific antibodies bridge two different targets simultaneously, such as recruiting CD3+ T cells directly to tumor cells to trigger T-cell activation and target lysis.",
       "verified": false,
       "open": {
-        "q": "Which T-cell surface complex is commonly targeted alongside a tumor antigen by T-cell-engaging bispecific antibodies?",
+        "q": "What is a bispecific T-cell engager (BiTE) or bispecific monoclonal antibody?",
         "accept": [
-          "CD3"
+          "CD3",
+          "engineered antibody with two binding specificities, e.g. cd3 and tumour antigen"
         ]
       }
     },
@@ -1119,20 +1101,21 @@
       "sub": "Precipitation, Agglutination, and Nephelometry",
       "q": "In radial immunodiffusion (Mancini assay), how is the concentration of an antigen (such as a specific serum immunoglobulin) determined?",
       "options": [
-        "Antigen diffuses into antibody gel; ring diameter squared reflects concentration",
         "Radioactivity from iodine-125 is measured",
+        "Antigen diffuses into antibody gel; ring diameter squared reflects concentration",
         "PCR is performed on serum",
         "White cells are counted by impedance"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "In radial immunodiffusion, antigen diffuses outward into antibody-impregnated gel until equivalence is reached; ring area (proportional to diameter squared) correlates linearly with antigen concentration.",
       "verified": false,
       "open": {
-        "q": "In radial immunodiffusion, antigen concentration is proportional to the precipitin ring's diameter or diameter squared?",
+        "q": "In radial immunodiffusion (Mancini assay), how is the concentration of an antigen (such as a specific serum immunoglobulin) determined?",
         "accept": [
           "Diameter squared",
           "Square of the diameter",
-          "Area"
+          "Area",
+          "antigen diffuses into antibody gel; ring diameter squared reflects concentration"
         ]
       }
     },
@@ -1144,19 +1127,20 @@
       "q": "Which variable regions of an immunoglobulin heavy and light chain form the hypervariable complementarity-determining regions (CDRs) that directly contact the antigen epitope?",
       "options": [
         "Constant heavy-chain domains",
-        "Three hypervariable loops (CDR1–3) in each variable domain",
         "The J-chain alone",
+        "Three hypervariable loops (CDR1–3) in each variable domain",
         "Hinge-region disulfide bonds"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Each variable domain (VH and VL) contains three hypervariable CDR loops (six CDRs per Fab arm) that assemble at the tip of the Fab to create the antigen-binding site (paratope).",
       "verified": false,
       "open": {
-        "q": "State the acronym for the three hypervariable loops in each immunoglobulin variable domain that form the antigen-binding surface.",
+        "q": "Which variable regions of an immunoglobulin heavy and light chain form the hypervariable complementarity-determining regions (CDRs) that directly contact the antigen epitope?",
         "accept": [
           "CDRs",
           "CDR",
-          "Complementarity-determining regions"
+          "Complementarity-determining regions",
+          "three hypervariable loops (cdr1–3) in each variable domain"
         ]
       }
     },
@@ -1167,14 +1151,20 @@
       "sub": "Complement System and Immunoregulation",
       "q": "A child has recurrent infections with Neisseria meningitidis despite otherwise normal antibody concentrations. Deficiency of which complement components is classically associated with this susceptibility?",
       "options": [
-        "C5–C9",
         "C1 inhibitor alone",
         "C3a and C5a only",
+        "C5–C9",
         "Factor I alone"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Deficiency of the terminal complement components C5 through C9 impairs formation of the membrane attack complex and predisposes to recurrent Neisseria infections.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A child has recurrent infections with Neisseria meningitidis despite otherwise normal antibody concentrations. Deficiency of which complement components is classically associated with this susceptibility?",
+        "accept": [
+          "c5–c9"
+        ]
+      }
     },
     {
       "id": "ba-immunochemistry-052",
@@ -1190,7 +1180,13 @@
       ],
       "answer": 0,
       "explain": "CD55, also called decay-accelerating factor, destabilises C3 convertases on host cells and protects them from excessive complement activation.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which complement regulatory protein accelerates decay of the alternative-pathway C3 convertase on host-cell surfaces?",
+        "accept": [
+          "decay-accelerating factor (cd55)"
+        ]
+      }
     },
     {
       "id": "ba-immunochemistry-053",
@@ -1199,14 +1195,20 @@
       "sub": "Complement System and Immunoregulation",
       "q": "A patient with paroxysmal nocturnal haemoglobinuria has a deficiency of glycosylphosphatidylinositol-anchored complement regulators on blood cells. Which pair is absent?",
       "options": [
-        "CD55 and CD59",
         "CD4 and CD8",
         "CD19 and CD20",
-        "MHC class I and class II"
+        "MHC class I and class II",
+        "CD55 and CD59"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A PIGA mutation prevents normal GPI-anchor synthesis, reducing surface CD55 and CD59. Loss of these complement regulators contributes to intravascular haemolysis.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A patient with paroxysmal nocturnal haemoglobinuria has a deficiency of glycosylphosphatidylinositol-anchored complement regulators on blood cells. Which pair is absent?",
+        "accept": [
+          "cd55 and cd59"
+        ]
+      }
     },
     {
       "id": "ba-immunochemistry-054",
@@ -1215,14 +1217,20 @@
       "sub": "Immunoglobulins: Structure and Isotypes",
       "q": "Which immunoglobulin class is most efficient at activating the classical complement pathway after binding antigen in its secreted form?",
       "options": [
-        "IgM",
         "IgE",
+        "IgM",
         "IgA",
         "IgD"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Pentameric IgM efficiently activates the classical pathway because antigen binding exposes multiple Fc regions that can engage C1q. This is distinct from IgM's role as a B-cell surface receptor.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "Which immunoglobulin class is most efficient at activating the classical complement pathway after binding antigen in its secreted form?",
+        "accept": [
+          "igm"
+        ]
+      }
     },
     {
       "id": "ba-immunochemistry-055",
@@ -1231,14 +1239,20 @@
       "sub": "Antigen-Antibody Interactions and Affinity",
       "q": "A bacterial enzyme cleaves human IgA in the hinge region, helping the organism evade mucosal immunity. Which antibody function is directly impaired?",
       "options": [
-        "IgA-mediated protection at mucosal surfaces",
         "IgG transport across the placenta",
         "IgE-mediated mast-cell sensitisation",
-        "IgM-mediated primary agglutination in serum"
+        "IgM-mediated primary agglutination in serum",
+        "IgA-mediated protection at mucosal surfaces"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Several mucosal pathogens produce IgA proteases that cleave secretory IgA, weakening antibody-mediated defence on respiratory and gastrointestinal mucosal surfaces.",
-      "verified": false
+      "verified": false,
+      "open": {
+        "q": "A bacterial enzyme cleaves human IgA in the hinge region, helping the organism evade mucosal immunity. Which antibody function is directly impaired?",
+        "accept": [
+          "iga-mediated protection at mucosal surfaces"
+        ]
+      }
     }
   ]
 }
