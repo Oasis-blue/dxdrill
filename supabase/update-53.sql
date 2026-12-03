@@ -68,8 +68,10 @@ begin
       raise exception 'Explanation for % is too long', qid;
     end if;
 
-    if jsonb_typeof(it->'options') is distinct from 'array'
-       or jsonb_array_length(it->'options') <> 4 then
+    if jsonb_typeof(it->'options') is distinct from 'array' then
+      raise exception 'Question % needs an options array', qid;
+    end if;
+    if jsonb_array_length(it->'options') <> 4 then
       raise exception 'Question % needs exactly 4 options', qid;
     end if;
     if exists (
@@ -185,6 +187,7 @@ set search_path = pg_catalog, public, pg_temp
 as $$
 begin
   if not public.is_admin() then raise exception 'not allowed'; end if;
+  perform pg_advisory_xact_lock(62026, 52);
   update public.competitions
   set opens_at = least(opens_at, now() - interval '1 second'),
       closes_at = now()
