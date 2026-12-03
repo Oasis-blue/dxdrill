@@ -13,7 +13,10 @@ const reviewedBanks = [
   "ra-vascular-system",
   "ra-neuroanatomy",
   "gen-cell-division",
-  "ra-genitourinary-tract"
+  "ra-genitourinary-tract",
+  "pe-other-hormones",
+  "histo-sh-male-genital-system",
+  "pb-blood-groups"
 ];
 
 for (const topic of reviewedBanks) {
