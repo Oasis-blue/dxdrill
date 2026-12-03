@@ -1100,7 +1100,7 @@
         "Valine",
         "Threonine"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Glycine has hydrogen as its side chain, so its alpha-carbon is attached to two identical hydrogen atoms and is not a stereogenic centre. The other listed amino acids have four different substituents at the alpha-carbon and are chiral.",
       "verified": false
     },
@@ -1116,7 +1116,7 @@
         "It becomes electrically neutral at every pH",
         "It cannot interact with nucleic acids"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Lysine's epsilon-amino group and arginine's guanidinium group are predominantly protonated at physiological pH, giving them positive charges. A protein rich in these residues may have a positively charged surface and can interact electrostatically with negatively charged molecules such as nucleic acids.",
       "verified": false
     },
@@ -1132,7 +1132,7 @@
         "Leucine",
         "Asparagine"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Histidine contains an imidazole ring with a side-chain pKa near physiological pH. This allows it to act as a proton donor or acceptor in enzyme active sites and contribute to buffering. Phenylalanine and leucine have non-ionisable hydrophobic side chains, while asparagine has a polar amide.",
       "verified": false
     },
@@ -1164,7 +1164,7 @@
         "The alpha-carbon is always part of an aromatic ring",
         "The bond contains a freely rotating phosphate group"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The nitrogen lone pair is delocalised toward the carbonyl group, giving the peptide C–N bond partial double-bond character. This makes the peptide group relatively planar and restricts rotation, while most conformational flexibility occurs around the bonds on either side of the alpha-carbon.",
       "verified": false
     },
@@ -1180,7 +1180,7 @@
         "The peptide bond can form only at the C-terminus",
         "The side chains are arranged in alphabetical order"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A polypeptide has directionality because its two ends are chemically different: the N-terminus has a free amino group and the C-terminus has a free carboxyl group. By convention, sequences are written from N-terminus to C-terminus, which also matches the direction of ribosomal synthesis.",
       "verified": false
     },
@@ -1196,7 +1196,7 @@
         "Tertiary structure",
         "Quaternary structure"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Primary structure is the linear order of amino-acid residues joined by peptide bonds. It is specified by the coding sequence and constrains how the chain can fold into local secondary structures and the overall tertiary conformation.",
       "verified": false
     },
@@ -1228,7 +1228,7 @@
         "Secondary structure",
         "A single-chain tertiary structure"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Quaternary structure describes the arrangement and interactions of multiple polypeptide subunits in one functional protein. A protein consisting of only one polypeptide chain can have primary, secondary and tertiary structure but does not have quaternary structure.",
       "verified": false
     },
@@ -1244,7 +1244,7 @@
         "It converts all alpha helices into beta sheets",
         "It removes the gene that encodes the protein"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Many soluble proteins fold with non-polar side chains buried away from water. Introducing a charged residue into this hydrophobic core can be energetically unfavourable and alter packing, folding or stability. The effect depends on the residue's location and the protein's structural context.",
       "verified": false
     },
@@ -1260,7 +1260,7 @@
         "It necessarily cleaves all peptide bonds into free amino acids",
         "It changes the genetic code of the producing cell"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Heat can disrupt hydrogen bonds, hydrophobic interactions and other non-covalent forces that maintain secondary and tertiary structure. Denaturation commonly reduces function, but it does not usually hydrolyse the covalent peptide bonds of the primary structure.",
       "verified": false
     },
@@ -1292,7 +1292,7 @@
         "Proteins are separated according to their amino-acid sequence",
         "The gel hydrolyses proteins at different rates"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "In size-exclusion (gel-filtration) chromatography, large proteins are excluded from many pores and travel a shorter path through the column, so they elute earlier. Smaller proteins enter more pores, spend longer in the matrix and elute later.",
       "verified": false
     },
@@ -1308,7 +1308,7 @@
         "The exact number of disulfide bonds alone",
         "The isoelectric point of each intact native protein"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "SDS unfolds most proteins and coats them with negative charge roughly in proportion to their length. This minimises differences in native shape and charge-to-mass ratio, so migration through the gel is determined mainly by molecular size; smaller polypeptides migrate farther.",
       "verified": false
     },
@@ -1324,7 +1324,7 @@
         "A conjugated protein must contain two polypeptide chains",
         "A simple protein is always an enzyme"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Simple proteins yield only amino acids or their derivatives on hydrolysis, whereas conjugated proteins contain a non-protein component (prosthetic group) associated with the protein. Examples include glycoproteins, lipoproteins and haemoproteins.",
       "verified": false
     },
@@ -1356,7 +1356,7 @@
         "Secondary structure is independent of amino-acid sequence",
         "Protein function depends only on molecular weight"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The amino-acid sequence determines the chemical interactions available to the chain and therefore strongly constrains its folding and function. The relationship is not a simple one-to-one prediction in every case, but changes in primary structure can alter secondary, tertiary or quaternary organisation.",
       "verified": false
     },
@@ -1372,7 +1372,7 @@
         "Phosphodiester bonds between peptide chains",
         "Hydrogen bonds exclusively between aromatic side chains"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Beta sheets are stabilised by hydrogen bonds between backbone carbonyl and amide groups on neighbouring beta strands. The strands may be parallel or antiparallel. Side chains project alternately above and below the sheet and influence its packing.",
       "verified": false
     },
@@ -1388,7 +1388,7 @@
         "Conversion of every residue to a free amino acid",
         "Removal of all carbon atoms from the side chains"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Extreme pH changes the protonation states of ionisable side chains and can disrupt salt bridges, hydrogen bonding and other interactions needed for the native fold. The protein may unfold or aggregate and lose activity even though its peptide backbone remains intact.",
       "verified": false
     }
