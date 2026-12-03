@@ -110,7 +110,44 @@
   }
   function stopTimer() { if (K.timer) { clearInterval(K.timer); K.timer = null; } }
   function leave() { stopTimer(); K.loaded = false; K.loading = false; K.confirm = null; if (K.view === "play") K.view = "list"; }
-  function repaint() { if ((location.hash || "") === "#competitions" && app) render(app); }
+  function repaint() { if ((location.hash || "").split("?")[0] === "#competitions" && app) render(app); }
+  function sharedCompetitionId() {
+    var hash = location.hash || "", q = hash.indexOf("?");
+    if (q < 0) return 0;
+    var params = new URLSearchParams(hash.slice(q + 1));
+    var id = Number(params.get("challenge"));
+    return Number.isSafeInteger(id) && id > 0 ? id : 0;
+  }
+  function shareCompetition(id, name) {
+    var url = location.origin + location.pathname + location.search + "#competitions?challenge=" + encodeURIComponent(id);
+    var title = "Join this DxDrill challenge";
+    var message = "You're invited to " + name + " on DxDrill. Open this link to view the challenge and join if it is still open: " + url;
+    if (navigator.share) {
+      navigator.share({ title: title, text: message, url: url }).catch(function (e) {
+        if (e && e.name !== "AbortError") K.msg = "Could not open the share sheet. You can copy the challenge link instead: " + url;
+        repaint();
+      });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { K.msg = "Challenge link copied. Share it with your classmates!"; repaint(); })
+        .catch(function () { K.msg = "Copy this challenge link: " + url; repaint(); });
+    } else {
+      K.msg = "Copy this challenge link: " + url; repaint();
+    }
+  }
+  function focusSharedCompetition() {
+    var id = sharedCompetitionId();
+    if (!id || K.view !== "list" || !K.loaded || !app) return;
+    var card = app.querySelector('[data-competition-card="' + id + '"]');
+    if (card) {
+      card.classList.add("cmp-invited");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (!K.msg) {
+      K.msg = "That challenge isn't in the current list. It may have ended or is no longer available.";
+      repaint();
+    }
+  }
 
   function load() {
     var sb = C().sb;
@@ -217,7 +254,7 @@
       '<div class="cmp-countdown"><span class="cmp-countdown-label">' + (st === "soon" ? "OPENS IN" : "CLOSING IN") + '</span><span class="cmp-countdown-time" data-countdown data-target="' + countdownTarget + '" data-mode="' + st + '">…</span><span class="cmp-countdown-caption">' + (st === "soon" ? "Get ready for the next challenge" : "Finish before the competition closes") + '</span></div>';
     if (st === "open") btn = mine ? (mine.finished ? '<span class="tag">Finished. Results open when it closes.</span>' : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Resume</button>') : '<button class="btn primary" data-act="start" data-id="' + c.id + '"' + (K.busy ? " disabled" : "") + '>Start</button>';
     if (st === "closed" || admin()) btn += (btn ? " " : "") + '<button class="btn' + (st === "closed" ? " primary" : " ghost small") + '" data-act="results" data-id="' + c.id + '">' + (st === "closed" ? "Results" : "Results (admin)") + '</button>';
-    var detailsOpen = K.details === c.id;
+    var detailsOpen = K.details === c.id, invited = sharedCompetitionId() === Number(c.id);
     var details = detailsOpen ? '<section class="cdetails"><dl>' +
       '<dt>Status</dt><dd>' + (st === "soon" ? "Upcoming" : st === "open" ? "Open" : "Closed") + '</dd>' +
       '<dt>Opens</dt><dd>' + esc(when(c.opens_at)) + '</dd>' +
@@ -231,7 +268,7 @@
     var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
       '<button class="btn ghost small" data-act="cdel" data-id="' + c.id + '">Delete</button></div>' +
       (K.confirm === c.id ? '<p class="note bad">Delete this competition and every result? This cannot be undone.</p><div class="row tight"><button class="btn small primary" data-act="cdelyes" data-id="' + c.id + '">Yes, delete</button><button class="btn ghost small" data-act="cno">Cancel</button></div>' : "");
-    return '<article class="cmp"><p class="tag">' + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p>' + countdown + '<div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button></div>' + details + adm + '</article>';
+    return '<article class="cmp' + (invited ? ' cmp-invited' : '') + '" data-competition-card="' + Number(c.id) + '"><p class="tag">' + (invited ? '<strong>Shared challenge</strong> · ' : '') + esc(line) + '</p><h3>' + esc(c.name) + '</h3><p class="tag">' + c.n_questions + ' questions · ' + c.seconds_per_q + ' seconds each · one attempt</p>' + countdown + '<div class="row tight">' + btn + '<button class="btn ghost small" data-act="details" data-id="' + c.id + '">' + (detailsOpen ? 'Hide details' : 'Details') + '</button><button class="btn ghost small" data-act="share" data-id="' + c.id + '">Share</button></div>' + details + adm + '</article>';
   }
   function fv(id, d) { return K.form[id] !== undefined ? K.form[id] : d; }
   function localDT(ms) { var d = new Date(ms - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
@@ -303,6 +340,7 @@
     ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
     if (K.view === "play" && K.st && K.st.state === "question") tick();
     syncCardTicker();
+    if (K.view === "list" && K.loaded && sharedCompetitionId()) setTimeout(focusSharedCompetition, 0);
   }
 
   function onInput(e) { var id = e.target && e.target.id; if (id && /^c[if]-/.test(id)) K.form[id] = e.target.value; }
@@ -324,6 +362,7 @@
     var a = b.getAttribute("data-act"), sb = C().sb, id = parseInt(b.getAttribute("data-id"), 10);
     var comp = function () { return K.comps.filter(function (x) { return x.id === id; })[0]; };
     if (a === "details") { K.details = K.details === id ? null : id; repaint();
+    } else if (a === "share") { var cs = comp(); if (cs) shareCompetition(cs.id, cs.name);
     } else if (a === "start") { var c1 = comp(); if (c1) begin(c1);
     } else if (a === "resume") { K.retry = false; K.err = ""; act(sb.rpc("comp_state", { p_comp: K.cur.id }), function (r) { setState(r); });
     } else if (a === "pick") { send(parseInt(b.getAttribute("data-i"), 10));
