@@ -1,0 +1,77 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const data = path.join(root, "data");
+const manifest = JSON.parse(fs.readFileSync(path.join(data, "manifest.json"), "utf8"));
+const topics = [
+  "sh-cardiovascular-system",
+  "sh-respiratory-system",
+  "sh-digestive-system",
+  "sh-urinary-system",
+  "sh-endocrine-system"
+];
+
+function json(file) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+test("systemic histology MCQ and term banks are registered and structurally complete", () => {
+  for (const topic of topics) {
+    assert.ok(manifest.questions.includes(topic), "MCQ bank not registered: " + topic);
+    assert.ok(manifest.terms.includes("terms-" + topic), "term bank not registered: " + topic);
+
+    const mcq = json(path.join(data, "questions", topic + ".json"));
+    assert.equal(mcq.topic, topic);
+    assert.equal(mcq.questions.length, 8);
+
+    for (const q of mcq.questions) {
+      assert.equal(q.type, "mcq");
+      assert.ok(q.id && q.q && q.explain);
+      assert.equal(q.options.length, 4);
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
+      assert.ok(q.verified !== true, "new generated content must not be marked verified");
+      assert.ok(q.open && typeof q.open.q === "string");
+      assert.ok(Array.isArray(q.open.accept) && q.open.accept.length >= 2 && q.open.accept.length <= 5);
+    }
+
+    const terms = json(path.join(data, "terms-" + topic + ".json"));
+    assert.equal(terms.terms.length, 5);
+    for (const term of terms.terms) {
+      assert.equal(term.topic, topic);
+      assert.ok(term.term && term.sub);
+      assert.equal(term.clues.length, 3);
+      assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
+      for (const clue of term.clues) {
+        assert.ok(!clue.toLowerCase().includes(term.term.toLowerCase()),
+          "clue reveals its term: " + term.term);
+      }
+    }
+  }
+});
+
+test("histology True/False batch is registered, source-linked and unverified", () => {
+  const id = "tf-histology-batch-01";
+  assert.ok(manifest.questions.includes(id));
+  const bank = json(path.join(data, "questions", id + ".json"));
+  assert.equal(bank.questions.length, 15);
+
+  for (const stem of bank.questions) {
+    assert.equal(stem.type, "tf");
+    assert.ok(topics.includes(stem.topic));
+    assert.ok(stem.verified !== true);
+    assert.ok(Array.isArray(stem.references) && stem.references.length > 0);
+    assert.ok(stem.references.every(url => /^https:\/\//.test(url)));
+    assert.ok(stem.items.length >= 4 && stem.items.length <= 5);
+    assert.ok(stem.items.some(item => item.answer === true));
+    assert.ok(stem.items.some(item => item.answer === false));
+    for (const item of stem.items) {
+      assert.equal(typeof item.answer, "boolean");
+      assert.ok(typeof item.explain === "string" && item.explain.trim());
+    }
+  }
+});
