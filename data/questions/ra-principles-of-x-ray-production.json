@@ -8,12 +8,12 @@
       "sub": "X-ray tube",
       "q": "In an X-ray tube, the principal source of electrons is the:",
       "options": [
-        "Heated cathode filament",
         "Rotating anode disc",
         "Collimator blades",
+        "Heated cathode filament",
         "Image receptor"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Thermionic emission from the heated cathode filament releases electrons, which are accelerated across the tube towards the anode target.",
       "verified": false,
       "open": {
@@ -31,12 +31,12 @@
       "sub": "X-ray production",
       "q": "Most diagnostic X-rays produced when high-speed electrons strike the target arise from:",
       "options": [
-        "Bremsstrahlung interactions",
-        "Nuclear fission",
-        "Radioactive decay of iodine",
-        "Magnetic resonance"
+        "Nuclear fission reactions",
+        "Radioactive iodine decay",
+        "Magnetic resonance transitions",
+        "Bremsstrahlung interactions"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Bremsstrahlung radiation is produced when accelerated electrons are decelerated in the electric field of target nuclei. Characteristic radiation also contributes to the X-ray spectrum.",
       "verified": false,
       "open": {
@@ -55,9 +55,9 @@
       "q": "Increasing the tube voltage (kVp), with other factors held constant, generally increases the:",
       "options": [
         "Penetrating power and average energy of the X-ray beam",
-        "Focal spot size in every tube",
-        "Patient's bone density",
-        "Half-life of the X-ray beam"
+        "Focal spot size and anode rotation speed",
+        "Patient bone density and tissue mass",
+        "Exposure time and detector pixel size"
       ],
       "answer": 0,
       "explain": "Higher kVp increases the energy and penetrating ability of the X-ray beam and also affects image contrast. Exposure settings must be selected to balance image quality and dose.",
@@ -77,12 +77,12 @@
       "sub": "Radiation protection",
       "q": "The primary purpose of collimation is to:",
       "options": [
+        "Increase scatter radiation across the detector",
         "Restrict the X-ray beam to the area of interest",
-        "Increase scatter production",
-        "Magnify the anatomical image",
-        "Convert X-rays into ultrasound"
+        "Magnify the anatomical image uniformly",
+        "Convert the X-ray beam into ultrasound"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Collimation limits the irradiated field, reducing unnecessary patient exposure and scatter radiation while improving image contrast.",
       "verified": false,
       "open": {
@@ -100,12 +100,12 @@
       "sub": "X-ray interactions",
       "q": "The photoelectric effect is more likely when X-ray photons interact with:",
       "options": [
-        "Inner-shell electrons and are completely absorbed",
         "Free neutrons in the nucleus",
         "Sound waves in soft tissue",
+        "Inner-shell electrons and are completely absorbed",
         "Magnetic dipoles in water"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "In the photoelectric effect, an incident photon transfers all its energy to a bound electron, ejecting it. The probability increases with higher atomic number and lower photon energy.",
       "verified": false,
       "open": {
