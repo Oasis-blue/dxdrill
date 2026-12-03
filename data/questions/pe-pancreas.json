@@ -89,7 +89,7 @@
         "Inhibition of glucose uptake"
       ],
       "answer": 0,
-      "explain": "Insulin stimulates translocation of GLUT4-containing vesicles to the plasma membrane in skeletal muscle and adipocytes, increasing glucose uptake.",
+      "explain": "Insulin binds its receptor tyrosine kinase and activates intracellular signalling that moves GLUT4-containing vesicles to the cell surface in skeletal muscle and adipocytes. More GLUT4 transporters at the membrane increase facilitated glucose entry into these insulin-sensitive tissues. This is a major mechanism by which insulin lowers post-meal blood glucose; hepatocytes use different glucose transporters and do not depend on GLUT4.",
       "verified": false
     },
     {
@@ -105,7 +105,7 @@
         "PP cell"
       ],
       "answer": 1,
-      "explain": "Delta cells secrete somatostatin, which locally inhibits secretion of insulin and glucagon.",
+      "explain": "Pancreatic delta cells secrete somatostatin. Within the islets, somatostatin acts locally (paracrine signalling) to restrain both insulin release from beta cells and glucagon release from alpha cells. It also inhibits several gastrointestinal secretions and slows aspects of gut activity, helping modulate nutrient handling.",
       "verified": false
     },
     {
@@ -121,7 +121,7 @@
         "Decreased glucagon and increased incretin secretion"
       ],
       "answer": 2,
-      "explain": "Fasting lowers insulin and raises the glucagon-to-insulin ratio, promoting hepatic glycogenolysis and gluconeogenesis.",
+      "explain": "During fasting, insulin secretion falls while glucagon secretion rises, increasing the glucagon-to-insulin ratio. This shifts the liver away from glucose storage and towards glycogen breakdown and gluconeogenesis, helping maintain plasma glucose for glucose-dependent tissues. Adipose lipolysis also supplies fatty acids and glycerol as alternative fuel and gluconeogenic substrate.",
       "verified": false
     },
     {
@@ -176,7 +176,7 @@
         "PP cell"
       ],
       "answer": 1,
-      "explain": "Beta cells of the pancreatic islets synthesise and secrete insulin in response to increased blood glucose and other nutrient signals.",
+      "explain": "Insulin is produced by beta cells in the pancreatic islets. Rising blood glucose enters beta cells and is metabolised, increasing the ATP/ADP ratio; ATP-sensitive potassium channels close, the membrane depolarises, voltage-gated calcium channels open and calcium entry triggers insulin-granule exocytosis. Amino acids and incretin hormones can also augment secretion.",
       "verified": false,
       "open": {
         "q": "Insulin is secreted by which pancreatic islet cell?",
@@ -198,7 +198,7 @@
         "Acinar cells"
       ],
       "answer": 2,
-      "explain": "Alpha cells secrete glucagon, which raises blood glucose by stimulating hepatic glycogenolysis and gluconeogenesis.",
+      "explain": "Glucagon is secreted by alpha cells of the pancreatic islets, particularly when blood glucose falls. It acts mainly on hepatocytes through Gs-coupled receptors, increasing cAMP and protein kinase A activity. This promotes hepatic glycogenolysis and gluconeogenesis, increasing glucose release into the circulation; skeletal muscle is not a major direct glucagon target.",
       "verified": false,
       "open": {
         "q": "Glucagon is secreted by:",
@@ -220,7 +220,7 @@
         "Receptor tyrosine kinase"
       ],
       "answer": 3,
-      "explain": "The insulin receptor is a transmembrane receptor tyrosine kinase. Ligand binding triggers autophosphorylation and downstream signalling.",
+      "explain": "The insulin receptor is a transmembrane receptor tyrosine kinase composed of extracellular alpha and transmembrane beta subunits. Insulin binding promotes receptor autophosphorylation and phosphorylation of insulin-receptor substrates, activating pathways such as PI3K–Akt. These signals support GLUT4 translocation, glycogen synthesis and other anabolic effects.",
       "verified": false,
       "open": {
         "q": "The insulin receptor belongs to which receptor class?",
@@ -264,7 +264,7 @@
         "Protein synthesis"
       ],
       "answer": 1,
-      "explain": "Insulin suppresses hepatic gluconeogenesis and glycogenolysis while promoting glycogen synthesis, glycolysis and lipogenesis.",
+      "explain": "Insulin suppresses hepatic gluconeogenesis, reducing the liver's production of new glucose from substrates such as lactate, glycerol and amino acids. It also inhibits glycogenolysis while promoting glycogen synthesis, glycolysis and lipogenesis. The net effect after a meal is reduced hepatic glucose output and increased nutrient storage.",
       "verified": false,
       "open": {
         "q": "Which hepatic process is inhibited by insulin?",
@@ -286,7 +286,7 @@
         "Fatty-acid synthesis"
       ],
       "answer": 2,
-      "explain": "Glucagon binds hepatic Gs-coupled receptors, raising cAMP and activating pathways that increase hepatic glucose output.",
+      "explain": "Glucagon acts predominantly on the liver, where it binds a Gs-coupled receptor and increases cAMP and protein kinase A activity. This activates glycogen phosphorylase and inhibits glycogen synthase, promoting glycogenolysis; it also favours gluconeogenesis. The resulting rise in hepatic glucose output helps defend against hypoglycaemia.",
       "verified": false,
       "open": {
         "q": "Glucagon acts most strongly on the liver to stimulate:",
@@ -308,7 +308,7 @@
         "Inhibits insulin and glucagon secretion"
       ],
       "answer": 3,
-      "explain": "Somatostatin acts locally within islets to inhibit both insulin and glucagon release and also suppresses gastrointestinal secretions.",
+      "explain": "Somatostatin released by pancreatic delta cells acts locally to inhibit both insulin and glucagon secretion. This paracrine brake prevents excessive swings in islet hormone release. Somatostatin also suppresses gastrointestinal hormone release, pancreatic exocrine secretion and gut motility, so its effects extend beyond the islets.",
       "verified": false,
       "open": {
         "q": "Pancreatic delta cells secrete somatostatin, which generally:",
@@ -352,7 +352,7 @@
         "Pancreatic beta cells"
       ],
       "answer": 1,
-      "explain": "GIP is released by K cells, mainly in the duodenum and jejunum, in response to oral nutrients and contributes to the incretin effect.",
+      "explain": "Glucose-dependent insulinotropic polypeptide (GIP) is secreted by K cells, found mainly in the duodenum and proximal jejunum, after oral nutrients enter the gut. Together with GLP-1, it is an incretin: it enhances glucose-dependent insulin secretion, explaining why oral glucose generally produces a greater insulin response than an equivalent intravenous glucose load.",
       "verified": false,
       "open": {
         "q": "Glucose-dependent insulinotropic polypeptide (GIP) is secreted mainly by:",
@@ -374,7 +374,7 @@
         "Deficiency of pancreatic amylase"
       ],
       "answer": 2,
-      "explain": "Type 1 diabetes is caused by immune-mediated beta-cell destruction, resulting in absolute insulin deficiency.",
+      "explain": "Type 1 diabetes mellitus is usually caused by autoimmune destruction of pancreatic beta cells, leading to severe or absolute insulin deficiency. Without insulin, glucose uptake by muscle and adipose tissue falls, hepatic glucose output rises and lipolysis increases. The resulting ketone production can cause diabetic ketoacidosis if untreated.",
       "verified": false,
       "open": {
         "q": "Type 1 diabetes mellitus results primarily from:",
@@ -440,7 +440,7 @@
         "Amylin"
       ],
       "answer": 1,
-      "explain": "Falling plasma glucose suppresses insulin and stimulates glucagon, which promotes hepatic glycogenolysis and gluconeogenesis.",
+      "explain": "When plasma glucose falls, alpha cells increase glucagon secretion while beta-cell insulin release is suppressed. Glucagon acts on the liver to stimulate glycogenolysis and gluconeogenesis, raising hepatic glucose output. Other counter-regulatory hormones, including adrenaline, cortisol and growth hormone, also help defend against prolonged or severe hypoglycaemia.",
       "verified": false,
       "open": {
         "q": "During hypoglycaemia, which pancreatic hormone rises to promote hepatic glucose output?",
@@ -484,7 +484,7 @@
         "PP (F) cells"
       ],
       "answer": 3,
-      "explain": "PP cells, also called F cells, secrete pancreatic polypeptide, which influences pancreatic exocrine secretion and gastrointestinal function.",
+      "explain": "Pancreatic polypeptide is secreted by PP cells, also called F cells, mainly in the pancreatic islets and particularly in the head of the pancreas. Its release is influenced by meals, vagal activity and fasting. It modulates pancreatic exocrine secretion, gallbladder activity and gastrointestinal function.",
       "verified": false,
       "open": {
         "q": "Pancreatic polypeptide is secreted by:",
