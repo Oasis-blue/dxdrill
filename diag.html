@@ -7,38 +7,51 @@ body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f3f5f7
 h1{font-size:20px;margin:0 0 8px} button{font:inherit;padding:10px 14px;border-radius:8px;border:1.5px solid #0a6a86;background:#0a6a86;color:#fff;margin:4px 6px 4px 0}
 table{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px} td,th{border-bottom:1px solid #8884;padding:5px 6px;text-align:left;word-break:break-all}
 .ok{color:#17794a}.bad{color:#b3261e;font-weight:700}.slow{color:#9a5200;font-weight:700}
-pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radius:8px}
+pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radius:8px}\n.progress-wrap{margin:12px 0;padding:10px;border:1px solid #8886;border-radius:10px}.progress-track{height:12px;background:#8884;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:#0a8a68;transition:width .2s}.progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:7px}button:disabled{opacity:.55}
 </style></head><body>
 <h1>DxDrill connection check</h1>
 <p>Tap <b>Run check</b> and wait for "Finished". This checks every question and term file without using the service-worker cache. Send the results screenshot if any file fails or is slow.</p>
 <button id="go">Run check</button><button id="clr">Clear saved copies</button>
+<div class="progress-wrap" aria-live="polite"><div class="progress-meta"><strong id="progress-label">Ready to check</strong><span id="progress-count">0 / 0</span></div><div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div><div id="progress-current" style="font-size:12px;margin-top:6px">No files checked yet</div></div>
 <pre id="info"></pre>
 <table id="t"><thead><tr><th>File</th><th>Result</th><th>Time</th><th>Size</th><th>Delivery headers</th></tr></thead><tbody></tbody></table>
 <script>
 (function () {
   var tb = document.querySelector("#t tbody"), info = document.getElementById("info");
+  var go = document.getElementById("go"), completed = 0, total = 7, active = [], running = false;
+  var progressLabel = document.getElementById("progress-label"), progressCount = document.getElementById("progress-count"), progressFill = document.getElementById("progress-fill"), progressCurrent = document.getElementById("progress-current");
+  function paintProgress() {
+    progressCount.textContent = completed + " / " + total;
+    progressFill.style.width = (total ? Math.min(100, completed / total * 100) : 0) + "%";
+    progressLabel.textContent = running ? "Checking files…" : (completed ? "Finished checking" : "Ready to check");
+    progressCurrent.textContent = active.length ? "Currently checking: " + active.join(", ") : (running ? "Waiting for the next files…" : (completed ? "All checks completed" : "No files checked yet"));
+  }
+  function finishCheck(name) { completed++; active = active.filter(function (x) { return x !== name; }); paintProgress(); }
   function row(name) { var tr = document.createElement("tr"); tr.innerHTML = "<td></td><td>…</td><td></td><td></td><td></td>"; tr.children[0].textContent = name; tb.appendChild(tr); return tr; }
   function check(name, url, opt) {
     var tr = row(name), t0 = Date.now(), ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
+    active.push(name); paintProgress();
     return fetch(url, { cache: "no-store", signal: ctl.signal, mode: opt && opt.cors ? "cors" : "same-origin" }).then(function (r) {
       return r.text().then(function (txt) {
         var ms = Date.now() - t0; clearTimeout(timer);
         var cls = !r.ok ? "bad" : ms > 4000 ? "slow" : "ok";
         tr.children[1].innerHTML = '<span class="' + cls + '">' + r.status + "</span>"; tr.children[2].textContent = ms + " ms"; tr.children[3].textContent = Math.round(txt.length / 1024) + " KB";
         tr.children[4].textContent = ["cache: " + (r.headers.get("cf-cache-status") || r.headers.get("x-cache") || "n/a"), "age: " + (r.headers.get("age") || "n/a"), "server: " + (r.headers.get("server") || "n/a")].join(" · ");
-        return txt;
+        finishCheck(name); return txt;
       });
     }).catch(function (e) {
-      clearTimeout(timer); tr.children[1].innerHTML = '<span class="bad">' + (e.name === "AbortError" ? "TIMED OUT (20 s)" : "FAILED " + e.message) + "</span>"; tr.children[2].textContent = (Date.now() - t0) + " ms"; tr.children[4].textContent = "No response headers"; return null;
+      clearTimeout(timer); tr.children[1].innerHTML = '<span class="bad">' + (e.name === "AbortError" ? "TIMED OUT (20 s)" : "FAILED " + e.message) + "</span>"; tr.children[2].textContent = (Date.now() - t0) + " ms"; tr.children[4].textContent = "No response headers"; finishCheck(name); return null;
     });
   }
   function pool(tasks, n) { var i = 0; return Promise.all(new Array(n).fill(0).map(function () { return (function nx() { if (i >= tasks.length) return Promise.resolve(); return tasks[i++]().then(nx); })(); })); }
-  document.getElementById("go").onclick = function () {
+  go.onclick = function () {
+    if (running) return;
+    running = true; completed = 0; total = 7; active = []; go.disabled = true; go.textContent = "Checking…"; paintProgress();
     tb.innerHTML = "";
     info.textContent = "Online: " + navigator.onLine + "\nConnection: " + ((navigator.connection && (navigator.connection.effectiveType + ", " + navigator.connection.downlink + " Mbps")) || "unknown") + "\nPage: " + location.href + "\nBrowser: " + navigator.userAgent;
     var files = [], terms = [];
     check("curriculum.json", "data/curriculum.json").then(function () { return check("manifest.json", "data/manifest.json"); }).then(function (m) {
-      try { var man = JSON.parse(m); files = (man.questions || []).map(function (f) { return "data/questions/" + f + ".json"; }); terms = (man.terms || []).map(function (f) { return "data/" + f + ".json"; }); info.textContent += "\nQuestion files listed: " + files.length + "\nTerm files listed: " + terms.length; } catch (e) { info.textContent += "\nmanifest.json is NOT valid JSON: " + e.message; }
+      try { var man = JSON.parse(m); files = (man.questions || []).map(function (f) { return "data/questions/" + f + ".json"; }); terms = (man.terms || []).map(function (f) { return "data/" + f + ".json"; }); info.textContent += "\nQuestion files listed: " + files.length + "\nTerm files listed: " + terms.length; total = 7 + files.length + terms.length; paintProgress(); } catch (e) { info.textContent += "\nmanifest.json is NOT valid JSON: " + e.message; }
       var tasks = [
         function () { return check("app.js", "js/app.js"); }, function () { return check("style.css", "css/style.css"); },
         function () { return check("sw.js", "sw.js"); }
@@ -48,7 +61,7 @@ pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radi
       return check("jsdelivr supabase script", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", { cors: true });
     }).then(function () {
       return check("Supabase health", "https://dkullruinrnwjmhlxlpl.supabase.co/auth/v1/health", { cors: true });
-    }).then(function () { info.textContent += "\nFinished."; });
+    }).then(function () { info.textContent += "\nFinished."; running = false; go.disabled = false; go.textContent = "Run check again"; paintProgress(); }).catch(function (e) { info.textContent += "\nCheck stopped: " + e.message; running = false; go.disabled = false; go.textContent = "Run check again"; paintProgress(); });
   };
   document.getElementById("clr").onclick = function () {
     var jobs = [];
