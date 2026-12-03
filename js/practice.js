@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc, app;
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
   var LEVELS = { 1: "Core", 2: "Applied", 3: "Challenge" };
-  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", run: null, showAll: false, report: null };
+  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", run: null, showAll: false, report: null, resumeAvailable: false };
 
   function scopeQs(sc) {
     var qs = DX.questions, st = DX.stats();
@@ -124,7 +124,8 @@
     var total = DX.questions.length, missed = scopeQs({ kind: "missed" }).length;
     var adaptive = scopeQs({ kind: "adaptive" }).length, fresh = scopeQs({ kind: "new" }).length;
     var weakCount = Object.keys(weakTopicScores()).length, coverage = localCoverage();
-    var h = '<div class="wrap stack"><a class="backtop" href="#home">\u2190 Home</a><header><p class="eyebrow">Practice</p><h1>Choose what to drill</h1>' +
+    var resume = P.resumeAvailable ? '<section class="section resume-practice" role="status"><h2>You have an unfinished practice session</h2><p class="muted">Would you like to continue where you stopped, or start a fresh session?</p><div class="row tight"><button class="btn primary" data-act="resume">Resume previous session</button><button class="btn" data-act="fresh">Start fresh</button></div></section>' : '';
+    var h = '<div class="wrap stack"><a class="backtop" href="#home">\u2190 Home</a>' + resume + '<header><p class="eyebrow">Practice</p><h1>Choose what to drill</h1>' +
       '<p class="lede">' + total + (DX.loadingQuestions ? ' questions loaded so far. More are arriving in the background.' : ' questions.') + ' Tap an area to see its topics, which follow the MDCN curriculum. Greyed-out topics have no questions yet.</p>' + (DX.tfStems && DX.tfStems.length ? '<p class="hint">Exam in true/false style? <a href="#truefalse">Practise ' + DX.tfStems.length + ' exam-style stems</a>.</p>' : '') + '</header>' +
       '<section class="row"><button class="btn primary" data-act="scope" data-kind="all">All questions · ' + total + '</button><button class="btn" data-act="custom">Choose multiple subjects</button>' +
       (missed ? '<button class="btn" data-act="scope" data-kind="missed">Review mistakes · ' + missed + '</button>' : '') +
@@ -434,10 +435,13 @@
       } else DX.store.set(KEY, null);
     } catch (e) { }
   }
-  function restoreRun() {
+  function restoreRun(accept) {
     restored = true;
     try {
-      var s = DX.store.get(KEY, null); if (!s || !s.items || !s.items.length || Date.now() - s.t > 7 * 864e5) { DX.store.set(KEY, null); return; }
+      var s = DX.store.get(KEY, null);
+      if (!s || !s.items || !s.items.length || Date.now() - s.t > 7 * 864e5) { DX.store.set(KEY, null); P.resumeAvailable = false; return false; }
+      if (!accept) { P.resumeAvailable = true; return true; }
+      P.resumeAvailable = false;
       var byId = {}; DX.questions.forEach(function (q) { byId[q.id] = q; });
       var items = s.items.map(function (x) {
         var q = byId[x.id], order = x.order;
@@ -453,14 +457,14 @@
       var index = Number(s.i);
       if (!isFinite(index) || index < 0 || Math.floor(index) !== index || index >= items.length) index = 0;
       P.scope = s.scope; P.subs = Array.isArray(s.subs) ? s.subs : []; P.mode = s.mode === "exam" ? "exam" : "study"; P.count = s.count || "all";
-      P.run = { items: items, i: index, done: false }; P.view = "run"; P.resumed = true;
-    } catch (e) { }
+      P.run = { items: items, i: index, done: false }; P.view = "run"; P.resumed = true; return true;
+    } catch (e) { DX.store.set(KEY, null); P.resumeAvailable = false; return false; }
   }
   function render(el) {
     if (el) app = el;
     if (P.view === "pick" && DX.cloud && DX.cloud.loadReviewMistakes) DX.cloud.loadReviewMistakes();
     if (P.view === "pick" && DX.cloud && DX.cloud.loadLearningProgress) DX.cloud.loadLearningProgress();
-    if (!restored && DX.questions && DX.questions.length && !DX.loadingQuestions && !(P.run && !P.run.done)) restoreRun();
+    if (!restored && DX.questions && DX.questions.length && !DX.loadingQuestions && !(P.run && !P.run.done)) restoreRun(false);
     var h;
     var rn = document.getElementById("rp-note"), rr = document.getElementById("rp-reason");
     if (P.report && rn) { P.report.note = rn.value; if (rr) P.report.reason = rr.value; }
@@ -495,7 +499,9 @@
     var b = e.target.closest("[data-act]");
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-act");
-    if (a === "media") {
+    if (a === "resume") { if (restoreRun(true)) { render(); scrollToQuestion(); } else render(); }
+    else if (a === "fresh") { DX.store.set(KEY, null); P.resumeAvailable = false; restored = true; render(); }
+    else if (a === "media") {
       var item = P.run && P.run.items[P.run.i], target = document.getElementById("dx-media-results");
       if (item && target && DX.media) DX.media.render(target, mediaContext(item.q));
     } else if (a === "rep-open") { P.report = { id: b.getAttribute("data-id"), status: "form", reason: "wrong_answer", note: "" }; keepScroll(); }
@@ -632,7 +638,7 @@
   }
 
     function refreshProgress() {
-    if (!app) return;
+    if (!app || (location.hash || "#home").slice(1).split(/[?\\/]/)[0] !== "practice") return;
     if ((P.view !== "pick" && P.view !== "setup") || (P.run && !P.run.done)) return;
     var root = document.getElementById("app");
     var y = window.scrollY;
