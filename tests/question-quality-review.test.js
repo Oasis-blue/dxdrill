@@ -22,7 +22,9 @@ const reviewedBanks = [
   "ba-biomembranes",
   "bc-enzymes-and-bioenergetics",
   "bc-inborn-errors-of-metabolism",
-  "ba-body-fluids-and-blood-clotting"
+  "ba-body-fluids-and-blood-clotting",
+  "ba-haemoproteins-and-haemoglobin-metabolism",
+  "ba-hormones-special-organs-and-neurochemistry"
 ];
 
 for (const topic of reviewedBanks) {
