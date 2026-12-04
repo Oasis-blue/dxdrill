@@ -285,7 +285,7 @@
       '<button data-act="mode" data-v="study" aria-pressed="' + (P.mode === "study") + '"><b>Study</b><span>See the explanation after every answer</span></button>' +
       '<button data-act="mode" data-v="exam" aria-pressed="' + (P.mode === "exam") + '"><b>Exam</b><span>No feedback until you finish</span></button></div></section>' +
       '<section class="section"><p class="label">How many</p><div class="chips">' + counts.map(function (c) {
-        return '<button class="chip toggle" data-act="count" data-v="' + c[0] + '" aria-pressed="' + (P.count === c[0]) + '">' + c[1] + '</button>';
+        return '<button class="chip toggle" data-act="count" data-v="' + c[0] + '" aria-pressed="' + (!P.customCount && P.count === c[0]) + '">' + c[1] + '</button>';
       }).join("") + '</div><div class="field"><label class="label" for="pk-count">Or enter an exact number</label><input id="pk-count" type="number" min="1" max="' + sel + '" step="1" inputmode="numeric" placeholder="Up to ' + sel + '" value="' + (P.customCount ? esc(P.count) : '') + '"><p class="hint">Choose any whole number from 1 to ' + sel + ' available questions.</p></div></section>' +
       '<section class="row stickystart"><button class="btn primary" data-act="start"' + (!sel || !customValid ? " disabled" : "") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10) || 0)) + ' questions</button>' +
       '<button class="btn ghost" data-act="topics">Back</button></section></div>';
