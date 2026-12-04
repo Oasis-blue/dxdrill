@@ -29,7 +29,7 @@ test("Admin can choose a validated Wrapped year independently of the visibility 
   const sql = read("supabase/update-58.sql");
   assert.match(features, /\["wrapped_year", "Annual Wrapped year", 2100\]/);
   assert.match(features, /s\[0\] === "wrapped_year" \? 2026 : 1/);
-  assert.match(sql, /insert into public\.site_settings \(key,val\) values \('wrapped_year',2026\)/);
+  assert.match(sql, /insert into public\\.site_settings \\(key,val\\) values \\('wrapped_year',extract\\(year from now\\(\\)\\)::int\\)/);
   assert.match(sql, /if p_val < 2026 or p_val > 2100 then raise exception 'Wrapped year must be between 2026 and 2100'/);
   assert.match(sql, /create or replace function public\.admin_set_setting/);
   assert.match(sql, /elsif p_key='wrapped_year' then/);
