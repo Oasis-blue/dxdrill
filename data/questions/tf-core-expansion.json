@@ -26068,13 +26068,13 @@
           "explain": "B and T lymphocytes recognise specific antigens and can generate memory cells."
         },
         {
-          "text": "The thymus is a secondary lymphoid organ where mature B cells encounter antigen.",
-          "answer": false,
-          "explain": "The thymus is a primary lymphoid organ and the site of T-cell maturation."
+          "text": "The thymus is a primary lymphoid organ where developing T lymphocytes mature.",
+          "answer": true,
+          "explain": "The thymus is a primary lymphoid organ and the site of T-cell maturation and selection."
         },
         {
-          "text": "Natural killer cells require prior antigen sensitisation before they can kill target cells.",
-          "answer": false,
+          "text": "Natural killer cells can kill susceptible target cells without prior antigen-specific sensitisation.",
+          "answer": true,
           "explain": "Natural killer cells are innate lymphocytes and can kill susceptible targets without prior antigen-specific sensitisation."
         }
       ],
@@ -26090,24 +26090,24 @@
       "q": "About lymphocytes and cell-mediated immunity:",
       "items": [
         {
-          "text": "CD4-positive helper T cells recognise peptides presented by MHC class II molecules.",
-          "answer": true,
-          "explain": "MHC class II presents processed extracellular antigen to CD4-positive helper T cells."
-        },
-        {
-          "text": "CD8-positive cytotoxic T cells can destroy virus-infected host cells.",
-          "answer": true,
-          "explain": "Cytotoxic T cells recognise peptide-MHC class I complexes and induce target-cell apoptosis."
-        },
-        {
-          "text": "B lymphocytes mature in the thymus.",
+          "text": "CD4-positive helper T cells recognise peptides presented by MHC class I molecules.",
           "answer": false,
-          "explain": "B lymphocytes mature in bone marrow; T lymphocytes mature in the thymus."
+          "explain": "CD4-positive helper T cells recognise peptides presented by MHC class II molecules; MHC class I is recognised by CD8-positive T cells."
         },
         {
-          "text": "Regulatory T cells help limit immune responses and maintain self-tolerance.",
-          "answer": true,
-          "explain": "Regulatory T cells suppress excessive immune activation and contribute to peripheral tolerance."
+          "text": "CD8-positive cytotoxic T cells are unable to destroy virus-infected host cells.",
+          "answer": false,
+          "explain": "Cytotoxic T cells recognise peptide-MHC class I complexes and can induce apoptosis of virus-infected cells."
+        },
+        {
+          "text": "B lymphocytes complete their maturation in the thymus.",
+          "answer": false,
+          "explain": "B lymphocytes mature in bone marrow, whereas T lymphocytes mature in the thymus."
+        },
+        {
+          "text": "Regulatory T cells amplify immune responses and prevent the maintenance of self-tolerance.",
+          "answer": false,
+          "explain": "Regulatory T cells suppress excessive immune activation and contribute to peripheral self-tolerance."
         }
       ],
       "verified": false,
@@ -26132,8 +26132,8 @@
           "explain": "Naive B cells initially produce IgM before class switching."
         },
         {
-          "text": "Passive immunisation produces long-lived immunological memory in the recipient.",
-          "answer": false,
+          "text": "Passive immunisation supplies preformed antibodies and does not usually induce long-lived immunological memory.",
+          "answer": true,
           "explain": "Passive immunisation supplies preformed antibodies and does not usually induce durable antigen-specific memory."
         },
         {
@@ -26186,14 +26186,14 @@
       "q": "About antigen presentation and cytokine signalling:",
       "items": [
         {
-          "text": "MHC class I molecules present endogenous peptides to CD8-positive T cells.",
-          "answer": true,
-          "explain": "MHC class I displays peptides derived mainly from intracellular proteins to cytotoxic T lymphocytes."
+          "text": "MHC class I molecules present extracellular peptides primarily to CD4-positive T cells.",
+          "answer": false,
+          "explain": "MHC class I presents mainly endogenous peptides to CD8-positive T cells; MHC class II presents extracellularly derived peptides to CD4-positive T cells."
         },
         {
-          "text": "MHC class II molecules are normally expressed by professional antigen-presenting cells.",
-          "answer": true,
-          "explain": "Dendritic cells, macrophages and B lymphocytes express MHC class II for presentation to CD4-positive T cells."
+          "text": "MHC class II molecules are expressed on nearly all nucleated cells.",
+          "answer": false,
+          "explain": "MHC class II expression is concentrated on professional antigen-presenting cells, including dendritic cells, macrophages and B lymphocytes."
         },
         {
           "text": "A cytokine acting on the same cell that secreted it demonstrates endocrine signalling.",
