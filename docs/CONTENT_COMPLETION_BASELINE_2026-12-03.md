@@ -782,5 +782,6 @@ Processed **03. FUHSO Osteology of the upper and lower limbs.pptx** (110-slide p
 - Added **35 MCQs** (IDs `gr-upper-limb-329`–`gr-upper-limb-363`); topic total: **363 MCQs**.
 - Added **20 terms** to `terms-gr-upper-limb.json`; topic total: **105 terms**.
 - Added **5 true/false sets** with **23 statements** to `tf-core-expansion.json`. Each set contains 4–5 statements; truth-value distributions vary.
+- The five T/F answer distributions are deliberately mixed (5T/0F, 2T/2F, 1T/4F, 2T/2F and 2T/3F), avoiding a repeated truth-value pattern.
 - All generated questions and T/F sets remain `verified: false` / `draft-unverified` pending academic review.
 - Structural checks passed for unique IDs, four MCQ options, valid answer indices, explanations, T/F set lengths and statement explanations. Full application tests and independent academic verification were not run.
