@@ -5969,8 +5969,8 @@ begin
   perform pg_advisory_xact_lock(62026, 52);
 
   if pool_names is not null and exists (
-    select 1 from unnest(pool_names) p
-    where not exists(select 1 from public.competition_questions cq where cq.pool = p)
+    select 1 from unnest(pool_names) as u(pool_name)
+    where not exists(select 1 from public.competition_questions cq where cq.pool = pool_name)
   ) then raise exception 'one or more selected question pools no longer exist'; end if;
 
   select count(*) into have
@@ -6018,12 +6018,12 @@ begin
   if p_sec is null or p_sec not between 5 and 300 then raise exception 'seconds per question must be between 5 and 300'; end if;
   if p_pools is not null and (
     cardinality(p_pools) > 100
-    or exists(select 1 from unnest(p_pools) p where nullif(btrim(p), '') is null or char_length(btrim(p)) > 40)
+    or exists(select 1 from unnest(p_pools) as u(pool_name) where nullif(btrim(pool_name), '') is null or char_length(btrim(pool_name)) > 40)
   ) then raise exception 'choose valid question pools'; end if;
 
-  select array_agg(distinct btrim(p) order by btrim(p))
+  select array_agg(distinct btrim(pool_name) order by btrim(pool_name))
     into pool_names
-  from unnest(coalesce(p_pools, array[]::text[])) p;
+  from unnest(coalesce(p_pools, array[]::text[])) as u(pool_name);
   if coalesce(cardinality(pool_names), 0) = 0 then pool_names := null; end if;
 
   perform pg_advisory_xact_lock(62026, 52);
