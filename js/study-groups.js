@@ -4,6 +4,7 @@
   function cloud() { return DX.cloud; }
   function esc(v) { return DX.esc(v == null ? "" : v); }
   function active() { return (location.hash || "").split(/[?\/]/)[0] === "#studygroups"; }
+  function notify(message, kind) { if (message && DX.toast) DX.toast(message, kind || "success"); }
   function note() { return (state.error ? '<p class="note bad" role="alert">' + esc(state.error) + '</p>' : "") + (state.message ? '<p class="note" role="status">' + esc(state.message) + '</p>' : ""); }
   function loadGroups() {
     var c = cloud(); if (!c || !c.user || !c.sb) return;
@@ -70,7 +71,7 @@
       (state.selected ? detailView() : '<section class="section stack"><h2>Your groups</h2>' + groupList() + '</section><section class="section stack"><h2>Create a group</h2><div class="field"><label class="label" for="sg-name">Group name</label><input id="sg-name" maxlength="50" minlength="3" placeholder="e.g. Anatomy revision circle"></div><div class="field"><label class="label" for="sg-description">Short description (optional)</label><input id="sg-description" maxlength="240" placeholder="What are you working on?"></div><button class="btn primary" data-sg="create">Create study group</button></section><section class="section stack"><h2>Join a group</h2><p class="hint">Ask a group member for their 8-character invite code.</p><div class="row tight"><label class="field"><span class="label" for="sg-code">Invite code</span><input id="sg-code" maxlength="8" autocapitalize="characters" placeholder="AB12CD34"></label><button class="btn" data-sg="join">Join group</button></div></section>') + '</div>';
   }
   function paint() { if (app && active()) app.innerHTML = view(); }
-  function fail(r, fallback) { state.error = r && r.error ? (r.error.message || fallback) : fallback; paint(); }
+  function fail(r, fallback) { state.error = r && r.error ? (r.error.message || fallback) : fallback; notify(state.error, "error"); paint(); }
   function click(e) {
     var b = e.target.closest("[data-sg]"); if (!b || b.disabled) return;
     var act = b.getAttribute("data-sg"), c = cloud();
@@ -85,33 +86,33 @@
     state.error = ""; state.message = "";
     if (act === "create") {
       var name = (document.getElementById("sg-name") || {}).value || "", desc = (document.getElementById("sg-description") || {}).value || "";
-      if (name.trim().length < 3) { state.error = "Give your group a name of at least 3 characters."; return paint(); }
+      if (name.trim().length < 3) { state.error = "Give your group a name of at least 3 characters."; notify(state.error, "error"); return paint(); }
       b.disabled = true;
       c.sb.rpc("create_study_group", { p_name: name.trim(), p_description: desc.trim() }).then(function (r) {
         if (r.error) return fail(r, "Could not create the group. Run the latest database update.");
-        state.message = "Study group created. Share its invite code with classmates.";
+        state.message = "Study group created. Share its invite code with classmates."; notify(state.message);
         state.selected = r.data; loadGroups();
-      }).catch(function () { state.error = "Could not reach the server."; paint(); });
+      }).catch(function () { state.error = "Could not reach the server."; notify(state.error, "error"); paint(); });
     } else if (act === "join") {
       var code = ((document.getElementById("sg-code") || {}).value || "").trim().toUpperCase();
-      if (!/^[A-Z0-9]{8}$/.test(code)) { state.error = "Enter the 8-character invite code."; return paint(); }
+      if (!/^[A-Z0-9]{8}$/.test(code)) { state.error = "Enter the 8-character invite code."; notify(state.error, "error"); return paint(); }
       b.disabled = true;
       c.sb.rpc("join_study_group", { p_code: code }).then(function (r) {
         if (r.error) return fail(r, "Could not join that group.");
-        state.message = "You have joined the study group.";
+        state.message = "You have joined the study group."; notify(state.message);
         state.selected = r.data; loadGroups();
-      }).catch(function () { state.error = "Could not reach the server."; paint(); });
+      }).catch(function () { state.error = "Could not reach the server."; notify(state.error, "error"); paint(); });
     } else if (act === "goal") {
       var target = Number((document.getElementById("sg-target") || {}).value), topicId = (document.getElementById("sg-topic") || {}).value;
       var questionIds = (DX.questions || []).filter(function (q) { return q && q.topic === topicId && q.id; }).map(function (q) { return String(q.id); });
-      if (!topicId || !questionIds.length) { state.error = "Choose a curriculum topic that has MCQs."; return paint(); }
-      if (questionIds.length > 2000) { state.error = "This topic has too many questions for a group goal."; return paint(); }
-      if (!Number.isInteger(target) || target < 1 || target > 10000) { state.error = "Set a whole-number target from 1 to 10,000."; return paint(); }
+      if (!topicId || !questionIds.length) { state.error = "Choose a curriculum topic that has MCQs."; notify(state.error, "error"); return paint(); }
+      if (questionIds.length > 2000) { state.error = "This topic has too many questions for a group goal."; notify(state.error, "error"); return paint(); }
+      if (!Number.isInteger(target) || target < 1 || target > 10000) { state.error = "Set a whole-number target from 1 to 10,000."; notify(state.error, "error"); return paint(); }
       b.disabled = true;
       c.sb.rpc("set_study_group_goal", { p_group_id: state.selected, p_topic_id: topicId, p_question_ids: questionIds, p_target: target }).then(function (r) {
         if (r.error) return fail(r, "Could not save the goal.");
-        state.message = "Shared weekly goal saved."; loadGroups();
-      }).catch(function () { state.error = "Could not reach the server."; paint(); });
+        state.message = "Shared weekly goal saved."; notify(state.message); loadGroups();
+      }).catch(function () { state.error = "Could not reach the server."; notify(state.error, "error"); paint(); });
     }
   }
   DX.studyGroups = {
