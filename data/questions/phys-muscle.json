@@ -2944,12 +2944,12 @@
       "sub": "Skeletal Muscle Structure and Excitation-Contraction Coupling",
       "q": "In skeletal muscle, activation of the dihydropyridine receptor leads most directly to:",
       "options": [
-        "Opening of ryanodine receptor channels in the sarcoplasmic reticulum",
         "Binding of calcium to troponin C",
+        "Opening of ryanodine receptor channels in the sarcoplasmic reticulum",
         "Hydrolysis of ATP by actin",
         "Inhibition of acetylcholinesterase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The T-tubule dihydropyridine receptor (DHPR/Cav1.1) acts primarily as a voltage sensor and is mechanically coupled to RyR1 channels in the sarcoplasmic reticulum, triggering calcium release.",
       "open": {
         "q": "Which sarcoplasmic reticulum channel is activated by the skeletal muscle dihydropyridine receptor?",
@@ -2969,12 +2969,12 @@
       "sub": "Skeletal Muscle Structure and Excitation-Contraction Coupling",
       "q": "A drug inhibits the sarcoplasmic reticulum Ca2+-ATPase in skeletal muscle. Which effect is expected after a contraction?",
       "options": [
-        "Delayed relaxation due to impaired calcium reuptake",
-        "Immediate loss of acetylcholine release",
         "Failure of calcium to bind troponin during stimulation",
+        "Immediate loss of acetylcholine release",
+        "Delayed relaxation due to impaired calcium reuptake",
         "Permanent shortening of the thick filaments"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "SERCA pumps calcium from the sarcoplasm back into the sarcoplasmic reticulum. Inhibiting it prolongs cytosolic calcium elevation and delays relaxation.",
       "open": {
         "q": "Which effect follows inhibition of SERCA in skeletal muscle?",
@@ -2994,12 +2994,12 @@
       "sub": "Cross-Bridge Cycle and ATP Utilisation",
       "q": "A skeletal muscle fibre is exposed to a compound that prevents ATP binding to myosin heads. Which step of the cross-bridge cycle is directly impaired?",
       "options": [
-        "Detachment of myosin from actin",
+        "Binding of calcium to troponin C",
         "Exposure of actin-binding sites by tropomyosin",
         "Release of calcium from the sarcoplasmic reticulum",
-        "Binding of calcium to troponin C"
+        "Detachment of myosin from actin"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Binding of a new ATP molecule to myosin reduces its affinity for actin and permits cross-bridge detachment. Without ATP, myosin remains attached, as occurs in rigor mortis.",
       "open": {
         "q": "Which cross-bridge event requires ATP binding to myosin?",
@@ -3044,12 +3044,12 @@
       "sub": "Muscle Mechanics and Types of Contraction",
       "q": "A patient lowers a heavy object slowly from shoulder height to waist height. The elbow flexors remain active while lengthening. This is an example of:",
       "options": [
-        "Eccentric isotonic contraction",
         "Concentric isotonic contraction",
+        "Eccentric isotonic contraction",
         "Isometric contraction",
         "Complete tetanic contraction"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "During eccentric contraction, an active muscle lengthens while resisting an external load. This occurs when lowering a weight under control; concentric contraction involves active shortening.",
       "open": {
         "q": "What type of contraction occurs when an active muscle lengthens while controlling a load?",
@@ -3068,12 +3068,12 @@
       "sub": "Muscle Mechanics and Types of Contraction",
       "q": "A person maintains a fixed posture while holding a load without visible joint movement. Which mechanical feature characterises the active muscle?",
       "options": [
-        "Tension develops without a change in muscle length",
-        "The muscle shortens while tension remains constant",
         "The muscle lengthens without generating tension",
+        "The muscle shortens while tension remains constant",
+        "Tension develops without a change in muscle length",
         "Cross-bridge cycling ceases completely"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "An isometric contraction generates tension while muscle length remains essentially constant. It is important for posture and stabilisation when the external load is not moved.",
       "open": {
         "q": "Define an isometric muscle contraction.",
@@ -3093,12 +3093,12 @@
       "sub": "Muscle Mechanics and Types of Contraction",
       "q": "A muscle is stimulated repeatedly at a frequency that allows partial relaxation between successive twitches. The resulting increase in tension is called:",
       "options": [
-        "Incomplete (unfused) tetanus",
+        "Rigor mortis",
         "Treppe",
         "A single twitch",
-        "Rigor mortis"
+        "Incomplete (unfused) tetanus"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "At sufficiently high stimulation frequency, a new twitch begins before the previous one has fully relaxed. The contractions summate, producing incomplete or unfused tetanus; complete tetanus occurs when relaxation disappears.",
       "open": {
         "q": "What is the sustained contraction produced when repeated stimuli allow only partial relaxation between twitches?",
@@ -3142,12 +3142,12 @@
       "sub": "Muscle Mechanics and Types of Contraction",
       "q": "A skeletal muscle is stretched well beyond its optimal sarcomere length before stimulation. Active tension falls mainly because:",
       "options": [
-        "Fewer actin-myosin cross-bridges can form",
         "The A band becomes shorter",
+        "Fewer actin-myosin cross-bridges can form",
         "Myosin heads lose their ATPase activity",
         "Calcium can no longer bind to troponin at any concentration"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "At excessive sarcomere length, overlap between thin and thick filaments decreases, reducing the number of potential cross-bridges and therefore active force. At very short lengths, excessive filament overlap and compression also reduce force.",
       "open": {
         "q": "Why does active tension fall when a sarcomere is stretched beyond its optimal length?",
@@ -3165,12 +3165,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "During the first few seconds of a maximal sprint, which system provides the most immediate reserve for ATP regeneration in skeletal muscle?",
       "options": [
-        "Phosphocreatine transfer to ADP",
-        "Oxidative phosphorylation of fatty acids",
         "Hepatic gluconeogenesis",
+        "Oxidative phosphorylation of fatty acids",
+        "Phosphocreatine transfer to ADP",
         "Anaerobic oxidation of ketone bodies"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Creatine kinase rapidly transfers a phosphate group from phosphocreatine to ADP, regenerating ATP without requiring oxygen. This system supports very intense activity for only a short period before its stores decline.",
       "open": {
         "q": "Which high-energy compound rapidly donates phosphate to ADP at the start of intense exercise?",
@@ -3187,12 +3187,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "A muscle fibre is contracting during intense exercise when oxygen delivery is insufficient to meet ATP demand. Which pathway can rapidly provide additional ATP?",
       "options": [
-        "Anaerobic glycolysis",
+        "The pentose phosphate pathway",
         "The urea cycle",
         "Beta-oxidation alone",
-        "The pentose phosphate pathway"
+        "Anaerobic glycolysis"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Anaerobic glycolysis rapidly generates ATP from glucose or glycogen when oxidative ATP production cannot meet demand. Pyruvate is reduced to lactate to regenerate NAD+ and sustain glycolytic flux.",
       "open": {
         "q": "Which pathway rapidly generates ATP in skeletal muscle when oxygen delivery is inadequate?",
@@ -3233,12 +3233,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "A patient develops muscle fatigue during prolonged strenuous exercise. Which change can directly impair excitation and contraction by disturbing membrane excitability?",
       "options": [
-        "Accumulation of extracellular potassium around active fibres",
         "Increased phosphocreatine availability",
+        "Accumulation of extracellular potassium around active fibres",
         "Increased sarcoplasmic reticulum calcium storage",
         "A rise in intracellular pH"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Repeated action potentials cause potassium efflux from muscle fibres. Accumulation of K+ in the transverse-tubule system and extracellular space can depolarise the membrane and impair action-potential propagation, contributing to fatigue.",
       "open": {
         "q": "Which ionic change around active muscle fibres can impair membrane excitability during fatigue?",
@@ -3256,12 +3256,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "Following strenuous exercise, oxygen consumption remains elevated while the body restores muscle energy stores and re-establishes resting conditions. This elevated post-exercise oxygen use is traditionally termed:",
       "options": [
-        "Excess post-exercise oxygen consumption",
-        "The oxygen diffusion gradient",
         "The Bohr effect",
+        "The oxygen diffusion gradient",
+        "Excess post-exercise oxygen consumption",
         "The respiratory quotient"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Excess post-exercise oxygen consumption (EPOC), historically linked to oxygen debt, reflects several recovery processes, including phosphocreatine resynthesis, restoration of oxygen stores, temperature and hormonal effects, and metabolism of lactate.",
       "open": {
         "q": "What is the modern term for elevated oxygen consumption that persists after exercise?",
@@ -3278,12 +3278,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "Which statement best explains why slow oxidative fibres are red in appearance?",
       "options": [
-        "They contain abundant myoglobin and are richly vascularised",
+        "They store oxygen in phosphocreatine granules",
         "They contain large amounts of glycogen and little myoglobin",
         "They have unusually thick myosin filaments",
-        "They store oxygen in phosphocreatine granules"
+        "They contain abundant myoglobin and are richly vascularised"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Myoglobin is an oxygen-binding pigment in muscle, and its high concentration contributes to the red colour of slow oxidative fibres. Their dense capillary supply also supports oxygen delivery.",
       "open": {
         "q": "Which oxygen-binding pigment contributes to the red colour of slow oxidative muscle fibres?",
@@ -3323,12 +3323,12 @@
       "topic": "Muscle Energy Metabolism and Fatigue",
       "q": "A resistance-trained individual develops larger skeletal muscle fibres after several months of training. The principal cellular change is:",
       "options": [
-        "Increased synthesis of myofibrillar proteins within existing fibres",
         "Formation of large numbers of new muscle fibres",
+        "Increased synthesis of myofibrillar proteins within existing fibres",
         "Replacement of myosin with collagen",
         "Fusion of mature muscle fibres into multinucleated fibres after every exercise session"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Resistance training primarily causes hypertrophy through increased protein synthesis and accumulation of myofibrils within existing muscle fibres. Satellite cells can contribute nuclei, but substantial hyperplasia is not the usual explanation for increased human muscle size.",
       "open": {
         "q": "What cellular change is chiefly responsible for skeletal muscle hypertrophy after resistance training?",
@@ -3346,12 +3346,12 @@
       "topic": "Skeletal Muscle Physiology: Applied Concepts",
       "q": "A patient with prolonged limb immobilisation develops reduced muscle bulk and strength. Which cellular process most directly accounts for the loss of muscle mass?",
       "options": [
-        "Net breakdown of muscle proteins with reduced fibre size",
-        "Increased formation of sarcomeres in parallel",
         "Persistent elevation of myofibrillar protein synthesis",
+        "Increased formation of sarcomeres in parallel",
+        "Net breakdown of muscle proteins with reduced fibre size",
         "Increased recruitment of previously inactive motor units"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Disuse reduces anabolic signalling and promotes protein breakdown, causing skeletal muscle fibres to shrink. This is disuse atrophy and can be partially reversed with rehabilitation and progressive loading.",
       "open": {
         "q": "What is the principal cellular basis of disuse atrophy in skeletal muscle?",
@@ -3370,12 +3370,12 @@
       "topic": "Skeletal Muscle Physiology: Applied Concepts",
       "q": "A patient with a peripheral motor nerve injury develops marked wasting of the muscles supplied by that nerve. Compared with uncomplicated disuse atrophy, this is particularly associated with:",
       "options": [
-        "Loss of neural trophic influence and muscle activation",
+        "Increased oxidative enzyme activity",
         "Increased motor-unit recruitment",
         "Excessive calcium binding to troponin",
-        "Increased oxidative enzyme activity"
+        "Loss of neural trophic influence and muscle activation"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Denervation atrophy follows loss of motor innervation. Reduced electrical activation and loss of neural trophic influences promote rapid muscle-fibre wasting; chronic denervation may also produce characteristic spontaneous electrical activity on needle EMG.",
       "open": {
         "q": "What is the key initiating factor in denervation atrophy of skeletal muscle?",
