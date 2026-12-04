@@ -143,6 +143,150 @@
         "https://medlineplus.gov/genetics/understanding/"
       ],
       "referenceScope": "General genetics education reference; the topic-specific facts and each explanation still require independent academic review."
+    },
+    {
+      "id": "tf-gen-5-001",
+      "type": "tf",
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "level": 2,
+      "sub": "Gene expression and genetic code",
+      "q": "Regarding the genetic code and gene expression:",
+      "items": [
+        {
+          "text": "A codon consists of three consecutive nucleotide bases.",
+          "answer": true,
+          "explain": "The genetic code is read in triplets; each three-base codon specifies an amino acid or a start or stop signal."
+        },
+        {
+          "text": "The codon AUG commonly acts as a start codon.",
+          "answer": true,
+          "explain": "AUG usually initiates translation and encodes methionine."
+        },
+        {
+          "text": "Translation takes place in the nucleus in human cells.",
+          "answer": false,
+          "explain": "Transcription occurs in the nucleus, whereas translation occurs on ribosomes in the cytoplasm or on the rough endoplasmic reticulum."
+        },
+        {
+          "text": "Introns are removed from pre-mRNA during RNA splicing.",
+          "answer": true,
+          "explain": "RNA splicing removes introns and joins exons to form mature mRNA."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://medlineplus.gov/genetics/understanding/"
+      ],
+      "referenceScope": "The supplied Elementary Genetics material covers codons, transcription, translation and RNA splicing."
+    },
+    {
+      "id": "tf-gen-6-001",
+      "type": "tf",
+      "topic": "gen-inheritance-and-mendel-s-laws",
+      "level": 2,
+      "sub": "Mendelian principles",
+      "q": "Concerning Mendel's principles of inheritance:",
+      "items": [
+        {
+          "text": "The principle of segregation states that the two alleles of a gene separate during gamete formation.",
+          "answer": true,
+          "explain": "Alleles segregate during meiosis so that each gamete normally receives one allele of each gene."
+        },
+        {
+          "text": "An individual with two different alleles at a locus is homozygous.",
+          "answer": false,
+          "explain": "An individual with two different alleles is heterozygous; homozygous individuals have two identical alleles."
+        },
+        {
+          "text": "In a heterozygote showing complete dominance, the dominant allele determines the expressed phenotype.",
+          "answer": true,
+          "explain": "With complete dominance, the dominant allele masks the recessive allele in the heterozygous phenotype."
+        },
+        {
+          "text": "A Punnett square can be used to estimate the possible genotypes of offspring from a genetic cross.",
+          "answer": true,
+          "explain": "A Punnett square displays possible allele combinations and allows the expected genotype probabilities to be calculated."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://medlineplus.gov/genetics/understanding/"
+      ],
+      "referenceScope": "The supplied Elementary Genetics material covers segregation, dominance, allele terminology and Punnett squares."
+    },
+    {
+      "id": "tf-gen-7-001",
+      "type": "tf",
+      "topic": "gen-cell-division",
+      "level": 2,
+      "sub": "Cell cycle and cell division",
+      "q": "Regarding the cell cycle and cell division:",
+      "items": [
+        {
+          "text": "DNA replication normally occurs during the S phase of interphase.",
+          "answer": true,
+          "explain": "The synthesis phase is when the cell duplicates its DNA before division."
+        },
+        {
+          "text": "A typical somatic cell completing mitosis produces four haploid daughter cells.",
+          "answer": false,
+          "explain": "Mitosis normally produces two daughter cells with the same chromosome number as the parent cell."
+        },
+        {
+          "text": "Meiosis I separates homologous chromosomes.",
+          "answer": true,
+          "explain": "Homologous chromosomes move to opposite poles during anaphase I; sister chromatids remain joined until meiosis II."
+        },
+        {
+          "text": "DNA is replicated again between meiosis I and meiosis II.",
+          "answer": false,
+          "explain": "There is no intervening S phase between the two meiotic divisions; the second division proceeds without another round of DNA replication."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://medlineplus.gov/genetics/understanding/"
+      ],
+      "referenceScope": "The supplied Elementary Genetics material covers interphase, DNA replication, mitosis and the two meiotic divisions."
+    },
+    {
+      "id": "tf-gen-8-001",
+      "type": "tf",
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "level": 2,
+      "sub": "Mutation and chromosomal variation",
+      "q": "Concerning genetic mutations and chromosomal abnormalities:",
+      "items": [
+        {
+          "text": "A silent point mutation changes a nucleotide without changing the amino acid encoded by the affected codon.",
+          "answer": true,
+          "explain": "Because the genetic code is redundant, a base substitution can produce a synonymous codon that specifies the same amino acid."
+        },
+        {
+          "text": "A nonsense mutation can introduce a premature stop codon into a coding sequence.",
+          "answer": true,
+          "explain": "A nonsense mutation changes an amino-acid codon into a stop codon, potentially producing a shortened polypeptide."
+        },
+        {
+          "text": "A frameshift mutation may result from insertion or deletion of nucleotides in a number not divisible by three.",
+          "answer": true,
+          "explain": "Such an insertion or deletion shifts the reading frame and changes the downstream codons."
+        },
+        {
+          "text": "A somatic mutation is normally transmitted to the next generation through gametes.",
+          "answer": false,
+          "explain": "Somatic mutations occur in non-germline cells and are generally confined to the individual; germline mutations can be inherited."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://medlineplus.gov/genetics/understanding/"
+      ],
+      "referenceScope": "The supplied Elementary Genetics material covers point mutations, frameshifts and the distinction between germline and somatic mutations."
     }
   ]
 }
