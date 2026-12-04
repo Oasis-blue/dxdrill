@@ -494,6 +494,8 @@
       if (target.checked) {
         K.form["cf-pools"]=[];
         Array.prototype.forEach.call(document.querySelectorAll("[data-pool-choice]"),function(input){input.checked=false;});
+      } else if (!Array.isArray(K.form["cf-pools"]) || !K.form["cf-pools"].length) {
+        target.checked=true;
       }
       updatePoolSelectionCount();
     } else if (target && target.hasAttribute("data-pool-choice")) {
