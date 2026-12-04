@@ -891,6 +891,231 @@
         "adrenal",
         "gluconeogenesis"
       ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "Ketogenesis",
+      "clues": [
+        "It is the hepatic mitochondrial pathway that converts acetyl-CoA into acetoacetate and related compounds.",
+        "Its rate increases during prolonged fasting and low insulin availability.",
+        "It supplies water-soluble alternative fuels to extrahepatic tissues."
+      ],
+      "forbidden": [
+        "ketone",
+        "acetyl-CoA",
+        "fasting"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "HMG-CoA synthase",
+      "clues": [
+        "It catalyses the condensation of acetoacetyl-CoA with another acetyl-CoA molecule.",
+        "Its mitochondrial isoform is a key regulatory enzyme in ketone-body production.",
+        "It forms the intermediate that is subsequently cleaved to produce acetoacetate."
+      ],
+      "forbidden": [
+        "HMG",
+        "ketogenesis",
+        "acetyl-CoA"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "HMG-CoA lyase",
+      "clues": [
+        "It cleaves HMG-CoA to form acetoacetate and acetyl-CoA.",
+        "It acts after the condensation step catalysed by a synthase.",
+        "Its product is the first ketone body in the pathway."
+      ],
+      "forbidden": [
+        "HMG",
+        "acetoacetate",
+        "ketone"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "Thiophorase (SCOT)",
+      "clues": [
+        "It transfers CoA from succinyl-CoA to acetoacetate in extrahepatic mitochondria.",
+        "Hepatocytes lack this enzyme, so the liver exports rather than oxidises ketone bodies.",
+        "It forms acetoacetyl-CoA for subsequent cleavage to acetyl-CoA."
+      ],
+      "forbidden": [
+        "ketone",
+        "liver",
+        "succinyl-CoA"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "Carnitine palmitoyltransferase II",
+      "clues": [
+        "Its deficiency can cause exercise-triggered muscle pain and rhabdomyolysis.",
+        "It regenerates long-chain fatty acyl-CoA on the matrix side of the mitochondrial inner membrane.",
+        "It is part of the carnitine-dependent transport system for long-chain fatty acids."
+      ],
+      "forbidden": [
+        "CPT",
+        "carnitine",
+        "fatty acid"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Fatty Acid Oxidation and Ketogenesis",
+      "term": "Jordan's anomaly",
+      "clues": [
+        "It describes vacuolated granulocytes containing lipid.",
+        "It is a characteristic blood-film finding in multisystemic triglyceride storage disease.",
+        "It reflects abnormal intracellular lipid storage in circulating white cells."
+      ],
+      "forbidden": [
+        "Jordan",
+        "granulocyte",
+        "lipid"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Complex Lipids and Eicosanoids",
+      "term": "CDP-choline pathway",
+      "clues": [
+        "It activates a phosphorylated nitrogenous head group before transfer to diacylglycerol.",
+        "It uses CTP to form an activated choline-containing intermediate.",
+        "It is one route for producing a major membrane glycerophospholipid."
+      ],
+      "forbidden": [
+        "choline",
+        "phosphatidylcholine",
+        "CTP"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Complex Lipids and Eicosanoids",
+      "term": "Phosphatidylinositol 4,5-bisphosphate",
+      "clues": [
+        "It is cleaved by phospholipase C to yield two intracellular signalling molecules.",
+        "Its hydrolysis produces a soluble messenger that releases calcium from intracellular stores.",
+        "It is a membrane phospholipid that can be phosphorylated at the inositol head group."
+      ],
+      "forbidden": [
+        "PIP2",
+        "IP3",
+        "DAG"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Complex Lipids and Eicosanoids",
+      "term": "Cardiolipin",
+      "clues": [
+        "It is chemically diphosphatidylglycerol.",
+        "It is enriched in the inner mitochondrial membrane.",
+        "It contributes to the organisation and function of mitochondrial respiratory-chain complexes."
+      ],
+      "forbidden": [
+        "mitochondria",
+        "diphosphatidylglycerol",
+        "phospholipid"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Complex Lipids and Eicosanoids",
+      "term": "Ceramide",
+      "clues": [
+        "It consists of a sphingoid base linked to a fatty acyl group by an amide bond.",
+        "It is formed by acylation of sphingosine.",
+        "It provides the backbone from which sphingomyelin and many glycosphingolipids are derived."
+      ],
+      "forbidden": [
+        "sphingosine",
+        "amide",
+        "sphingolipid"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Complex Lipids and Eicosanoids",
+      "term": "Arachidonic acid",
+      "clues": [
+        "It is an omega-6 polyunsaturated fatty acid.",
+        "It can be synthesised from an essential dietary precursor through desaturation and elongation.",
+        "It serves as a precursor for several classes of lipid mediators."
+      ],
+      "forbidden": [
+        "omega-6",
+        "linoleic",
+        "eicosanoid"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Triacylglycerol Synthesis, Breakdown and Regulation",
+      "term": "Glycerol-3-phosphate dehydrogenase",
+      "clues": [
+        "It reduces dihydroxyacetone phosphate using NADH.",
+        "Its reaction supplies glycerol-3-phosphate in tissues with little glycerol kinase activity.",
+        "It links glycolytic intermediates to the glycerol backbone used in neutral-lipid synthesis."
+      ],
+      "forbidden": [
+        "DHAP",
+        "glycerol",
+        "NADH"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Triacylglycerol Synthesis, Breakdown and Regulation",
+      "term": "Diacylglycerol acyltransferase",
+      "clues": [
+        "It catalyses the final acylation step in triacylglycerol synthesis.",
+        "It transfers a fatty acyl group from acyl-CoA to diacylglycerol.",
+        "Its product is the major neutral storage lipid in adipose tissue."
+      ],
+      "forbidden": [
+        "DGAT",
+        "triacylglycerol",
+        "diacylglycerol"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Triacylglycerol Synthesis, Breakdown and Regulation",
+      "term": "Adipose triglyceride lipase",
+      "clues": [
+        "It catalyses the initial hydrolysis of stored triacylglycerol in adipocytes.",
+        "It produces diacylglycerol and a free fatty acid from its substrate.",
+        "It acts at the beginning of the sequential breakdown of stored neutral fat."
+      ],
+      "forbidden": [
+        "ATGL",
+        "lipolysis",
+        "triacylglycerol"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Triacylglycerol Synthesis, Breakdown and Regulation",
+      "term": "SREBP",
+      "clues": [
+        "It is a transcription-factor family involved in regulating lipid metabolic genes.",
+        "Its members respond to sterol and nutrient signals.",
+        "It can promote expression of enzymes involved in fatty-acid and cholesterol synthesis."
+      ],
+      "forbidden": [
+        "sterol",
+        "transcription",
+        "lipid"
+      ]
     }
   ]
 }
