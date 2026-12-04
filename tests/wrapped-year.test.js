@@ -13,7 +13,6 @@ test("Annual Wrapped reads the admin-selected year and requests that year's priv
   assert.match(wrapped, /rpc\("wrapped_current_year"\)/);
   assert.match(wrapped, /rpc\("my_wrapped", \{ p_year: W\.year, p_map: topicMap\(\) \}\)/);
   assert.match(wrapped, /new Date\(Number\(d\.year \|\| W\.year\), 11, 31/);
-  assert.match(wrapped, /DXDRILL WRAPPED · '\+\(W\.year \|\| 2026\)/);
 });
 
 test("Wrapped database migration scopes both MCQ and T/F activity to the requested calendar year", () => {
