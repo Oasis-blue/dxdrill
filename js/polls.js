@@ -119,7 +119,7 @@
     if (!c || !c.ok) { a.innerHTML = '<div class="wrap stack"><h1>Polls</h1><p class="lede">Polls could not load. Check your connection and refresh.</p></div>'; return; }
     if (!c.user) { a.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Polls</p><h1>Sign in to join the polls</h1><p class="lede">Light questions, just for fun. Vote and see how the class splits.</p></header><a class="btn primary" href="#account" style="text-decoration:none;align-self:flex-start">Sign in or create an account</a></div>'; return; }
     var body;
-    if (!P.loaded) { body = '<p class="muted">Loading…</p>'; if (!P.loading) { P.loading = true; load(); } }
+    if (!P.loaded) { body = DX.loadingHtml("Loading class polls", "Fetching current polls and their results…", 3); if (!P.loading) { P.loading = true; load(); } }
     else if (P.error) body = '<p class="note bad">' + esc(P.error) + '</p>' + (P.down ? '<div class="row tight"><button class="btn small" data-act="pretry">Try again</button></div>' : "");
     else body = (P.polls.length ? P.polls.map(pollHtml).join("") : '<p class="muted">No polls yet.</p>');
     a.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Polls</p><h1>How does the class split?</h1><p class="lede">Light questions, just for fun. Not for studying.</p></header>' +
