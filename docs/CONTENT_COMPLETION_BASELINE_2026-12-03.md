@@ -785,3 +785,13 @@ Processed **03. FUHSO Osteology of the upper and lower limbs.pptx** (110-slide p
 - The five T/F answer distributions are deliberately mixed (5T/0F, 2T/2F, 1T/4F, 2T/2F and 2T/3F), avoiding a repeated truth-value pattern.
 - All generated questions and T/F sets remain `verified: false` / `draft-unverified` pending academic review.
 - Structural checks passed for unique IDs, four MCQ options, valid answer indices, explanations, T/F set lengths and statement explanations. Full application tests and independent academic verification were not run.
+
+
+## Pectoral region expansion — 4 December 2026
+
+Processed **05. Anatomy of the Pectoral Region** (30-slide presentation by Dr. Onoja). Content was mapped to the existing `gr-upper-limb` topic under pectoral-region subtopics; no new topic ID was created. The pass covered regional muscles, clavicle and its attachments, fascial layers, clavipectoral fascia, and long thoracic nerve injury. Diagrams were reviewed, including clavicular attachments (slides 9–14), muscle attachments and actions (slides 16–25), winged scapula (slide 26), the suspensory ligament of the axilla (slide 27), and structures piercing clavipectoral fascia (slide 29).
+
+- Added **26 MCQs** (IDs `gr-upper-limb-385`–`gr-upper-limb-410`); topic total: **410 MCQs**.
+- Added **10 terms** to `terms-gr-upper-limb.json`; topic total: **120 terms**.
+- Added **5 T/F sets** with **23 statements**. Each set contains 4–5 independently explained statements; truth-value distributions vary.
+- New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
