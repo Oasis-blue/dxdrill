@@ -269,6 +269,7 @@
     var pool = scopeQs(P.scope);
     var subs = unique(pool.map(subOf));
     var sel = filtered().length;
+    var customValid = !P.customCount || (/^\\d+$/.test(String(P.count)) && Number.isInteger(Number(P.count)) && Number(P.count) >= 1 && Number(P.count) <= sel);
     var counts = [["all", "All " + sel]];
     [15, 30, 50].forEach(function (n) { if (sel > n) counts.push([String(n), String(n)]); });
     var h = '<div class="wrap stack"><button class="backtop" data-act="topics" type="button">\u2190 Choose another topic</button><header><p class="eyebrow">Practice setup</p><h1>' + esc(scopeName(P.scope)) + '</h1>' +
@@ -286,7 +287,7 @@
       '<section class="section"><p class="label">How many</p><div class="chips">' + counts.map(function (c) {
         return '<button class="chip toggle" data-act="count" data-v="' + c[0] + '" aria-pressed="' + (P.count === c[0]) + '">' + c[1] + '</button>';
       }).join("") + '</div><div class="field"><label class="label" for="pk-count">Or enter an exact number</label><input id="pk-count" type="number" min="1" max="' + sel + '" step="1" inputmode="numeric" placeholder="Up to ' + sel + '" value="' + (P.customCount ? esc(P.count) : '') + '"><p class="hint">Choose any whole number from 1 to ' + sel + ' available questions.</p></div></section>' +
-      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (sel ? "" : " disabled") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10) || 0)) + ' questions</button>' +
+      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (!sel || !customValid ? " disabled" : "") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10) || 0)) + ' questions</button>' +
       '<button class="btn ghost" data-act="topics">Back</button></section></div>';
     return h;
   }
@@ -574,18 +575,18 @@
       var topicIds = (P.customTopicIds || []).slice();
       if (!topicIds.length) return;
       P.scope = { kind: "custom", topicIds: topicIds };
-      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = "all"; P.mode = "study";
+      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = "all"; P.customCount = false; P.mode = "study";
       P.view = "setup"; P.run = null; P.secOpen = false;
       render(); window.scrollTo(0, 0);
     } else if (a === "daily-start") {
       P.scope = { kind: adaptiveCount() ? "adaptive" : "new" };
-      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = scopeQs(P.scope).length > 15 ? "15" : "all";
+      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = scopeQs(P.scope).length > 15 ? "15" : "all"; P.customCount = false;
       P.mode = "study"; P.view = "setup"; P.run = null; render(); window.scrollTo(0, 0);
     } else if (a === "daily-tf") {
       DX.tfPreselect = Object.keys(weakTopicScores()); location.hash = "#truefalse";
     } else if (a === "scope") {
       P.scope = { kind: b.getAttribute("data-kind"), id: b.getAttribute("data-id") };
-      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = "all"; P.view = "setup"; P.run = null; P.secOpen = false;
+      P.subs = unique(scopeQs(P.scope).map(subOf)); P.count = "all"; P.customCount = false; P.view = "setup"; P.run = null; P.secOpen = false;
       render(); window.scrollTo(0, 0);
     } else if (a === "sub" || a === "suball" || a === "subnone") {
       if (a === "sub") {
