@@ -25826,6 +25826,228 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-vessels-001",
+      "type": "tf",
+      "topic": "pc-arterial-pressure-and-peripheral-resistance",
+      "level": 2,
+      "sub": "Vascular structure and microcirculation",
+      "q": "Regarding the structure and function of blood vessels:",
+      "items": [
+        {
+          "text": "The tunica intima is lined by endothelial cells in direct contact with circulating blood.",
+          "answer": true,
+          "explain": "The endothelium forms the luminal lining and regulates permeability, vascular tone and haemostatic interactions."
+        },
+        {
+          "text": "The tunica media contains smooth muscle that contributes to control of vascular resistance.",
+          "answer": true,
+          "explain": "Vascular smooth muscle in the media changes vessel calibre through contraction and relaxation."
+        },
+        {
+          "text": "Arterioles are the principal resistance vessels in the systemic circulation.",
+          "answer": true,
+          "explain": "Their small radii and adjustable smooth-muscle tone make them major determinants of peripheral resistance."
+        },
+        {
+          "text": "Veins contain the greatest proportion of circulating blood volume at rest.",
+          "answer": true,
+          "explain": "The venous system is a high-capacitance reservoir and contains most of the blood volume."
+        },
+        {
+          "text": "Capillaries possess a well-developed tunica media and tunica adventitia.",
+          "answer": false,
+          "explain": "Capillary walls are primarily endothelial cells and a basal lamina; they lack the developed media and adventitia of larger vessels."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-heart-001",
+      "type": "tf",
+      "topic": "pc-cardiac-muscle-and-the-cardiac-cycle",
+      "level": 2,
+      "sub": "Cardiac structure, conduction and action potentials",
+      "q": "Regarding cardiac structure and electrical activity:",
+      "items": [
+        {
+          "text": "The left atrium forms most of the posterior surface of the heart.",
+          "answer": true,
+          "explain": "The left atrium contributes most of the cardiac base or posterior surface."
+        },
+        {
+          "text": "The sinoatrial node is normally the primary pacemaker of the heart.",
+          "answer": true,
+          "explain": "Its spontaneous depolarisation rate normally exceeds that of subsidiary pacemakers."
+        },
+        {
+          "text": "Conduction through the atrioventricular node is slower than conduction through Purkinje fibres.",
+          "answer": true,
+          "explain": "The AV nodal delay allows ventricular filling; Purkinje fibres conduct rapidly to coordinate ventricular activation."
+        },
+        {
+          "text": "The plateau phase of the ventricular action potential is sustained mainly by calcium influx through L-type channels.",
+          "answer": true,
+          "explain": "Inward calcium current balances outward potassium current during phase 2."
+        },
+        {
+          "text": "The long refractory period of cardiac muscle permits sustained tetanic contraction.",
+          "answer": false,
+          "explain": "The long refractory period prevents summation and tetanus, allowing relaxation and chamber filling."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-output-001",
+      "type": "tf",
+      "topic": "pc-cardiac-output",
+      "level": 2,
+      "sub": "Cardiac output and its determinants",
+      "q": "Concerning cardiac output and its regulation:",
+      "items": [
+        {
+          "text": "Cardiac output is the product of heart rate and stroke volume.",
+          "answer": true,
+          "explain": "CO = HR × SV; both variables determine the volume pumped by a ventricle per minute."
+        },
+        {
+          "text": "The Fick principle estimates cardiac output using oxygen consumption and the arterial–venous oxygen content difference.",
+          "answer": true,
+          "explain": "CO equals oxygen consumption divided by the arteriovenous oxygen content difference."
+        },
+        {
+          "text": "An increase in venous return can increase stroke volume through the Frank–Starling mechanism.",
+          "answer": true,
+          "explain": "Greater end-diastolic filling increases fibre stretch and, within limits, contraction force."
+        },
+        {
+          "text": "Cardiac output normally decreases during dynamic exercise in healthy individuals.",
+          "answer": false,
+          "explain": "Cardiac output rises during dynamic exercise because heart rate and usually stroke volume increase."
+        },
+        {
+          "text": "Cardiac index is cardiac output divided by body surface area.",
+          "answer": true,
+          "explain": "Indexing output to body surface area accounts for differences in body size."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-control-001",
+      "type": "tf",
+      "topic": "pc-control-of-cardiovascular-function",
+      "level": 2,
+      "sub": "Autonomic and hormonal regulation",
+      "q": "Regarding autonomic and hormonal regulation of cardiovascular function:",
+      "items": [
+        {
+          "text": "Increased arterial baroreceptor firing generally reduces sympathetic outflow.",
+          "answer": true,
+          "explain": "The medullary reflex response to increased pressure inhibits sympathetic vasomotor activity."
+        },
+        {
+          "text": "Beta-1 adrenergic stimulation increases heart rate and myocardial contractility.",
+          "answer": true,
+          "explain": "Beta-1 receptor activation increases cAMP signalling in pacemaker and contractile cells."
+        },
+        {
+          "text": "Atrial natriuretic peptide promotes renal sodium excretion.",
+          "answer": true,
+          "explain": "ANP promotes natriuresis and water loss, opposing volume-retaining mechanisms."
+        },
+        {
+          "text": "The renin–angiotensin–aldosterone system is an important long-term regulator of arterial pressure.",
+          "answer": true,
+          "explain": "It increases vascular tone and sodium and water retention, supporting circulating volume and pressure."
+        },
+        {
+          "text": "A sudden rise in arterial pressure increases renin secretion as the immediate baroreflex response.",
+          "answer": false,
+          "explain": "The immediate baroreflex reduces sympathetic activity; renin release is generally stimulated by reduced renal perfusion and sympathetic beta-1 activation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-ecg-001",
+      "type": "tf",
+      "topic": "pc-ecg",
+      "level": 2,
+      "sub": "ECG interpretation and electrolyte effects",
+      "q": "Regarding the normal ECG and the effects of electrolyte disturbances:",
+      "items": [
+        {
+          "text": "The P wave represents atrial depolarisation.",
+          "answer": true,
+          "explain": "Atrial depolarisation precedes atrial contraction and produces the P wave."
+        },
+        {
+          "text": "The QRS complex represents ventricular depolarisation.",
+          "answer": true,
+          "explain": "The QRS complex reflects rapid activation of ventricular myocardium."
+        },
+        {
+          "text": "The T wave represents ventricular repolarisation.",
+          "answer": true,
+          "explain": "The T wave corresponds to recovery of ventricular myocardium."
+        },
+        {
+          "text": "Hypocalcaemia can prolong the QT interval.",
+          "answer": true,
+          "explain": "Reduced extracellular calcium prolongs the ventricular action potential plateau and QT interval."
+        },
+        {
+          "text": "Hyperkalaemia typically produces prominent U waves as its earliest characteristic ECG change.",
+          "answer": false,
+          "explain": "Peaked T waves are a classic early ECG feature of hyperkalaemia; prominent U waves are more characteristic of hypokalaemia."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-cvs-special-001",
+      "type": "tf",
+      "topic": "pc-special-circulations",
+      "level": 2,
+      "sub": "Regional circulations and haemodynamic adaptation",
+      "q": "Concerning regional blood flow and cardiovascular adaptation:",
+      "items": [
+        {
+          "text": "Increased carbon dioxide tension generally dilates cerebral arterioles.",
+          "answer": true,
+          "explain": "CO2 increases local hydrogen ion concentration and promotes cerebral vasodilation."
+        },
+        {
+          "text": "Cutaneous blood flow contributes to regulation of body temperature.",
+          "answer": true,
+          "explain": "Skin vasodilation facilitates heat loss and vasoconstriction conserves heat."
+        },
+        {
+          "text": "The coronary circulation receives approximately 4–5% of resting cardiac output.",
+          "answer": true,
+          "explain": "Resting coronary flow is approximately 4–5% of cardiac output."
+        },
+        {
+          "text": "During exercise, local metabolites in active skeletal muscle promote arteriolar vasodilation.",
+          "answer": true,
+          "explain": "Adenosine, CO2, hydrogen ions and other metabolites increase local perfusion."
+        },
+        {
+          "text": "Shock is defined by sustained systemic hypertension with excessive tissue perfusion.",
+          "answer": false,
+          "explain": "Shock is inadequate tissue perfusion and oxygen delivery due to circulatory failure."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
