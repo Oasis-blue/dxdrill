@@ -873,9 +873,19 @@
     C.busy = true; C.err = ""; C.msg = "";
     return p.then(function (r) {
       C.busy = false;
-      if (r && r.error) { C.err = niceError(r.error); } else if (ok) ok(r);
+      if (r && r.error) {
+        C.err = niceError(r.error);
+        if (DX.toast) DX.toast(C.err, "error");
+      } else {
+        if (ok) ok(r);
+        if (C.msg && DX.toast) DX.toast(C.msg, "success");
+      }
       repaint();
-    }).catch(function (e) { C.busy = false; C.err = niceError(e); repaint(); });
+    }).catch(function (e) {
+      C.busy = false; C.err = niceError(e);
+      if (DX.toast) DX.toast(C.err, "error");
+      repaint();
+    });
   }
   function accountClick(e) {
     var b = e.target.closest("[data-act]"); if (!b || b.disabled || !C.ok) return;
