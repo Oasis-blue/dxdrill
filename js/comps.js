@@ -175,9 +175,16 @@
   }
   function act(p, ok) {
     K.busy = true; K.err = ""; K.msg = ""; repaint();
-    return p.then(function (r) { if (r && r.error) throw r.error; return ok ? ok(r) : null; })
-      .then(function () { K.busy = false; repaint(); })
-      .catch(function (e) { K.busy = false; K.err = fail(e, "That did not work. Try again."); repaint(); });
+    return p.then(function (r) {
+      if (r && r.error) throw r.error;
+      if (ok) ok(r);
+      if (K.msg && DX.toast) DX.toast(K.msg, "success");
+    }).then(function () { K.busy = false; repaint(); })
+      .catch(function (e) {
+        K.busy = false; K.err = fail(e, "That did not work. Try again.");
+        if (DX.toast) DX.toast(K.err, "error");
+        repaint();
+      });
   }
 
   /* ---------- playing ---------- */
@@ -565,10 +572,12 @@
       var reviewWhileOpen = reviewEl ? reviewEl.checked : ef["cf-review-open"] === "true";
       if (!eid || name.length < 3 || name.length > 80) {
         K.err = "Competition name must contain 3 to 80 characters.";
+        if (DX.toast) DX.toast(K.err, "error");
         return repaint();
       }
       if (!isFinite(openMs) || !isFinite(closeMs) || closeMs <= openMs) {
         K.err = "Enter valid competition dates. The closing date and time must be later than the opening date and time.";
+        if (DX.toast) DX.toast(K.err, "error");
         return repaint();
       }
       act(sb.rpc("admin_update_competition_multi", {
