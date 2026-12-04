@@ -126,6 +126,8 @@ test("multi-pool competitions draw from the union of selected pools and preserve
   assert.match(migration57, /admin_update_competition_multi/);
   assert.match(migration57, /select count\(\*\)[\s\S]*?cq\.pool = any\(pool_names\)/i);
   assert.match(migration57, /competition_questions_pool_guard/);
+  assert.match(migration57, /_sync_legacy_competition_pool/);
+  assert.match(migration57, /before insert or update of pool, pools on public\.competitions/i);
   assert.match(migration57, /public\._competition_pool_is_locked\(p_pool\)/i);
   assert.match(comps, /admin_create_competition_multi/);
   assert.match(comps, /admin_update_competition_multi/);
