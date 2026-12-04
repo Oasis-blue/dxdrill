@@ -25434,6 +25434,80 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pg-cell-005",
+      "type": "tf",
+      "topic": "pg-cell-physiology-and-membrane-transport",
+      "level": 2,
+      "sub": "Resting membrane potential",
+      "q": "Regarding the ionic basis and maintenance of resting membrane potential:",
+      "items": [
+        {
+          "text": "Potassium and many large organic anions are more concentrated inside cells than in extracellular fluid.",
+          "answer": true,
+          "explain": "Intracellular fluid contains relatively high potassium and impermeant organic anions, while sodium and chloride are more concentrated extracellularly."
+        },
+        {
+          "text": "At rest, a typical neuron is more permeable to sodium than to potassium.",
+          "answer": false,
+          "explain": "Resting potassium permeability is greater because many potassium leak channels are open, whereas most sodium leak channels are closed."
+        },
+        {
+          "text": "Resting membrane potential depends on concentration gradients and selective membrane permeability.",
+          "answer": true,
+          "explain": "Ion concentration differences provide gradients, while selective permeability determines each ion's contribution to membrane voltage."
+        },
+        {
+          "text": "The Na+/K+-ATPase transports two sodium ions out and three potassium ions in per ATP.",
+          "answer": false,
+          "explain": "It transports three Na+ out and two K+ in per ATP hydrolysed."
+        },
+        {
+          "text": "The sodium-potassium pump maintains ion gradients that support the resting membrane potential.",
+          "answer": true,
+          "explain": "By extruding sodium and accumulating potassium, the pump preserves gradients that support passive ion movements."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pl-excitable-tissues-004",
+      "type": "tf",
+      "topic": "pl-excitable-tissues-and-action-potentials",
+      "level": 2,
+      "sub": "Action potential phases and graded potentials",
+      "q": "Concerning the electrical responses of excitable membranes:",
+      "items": [
+        {
+          "text": "A graded potential may be depolarising or hyperpolarising.",
+          "answer": true,
+          "explain": "Graded responses can move membrane potential towards or farther from threshold, depending on the channels activated."
+        },
+        {
+          "text": "An action potential is a non-propagated local response whose amplitude depends directly on stimulus strength.",
+          "answer": false,
+          "explain": "A single-fibre action potential is propagated and obeys the all-or-none principle once threshold is reached."
+        },
+        {
+          "text": "Rapid sodium influx is the principal ionic event during the rising phase of a typical neuronal action potential.",
+          "answer": true,
+          "explain": "Opening of voltage-gated sodium channels causes inward sodium current and rapid depolarisation."
+        },
+        {
+          "text": "Delayed closure of voltage-gated potassium channels can contribute to after-hyperpolarisation.",
+          "answer": true,
+          "explain": "Potassium conductance may remain elevated after repolarisation, allowing additional potassium efflux."
+        },
+        {
+          "text": "A second action potential can always be elicited during the absolute refractory period by increasing stimulus intensity.",
+          "answer": false,
+          "explain": "Most voltage-gated sodium channels are inactivated during this period and cannot be recruited by a stronger stimulus."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
