@@ -16,7 +16,8 @@
 
   function view() {
     var list = pool();
-    if (!DX.questions.length) return '<div class="wrap stack"><h1>Spotter</h1><p class="lede">Loading questions…</p></div>';
+    if (!DX.questions.length && DX.loadingQuestions) return '<div class="wrap stack"><h1>Spotter</h1>' + DX.loadingHtml("Preparing Spotter questions", "The question bank is still downloading. You can stay here while the first usable questions arrive.", 3) + '</div>';
+    if (!DX.questions.length) return '<div class="wrap stack"><h1>Spotter</h1><p class="lede">No questions are available yet. Try again after the question bank has loaded.</p></div>';
     if (!list.length) return '<div class="wrap stack"><h1>Spotter</h1><p class="lede">No picture questions are available yet.</p></div>';
     if (S.view === "run") return runView();
     if (S.view === "end") return endView();
