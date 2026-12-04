@@ -745,3 +745,16 @@ MCQ answer positions are balanced, accepted open-answer synonyms are present, an
 Anatomy, Physiology, Biochemistry, Behavioural Sciences, Pharmacology and Pathology have complete T/F topic-file coverage. Internal Medicine has complete MCQ and terminology topic-file coverage; 12 of its topics still need T/F coverage.
 
 All counts describe file/topic coverage, not academic verification or question-bank depth.
+
+
+## Batch 24 — vessels and nerves source expansion
+
+Expanded existing Anatomy topic banks using the FUHSO lecture document *Vessels and Nerves*:
+
+- 19 MCQs added to `ga-nerves-and-blood-vessels` (100 total in that topic file).
+- 8 MCQs added to `gh-nervous-tissue` (33 total in that topic file).
+- 10 describe-it terms added to `terms-ga-nerves-and-blood-vessels` (26 total).
+- 8 describe-it terms added to `terms-gh-nervous-tissue` (18 total).
+- 5 T/F stems added to the existing `tf-core-expansion` bank, comprising 23 independently marked statements. The five stems deliberately use varied answer distributions, including all-true and all-false sets.
+
+The additions cover vessel-wall layers, capillaries and sinusoids, arterial connections, vascular and lymphatic supply, spinal nerve roots and rami, dermatomes, autonomic pathways, neuron classes, neuroglia, peripheral nerve sheaths and nerve injury. Existing topic IDs and manifest registrations were reused; no new topic IDs or manifest entries were required. All newly generated MCQs and T/F stems remain unverified.
