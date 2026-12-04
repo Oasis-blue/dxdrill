@@ -1,123 +1,291 @@
 {
- "terms": [
-  {
-   "topic": "emb-fetal",
-   "sub": "Fetal Period Milestones",
-   "term": "Vernix caseosa",
-   "clues": [
-    "A thick, white, cheesy biofilm that coats the fetal skin beginning around weeks 17 to 20.",
-    "It is composed of lipid-rich sebum secreted by fetal sebaceous glands mixed with desquamated periderm cells.",
-    "It protects the developing epidermis against maceration from continuous immersion in amniotic fluid."
-   ],
-   "forbidden": [
-    "skin",
-    "amniotic fluid",
-    "sebum",
-    "white",
-    "coating"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Fetal Period Milestones",
-   "term": "Quickening",
-   "clues": [
-    "A classic clinical milestone in pregnancy typically experienced between weeks 17 and 20.",
-    "It occurs earlier in multiparous women than in first-time mothers.",
-    "It represents the mother's first subjective perception of active fetal limb movements."
-   ],
-   "forbidden": [
-    "movement",
-    "kick",
-    "mother",
-    "fetus",
-    "perception"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Placenta Structure and Function",
-   "term": "Decidua basalis",
-   "clues": [
-    "The specialized, glycogen- and lipid-rich functional endometrium situated directly beneath the implanting conceptus.",
-    "It forms the maternal half of the definitive placenta.",
-    "Absence of this layer allows chorionic villi to attach directly to the myometrium in placenta accreta."
-   ],
-   "forbidden": [
-    "placenta",
-    "endometrium",
-    "maternal",
-    "accreta",
-    "chorion"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Placenta Structure and Function",
-   "term": "Cotyledon",
-   "clues": [
-    "One of 15 to 20 rounded, bulging lobules visible on the maternal surface of a delivered placenta.",
-    "Each lobule is separated from its neighbors by decidual septa and receives blood from maternal spiral arteries.",
-    "Retention of even one of these lobules after delivery causes severe postpartum hemorrhage."
-   ],
-   "forbidden": [
-    "placenta",
-    "lobule",
-    "septum",
-    "maternal",
-    "hemorrhage"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Amniotic Fluid Dynamics",
-   "term": "Oligohydramnios",
-   "clues": [
-    "An obstetric condition defined by a markedly reduced amniotic fluid volume (amniotic fluid index under 5 cm).",
-    "It is classically caused by fetal bilateral renal agenesis, posterior urethral valves, or preterm membrane rupture.",
-    "When severe and prolonged, it leads to Potter sequence and fatal pulmonary hypoplasia."
-   ],
-   "forbidden": [
-    "amniotic fluid",
-    "polyhydramnios",
-    "Potter",
-    "low",
-    "urine"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Fetal Circulation and Postnatal Adaptations",
-   "term": "Ductus venosus",
-   "clues": [
-    "An intrahepatic fetal vascular shunt connecting the left umbilical vein directly to the inferior vena cava.",
-    "It allows oxygenated placental blood to bypass the hepatic capillary sinusoids.",
-    "After birth, it obliterates to form the ligamentum venosum of the liver."
-   ],
-   "forbidden": [
-    "umbilical vein",
-    "liver",
-    "shunt",
-    "ligamentum venosum",
-    "vena cava"
-   ]
-  },
-  {
-   "topic": "emb-fetal",
-   "sub": "Fetal Circulation and Postnatal Adaptations",
-   "term": "Ductus arteriosus",
-   "clues": [
-    "A muscular fetal vessel derived from the distal left sixth aortic arch connecting the pulmonary trunk to the proximal descending aorta.",
-    "It diverts right ventricular blood away from the high-resistance fetal lungs into the systemic circulation.",
-    "Rising oxygen tension and falling prostaglandin E2 at birth cause it to close into the ligamentum arteriosum."
-   ],
-   "forbidden": [
-    "pulmonary",
-    "aorta",
-    "ligamentum arteriosum",
-    "prostaglandin",
-    "shunt"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "emb-fetal",
+      "sub": "Fetal Period Milestones",
+      "term": "Vernix caseosa",
+      "clues": [
+        "A thick, white, cheesy biofilm that coats the fetal skin beginning around weeks 17 to 20.",
+        "It is composed of lipid-rich sebum secreted by fetal sebaceous glands mixed with desquamated periderm cells.",
+        "It protects the developing epidermis against maceration from continuous immersion in amniotic fluid."
+      ],
+      "forbidden": [
+        "skin",
+        "amniotic fluid",
+        "sebum",
+        "white",
+        "coating"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Fetal Period Milestones",
+      "term": "Quickening",
+      "clues": [
+        "A classic clinical milestone in pregnancy typically experienced between weeks 17 and 20.",
+        "It occurs earlier in multiparous women than in first-time mothers.",
+        "It represents the mother's first subjective perception of active fetal limb movements."
+      ],
+      "forbidden": [
+        "movement",
+        "kick",
+        "mother",
+        "fetus",
+        "perception"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Decidua basalis",
+      "clues": [
+        "The specialized, glycogen- and lipid-rich functional endometrium situated directly beneath the implanting conceptus.",
+        "It forms the maternal half of the definitive placenta.",
+        "Absence of this layer allows chorionic villi to attach directly to the myometrium in placenta accreta."
+      ],
+      "forbidden": [
+        "placenta",
+        "endometrium",
+        "maternal",
+        "accreta",
+        "chorion"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Cotyledon",
+      "clues": [
+        "One of 15 to 20 rounded, bulging lobules visible on the maternal surface of a delivered placenta.",
+        "Each lobule is separated from its neighbors by decidual septa and receives blood from maternal spiral arteries.",
+        "Retention of even one of these lobules after delivery causes severe postpartum hemorrhage."
+      ],
+      "forbidden": [
+        "placenta",
+        "lobule",
+        "septum",
+        "maternal",
+        "hemorrhage"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Amniotic Fluid Dynamics",
+      "term": "Oligohydramnios",
+      "clues": [
+        "An obstetric condition defined by a markedly reduced amniotic fluid volume (amniotic fluid index under 5 cm).",
+        "It is classically caused by fetal bilateral renal agenesis, posterior urethral valves, or preterm membrane rupture.",
+        "When severe and prolonged, it leads to Potter sequence and fatal pulmonary hypoplasia."
+      ],
+      "forbidden": [
+        "amniotic fluid",
+        "polyhydramnios",
+        "Potter",
+        "low",
+        "urine"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Fetal Circulation and Postnatal Adaptations",
+      "term": "Ductus venosus",
+      "clues": [
+        "An intrahepatic fetal vascular shunt connecting the left umbilical vein directly to the inferior vena cava.",
+        "It allows oxygenated placental blood to bypass the hepatic capillary sinusoids.",
+        "After birth, it obliterates to form the ligamentum venosum of the liver."
+      ],
+      "forbidden": [
+        "umbilical vein",
+        "liver",
+        "shunt",
+        "ligamentum venosum",
+        "vena cava"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Fetal Circulation and Postnatal Adaptations",
+      "term": "Ductus arteriosus",
+      "clues": [
+        "A muscular fetal vessel derived from the distal left sixth aortic arch connecting the pulmonary trunk to the proximal descending aorta.",
+        "It diverts right ventricular blood away from the high-resistance fetal lungs into the systemic circulation.",
+        "Rising oxygen tension and falling prostaglandin E2 at birth cause it to close into the ligamentum arteriosum."
+      ],
+      "forbidden": [
+        "pulmonary",
+        "aorta",
+        "ligamentum arteriosum",
+        "prostaglandin",
+        "shunt"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Chorion frondosum",
+      "clues": [
+        "The villous, bushy region of the chorion associated with the decidua basalis.",
+        "It forms the fetal component of the definitive placenta."
+      ],
+      "forbidden": [
+        "chorion laeve",
+        "amnion",
+        "decidua capsularis"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Chorion laeve",
+      "clues": [
+        "The smooth region of the chorion where chorionic villi degenerate.",
+        "It develops opposite the decidua capsularis and later comes into contact with the decidua parietalis."
+      ],
+      "forbidden": [
+        "chorion frondosum",
+        "cotyledon",
+        "villous chorion"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Intervillous space",
+      "clues": [
+        "A maternal blood-filled space surrounding the chorionic villi.",
+        "It receives blood from spiral endometrial arteries and drains through endometrial veins."
+      ],
+      "forbidden": [
+        "chorionic cavity",
+        "amniotic cavity",
+        "fetal capillary"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Cytotrophoblastic shell",
+      "clues": [
+        "A layer formed by proliferating cytotrophoblast cells that extend through the syncytiotrophoblast.",
+        "It anchors the chorionic sac to the endometrium and provides attachment for anchoring villi."
+      ],
+      "forbidden": [
+        "syncytial knot",
+        "decidua capsularis",
+        "amnion"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Vasculosyncytial membrane",
+      "clues": [
+        "A very thin region of the mature placental membrane where fetal capillary endothelium lies close to syncytiotrophoblast.",
+        "It shortens the diffusion distance for maternal-fetal exchange."
+      ],
+      "forbidden": [
+        "cytotrophoblastic shell",
+        "decidua",
+        "chorionic cavity"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placenta Structure and Function",
+      "term": "Cotyledon",
+      "clues": [
+        "A lobular subdivision of the maternal surface of the placenta.",
+        "Each cotyledon contains two or more stem villi and their branching villi."
+      ],
+      "forbidden": [
+        "amnion",
+        "chorion laeve",
+        "umbilical vesicle"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Placental Transfer",
+      "term": "Syncytial knot",
+      "clues": [
+        "A multinucleated protrusion formed by aggregation of syncytiotrophoblast nuclei, especially in late pregnancy.",
+        "Some are shed into maternal blood and may lodge transiently in pulmonary capillaries."
+      ],
+      "forbidden": [
+        "cytotrophoblast",
+        "decidua",
+        "Hofbauer"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Fate of Fetal Membranes",
+      "term": "Urachus",
+      "clues": [
+        "The fibrous remnant of the intraembryonic allantois connecting the bladder apex to the umbilicus during development.",
+        "After birth it normally becomes the median umbilical ligament."
+      ],
+      "forbidden": [
+        "vitelline duct",
+        "umbilical vein",
+        "Wharton's jelly"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Fate of Fetal Membranes",
+      "term": "Wharton's jelly",
+      "clues": [
+        "Proteoglycan-rich mucoid connective tissue surrounding the umbilical vessels.",
+        "It cushions the vessels and helps protect them from compression."
+      ],
+      "forbidden": [
+        "decidua",
+        "cytotrophoblast",
+        "chorionic villus"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Amniotic Fluid and Umbilical Cord",
+      "term": "Physiological umbilical hernia",
+      "clues": [
+        "Temporary herniation of rapidly growing intestinal loops into the proximal umbilical cord.",
+        "The loops normally return to the abdominal cavity around the end of the third month."
+      ],
+      "forbidden": [
+        "omphalocele",
+        "gastroschisis",
+        "Meckel diverticulum"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Amniotic Fluid and Umbilical Cord",
+      "term": "Oligohydramnios",
+      "clues": [
+        "An abnormally reduced volume of amniotic fluid.",
+        "It may be associated with fetal renal agenesis and can contribute to pulmonary hypoplasia and limb deformities."
+      ],
+      "forbidden": [
+        "hydramnios",
+        "polyhydramnios",
+        "chorioamnionitis"
+      ]
+    },
+    {
+      "topic": "emb-fetal",
+      "sub": "Amniotic Fluid and Umbilical Cord",
+      "term": "Hydramnios",
+      "clues": [
+        "An excessive accumulation of amniotic fluid.",
+        "Causes include maternal diabetes and fetal abnormalities that impair swallowing, such as some central nervous system and gastrointestinal defects."
+      ],
+      "forbidden": [
+        "oligohydramnios",
+        "renal agenesis",
+        "Wharton's jelly"
+      ]
+    }
+  ]
 }
