@@ -60,9 +60,9 @@
           "explain": "Pectoralis minor divides the vessel into three parts according to its relationship to the muscle."
         },
         {
-          "text": "The second part lies posterior to pectoralis minor.",
-          "answer": true,
-          "explain": "The second part is deep or posterior to pectoralis minor; the first and third parts lie proximal and distal to it."
+          "text": "The second part lies anterior to pectoralis minor.",
+          "answer": false,
+          "explain": "The second part lies posterior (deep) to pectoralis minor; the muscle crosses its anterior surface."
         }
       ],
       "verified": false
@@ -112,9 +112,9 @@
       "q": "Concerning the axillary vein and lymph nodes:",
       "items": [
         {
-          "text": "The axillary vein is a continuation of the basilic vein.",
-          "answer": true,
-          "explain": "The basilic vein joins the brachial veins to form the axillary vein."
+          "text": "The axillary vein is formed by the cephalic and brachial veins.",
+          "answer": false,
+          "explain": "The axillary vein is the continuation of the basilic vein after it joins the brachial veins; the cephalic vein is a tributary."
         },
         {
           "text": "The axillary vein lies lateral to the axillary artery.",
@@ -122,14 +122,14 @@
           "explain": "The axillary vein lies medial to the axillary artery."
         },
         {
-          "text": "The axillary vein becomes the subclavian vein at the outer border of the first rib.",
-          "answer": true,
-          "explain": "The change of name occurs at the outer border of the first rib."
+          "text": "The axillary vein becomes the brachiocephalic vein at the outer border of the first rib.",
+          "answer": false,
+          "explain": "At the outer border of the first rib, the axillary vein becomes the subclavian vein."
         },
         {
-          "text": "The central group is one of the five recognised groups of axillary lymph nodes.",
-          "answer": true,
-          "explain": "The five groups are anterior (pectoral), posterior, lateral, central and apical."
+          "text": "The deltopectoral group is one of the five principal groups of axillary lymph nodes.",
+          "answer": false,
+          "explain": "The five groups are anterior (pectoral), posterior, lateral, central and apical; deltopectoral nodes are described separately."
         }
       ],
       "verified": false
@@ -163,9 +163,71 @@
           "explain": "Inflammation of lymphatic vessels is lymphangitis; lymphadenitis affects lymph nodes."
         },
         {
-          "text": "Axillary lymph nodes have no relevance to the assessment of breast malignancy.",
+          "text": "Axillary lymph nodes are important in assessing regional spread of breast malignancy.",
+          "answer": true,
+          "explain": "Breast malignancy may spread to regional axillary nodes, making their examination and histological assessment clinically important."
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "tf-gr-upper-limb-015",
+      "type": "tf",
+      "topic": "gr-upper-limb",
+      "level": 2,
+      "sub": "Axillary artery branches",
+      "q": "Regarding the named branches of the axillary artery:",
+      "items": [
+        {
+          "text": "The superior thoracic artery arises from the first part.",
+          "answer": true,
+          "explain": "The first part gives rise to the superior thoracic artery."
+        },
+        {
+          "text": "The thoracoacromial artery gives pectoral and deltoid branches.",
+          "answer": true,
+          "explain": "The four branches are pectoral, deltoid, acromial and clavicular."
+        },
+        {
+          "text": "The lateral thoracic artery contributes to the blood supply of serratus anterior.",
+          "answer": true,
+          "explain": "The lateral thoracic artery supplies serratus anterior as well as pectoral muscles."
+        },
+        {
+          "text": "The posterior circumflex humeral artery accompanies the axillary nerve through the quadrangular space.",
+          "answer": true,
+          "explain": "Both structures pass through the quadrangular space and wind around the surgical neck."
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "tf-gr-upper-limb-016",
+      "type": "tf",
+      "topic": "gr-upper-limb",
+      "level": 2,
+      "sub": "Axillary artery: common confusions",
+      "q": "Concerning the axillary artery and its branches:",
+      "items": [
+        {
+          "text": "The axillary artery begins at the lower border of teres major.",
           "answer": false,
-          "explain": "Axillary nodes are clinically important because breast malignancy may spread to regional nodes."
+          "explain": "It begins at the outer border of the first rib; it ends at the lower border of teres major."
+        },
+        {
+          "text": "The axillary artery ends at the outer border of the first rib.",
+          "answer": false,
+          "explain": "The outer border of the first rib marks its beginning, not its termination."
+        },
+        {
+          "text": "Pectoralis major divides the axillary artery into three parts.",
+          "answer": false,
+          "explain": "Pectoralis minor divides the artery into three parts."
+        },
+        {
+          "text": "The anterior circumflex humeral artery is the largest branch of the axillary artery.",
+          "answer": false,
+          "explain": "The subscapular artery is the largest branch; the anterior circumflex humeral artery is relatively small."
         }
       ],
       "verified": false
