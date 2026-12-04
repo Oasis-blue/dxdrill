@@ -6035,8 +6035,8 @@ begin
   if c.closes_at <= now() then raise exception 'Closed competitions cannot be edited.'; end if;
 
   if pool_names is not null and exists (
-    select 1 from unnest(pool_names) p
-    where not exists(select 1 from public.competition_questions cq where cq.pool = p)
+    select 1 from unnest(pool_names) as u(pool_name)
+    where not exists(select 1 from public.competition_questions cq where cq.pool = pool_name)
   ) then raise exception 'one or more selected question pools no longer exist'; end if;
 
   select count(*) into have
