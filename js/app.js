@@ -245,7 +245,7 @@
       app.innerHTML = '<div class="wrap stack"><h1>Coming soon</h1><p class="lede">This is not open yet. Check back soon.</p><a class="btn primary" href="#home" style="text-decoration:none">Back home</a></div>';
       navVisibility(); return;
     }
-    if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && DX.loadingQuestions && DATA_PAGES[h])) {
+    if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && !(DX.questions.length || DX.tfStems.length))) {
       current = null;
       app.innerHTML = '<div class="wrap stack"><h1>Getting your study session ready</h1>' + DX.loadingHtml("Loading the question bank", "The homepage is ready. Question files are still downloading; practice will open as soon as usable questions are available.", 4) + '</div>';
       return;
@@ -381,11 +381,18 @@
     if (h === "practice" && DX.practice && DX.practice.needsDataRefresh && DX.practice.needsDataRefresh()) {
       if (DX.practice.refreshProgress) DX.practice.refreshProgress();
       else route();
+    } else if (h === "exam" && DX.exam) {
+      if (current === DX.exam && DX.exam.refreshProgress) DX.exam.refreshProgress();
+      else route();
     }
   };
   DX.onTfProgress = function () {
     var h = (location.hash || "#home").slice(1);
     if (h === "truefalse" && DX.truefalse && DX.truefalse.refreshProgress) DX.truefalse.refreshProgress();
+    else if (h === "exam" && DX.tfStems.length) {
+      if (current === DX.exam && DX.exam && DX.exam.refreshProgress) DX.exam.refreshProgress();
+      else route();
+    }
   };
   DX.load().then(function () {
     loaded = true; clearInterval(nTimer);
@@ -404,8 +411,9 @@
         DX.account.refreshProgress();
       } else if (h === "practice" && DX.practice && DX.practice.refreshProgress) {
         DX.practice.refreshProgress();
-      } else if (h === "exam" && DX.exam && DX.exam.refreshProgress) {
-        DX.exam.refreshProgress();
+      } else if (h === "exam" && DX.exam) {
+        if (current === DX.exam && DX.exam.refreshProgress) DX.exam.refreshProgress();
+        else route();
       } else if (h === "truefalse" && DX.truefalse && DX.truefalse.refreshProgress) {
         DX.truefalse.refreshProgress();
       }
