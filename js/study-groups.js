@@ -41,7 +41,7 @@
     return out.join('');
   }
   function groupList() {
-    if (state.loading) return '<p class="muted">Loading your groups…</p>';
+    if (state.loading) return DX.loadingHtml("Loading your study groups", "Checking your groups and shared study goals…", 3);
     if (!state.groups.length) return '<p class="muted">You have not joined a study group yet. Create one or enter an invite code from a classmate.</p>';
     return '<div class="sg-list">' + state.groups.map(function (g) {
       var target = Number(g.goal_target) || 0, progress = Number(g.weekly_correct) || 0;
@@ -50,7 +50,7 @@
   }
   function detailView() {
     var d = state.detail;
-    if (!d) return '<p class="muted">Loading group…</p>';
+    if (!d) return DX.loadingHtml("Opening study group", "Loading group members, topics and progress…", 3);
     var target = Number(d.goal_target) || 0, progress = Number(d.weekly_correct) || 0, pct = target ? Math.min(100, Math.round(progress / target * 100)) : 0;
     var topicName = "";
     (DX.curriculum.subjects || []).forEach(function (s) { (s.areas || []).forEach(function (a) { (a.topics || []).forEach(function (t) { if (t.id === d.goal_topic) topicName = t.name; }); }); });
