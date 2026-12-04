@@ -147,7 +147,7 @@
     if (!e.target || e.target.id !== "sp-custom-n") return;
     S.n = e.target.value; S.customN = true;
     var available = byStation(pool().filter(function (q) { return S.sel && S.sel[q.topic]; })).keys.length;
-    var n = Number(S.n), valid = /^\\d+$/.test(String(S.n)) && Number.isInteger(n) && n >= 1 && n <= available;
+    var n = Number(S.n), valid = /^\d+$/.test(String(S.n)) && Number.isInteger(n) && n >= 1 && n <= available;
     var button = app && app.querySelector('[data-act="start"]');
     if (button) { button.disabled = !valid; button.textContent = valid ? "Start " + n + " stations · about " + Math.ceil(n * S.secs / 60) + " min" : "Enter 1–" + available + " stations"; }
   }
