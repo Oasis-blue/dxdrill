@@ -25878,9 +25878,9 @@
           "explain": "The left atrium contributes most of the cardiac base or posterior surface."
         },
         {
-          "text": "The sinoatrial node is normally the primary pacemaker of the heart.",
-          "answer": true,
-          "explain": "Its spontaneous depolarisation rate normally exceeds that of subsidiary pacemakers."
+          "text": "The atrioventricular node is normally the primary pacemaker of the heart.",
+          "answer": false,
+          "explain": "The sinoatrial node is the normal primary pacemaker because it has the highest spontaneous firing rate."
         },
         {
           "text": "Conduction through the atrioventricular node is slower than conduction through Purkinje fibres.",
@@ -25893,9 +25893,9 @@
           "explain": "Inward calcium current balances outward potassium current during phase 2."
         },
         {
-          "text": "The long refractory period of cardiac muscle permits sustained tetanic contraction.",
+          "text": "The prolonged refractory period of cardiac muscle allows repeated stimuli to summate into tetanic contraction.",
           "answer": false,
-          "explain": "The long refractory period prevents summation and tetanus, allowing relaxation and chamber filling."
+          "explain": "The prolonged refractory period prevents summation and tetanus, allowing relaxation and chamber filling."
         }
       ],
       "verified": false,
@@ -25910,9 +25910,9 @@
       "q": "Concerning cardiac output and its regulation:",
       "items": [
         {
-          "text": "Cardiac output is the product of heart rate and stroke volume.",
-          "answer": true,
-          "explain": "CO = HR × SV; both variables determine the volume pumped by a ventricle per minute."
+          "text": "Cardiac output is calculated by dividing heart rate by stroke volume.",
+          "answer": false,
+          "explain": "Cardiac output is the product of heart rate and stroke volume."
         },
         {
           "text": "The Fick principle estimates cardiac output using oxygen consumption and the arterial–venous oxygen content difference.",
@@ -25930,9 +25930,9 @@
           "explain": "Cardiac output rises during dynamic exercise because heart rate and usually stroke volume increase."
         },
         {
-          "text": "Cardiac index is cardiac output divided by body surface area.",
-          "answer": true,
-          "explain": "Indexing output to body surface area accounts for differences in body size."
+          "text": "Cardiac index is cardiac output multiplied by body surface area.",
+          "answer": false,
+          "explain": "Cardiac index is cardiac output divided by body surface area."
         }
       ],
       "verified": false,
@@ -25952,19 +25952,19 @@
           "explain": "The medullary reflex response to increased pressure inhibits sympathetic vasomotor activity."
         },
         {
-          "text": "Beta-1 adrenergic stimulation increases heart rate and myocardial contractility.",
-          "answer": true,
-          "explain": "Beta-1 receptor activation increases cAMP signalling in pacemaker and contractile cells."
+          "text": "Beta-1 adrenergic stimulation reduces heart rate and myocardial contractility.",
+          "answer": false,
+          "explain": "Beta-1 receptor activation increases heart rate and myocardial contractility."
         },
         {
-          "text": "Atrial natriuretic peptide promotes renal sodium excretion.",
-          "answer": true,
-          "explain": "ANP promotes natriuresis and water loss, opposing volume-retaining mechanisms."
+          "text": "Atrial natriuretic peptide promotes renal sodium retention.",
+          "answer": false,
+          "explain": "ANP promotes natriuresis and water excretion, opposing volume-retaining mechanisms."
         },
         {
-          "text": "The renin–angiotensin–aldosterone system is an important long-term regulator of arterial pressure.",
-          "answer": true,
-          "explain": "It increases vascular tone and sodium and water retention, supporting circulating volume and pressure."
+          "text": "The renin–angiotensin–aldosterone system is the principal beat-to-beat reflex controlling arterial pressure.",
+          "answer": false,
+          "explain": "The baroreceptor reflex provides rapid beat-to-beat buffering; the renin–angiotensin–aldosterone system is important for longer-term regulation."
         },
         {
           "text": "A sudden rise in arterial pressure increases renin secretion as the immediate baroreflex response.",
@@ -26004,9 +26004,9 @@
           "explain": "Reduced extracellular calcium prolongs the ventricular action potential plateau and QT interval."
         },
         {
-          "text": "Hyperkalaemia typically produces prominent U waves as its earliest characteristic ECG change.",
-          "answer": false,
-          "explain": "Peaked T waves are a classic early ECG feature of hyperkalaemia; prominent U waves are more characteristic of hypokalaemia."
+          "text": "Hypokalaemia may produce prominent U waves on the ECG.",
+          "answer": true,
+          "explain": "Prominent U waves are a recognised ECG feature of hypokalaemia; other findings can include ST depression and T-wave flattening or inversion."
         }
       ],
       "verified": false,
@@ -26021,29 +26021,29 @@
       "q": "Concerning regional blood flow and cardiovascular adaptation:",
       "items": [
         {
-          "text": "Increased carbon dioxide tension generally dilates cerebral arterioles.",
-          "answer": true,
-          "explain": "CO2 increases local hydrogen ion concentration and promotes cerebral vasodilation."
-        },
-        {
-          "text": "Cutaneous blood flow contributes to regulation of body temperature.",
-          "answer": true,
-          "explain": "Skin vasodilation facilitates heat loss and vasoconstriction conserves heat."
-        },
-        {
-          "text": "The coronary circulation receives approximately 4–5% of resting cardiac output.",
-          "answer": true,
-          "explain": "Resting coronary flow is approximately 4–5% of cardiac output."
-        },
-        {
-          "text": "During exercise, local metabolites in active skeletal muscle promote arteriolar vasodilation.",
-          "answer": true,
-          "explain": "Adenosine, CO2, hydrogen ions and other metabolites increase local perfusion."
-        },
-        {
-          "text": "Shock is defined by sustained systemic hypertension with excessive tissue perfusion.",
+          "text": "An increase in carbon dioxide tension causes cerebral arteriolar constriction.",
           "answer": false,
-          "explain": "Shock is inadequate tissue perfusion and oxygen delivery due to circulatory failure."
+          "explain": "Increased CO2 increases local hydrogen ion concentration and causes cerebral vasodilation."
+        },
+        {
+          "text": "Cutaneous blood flow is largely independent of changes in body temperature.",
+          "answer": false,
+          "explain": "Cutaneous blood flow is an important thermoregulatory effector; vasodilation increases heat loss and vasoconstriction conserves heat."
+        },
+        {
+          "text": "The coronary circulation receives approximately 15% of resting cardiac output.",
+          "answer": false,
+          "explain": "Resting coronary blood flow is approximately 4–5% of cardiac output."
+        },
+        {
+          "text": "Local accumulation of adenosine and carbon dioxide constricts arterioles in active skeletal muscle.",
+          "answer": false,
+          "explain": "These metabolites promote local arteriolar vasodilation and increase perfusion to active muscle."
+        },
+        {
+          "text": "Shock is defined by excessive tissue perfusion and increased cellular oxygen delivery.",
+          "answer": false,
+          "explain": "Shock is inadequate tissue perfusion and cellular oxygen delivery due to circulatory failure."
         }
       ],
       "verified": false,
