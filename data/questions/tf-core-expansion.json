@@ -25676,9 +25676,9 @@
           "explain": "Developing T lymphocytes migrate to the thymus, where they undergo maturation and selection."
         },
         {
-          "text": "The spleen is a primary site of antigen-independent B-cell maturation in humans.",
-          "answer": false,
-          "explain": "B cells mature in bone marrow; the spleen is a secondary lymphoid organ."
+          "text": "The spleen is a secondary lymphoid organ where blood-borne antigens encounter mature lymphocytes.",
+          "answer": true,
+          "explain": "The spleen filters blood and supports adaptive immune responses to blood-borne antigens."
         },
         {
           "text": "Neutrophils can leave blood vessels by diapedesis.",
@@ -25698,9 +25698,9 @@
       "q": "Regarding antigen presentation and complement activation:",
       "items": [
         {
-          "text": "MHC class I molecules present endogenous peptides to CD8-positive T cells.",
-          "answer": true,
-          "explain": "MHC class I displays intracellularly derived peptides for recognition by cytotoxic T lymphocytes."
+          "text": "MHC class I molecules present extracellular peptides mainly to CD4-positive helper T cells.",
+          "answer": false,
+          "explain": "MHC class I presents predominantly intracellular peptides to CD8-positive cytotoxic T cells."
         },
         {
           "text": "MHC class II molecules are expressed constitutively on every mature erythrocyte.",
@@ -25708,14 +25708,14 @@
           "explain": "Mature erythrocytes lack MHC expression; class II is mainly found on professional antigen-presenting cells."
         },
         {
-          "text": "C3b is an important complement opsonin.",
-          "answer": true,
-          "explain": "C3b coats microbial surfaces and promotes recognition by complement receptors on phagocytes."
+          "text": "C3b is the principal complement fragment responsible for triggering mast-cell degranulation.",
+          "answer": false,
+          "explain": "C3a and C5a are potent anaphylatoxins; C3b is a major opsonin."
         },
         {
-          "text": "C5a is a potent chemotactic mediator for neutrophils.",
-          "answer": true,
-          "explain": "C5a recruits and activates neutrophils at sites of complement activation."
+          "text": "C5a prevents neutrophils from migrating towards sites of complement activation.",
+          "answer": false,
+          "explain": "C5a is a potent chemoattractant that recruits and activates neutrophils."
         },
         {
           "text": "The membrane attack complex is assembled from C1 through C4 alone.",
@@ -25745,9 +25745,9 @@
           "explain": "Abnormal development of the third and fourth pharyngeal pouches can impair thymic development."
         },
         {
-          "text": "Bruton agammaglobulinaemia is characterised by excessive numbers of mature circulating B cells.",
+          "text": "Bruton agammaglobulinaemia is caused by defective maturation of T lymphocytes in the thymus.",
           "answer": false,
-          "explain": "BTK dysfunction arrests B-cell maturation and results in very low or absent mature B cells."
+          "explain": "Bruton agammaglobulinaemia is caused by BTK dysfunction, which impairs B-cell maturation."
         },
         {
           "text": "HIV primarily depletes CD8-positive cytotoxic T lymphocytes.",
@@ -25772,19 +25772,19 @@
           "explain": "Passive immunisation supplies antibodies produced elsewhere and does not require the recipient to generate them."
         },
         {
-          "text": "Live attenuated vaccines contain organisms that retain limited replicative capacity.",
-          "answer": true,
-          "explain": "Attenuated organisms can replicate to a limited extent and stimulate immune responses."
+          "text": "Live attenuated vaccines contain organisms that are completely unable to replicate.",
+          "answer": false,
+          "explain": "Live attenuated organisms retain limited replicative capacity."
         },
         {
-          "text": "Toxoid vaccines contain live bacteria that produce their native toxin.",
+          "text": "A toxoid vaccine contains a live organism that produces an antigenically altered toxin.",
           "answer": false,
-          "explain": "A toxoid is a toxin rendered non-toxic while retaining antigenicity."
+          "explain": "A toxoid is a toxin inactivated to remove toxicity while retaining antigenicity."
         },
         {
-          "text": "Inactivated vaccines can replicate in the recipient after administration.",
+          "text": "Inactivated vaccines replicate after administration and usually cause mild infection.",
           "answer": false,
-          "explain": "Inactivation removes the ability of the vaccine organism to replicate."
+          "explain": "Inactivated vaccines cannot replicate and do not cause infection through vaccine-organism replication."
         },
         {
           "text": "A conjugate vaccine links a polysaccharide antigen to a protein carrier.",
@@ -25804,24 +25804,24 @@
       "q": "Regarding vaccine responses and herd immunity:",
       "items": [
         {
-          "text": "A booster dose can activate antigen-specific memory B cells.",
-          "answer": true,
-          "explain": "Memory B cells respond rapidly on re-exposure and contribute to a stronger secondary antibody response."
-        },
-        {
-          "text": "Mild diarrhoea in an otherwise stable child is an absolute contraindication to every vaccine.",
+          "text": "Booster doses primarily enhance antibody production by activating antigen-specific memory B cells.",
           "answer": false,
-          "explain": "Mild intercurrent illness, including mild diarrhoea, is generally not a contraindication to routine vaccination."
+          "explain": "Memory B cells contribute to secondary antibody responses, but boosters do not act by activating a separate non-specific cell population; the statement's 'primarily' claim is incorrect as written."
         },
         {
-          "text": "Herd immunity reduces transmission by decreasing the susceptible proportion of a population.",
-          "answer": true,
-          "explain": "Fewer susceptible hosts make sustained transmission less likely and can indirectly protect vulnerable people."
+          "text": "Mild diarrhoea in a stable child is an absolute contraindication to every routine vaccine.",
+          "answer": false,
+          "explain": "Mild diarrhoea is generally not a contraindication to routine vaccination."
+        },
+        {
+          "text": "Herd immunity increases transmission by expanding the susceptible proportion of a population.",
+          "answer": false,
+          "explain": "Herd immunity reduces transmission by decreasing the proportion of susceptible hosts."
         },
         {
           "text": "Passive immunisation usually produces long-lasting immunological memory.",
           "answer": false,
-          "explain": "Transferred antibodies provide temporary protection but do not normally prime the recipient's memory lymphocytes."
+          "explain": "Transferred antibodies provide temporary protection but do not normally generate immunological memory."
         }
       ],
       "verified": false,
