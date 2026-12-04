@@ -5804,7 +5804,7 @@ language sql
 stable
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
   select exists (
     select 1
     from public.competitions c
@@ -5814,14 +5814,14 @@ as $$
         or p_pool = any(coalesce(c.pools, array[c.pool]))
       )
   );
-$$;
+$;
 
 create or replace function public._guard_competition_question_pool()
 returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
 begin
   if tg_op = 'UPDATE' or tg_op = 'DELETE' then
     if public._competition_pool_is_locked(old.pool) then
@@ -5836,7 +5836,7 @@ begin
   if tg_op = 'DELETE' then return old; end if;
   return new;
 end;
-$$;
+$;
 
 drop trigger if exists competition_questions_pool_guard on public.competition_questions;
 create trigger competition_questions_pool_guard
@@ -5859,7 +5859,7 @@ language plpgsql
 security definer
 stable
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
 begin
   if not public.is_admin() then raise exception 'not allowed'; end if;
   if nullif(btrim(coalesce(p_pool, '')), '') is null then raise exception 'pool name required'; end if;
@@ -5870,14 +5870,14 @@ begin
     from public.competition_questions cq
     where cq.pool = p_pool
     order by cq.id;
-end $$;
+end $;
 
 create or replace function public.comp_start(p_comp bigint)
 returns table (state text, q_idx int, q_total int, q_text text, q_options text[], secs_left numeric)
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
 declare
   c public.competitions;
   ids text[];
@@ -5921,7 +5921,7 @@ begin
     on conflict do nothing;
 
   return query select * from public.comp_state(p_comp);
-end $$;
+end $;
 
 create or replace function public.admin_create_competition_multi(
   p_name text,
@@ -5936,7 +5936,7 @@ returns bigint
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
 declare
   cid bigint;
   have int;
@@ -5988,7 +5988,7 @@ begin
      pool_names, coalesce(p_review_while_open, false))
   returning id into cid;
   return cid;
-end $$;
+end $;
 
 create or replace function public.admin_update_competition_multi(
   p_id bigint,
@@ -6004,7 +6004,7 @@ returns void
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $$
+as $
 declare
   c public.competitions;
   have int;
@@ -6051,7 +6051,7 @@ begin
         pools = pool_names,
         review_while_open = coalesce(p_review_while_open, false)
     where id = p_id;
-end $$;
+end $;
 
 revoke all on function public._competition_pool_is_locked(text),
   public._guard_competition_question_pool(),
