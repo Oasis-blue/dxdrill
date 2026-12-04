@@ -3474,6 +3474,582 @@
       "answer": 3,
       "explain": "Proteoglycans have a core protein bearing one or more GAG chains and contribute to extracellular matrix structure and hydration.",
       "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-170",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Titration curves",
+      "q": "During titration of a weak acid with a strong base, the midpoint is characterised by:",
+      "options": [
+        "pH = pKa",
+        "pH = 7 in every case",
+        "Complete exhaustion of the weak acid",
+        "A tenfold excess of undissociated acid"
+      ],
+      "answer": 0,
+      "explain": "At the midpoint, [A−] equals [HA]. The Henderson–Hasselbalch equation therefore gives pH = pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-171",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration curves",
+      "q": "At the equivalence point of a weak acid–strong base titration, the pH is generally:",
+      "options": [
+        "Exactly 7",
+        "Equal to the acid's pKa",
+        "Above 7",
+        "Below 7"
+      ],
+      "answer": 2,
+      "explain": "At equivalence, the weak acid has been converted mainly to its conjugate base, which hydrolyses water and makes the solution alkaline.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-172",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration curves",
+      "q": "At the equivalence point of a strong acid–strong base titration, the pH is approximately:",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "The pKa of the acid"
+      ],
+      "answer": 1,
+      "explain": "For a strong acid titrated with a strong base, the salt formed does not appreciably hydrolyse, so the equivalence-point pH is approximately 7 at 25°C.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-173",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration curves",
+      "q": "A weak acid has a pKa of 4.76. At which pH will its conjugate base and acid be present at equal concentrations?",
+      "options": [
+        "2.38",
+        "4.00",
+        "9.52",
+        "4.76"
+      ],
+      "answer": 3,
+      "explain": "When [A−] and [HA] are equal, the logarithmic term in the Henderson–Hasselbalch equation is zero; pH equals pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-174",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Titration curves",
+      "q": "Which pair is present at equal concentrations at the midpoint of acetic acid titration?",
+      "options": [
+        "H2CO3 and CO2",
+        "NH4+ and H2PO4−",
+        "CH3COOH and CH3COO−",
+        "Na+ and Cl−"
+      ],
+      "answer": 2,
+      "explain": "At the midpoint, acetic acid and acetate are present at equal concentrations. This is the region of maximum buffering for the pair.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-175",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer capacity",
+      "q": "Which change increases buffer capacity without necessarily changing its pH?",
+      "options": [
+        "Increasing the total concentrations of both buffer components proportionately",
+        "Diluting both components equally",
+        "Removing the conjugate base",
+        "Replacing the weak acid with a strong acid"
+      ],
+      "answer": 0,
+      "explain": "Buffer capacity increases with total buffer concentration. Increasing both components proportionately preserves their ratio and approximate pH.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-176",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer capacity",
+      "q": "A buffer contains equal concentrations of a weak acid and its conjugate base. Which statement best describes it?",
+      "options": [
+        "It has unlimited capacity",
+        "It cannot respond to added alkali",
+        "Its pH must be 7",
+        "It buffers most effectively near its pKa"
+      ],
+      "answer": 3,
+      "explain": "Equal concentrations place the buffer near pH = pKa, where it can respond effectively to added acid or base. Its capacity remains finite.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-177",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological buffers",
+      "q": "Which system is the principal buffer of extracellular fluid?",
+      "options": [
+        "Phosphate",
+        "Bicarbonate",
+        "Amino acid",
+        "Ammonium"
+      ],
+      "answer": 1,
+      "explain": "The bicarbonate system is the principal extracellular-fluid buffer, particularly in blood plasma.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-178",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Biological buffers",
+      "q": "Which pair represents principal intracellular buffer systems?",
+      "options": [
+        "Bicarbonate and chloride",
+        "Haemoglobin and bicarbonate",
+        "Phosphate and proteins",
+        "Acetate and lactate"
+      ],
+      "answer": 2,
+      "explain": "Phosphate and protein buffers are principal intracellular systems. Intracellular bicarbonate concentration is relatively low.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-179",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological buffers",
+      "q": "Which buffer system is especially important within erythrocytes?",
+      "options": [
+        "Haemoglobin",
+        "Acetate",
+        "Ammonium",
+        "Plasma albumin alone"
+      ],
+      "answer": 0,
+      "explain": "Haemoglobin buffers hydrogen ions generated as carbon dioxide is converted to carbonic acid and then bicarbonate within red cells.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-180",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological buffers",
+      "q": "Which sequence correctly orders the approximate response times of pH-regulating systems from fastest to slowest?",
+      "options": [
+        "Renal regulation, chemical buffers, respiratory regulation",
+        "Chemical buffers, respiratory regulation, renal regulation",
+        "Respiratory regulation, renal regulation, chemical buffers",
+        "Chemical buffers, renal regulation, respiratory regulation"
+      ],
+      "answer": 1,
+      "explain": "Chemical buffers act within seconds, respiratory adjustments occur over minutes, and renal regulation takes hours to days.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-181",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bicarbonate buffer",
+      "q": "Which components form the bicarbonate buffer pair in plasma?",
+      "options": [
+        "H2PO4− and HPO42−",
+        "NH4+ and NH3",
+        "HbO2− and HHb",
+        "H2CO3 and HCO3−"
+      ],
+      "answer": 3,
+      "explain": "The bicarbonate buffer consists of carbonic acid, the proton donor, and bicarbonate, the proton acceptor.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-182",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Bicarbonate buffer",
+      "q": "Bicarbonate limits the pH fall after addition of a strong acid by:",
+      "options": [
+        "Accepting H+ to form carbonic acid",
+        "Releasing hydroxide ions",
+        "Binding sodium irreversibly",
+        "Converting the acid into oxygen"
+      ],
+      "answer": 0,
+      "explain": "Bicarbonate accepts added H+ to form carbonic acid, which can equilibrate with dissolved CO2 and water.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-183",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bicarbonate buffer",
+      "q": "The approximate bicarbonate-to-carbonic acid ratio associated with plasma pH 7.4 in the lecture is:",
+      "options": [
+        "1:20",
+        "5:1",
+        "20:1",
+        "10:1"
+      ],
+      "answer": 2,
+      "explain": "A bicarbonate-to-carbonic acid ratio of approximately 20:1 is associated with plasma pH near 7.4 in the teaching model.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-184",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bicarbonate buffer",
+      "q": "Carbonic acid concentration in plasma is closely linked to the concentration of:",
+      "options": [
+        "Plasma sodium",
+        "Dissolved carbon dioxide",
+        "Albumin-bound calcium",
+        "Phosphate in bone"
+      ],
+      "answer": 1,
+      "explain": "Carbonic acid forms from dissolved CO2 and water. Dissolved CO2 is influenced by the amount of gaseous CO2 in blood.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-185",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bicarbonate buffer",
+      "q": "Which system regulates the carbon dioxide component of the bicarbonate buffer most rapidly?",
+      "options": [
+        "Renal system",
+        "Gastrointestinal system",
+        "Integumentary system",
+        "Respiratory system"
+      ],
+      "answer": 3,
+      "explain": "The lungs alter CO2 elimination through changes in ventilation, shifting the carbonic acid–bicarbonate equilibrium.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-186",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Bicarbonate buffer",
+      "q": "Renal regulation of the bicarbonate buffer includes:",
+      "options": [
+        "Exhalation of carbon dioxide",
+        "Excretion of H+ and conservation of bicarbonate",
+        "Conversion of haemoglobin into albumin",
+        "Elimination of all plasma phosphate"
+      ],
+      "answer": 1,
+      "explain": "The kidneys influence acid–base balance by excreting H+ and conserving or generating bicarbonate. These responses are slower than respiratory buffering.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-187",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Acid-base disorders",
+      "q": "Severe diarrhoea causes a fall in plasma bicarbonate. Which disturbance is most consistent?",
+      "options": [
+        "Metabolic acidosis",
+        "Respiratory acidosis",
+        "Metabolic alkalosis",
+        "Respiratory alkalosis"
+      ],
+      "answer": 0,
+      "explain": "Severe diarrhoea can cause loss of bicarbonate-rich intestinal fluid. Reduced plasma bicarbonate produces metabolic acidosis.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-188",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Acid-base disorders",
+      "q": "A patient with diabetic ketosis develops accumulation of organic acids. The expected primary disturbance is:",
+      "options": [
+        "Respiratory alkalosis",
+        "Metabolic alkalosis",
+        "Metabolic acidosis",
+        "Respiratory acidosis"
+      ],
+      "answer": 2,
+      "explain": "Ketoacids consume bicarbonate during buffering, lowering plasma bicarbonate and producing metabolic acidosis.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-189",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Acid-base disorders",
+      "q": "Hypoventilation causes respiratory acidosis primarily because it:",
+      "options": [
+        "Removes excess bicarbonate in urine",
+        "Causes loss of gastric acid",
+        "Increases oxygen binding to haemoglobin",
+        "Retains CO2 and increases carbonic acid"
+      ],
+      "answer": 3,
+      "explain": "Reduced alveolar ventilation decreases CO2 elimination. Retained CO2 increases carbonic acid and hydrogen ion generation, lowering pH.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-190",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Acid-base disorders",
+      "q": "Which situation is most likely to produce respiratory alkalosis?",
+      "options": [
+        "Sustained hyperventilation",
+        "Severe vomiting",
+        "Renal failure with acid retention",
+        "Profuse diarrhoea"
+      ],
+      "answer": 0,
+      "explain": "Hyperventilation removes CO2 from blood. The fall in carbonic acid lowers hydrogen ion concentration and raises pH.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-191",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Acid-base disorders",
+      "q": "Repeated severe vomiting may produce metabolic alkalosis because of:",
+      "options": [
+        "Retention of carbon dioxide",
+        "Loss of gastric acid",
+        "Loss of bicarbonate in stool",
+        "Increased lactic acid production"
+      ],
+      "answer": 1,
+      "explain": "Vomiting causes loss of hydrochloric acid. Loss of hydrogen ions increases relative bicarbonate concentration and raises blood pH.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-192",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Phosphate buffer",
+      "q": "Which conjugate acid–base pair constitutes the phosphate buffer system?",
+      "options": [
+        "H2CO3 and HCO3−",
+        "NH4+ and NH3",
+        "H2SO4 and SO42−",
+        "H2PO4− and HPO42−"
+      ],
+      "answer": 3,
+      "explain": "Dihydrogen phosphate donates a proton to form hydrogen phosphate, which can accept a proton in the reverse reaction.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-193",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Phosphate buffer",
+      "q": "The pKa of the phosphate buffer pair given in the lecture is approximately:",
+      "options": [
+        "4.76",
+        "7.86",
+        "6.86",
+        "9.25"
+      ],
+      "answer": 2,
+      "explain": "The phosphate pair has a pKa of about 6.86, making it useful in the intracellular pH range described.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-194",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Phosphate buffer",
+      "q": "Why is phosphate buffering more effective inside cells than in plasma?",
+      "options": [
+        "Its intracellular concentration is higher and its pKa is near intracellular pH",
+        "It is absent from the cytoplasm",
+        "It is rapidly exhaled by the lungs",
+        "It binds oxygen more strongly than haemoglobin"
+      ],
+      "answer": 0,
+      "explain": "Phosphate is present in greater effective concentration within cells and has a pKa close to intracellular pH. Its low plasma concentration limits extracellular contribution.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-195",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Protein buffer",
+      "q": "At blood pH, many plasma proteins can act as buffers because they:",
+      "options": [
+        "Contain no charged groups",
+        "Have ionisable groups that can accept or donate H+",
+        "Are completely insoluble",
+        "Convert carbon dioxide into oxygen"
+      ],
+      "answer": 1,
+      "explain": "Proteins contain ionisable groups. Negatively charged groups can accept protons to form conjugate acids.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-196",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Haemoglobin buffer",
+      "q": "Within red blood cells, carbonic anhydrase catalyses the reaction between CO2 and water to form:",
+      "options": [
+        "Lactic acid",
+        "Phosphoric acid",
+        "Carbonic acid",
+        "Acetic acid"
+      ],
+      "answer": 2,
+      "explain": "Carbonic anhydrase rapidly catalyses reversible hydration of CO2 to carbonic acid, which dissociates into H+ and bicarbonate.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-197",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Haemoglobin buffer",
+      "q": "Deoxygenated haemoglobin contributes to blood buffering because it:",
+      "options": [
+        "Releases all bound hydrogen ions in tissues",
+        "Cannot interact with carbon dioxide",
+        "Converts bicarbonate into chloride",
+        "Binds hydrogen ions more readily than oxyhaemoglobin"
+      ],
+      "answer": 3,
+      "explain": "Deoxygenated haemoglobin has an increased ability to bind H+, forming HHb and buffering hydrogen ions generated in red cells.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-198",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Chloride shift",
+      "q": "The chloride shift in systemic capillaries occurs when:",
+      "options": [
+        "Chloride leaves red cells as bicarbonate enters",
+        "Bicarbonate leaves red cells and chloride enters",
+        "Sodium enters red cells with oxygen",
+        "Hydrogen ions leave red cells with CO2"
+      ],
+      "answer": 1,
+      "explain": "As bicarbonate formed in red cells moves into plasma, chloride enters to maintain electrical neutrality. The exchange reverses in the lungs.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-199",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Haemoglobin buffer",
+      "q": "In pulmonary capillaries, oxygenation of haemoglobin facilitates CO2 removal because:",
+      "options": [
+        "H+ is released and combines with bicarbonate to form CO2 and water",
+        "Haemoglobin binds more H+ and prevents CO2 formation",
+        "Chloride is converted into oxygen",
+        "Bicarbonate is permanently retained in plasma"
+      ],
+      "answer": 0,
+      "explain": "Oxygenation reduces haemoglobin affinity for H+. Released H+ combines with bicarbonate to form carbonic acid, then CO2 and water.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-200",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amino acid buffers",
+      "q": "Which structural feature allows amino acids to participate in acid–base buffering?",
+      "options": [
+        "Only non-polar hydrocarbon groups",
+        "No ionisable groups",
+        "A phosphate group in every molecule",
+        "Both amino and carboxyl groups"
+      ],
+      "answer": 3,
+      "explain": "Amino acids contain a basic amino group and an acidic carboxyl group. These groups can accept or donate protons depending on pH.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-201",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amino acid buffers",
+      "q": "At sufficiently low pH, an amino acid is predominantly present in which form?",
+      "options": [
+        "Anionic form",
+        "Uncharged hydrocarbon form",
+        "Cationic form",
+        "Peptide-linked form only"
+      ],
+      "answer": 2,
+      "explain": "At low pH, amino groups are protonated and carboxyl groups are largely COOH, giving the amino acid a net positive charge.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-202",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Amino acid buffers",
+      "q": "At sufficiently high pH, an amino acid is predominantly present in which form?",
+      "options": [
+        "Cationic form",
+        "Anionic form",
+        "Fully protonated form",
+        "Neutral lipid form"
+      ],
+      "answer": 1,
+      "explain": "At high pH, the carboxyl group is deprotonated and the amino group loses a proton, producing a net negative charge.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-203",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amino acid buffers",
+      "q": "An amino acid zwitterion is characterised by:",
+      "options": [
+        "Oppositely charged amino and carboxyl groups in the same molecule",
+        "A net positive charge with no negative group",
+        "A net negative charge with no positive group",
+        "Absence of ionisable functional groups"
+      ],
+      "answer": 0,
+      "explain": "A zwitterion carries both a positive charge, usually on the protonated amino group, and a negative charge on the carboxylate group.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-204",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amino acid buffers",
+      "q": "When hydroxide ions are added to an amino acid solution, the amino acid can resist the pH rise by:",
+      "options": [
+        "Releasing more hydroxide ions",
+        "Binding sodium and producing carbon dioxide",
+        "Donating a proton to hydroxide, forming water",
+        "Converting its amino group into phosphate"
+      ],
+      "answer": 2,
+      "explain": "A proton from an ionisable group can combine with OH− to form water. The amino acid becomes more deprotonated, limiting the pH increase.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-205",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Amino acid buffers",
+      "q": "Why can a mixture of different amino acids buffer over a broader pH range than a single amino acid?",
+      "options": [
+        "All amino acids have identical pKa values",
+        "Amino acids do not ionise in water",
+        "Each amino acid acts only at pH 7",
+        "Different amino acids have ionisable groups with different pKa values"
+      ],
+      "answer": 3,
+      "explain": "Different amino acids have different ionisable groups and pKa values. Their combined buffering ranges can cover a wider pH range.",
+      "verified": false
     }
   ]
 }
