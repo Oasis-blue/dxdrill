@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var K = { loaded: false, loading: false, comps: [], mine: {}, bank: [], view: "list", cur: null, st: null, res: null, review: null,
-            err: "", msg: "", busy: false, form: {}, confirm: null, timer: null, cardTicker: null, deadline: 0, sent: false, analytics: { loaded: false, loading: false, rows: [], error: "" } };
+            err: "", msg: "", busy: false, form: {}, poolSearch: "", confirm: null, timer: null, cardTicker: null, deadline: 0, sent: false, analytics: { loaded: false, loading: false, rows: [], error: "" } };
 
   /* Home-page Daily Challenge: a curated competition named "Daily Challenge: …".
      It reuses the existing server-marked competition engine and never exposes questions or scores. */
@@ -471,13 +471,46 @@
     }
     var head = K.view === "list" ? '<header><p class="eyebrow">Challenges</p><h1>Challenges</h1><p class="lede">Ranked and timed. Every student gets different questions from a hidden bank, and answers stay secret until it closes.</p></header>' : "";
     a.innerHTML = '<div class="wrap stack">' + head + note + body + '</div>';
-    ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
+    ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool-search"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
+    var poolSearch=document.getElementById("pool-search"); if(poolSearch) poolSearch.value=K.poolSearch||"";
+    var poolQuery=(K.poolSearch||"").trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("[data-pool-search]"),function(row){row.hidden=!!poolQuery&&row.getAttribute("data-pool-search").indexOf(poolQuery)<0;});
     if (K.view === "play" && K.st && K.st.state === "question") tick();
     syncCardTicker();
     if (K.view === "list" && K.loaded && sharedCompetitionId()) setTimeout(focusSharedCompetition, 0);
   }
 
-  function onInput(e) { var id = e.target && e.target.id; if (id && /^c[if]-/.test(id)) K.form[id] = e.target.type === "checkbox" ? (e.target.checked ? "true" : "false") : e.target.value; }
+  function onInput(e) {
+    var target=e.target, id=target&&target.id;
+    if (id && /^c[if]-/.test(id)) K.form[id] = target.type === "checkbox" ? (target.checked ? "true" : "false") : target.value;
+    if (id === "pool-search") {
+      K.poolSearch=target.value; var query=target.value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pool-search]"),function(row){row.hidden=!!query&&row.getAttribute("data-pool-search").indexOf(query)<0;});
+    }
+    if (id === "cf-pool-search") {
+      var q=target.value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pool-choice-search]"),function(row){row.hidden=!!q&&row.getAttribute("data-pool-choice-search").indexOf(q)<0;});
+    }
+    if (target && target.hasAttribute("data-pool-all")) {
+      if (target.checked) {
+        K.form["cf-pools"]=[];
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pool-choice]"),function(input){input.checked=false;});
+      }
+      updatePoolSelectionCount();
+    } else if (target && target.hasAttribute("data-pool-choice")) {
+      var selected=Array.isArray(K.form["cf-pools"])?K.form["cf-pools"].slice():[];
+      var pool=target.value, at=selected.indexOf(pool);
+      if (target.checked&&at<0) selected.push(pool);
+      if (!target.checked&&at>=0) selected.splice(at,1);
+      K.form["cf-pools"]=selected;
+      var all=document.querySelector("[data-pool-all]"); if(all) all.checked=selected.length===0;
+      updatePoolSelectionCount();
+    }
+  }
+  function updatePoolSelectionCount() {
+    var selected=Array.isArray(K.form["cf-pools"])?K.form["cf-pools"]:[];
+    var label=document.getElementById("pool-selection-count");
+    if(label) label.textContent=selected.length?selected.length+" pools selected":"Whole bank selected";
+  }
   function onKey(e) {
     if (K.view !== "play" || !K.st || K.st.state !== "question") return;
     var i = "abcd".indexOf(e.key.toLowerCase()); if (i < 0) i = ["1", "2", "3", "4"].indexOf(e.key);
@@ -510,7 +543,7 @@
     } else if (a === "cdel") { K.confirm = id; repaint();
     } else if (a === "cno") { K.confirm = null; K.poolConfirm = null; repaint();
     } else if (a === "cdelyes") { K.confirm = null; act(sb.rpc("admin_delete_competition", { p_id: id }), function () { K.comps = K.comps.filter(function (x) { return x.id !== id; }); K.msg = "Competition deleted."; });
-    } else if (a === "cedit") { var ce=comp(); if(ce){K.editCompId=ce.id;K.form={};K.form["cf-pool"]=ce.pool||"";K.form["cf-review-open"]=ce.review_while_open?"true":"false";repaint();}
+    } else if (a === "cedit") { var ce=comp(); if(ce){K.editCompId=ce.id;K.form={};K.form["cf-pools"]=Array.isArray(ce.pools)&&ce.pools.length?ce.pools.slice():(ce.pool?[ce.pool]:[]);K.form["cf-review-open"]=ce.review_while_open?"true":"false";repaint();}
     } else if (a === "ceditcancel") { K.editCompId=null;K.form={};repaint();
     } else if (a === "cupdate") {
       var ef = K.form, eid = K.editCompId;
@@ -524,11 +557,12 @@
         K.err = "Enter valid competition dates. The closing date and time must be later than the opening date and time.";
         return repaint();
       }
-      act(sb.rpc("admin_update_competition", {
+      act(sb.rpc("admin_update_competition_multi", {
         p_id: eid, p_name: (ef["cf-name"] || "").trim(),
         p_opens: new Date(openMs).toISOString(), p_closes: new Date(closeMs).toISOString(),
         p_n: parseInt(ef["cf-n"], 10), p_sec: parseInt(ef["cf-sec"], 10),
-        p_pool: ef["cf-pool"] || null, p_review_while_open: ef["cf-review-open"] === "true"
+        p_pools: Array.isArray(ef["cf-pools"]) && ef["cf-pools"].length ? ef["cf-pools"] : null,
+        p_review_while_open: ef["cf-review-open"] === "true"
       }), function () {
         K.editCompId = null; K.form = {}; K.loaded = false; K.loading = false; K.msg = "Competition updated.";
       });
@@ -556,14 +590,9 @@
       if (name.length < 3) { K.err = "Give the competition a name."; return repaint(); }
       if (new Date(cl) <= new Date(op)) { K.err = "It must close after it opens."; return repaint(); }
       var reviewOpen = f["cf-review-open"] === "true";
-      var createArgs = { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null, p_review_while_open: reviewOpen };
-      var createRequest = sb.rpc("admin_create_competition", createArgs);
-      if (!reviewOpen) createRequest = createRequest.then(function (r) {
-        if (r.error && /schema cache|could not find the function|function .* does not exist/i.test(r.error.message || "")) {
-          return sb.rpc("admin_create_competition", { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pool: f["cf-pool"] || null });
-        }
-        return r;
-      });
+      var selectedPools = Array.isArray(f["cf-pools"]) && f["cf-pools"].length ? f["cf-pools"] : null;
+      var createArgs = { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pools: selectedPools, p_review_while_open: reviewOpen };
+      var createRequest = sb.rpc("admin_create_competition_multi", createArgs);
       act(createRequest, function () {
         K.form["cf-name"] = ""; K.form["cf-review-open"] = "false"; K.msg = "Competition created."; K.loaded = false; K.loading = false; });
     }
