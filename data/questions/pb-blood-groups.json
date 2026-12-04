@@ -548,6 +548,144 @@
           "a or b"
         ]
       }
+    },
+    {
+      "id": "pb-blood-groups-026",
+      "type": "mcq",
+      "level": 1,
+      "sub": "ABO blood groups",
+      "q": "A person with group B blood normally has which ABO antigen-antibody pattern?",
+      "options": [
+        "A antigen on erythrocytes and anti-B in plasma",
+        "B antigen on erythrocytes and anti-A in plasma",
+        "Both A and B antigens with no antibodies",
+        "No A or B antigens with anti-A and anti-B"
+      ],
+      "answer": 1,
+      "explain": "Group B erythrocytes express B antigen, while plasma normally contains naturally occurring anti-A antibodies. ABO compatibility is essential before red-cell transfusion.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "A person with group B blood normally has which ABO antigen-antibody pattern?",
+        "accept": [
+          "B antigen on erythrocytes and anti-A in plasma"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-027",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ABO blood groups",
+      "q": "Which ABO group has both A and B antigens on erythrocytes and normally lacks anti-A and anti-B antibodies in plasma?",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "O"
+      ],
+      "answer": 2,
+      "explain": "Group AB red cells express both A and B antigens. Individuals generally lack the corresponding naturally occurring anti-A and anti-B antibodies.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which ABO group has both A and B antigens on erythrocytes and normally lacks anti-A and anti-B antibodies in plasma?",
+        "accept": [
+          "AB"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-028",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Rh system",
+      "q": "An Rh D-negative individual receives D-positive red cells for the first time. What is the principal immunological risk?",
+      "options": [
+        "Immediate naturally occurring anti-D IgM haemolysis in every case",
+        "Sensitisation with subsequent formation of anti-D antibodies",
+        "Loss of ABO antigens from recipient cells",
+        "Suppression of erythropoiesis by donor platelets"
+      ],
+      "answer": 1,
+      "explain": "Anti-D is not usually naturally occurring. Exposure to D-positive red cells can sensitise an Rh-negative recipient, leading to anti-D formation and risk during subsequent exposure.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "An Rh D-negative individual receives D-positive red cells for the first time. What is the principal immunological risk?",
+        "accept": [
+          "Sensitisation with subsequent formation of anti-D antibodies"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-029",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Blood transfusion",
+      "q": "Which procedure tests compatibility between donor red cells and recipient plasma before transfusion?",
+      "options": [
+        "Bleeding time",
+        "Crossmatching",
+        "Erythrocyte sedimentation rate",
+        "Reticulocyte count"
+      ],
+      "answer": 1,
+      "explain": "Crossmatching detects clinically significant incompatibility between donor red-cell antigens and recipient antibodies. It complements ABO and Rh typing.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which procedure tests compatibility between donor red cells and recipient plasma before transfusion?",
+        "accept": [
+          "Crossmatching"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-030",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Blood transfusion",
+      "q": "A patient develops fever, hypotension, haemoglobinuria and flank pain during an incompatible red-cell transfusion. Which process is most likely responsible?",
+      "options": [
+        "Complement-mediated intravascular haemolysis",
+        "Suppression of platelet production",
+        "Delayed iron deficiency",
+        "Increased erythropoietin secretion"
+      ],
+      "answer": 0,
+      "explain": "ABO-incompatible transfusion can activate complement through recipient antibodies, producing acute intravascular haemolysis. Free haemoglobin can cause haemoglobinuria and acute kidney injury.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "A patient develops fever, hypotension, haemoglobinuria and flank pain during an incompatible red-cell transfusion. Which process is most likely responsible?",
+        "accept": [
+          "Complement-mediated intravascular haemolysis"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-031",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Maternal-fetal incompatibility",
+      "q": "How does anti-D immunoglobulin prevent Rh haemolytic disease in an unsensitised Rh D-negative mother?",
+      "options": [
+        "It destroys fetal leukocytes before they enter maternal blood",
+        "It binds fetal D-positive erythrocytes in maternal circulation, limiting maternal sensitisation",
+        "It blocks fetal erythropoietin receptors",
+        "It removes maternal ABO antibodies"
+      ],
+      "answer": 1,
+      "explain": "Anti-D immunoglobulin binds fetal D-positive red cells that enter maternal circulation and promotes their clearance before the maternal immune system mounts an active anti-D response.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "How does anti-D immunoglobulin prevent Rh haemolytic disease in an unsensitised Rh D-negative mother?",
+        "accept": [
+          "It binds fetal D-positive erythrocytes in maternal circulation, limiting maternal sensitisation"
+        ]
+      }
     }
   ]
 }
