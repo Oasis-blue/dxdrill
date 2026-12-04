@@ -48,8 +48,8 @@
     if (a === "send") {
       K.busy = true; K.err = ""; repaint();
       C().sb.rpc("send_feedback", { p_message: K.text, p_page: K.from || "" }).then(function (r) {
-        if (r.error) throw r.error; K.busy = false; K.sent = true; K.text = ""; DX.store.set("dx.feedback.draft", ""); K.list = null; repaint();
-      }).catch(function (er) { K.busy = false; K.err = fail(er); repaint(); });
+        if (r.error) throw r.error; K.busy = false; K.sent = true; K.text = ""; DX.store.set("dx.feedback.draft", ""); K.list = null; if (DX.toast) DX.toast("Your feedback was sent. Thank you.", "success"); repaint();
+      }).catch(function (er) { K.busy = false; K.err = fail(er); if (DX.toast) DX.toast(K.err, "error"); repaint(); });
     } else if (a === "again") { K.sent = false; repaint(); }
     else if (a === "del") { K.confirm = id; repaint(); }
     else if (a === "delno") { K.confirm = 0; repaint(); }
@@ -57,8 +57,8 @@
       K.confirm = 0; K.err = "";
       C().sb.rpc("admin_delete_feedback", { p_id: id }).then(function (r) {
         if (r.error) throw r.error;
-        K.list = null; repaint();
-      }).catch(function (e) { K.err = fail(e); repaint(); });
+        K.list = null; if (DX.toast) DX.toast("Feedback deleted.", "success"); repaint();
+      }).catch(function (e) { K.err = fail(e); if (DX.toast) DX.toast(K.err, "error"); repaint(); });
     }
   }
 })();
