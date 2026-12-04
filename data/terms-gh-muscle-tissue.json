@@ -1,38 +1,206 @@
 {
- "terms": [
-  {
-   "topic": "gh-muscle-tissue",
-   "sub": "Skeletal Muscle Structure",
-   "term": "Satellite cell",
-   "clues": [
-    "A small, flattened, mononucleated stem cell residing inside the external lamina of an adult muscle fiber.",
-    "It remains mitotically quiescent until muscle trauma, ischemia, or heavy exercise activates it.",
-    "Activated cells divide into myoblasts that fuse to repair damaged skeletal muscle fibers."
-   ],
-   "forbidden": [
-    "stem cell",
-    "regeneration",
-    "skeletal",
-    "basal lamina",
-    "myoblast"
-   ]
-  },
-  {
-   "topic": "gh-muscle-tissue",
-   "sub": "Smooth Muscle Structure",
-   "term": "Dense bodies",
-   "clues": [
-    "Electron-dense protein plaques scattered in the cytoplasm and along the inner sarcolemma of unstriated muscle.",
-    "They contain alpha-actinin and serve as attachment sites for thin actin filaments and desmin intermediate filaments.",
-    "They function as the structural equivalent of Z-discs in smooth muscle cells."
-   ],
-   "forbidden": [
-    "smooth muscle",
-    "Z-disc",
-    "actin",
-    "alpha-actinin",
-    "plaque"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Skeletal Muscle Structure",
+      "term": "Satellite cell",
+      "clues": [
+        "A small, flattened, mononucleated stem cell residing inside the external lamina of an adult muscle fiber.",
+        "It remains mitotically quiescent until muscle trauma, ischemia, or heavy exercise activates it.",
+        "Activated cells divide into myoblasts that fuse to repair damaged skeletal muscle fibers."
+      ],
+      "forbidden": [
+        "stem cell",
+        "regeneration",
+        "skeletal",
+        "basal lamina",
+        "myoblast"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Smooth Muscle Structure",
+      "term": "Dense bodies",
+      "clues": [
+        "Electron-dense protein plaques scattered in the cytoplasm and along the inner sarcolemma of unstriated muscle.",
+        "They contain alpha-actinin and serve as attachment sites for thin actin filaments and desmin intermediate filaments.",
+        "They function as the structural equivalent of Z-discs in smooth muscle cells."
+      ],
+      "forbidden": [
+        "smooth muscle",
+        "Z-disc",
+        "actin",
+        "alpha-actinin",
+        "plaque"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "General features of muscle tissue",
+      "term": "Sarcoplasm",
+      "clues": [
+        "The specialised cytoplasm of a muscle cell.",
+        "It contains myofibrils and the organelles required for contraction.",
+        "Its name is used in contrast to the muscle cell membrane."
+      ],
+      "forbidden": [
+        "cytoplasm",
+        "muscle cell"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "General features of muscle tissue",
+      "term": "Sarcolemma",
+      "clues": [
+        "The plasma membrane surrounding a muscle fibre.",
+        "It conducts depolarisation and forms invaginations involved in excitation-contraction coupling.",
+        "Its specialised inward extensions are called transverse tubules."
+      ],
+      "forbidden": [
+        "plasma membrane",
+        "muscle fibre",
+        "T-tubules"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Sarcomere organization",
+      "term": "Sarcomere",
+      "clues": [
+        "The repeating functional contractile unit of striated muscle.",
+        "It extends between two successive dense transverse boundaries.",
+        "Its arrangement of actin and myosin produces the characteristic banding pattern."
+      ],
+      "forbidden": [
+        "Z line",
+        "actin",
+        "myosin",
+        "contractile unit"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Sarcomere organization",
+      "term": "H zone",
+      "clues": [
+        "The lighter central region within the A band of a sarcomere.",
+        "It contains thick filaments without overlap by thin filaments.",
+        "It becomes narrower and may disappear during contraction."
+      ],
+      "forbidden": [
+        "A band",
+        "myosin",
+        "actin",
+        "contraction"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Excitation-contraction coupling",
+      "term": "Triad",
+      "clues": [
+        "A specialised arrangement in skeletal muscle involved in excitation-contraction coupling.",
+        "It consists of one transverse tubule flanked by two enlarged sacs of the calcium-storage network.",
+        "It is located at the junction between the A and I bands."
+      ],
+      "forbidden": [
+        "T-tubule",
+        "terminal cisternae",
+        "A-I junction"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Connective tissue in skeletal muscle",
+      "term": "Epimysium",
+      "clues": [
+        "The dense irregular connective tissue sheath surrounding an entire skeletal muscle.",
+        "It gives rise to connective tissue partitions that divide the muscle into fascicles.",
+        "It is continuous with the connective tissue framework transmitting contractile force."
+      ],
+      "forbidden": [
+        "whole muscle",
+        "perimysium",
+        "endomysium"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Muscle proprioceptors",
+      "term": "Muscle spindle",
+      "clues": [
+        "An encapsulated stretch receptor found within skeletal muscle.",
+        "It contains modified contractile fibres and sensory nerve endings.",
+        "It detects changes in the length of the surrounding muscle."
+      ],
+      "forbidden": [
+        "stretch receptor",
+        "intrafusal",
+        "extrafusal",
+        "muscle length"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Muscle proprioceptors",
+      "term": "Golgi tendon organ",
+      "clues": [
+        "An encapsulated sensory receptor situated among collagen bundles near a muscle's tendon attachment.",
+        "It monitors changes in tension generated during contraction.",
+        "Excessive activation can inhibit motor nerve activity."
+      ],
+      "forbidden": [
+        "tendon",
+        "tension",
+        "myotendinous junction"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Cardiac muscle structure",
+      "term": "Intercalated disc",
+      "clues": [
+        "A specialised junctional complex joining adjacent cardiac muscle cells.",
+        "Its transverse regions provide mechanical attachment, while longitudinal regions permit electrical communication.",
+        "It appears as a dark transverse line between neighbouring myocytes on light microscopy."
+      ],
+      "forbidden": [
+        "cardiac muscle",
+        "gap junction",
+        "desmosome",
+        "fascia adherens"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Smooth muscle structure",
+      "term": "Caveolae",
+      "clues": [
+        "Small flask-shaped invaginations of the smooth muscle cell membrane.",
+        "They contain pumps and ion channels and may participate in calcium handling.",
+        "They are present in smooth muscle, which lacks conventional transverse tubules."
+      ],
+      "forbidden": [
+        "smooth muscle",
+        "T-tubules",
+        "calcium"
+      ]
+    },
+    {
+      "topic": "gh-muscle-tissue",
+      "sub": "Muscle adaptation and clinical correlations",
+      "term": "Leiomyoma",
+      "clues": [
+        "A benign neoplasm arising from smooth muscle.",
+        "It commonly develops in the wall of the uterus.",
+        "When large, it may cause pressure symptoms and abnormal uterine bleeding."
+      ],
+      "forbidden": [
+        "smooth muscle",
+        "uterus",
+        "fibroid"
+      ]
+    }
+  ]
 }
