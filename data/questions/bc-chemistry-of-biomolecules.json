@@ -2322,6 +2322,486 @@
           "they are predominantly non-polar and lack a substantial hydrophilic head group"
         ]
       }
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-098",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "At 25°C, the ion product of water (Kw) is approximately?",
+      "options": [
+        "1.0 × 10⁻⁷ M²",
+        "1.0 × 10⁻¹⁴ M²",
+        "5.5 × 10⁻¹⁴ M²",
+        "1.8 × 10⁻¹⁶ M²"
+      ],
+      "answer": 1,
+      "explain": "At 25°C, Kw = [H+][OH−] = 1.0 × 10−14 M2.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-099",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "In pure water at 25°C, what is the hydrogen ion concentration?",
+      "options": [
+        "1.0 × 10⁻⁷ M",
+        "1.0 × 10⁻¹⁴ M",
+        "1.0 × 10⁻⁴ M",
+        "5.5 M"
+      ],
+      "answer": 0,
+      "explain": "In pure water [H+] = [OH−] = √Kw = 1.0 × 10−7 M.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-100",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "A solution has [H+] = 1.0 × 10⁻⁵ M. What is its pH?",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "−5"
+      ],
+      "answer": 0,
+      "explain": "pH = −log[H+]; a concentration of 10−5 M gives pH 5.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-101",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "A solution has a pH of 8.0. What is its hydrogen ion concentration?",
+      "options": [
+        "1.0 × 10⁻⁶ M",
+        "1.0 × 10⁻⁸ M",
+        "1.0 × 10⁻⁸⁰ M",
+        "8.0 M"
+      ],
+      "answer": 1,
+      "explain": "[H+] = 10−pH, so pH 8 corresponds to 10−8 M.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-102",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "Two solutions differ in pH by two units. How do their hydrogen ion concentrations compare?",
+      "options": [
+        "Twofold",
+        "Tenfold",
+        "One hundredfold",
+        "Equal"
+      ],
+      "answer": 2,
+      "explain": "Each pH unit represents a tenfold change; two units represent a hundredfold difference.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-103",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Weak acids and bases",
+      "q": "Which expression represents Ka for HA ⇌ H+ + A−?",
+      "options": [
+        "[HA]/([H+][A−])",
+        "[H+][A−]/[HA]",
+        "[H+][HA]/[A−]",
+        "[A−]/[HA]"
+      ],
+      "answer": 1,
+      "explain": "Ka is [H+][A−]/[HA]; a larger value indicates greater acid dissociation.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-104",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Weak acids and bases",
+      "q": "Which statement correctly relates pKa to acid strength?",
+      "options": [
+        "A lower pKa indicates a stronger acid",
+        "A higher pKa indicates a stronger acid",
+        "pKa is independent of Ka",
+        "All weak acids have the same pKa"
+      ],
+      "answer": 0,
+      "explain": "pKa = −log Ka. Stronger acids have larger Ka and lower pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-105",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Weak acids and bases",
+      "q": "A weak acid has a pKa of 4.0. What is its Ka?",
+      "options": [
+        "1.0 × 10⁴",
+        "4.0 × 10⁻¹",
+        "1.0 × 10⁻⁴",
+        "1.0 × 10⁻⁸"
+      ],
+      "answer": 2,
+      "explain": "Ka = 10−pKa; when pKa is 4, Ka is 10−4.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-106",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration and buffering",
+      "q": "During titration of a weak acid with strong base, when does pH equal pKa?",
+      "options": [
+        "Before base is added",
+        "At the midpoint, when half the acid is neutralised",
+        "At complete neutralisation",
+        "Only after excess base"
+      ],
+      "answer": 1,
+      "explain": "At the midpoint [HA] = [A−], so Henderson–Hasselbalch gives pH = pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-107",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration and buffering",
+      "q": "A weak acid is at a pH one unit above its pKa. What is [A−]:[HA]?",
+      "options": [
+        "1:10",
+        "1:1",
+        "10:1",
+        "100:1"
+      ],
+      "answer": 2,
+      "explain": "At pH = pKa + 1, log ratio is 1 and [A−]/[HA] = 10.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-108",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration and buffering",
+      "q": "A weak acid is at a pH one unit below its pKa. What is [A−]:[HA]?",
+      "options": [
+        "10:1",
+        "1:10",
+        "1:1",
+        "100:1"
+      ],
+      "answer": 1,
+      "explain": "At pH = pKa − 1, [A−]/[HA] = 0.1, or 1:10.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-109",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Titration and buffering",
+      "q": "Over what pH range does a weak acid generally exhibit its greatest buffering capacity?",
+      "options": [
+        "pKa ± 1",
+        "pKa ± 3",
+        "Only at pH 7",
+        "Only when fully dissociated"
+      ],
+      "answer": 0,
+      "explain": "Effective buffering occurs within approximately one pH unit above and below pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-110",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer systems",
+      "q": "Which mixture forms an effective buffer?",
+      "options": [
+        "Strong acid and strong base",
+        "Weak acid and its conjugate base",
+        "Strong acid alone",
+        "Neutral salt alone"
+      ],
+      "answer": 1,
+      "explain": "A weak acid and its conjugate base can absorb added base or acid, respectively.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-111",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer systems",
+      "q": "A buffer is generally most effective when weak acid and conjugate base concentrations are:",
+      "options": [
+        "Equal",
+        "One hundredfold different",
+        "Both negligible",
+        "Completely dissociated"
+      ],
+      "answer": 0,
+      "explain": "Buffering is greatest near pH = pKa, where [HA] = [A−].",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-112",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer systems",
+      "q": "When a small amount of strong acid is added to an HA/A− buffer, which component reacts with added H+?",
+      "options": [
+        "Weak acid",
+        "Conjugate base",
+        "Water only",
+        "Neither component"
+      ],
+      "answer": 1,
+      "explain": "The conjugate base accepts H+ to form HA, limiting the pH change.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-113",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Buffer systems",
+      "q": "When strong base is added to an HA/A− buffer, which reaction helps resist the pH rise?",
+      "options": [
+        "HA donates H+ to neutralise OH−",
+        "A− releases OH−",
+        "HA precipitates",
+        "A− binds sodium irreversibly"
+      ],
+      "answer": 0,
+      "explain": "HA donates a proton to hydroxide, forming water and A−.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-114",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Henderson-Hasselbalch equation",
+      "q": "Which equation describes a weak acid buffer?",
+      "options": [
+        "pH = pKa + log([A−]/[HA])",
+        "pH = pKa − log([A−]/[HA])",
+        "pH = −log Ka × [HA]",
+        "pH = Kw/[H+]"
+      ],
+      "answer": 0,
+      "explain": "The Henderson–Hasselbalch equation is pH = pKa + log([A−]/[HA]).",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-115",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Henderson-Hasselbalch equation",
+      "q": "A buffer has pKa 6.0 and equal concentrations of acid and conjugate base. What is its pH?",
+      "options": [
+        "5.0",
+        "6.0",
+        "7.0",
+        "12.0"
+      ],
+      "answer": 1,
+      "explain": "When [A−] = [HA], log 1 = 0; therefore pH = pKa.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-116",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "Which amino acid residue contributes to protein buffering through reversible protonation of its imidazole group?",
+      "options": [
+        "Glycine",
+        "Histidine",
+        "Valine",
+        "Leucine"
+      ],
+      "answer": 1,
+      "explain": "Histidine's imidazole side chain has a pKa near 6.0 and can reversibly accept or donate protons.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-117",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "Which buffer system contributes to cytosolic buffering and has a pKa close to 6.86?",
+      "options": [
+        "Phosphate",
+        "Ammonia",
+        "Lactate",
+        "Urea"
+      ],
+      "answer": 0,
+      "explain": "The phosphate buffer system has a pKa of approximately 6.86 and contributes to intracellular buffering.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-118",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "Why is bicarbonate an effective blood buffer near pH 7.4 despite the relatively low proportion of carbonic acid?",
+      "options": [
+        "Carbonic acid is replenished from a large, rapidly equilibrating CO2 reservoir",
+        "Bicarbonate cannot react with H+",
+        "The system is independent of ventilation",
+        "Blood contains no other weak acids"
+      ],
+      "answer": 0,
+      "explain": "Dissolved CO2 rapidly equilibrates with carbonic acid, and gaseous CO2 can be removed by the lungs.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-119",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "Which system rapidly adjusts the carbon dioxide component of the bicarbonate buffer?",
+      "options": [
+        "Renal",
+        "Respiratory",
+        "Integumentary",
+        "Skeletal"
+      ],
+      "answer": 1,
+      "explain": "Ventilation changes pCO2; increased exhalation lowers CO2, while reduced ventilation retains it.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-120",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "In pH = 6.1 + log([HCO3−]/(0.23 × pCO2)), what does 0.23 × pCO2 estimate?",
+      "options": [
+        "Dissolved CO2 concentration",
+        "Plasma bicarbonate",
+        "Free hydrogen ion concentration",
+        "Blood temperature"
+      ],
+      "answer": 0,
+      "explain": "The factor 0.23 is the CO2 solubility coefficient when pCO2 is expressed in kPa; the product estimates dissolved CO2.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-121",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Enzyme activity and pH",
+      "q": "Why can marked changes in pH impair enzyme activity?",
+      "options": [
+        "They alter ionisation of groups important for structure and catalysis",
+        "They always increase substrate concentration",
+        "They convert enzymes into structural proteins",
+        "They prevent water participation"
+      ],
+      "answer": 0,
+      "explain": "pH changes alter protonation of amino acid side chains and active-site interactions, affecting conformation and catalysis.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-122",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water in biochemical reactions",
+      "q": "Cleavage of a peptide bond by addition of water is an example of:",
+      "options": [
+        "Condensation",
+        "Hydrolysis",
+        "Phosphorylation",
+        "Oxidation"
+      ],
+      "answer": 1,
+      "explain": "Hydrolysis uses water to split a chemical bond.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-123",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water in biochemical reactions",
+      "q": "Formation of a larger biomolecule from smaller components with elimination of water is:",
+      "options": [
+        "Hydrolysis",
+        "Condensation",
+        "Ionisation",
+        "Dissociation"
+      ],
+      "answer": 1,
+      "explain": "Condensation joins components while eliminating water; hydrolysis is the reverse.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-124",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and proton movement",
+      "q": "Why do hydronium ions move unusually rapidly through liquid water?",
+      "options": [
+        "Only by diffusion of intact hydrated particles",
+        "Protons transfer rapidly between hydrogen-bonded water molecules",
+        "Water lacks hydrogen bonds",
+        "Hydronium ions have no charge"
+      ],
+      "answer": 1,
+      "explain": "Proton hopping between hydrogen-bonded water molecules produces rapid net proton movement.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-125",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Weak acids and bases",
+      "q": "At pH equal to pKa, which statement is correct?",
+      "options": [
+        "The acid is completely dissociated",
+        "Protonated and deprotonated forms are at equal concentrations",
+        "Conjugate base is tenfold greater",
+        "The solution must be neutral"
+      ],
+      "answer": 1,
+      "explain": "At pH = pKa, [A−]/[HA] = 1. The solution need not be neutral.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-126",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Physiological buffer systems",
+      "q": "Which approximate plasma bicarbonate concentration is associated with blood pH near 7.4 in the lecture?",
+      "options": [
+        "2.4 mM",
+        "12 mM",
+        "24 mM",
+        "48 mM"
+      ],
+      "answer": 2,
+      "explain": "The lecture gives normal plasma bicarbonate at approximately 24 mM.",
+      "verified": false
+    },
+    {
+      "id": "bc-chemistry-of-biomolecules-127",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Water and ionisation",
+      "q": "At 25°C, a solution has [OH−] = 1.0 × 10⁻⁴ M. What is [H+]?",
+      "options": [
+        "1.0 × 10⁻⁴ M",
+        "1.0 × 10⁻⁷ M",
+        "1.0 × 10⁻¹⁰ M",
+        "1.0 × 10⁻¹⁴ M"
+      ],
+      "answer": 2,
+      "explain": "Kw = [H+][OH−] = 10−14 M2, so [H+] = 10−14/10−4 = 10−10 M.",
+      "verified": false
     }
   ]
 }
