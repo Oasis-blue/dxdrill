@@ -19,9 +19,9 @@
           "explain": "Local membrane-potential changes can activate secretion in glandular cells."
         },
         {
-          "text": "A subthreshold stimulus normally produces a full action potential.",
-          "answer": false,
-          "explain": "Subthreshold stimuli produce graded potentials; an action potential requires threshold to be reached."
+          "text": "An absolute threshold stimulus can initiate an action potential.",
+          "answer": true,
+          "explain": "An absolute threshold stimulus is sufficient to bring the membrane to threshold and trigger an action potential."
         },
         {
           "text": "Temporal summation involves rapid successive stimuli from one source.",
@@ -46,29 +46,29 @@
       "q": "Concerning the structure and functions of a typical neuron:",
       "items": [
         {
-          "text": "The soma contains the nucleus and cytoplasm.",
-          "answer": true,
-          "explain": "The cell body is the metabolic centre of the neuron."
-        },
-        {
-          "text": "Dendrites primarily carry outgoing signals away from the cell body.",
+          "text": "The soma of a typical neuron lacks a nucleus.",
           "answer": false,
-          "explain": "Dendrites receive incoming signals; axons carry outgoing signals."
+          "explain": "The soma contains the nucleus and cytoplasm and serves as the metabolic centre."
         },
         {
-          "text": "The initial segment is the usual site of electrical signal generation in most neurons.",
-          "answer": true,
-          "explain": "The axon initial segment acts as the trigger zone in most neurons."
+          "text": "Dendrites primarily conduct outgoing signals away from the cell body.",
+          "answer": false,
+          "explain": "Dendrites receive incoming signals; axons conduct outgoing signals."
+        },
+        {
+          "text": "The initial segment is the principal site of neurotransmitter release.",
+          "answer": false,
+          "explain": "Neurotransmitters are released from axon terminals; the initial segment is the usual site of action-potential initiation."
+        },
+        {
+          "text": "Schwann cells form myelin around axons in the central nervous system.",
+          "answer": false,
+          "explain": "Schwann cells are associated with peripheral nerve fibres; oligodendrocytes form myelin in the CNS."
         },
         {
           "text": "Neurotransmitters are released from axon terminals.",
           "answer": true,
           "explain": "Axon terminals release chemical messengers to communicate with target cells."
-        },
-        {
-          "text": "Every neuron is surrounded by Schwann cells that form myelin.",
-          "answer": false,
-          "explain": "Schwann cells do not surround every nerve cell, and not all axons are myelinated."
         }
       ],
       "verified": false,
@@ -83,19 +83,19 @@
       "q": "Regarding structural and functional classification of neurons:",
       "items": [
         {
-          "text": "A multipolar neuron has one axon and many dendrites.",
-          "answer": true,
-          "explain": "This is the defining structural arrangement of multipolar neurons."
+          "text": "A multipolar neuron has two processes: one axon and one dendrite.",
+          "answer": false,
+          "explain": "A bipolar neuron has one axon and one dendrite; a multipolar neuron has one axon and many dendrites."
         },
         {
-          "text": "A bipolar neuron has one axon and one dendrite.",
-          "answer": true,
-          "explain": "Bipolar neurons possess two specialised processes."
+          "text": "A bipolar neuron has one axon and numerous dendrites.",
+          "answer": false,
+          "explain": "Bipolar neurons have two specialised processes: one axon and one dendrite."
         },
         {
-          "text": "Pseudounipolar neurons have a single process that divides into two branches.",
-          "answer": true,
-          "explain": "The branches extend towards peripheral tissue and the spinal cord."
+          "text": "A pseudounipolar neuron has two separate cell bodies joined by a single axon.",
+          "answer": false,
+          "explain": "A pseudounipolar neuron has one process that divides into two branches."
         },
         {
           "text": "Afferent neurons conduct impulses from the CNS to muscles.",
@@ -130,14 +130,14 @@
           "explain": "Type C fibres are the thinnest and are unmyelinated."
         },
         {
-          "text": "Type B fibres are myelinated.",
-          "answer": true,
+          "text": "Type B fibres are unmyelinated.",
+          "answer": false,
           "explain": "Type B fibres are intermediate in diameter and myelinated."
         },
         {
-          "text": "Larger nerve-fibre diameter is associated with faster conduction.",
-          "answer": true,
-          "explain": "The source identifies fibre diameter as a major determinant of conduction velocity."
+          "text": "Larger nerve-fibre diameter is associated with slower conduction.",
+          "answer": false,
+          "explain": "Larger fibre diameter is associated with faster conduction."
         },
         {
           "text": "Conduction in myelinated fibres is called saltatory conduction.",
@@ -172,9 +172,9 @@
           "explain": "Retrograde transport is the return direction of axoplasmic flow."
         },
         {
-          "text": "Myelin acts as an electrical insulator around nerve fibres.",
-          "answer": true,
-          "explain": "The myelin sheath insulates the axon and supports faster conduction."
+          "text": "Myelin acts as an electrical conductor that slows impulse propagation.",
+          "answer": false,
+          "explain": "Myelin acts as an electrical insulator and supports faster conduction."
         },
         {
           "text": "Saltatory conduction involves regeneration of the impulse at nodes of Ranvier.",
