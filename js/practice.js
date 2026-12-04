@@ -269,7 +269,7 @@
     var pool = scopeQs(P.scope);
     var subs = unique(pool.map(subOf));
     var sel = filtered().length;
-    var customValid = !P.customCount || (/^\\d+$/.test(String(P.count)) && Number.isInteger(Number(P.count)) && Number(P.count) >= 1 && Number(P.count) <= sel);
+    var customValid = !P.customCount || (/^\d+$/.test(String(P.count)) && Number.isInteger(Number(P.count)) && Number(P.count) >= 1 && Number(P.count) <= sel);
     var counts = [["all", "All " + sel]];
     [15, 30, 50].forEach(function (n) { if (sel > n) counts.push([String(n), String(n)]); });
     var h = '<div class="wrap stack"><button class="backtop" data-act="topics" type="button">\u2190 Choose another topic</button><header><p class="eyebrow">Practice setup</p><h1>' + esc(scopeName(P.scope)) + '</h1>' +
@@ -626,7 +626,7 @@
     if (!e.target) return;
     if (e.target.id === "pk-count") {
       P.customCount = true; P.count = e.target.value;
-      var amount = Number(P.count), available = filtered().length, valid = /^\\d+$/.test(P.count) && Number.isInteger(amount) && amount >= 1 && amount <= available;
+      var amount = Number(P.count), available = filtered().length, valid = /^\d+$/.test(P.count) && Number.isInteger(amount) && amount >= 1 && amount <= available;
       var startButton = app && app.querySelector('[data-act="start"]');
       if (startButton) { startButton.disabled = !valid; startButton.textContent = valid ? "Start · " + amount + " questions" : "Enter 1–" + available + " questions"; }
       return;
