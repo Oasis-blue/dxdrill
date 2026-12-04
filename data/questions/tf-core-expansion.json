@@ -25212,6 +25212,43 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pam-viruses-001",
+      "type": "tf",
+      "topic": "pam-viruses",
+      "level": 2,
+      "sub": "Viral structure, replication and genetic variation",
+      "q": "Concerning the structure and replication of viruses:",
+      "items": [
+        {
+          "text": "A virion contains a genome composed of either DNA or RNA.",
+          "answer": true,
+          "explain": "A viral genome is either DNA or RNA. The nucleic acid is packaged within a protein capsid, and some viruses also possess a lipid envelope."
+        },
+        {
+          "text": "The capsid is formed from protein subunits called capsomeres.",
+          "answer": true,
+          "explain": "Capsomeres are the structural protein subunits that assemble into the viral capsid and contribute to virion morphology."
+        },
+        {
+          "text": "Positive-sense single-stranded RNA can generally function directly as messenger RNA.",
+          "answer": true,
+          "explain": "Positive-sense RNA has the coding polarity of mRNA and can be translated by host ribosomes after it becomes accessible in the cytoplasm."
+        },
+        {
+          "text": "Negative-sense RNA can be translated directly by host ribosomes without prior transcription.",
+          "answer": false,
+          "explain": "Negative-sense RNA is complementary to mRNA. It must first be transcribed into positive-sense RNA by a viral RNA-dependent RNA polymerase."
+        },
+        {
+          "text": "Integrase converts the RNA genome of HIV into complementary DNA.",
+          "answer": false,
+          "explain": "Reverse transcriptase synthesises DNA from the viral RNA template. Integrase subsequently inserts the double-stranded viral DNA into host chromosomal DNA."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
