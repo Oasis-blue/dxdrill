@@ -4,7 +4,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var RUNKEY = "dx.tf.run", SKEY = "dx.tfstats";
-  var T = { view: "pick", sel: null, n: 10, mode: "exam", only: false, run: null, note: "", timed: false, minutes: 15, timer: null, nugTimer: null };
+  var T = { view: "pick", sel: null, n: 10, customN: false, mode: "exam", only: false, run: null, note: "", timed: false, minutes: 15, timer: null, nugTimer: null };
 
   function stats() { return DX.store.get(SKEY, {}); }
   function topicName(id) { var shortNames = {"phys-renal-structure":"Kidney structure & renal circulation","phys-urine-concentration":"Urine concentration","phys-renal-tests-failure":"Renal function & failure","pg-cell-physiology-and-membrane-transport":"Cell physiology & transport","ga-anatomical-position-and-terminology":"Anatomical terminology"}; if (shortNames[id]) return shortNames[id]; var t = DX.topicById && DX.topicById[id]; return t ? t.name : id; }
@@ -94,7 +94,7 @@
       '<p class="lede">Each stem has four or five statements. Mark every statement True or False, or leave it blank to skip it, like the real paper.</p><div class="row"><button class="btn primary" data-act="quick">Quick start · 5 stems</button><span class="hint">No setup needed · practice marking</span></div></header>' +
       (saved ? '<section class="section stack tfresume"><p><b>You have an unfinished run</b> (stem ' + (saved.i + 1) + ' of ' + saved.items.length + ').</p><div class="row"><button class="btn primary" data-act="resume">Continue</button><button class="btn ghost" data-act="discard">Discard it</button></div></section>' : "") +
       '<section class="section stack"><div class="field"><span class="label">Marking</span>' + seg("Marking", "mode", ["exam", "practice"], T.mode, function (v) { return v === "exam" ? "Exam: +1 right, −1 wrong, 0 skipped" : "Practice: no penalty"; }) + '</div>' +
-      '<div class="field"><span class="label">Stems in this run</span>' + seg("Stems", "n", [5, 10, 15, 20], T.n) + '</div>' +
+      '<div class="field"><span class="label">Stems in this run</span>' + seg("Stems", "n", [5, 10, 15, 20], T.customN ? 0 : T.n) + '<label class="label" for="tf-custom-n">Or enter an exact number</label><input id="tf-custom-n" type="number" min="1" max="' + avail + '" step="1" inputmode="numeric" placeholder="Up to ' + avail + '" value="' + (T.customN ? esc(String(T.n)) : '') + '"><p class="hint">Choose any whole number from 1 to ' + avail + ' available stems.</p></div>' +
       (missedN ? '<div class="field"><button class="chip toggle" data-act="only" aria-pressed="' + T.only + '">Only stems with statements I got wrong · ' + missedN + '</button></div>' : "") +
       '<div class="field"><div class="row tight" style="align-items:center;justify-content:space-between"><span class="label">Choose your topics</span><span class="row tight"><button class="chip toggle" data-act="selall" aria-pressed="false">✓ All</button><button class="chip toggle" data-act="selnone" aria-pressed="false">○ None</button></span></div><p class="hint tf-picker-help">Everything is included to start. Open a subject to choose a whole subject, an area, or individual topics.</p>' + subj + '</div>' +
       '<p class="hint">' + nTop + ' topic' + (nTop === 1 ? "" : "s") + ' ticked · ' + avail + ' stem' + (avail === 1 ? "" : "s") + ' available. Numbers beside topics are stems.' + (DX.loadingQuestions ? " More stems may appear as the bank loads." : "") + '</p>' +
@@ -102,7 +102,7 @@
       (T.timed ? '<div class="field"><span class="label">Time limit</span>' + seg("Time limit", "minutes", [10, 15, 20, 30, 45], T.minutes, function (v) { return v + " min"; }) + '</div>' : "") +
       '<div class="field"><span class="label">Your topic performance</span><p class="hint">Based on marked statements on this device.</p>' + analyticsHtml(stems, st) + '</div></section>' +
       (T.note ? '<p class="note bad" role="status">' + esc(T.note) + '</p>' : "") + '</section>' +
-      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (avail ? "" : " disabled") + '>' + (avail ? 'Start ' + n + ' stem' + (n === 1 ? "" : "s") : "Tick a topic to start") + '</button><a class="btn ghost" href="#play" style="text-decoration:none">Back</a></section></div>';
+      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (!avail || (T.customN && (!Number.isInteger(Number(T.n)) || Number(T.n) < 1 || Number(T.n) > avail)) ? " disabled" : "") + '>' + (avail ? 'Start ' + (T.customN ? T.n : n) + ' stem' + ((T.customN ? Number(T.n) : n) === 1 ? "" : "s") : "Tick a topic to start") + '</button><a class="btn ghost" href="#play" style="text-decoration:none">Back</a></section></div>';
   }
 
   function start() {
@@ -111,7 +111,9 @@
     if (!pool.length) { T.note = "Tick at least one topic that has stems."; paint(); return; }
     T.note = "";
     var fresh = DX.shuffle(pool.filter(function (s) { return !seenStem(s, st); })), seen = DX.shuffle(pool.filter(function (s) { return seenStem(s, st); }));
-    var picked = fresh.concat(seen).slice(0, T.n);
+    var requested = T.customN ? Number(T.n) : Math.min(Number(T.n) || 10, pool.length);
+    if (!Number.isInteger(requested) || requested < 1 || requested > pool.length) { T.note = "Choose a number within the available stems."; paint(); return; }
+    var picked = fresh.concat(seen).slice(0, requested);
     T.run = {
       mode: T.mode, i: 0, done: false, startedAt: Date.now(), timed: !!T.timed, durationMs: T.timed ? T.minutes * 60000 : 0, deadline: T.timed ? Date.now() + T.minutes * 60000 : 0,
       items: picked.map(function (s) {
@@ -224,7 +226,7 @@
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b) return;
     var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
     if (a === "mode") { T.mode = v; paint(); }
-    else if (a === "n") { T.n = Number(v); paint(); }
+    else if (a === "n") { T.n = Number(v); T.customN = false; paint(); }
     else if (a === "timed") { T.timed = v === "on"; paint(); }
     else if (a === "minutes") { T.minutes = Number(v); paint(); }
     else if (a === "weak") { reviseWeak(); }
@@ -247,7 +249,7 @@
     else if (a === "selnone") { Object.keys(T.sel).forEach(function (t) { T.sel[t] = false; }); keepOpen(b); }
     else if (a === "quick") {
       T.sel = {}; DX.tfStems.forEach(function (s) { T.sel[s.topic] = true; });
-      T.n = 5; T.mode = "practice"; T.only = false; T.timed = false; T.note = "";
+      T.n = 5; T.customN = false; T.mode = "practice"; T.only = false; T.timed = false; T.note = "";
       T.view = "pick"; start();
     }
     else if (a === "start" || a === "again") { if (a === "again" && T.view === "end") T.view = "pick"; start(); }
@@ -271,7 +273,14 @@
     var y = window.scrollY; paint(); window.scrollTo(0, y);
   }
   function subjectIdByName(name) { var f = DX.curriculum.subjects.filter(function (s) { return s.name === name; })[0]; return f ? f.id : name; }
-  function onInput() { }
+  function onInput(e) {
+    if (!e.target || e.target.id !== "tf-custom-n") return;
+    T.n = e.target.value; T.customN = true;
+    var stems = DX.tfStems.filter(function (s) { return T.sel && T.sel[s.topic] && (!T.only || missedStem(s, stats())); }).length;
+    var n = Number(T.n), valid = /^\\d+$/.test(String(T.n)) && Number.isInteger(n) && n >= 1 && n <= stems;
+    var button = app && app.querySelector('[data-act="start"]');
+    if (button) { button.disabled = !valid; button.textContent = valid ? "Start " + n + " stems" : "Enter 1–" + stems + " stems"; }
+  }
   function onKey(e) {
     if (T.view !== "run" || !T.run || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = String(e.key).toLowerCase(); if (k !== "enter") return;
