@@ -11,6 +11,7 @@ const migration = fs.readFileSync(path.join(root, "supabase/update-52.sql"), "ut
 const migration53 = fs.readFileSync(path.join(root, "supabase/update-53.sql"), "utf8");
 const migration55 = fs.readFileSync(path.join(root, "supabase/update-55.sql"), "utf8");
 const migration56 = fs.readFileSync(path.join(root, "supabase/update-56.sql"), "utf8");
+const migration57 = fs.readFileSync(path.join(root, "supabase/update-57.sql"), "utf8");
 const comps = fs.readFileSync(path.join(root, "js/comps.js"), "utf8");
 const rooms = fs.readFileSync(path.join(root, "js/rooms.js"), "utf8");
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
@@ -22,6 +23,8 @@ test("fresh setup contains the exact competition-integrity migration", () => {
   assert.match(setup, /Begin update 53/);
   assert.ok(setup.includes(migration55.trim()));
   assert.ok(setup.includes(migration56.trim()));
+  assert.ok(setup.includes(migration57.trim()));
+  assert.match(setup, /Begin update 57/);
   assert.match(setup, /Begin update 56/);
   assert.match(setup, /Begin update 55/);
   assert.match(readme, /update 52 \(competition question-bank integrity and input validation\)/);
@@ -112,6 +115,31 @@ test("competition edit validates the live datetime-local values before updating"
   assert.match(comps, /closeMs <= openMs/);
   assert.match(comps, /new Date\(openMs\)\.toISOString\(\)/);
   assert.match(comps, /new Date\(closeMs\)\.toISOString\(\)/);
+});
+
+
+test("multi-pool competitions draw from the union of selected pools and preserve legacy competitions", () => {
+  assert.match(migration57, /add column if not exists pools text\[\]/i);
+  assert.match(migration57, /set pools = array\[pool\]/i);
+  assert.match(migration57, /cq\.pool = any\(coalesce\(c\.pools, array\[c\.pool\]\)\)/i);
+  assert.match(migration57, /admin_create_competition_multi/);
+  assert.match(migration57, /admin_update_competition_multi/);
+  assert.match(migration57, /select count\(\*\)[\s\S]*?cq\.pool = any\(pool_names\)/i);
+  assert.match(migration57, /competition_questions_pool_guard/);
+  assert.match(migration57, /public\._competition_pool_is_locked\(p_pool\)/i);
+  assert.match(comps, /admin_create_competition_multi/);
+  assert.match(comps, /admin_update_competition_multi/);
+  assert.match(comps, /p_pools:/);
+});
+
+test("admin pool lists are collapsible and searchable, and pool selection supports multiple choices", () => {
+  assert.match(comps, /<details class="pool-manager">/);
+  assert.match(comps, /id="pool-search"/);
+  assert.match(comps, /data-pool-search=/);
+  assert.match(comps, /id="cf-pool-search"/);
+  assert.match(comps, /data-pool-choice/);
+  assert.match(comps, /Whole bank/);
+  assert.match(comps, /pools selected/);
 });
 
 test("scheduled competitions can be edited only before any student attempts", () => {
