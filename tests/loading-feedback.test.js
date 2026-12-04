@@ -20,5 +20,9 @@ test("account, leaderboard and admin loading states use shared feedback", () => 
   const cloud=read("js/cloud.js"), features=read("js/features.js");
   assert.match(cloud,/Loading your learning progress/); assert.match(cloud,/Loading student leaderboard/); assert.match(cloud,/Loading reported questions/);
   assert.match(features,/Loading visitor statistics/); assert.match(features,/Loading activity/);
+  assert.match(read("js/wrapped.js"),/Preparing your learning story/);
+  assert.match(read("js/library.js"),/Loading the learning library/);
+  assert.match(read("js/comps.js"),/Loading Daily Challenge analytics/);
+  assert.match(cloud,/Loading incident analytics/);
 });
-test("service worker cache is bumped for the loading UI assets", () => assert.match(read("sw.js"),/dxdrill-v15\.83/));
+test("service worker cache is bumped for the loading UI assets", () => assert.match(read("sw.js"),/dxdrill-v15\.84/));

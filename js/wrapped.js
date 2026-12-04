@@ -97,7 +97,7 @@
   }
   function paint() {
     if (!app || location.hash !== "#wrapped") return;
-    if (W.loading) { app.innerHTML='<div class="wrap stack wrapped-loading"><p class="lede">🌯 Unwrapping your 2026 learning story…</p></div>'; return; }
+    if (W.loading) { app.innerHTML='<div class="wrap stack wrapped-loading">'+DX.loadingHtml("Preparing your learning story", "Gathering your synced practice activity…", 3)+'</div>'; return; }
     if (W.error) { app.innerHTML='<div class="wrap stack"><header><p class="eyebrow">DxDrill Wrapped 2026</p><h1>Your year in learning</h1><p class="lede">'+DX.esc(W.error)+'</p></header><div class="row"><button class="btn primary" data-wrapped="retry">Try again</button>'+(W.error.indexOf("Sign in")===0?'<a class="btn" href="#account">Sign in</a>':'')+'</div></div>'; return; }
     if (!W.data) return;
     if (!wrappedOpened) { wrappedOpened=true; celebrate(); }

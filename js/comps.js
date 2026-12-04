@@ -414,7 +414,7 @@
     var avgRows = rows.filter(function (x) { return x.avg_score_pct != null && Number(x.completed) > 0; });
     var avg = avgRows.length ? (avgRows.reduce(function (n, x) { return n + Number(x.avg_score_pct) * Number(x.completed); }, 0) /
       avgRows.reduce(function (n, x) { return n + Number(x.completed); }, 0)).toFixed(1) + "%" : "—";
-    var body = A.loading || !A.loaded ? '<p class="muted">Loading the last 90 days…</p>' :
+    var body = A.loading || !A.loaded ? DX.loadingHtml("Loading Daily Challenge analytics", "Summarising participation and completion over the last 90 days…", 3) :
       A.error ? '<p class="note bad">' + esc(A.error) + '</p>' :
       !rows.length ? '<p class="muted">No Daily Challenge history found in the last 90 days.</p>' :
       '<div class="statrow"><div class="stat"><b>' + total + '</b><span>Challenge entries</span></div><div class="stat"><b>' + finished + '</b><span>Completed</span></div><div class="stat"><b>' + pct + '</b><span>Completion rate</span></div><div class="stat"><b>' + avg + '</b><span>Weighted average score</span></div></div>' +

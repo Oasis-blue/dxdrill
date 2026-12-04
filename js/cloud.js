@@ -568,7 +568,7 @@
       return '<button class="btn small' + (A.days === p[0] ? ' primary' : '') + '" data-act="err-analytics-days" data-v="' + p[0] + '">' + p[1] + '</button>';
     }).join("");
     var html = '<section class="section stack" id="admin-error-analytics"><h2>Incident analytics</h2><p class="hint">Aggregated diagnostics · No individual device identifiers are exposed here.</p><div class="row tight">' + periods + '<button class="btn ghost small" data-act="err-analytics-refresh">Refresh</button></div>';
-    if (A.loading && !A.loaded) return html + '<p class="muted">Loading incident analytics…</p></section>';
+    if (A.loading && !A.loaded) return html + DX.loadingHtml("Loading incident analytics", "Aggregating recent diagnostics…", 3) + '</section>';
     if (A.error) return html + '<p class="note bad">' + esc(A.error) + '</p><p class="hint">The existing error directory and incident reports remain available.</p></section>';
     if (!A.loaded || !A.data) return html + '<p class="muted">Incident analytics are not available yet.</p></section>';
     var codes = Array.isArray(D.codes) ? D.codes : [], modules = Array.isArray(D.modules) ? D.modules : [], trend = Array.isArray(D.trend) ? D.trend : [];

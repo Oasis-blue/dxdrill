@@ -246,7 +246,7 @@
   function render() {
     if (!L.editor) return "";
     var C = cloud(), admin = !!(C.profile && C.profile.is_admin);
-    if (L.loading && !L.loaded) return '<section class="section stack"><h2>Structured learning library</h2><p class="muted">Loading collections and permissions…</p></section>';
+    if (L.loading && !L.loaded) return '<section class="section stack"><h2>Structured learning library</h2>'+DX.loadingHtml("Loading the learning library", "Checking collections, permissions and review queues…", 4)+'</section>';
     if (L.error) return '<section class="section stack"><h2>Structured learning library</h2><p class="note bad">' + esc(L.error) + '</p><button type="button" class="btn small" data-act="lib-refresh">Retry</button></section>';
     var form = '<details class="section stack library-create library-create-collapsed"><summary><b>Create a source collection</b><span class="hint"> Add past questions, an assessment or a class PBL</span></summary><div class="library-create-body"><h3>Create a source collection</h3><p class="hint">Past Questions includes MB examinations, incourses and other formal assessments. Class PBLs remain a separate collection type. Only create MB collections for cohorts that have actually sat the examination; the currently confirmed FUHSO MB source is U20 Pioneer Set.</p>' +
       '<div class="field"><label class="label" for="lib-type">Collection type</label><select id="lib-type"><option value="mb">MB examination</option><option value="incourse">Incourse</option><option value="other_assessment">Other formal assessment</option><option value="pbl">Class PBL</option></select></div>' +
