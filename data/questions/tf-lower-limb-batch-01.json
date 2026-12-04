@@ -198,16 +198,16 @@
           true,
           "The artery is the deepest major central structure, with the vein superficial to it."
         ],
-        [
-          "The tibial nerve is usually the most superficial of the three central neurovascular structures.",
-          true,
-          "The tibial nerve is superficial to the popliteal vein, which in turn is superficial to the artery."
-        ],
-        [
-          "The floor includes the popliteal surface of the femur and the popliteus muscle.",
-          true,
-          "The floor is formed by the femur, posterior knee capsule and popliteus with its fascia."
-        ]
+        {
+          "text": "The popliteal artery lies superficial to the popliteal vein.",
+          "answer": false,
+          "explain": "The popliteal artery is the deepest central structure; the popliteal vein lies superficial to it."
+        },
+        {
+          "text": "The floor of the popliteal fossa includes the skin and popliteal fascia.",
+          "answer": false,
+          "explain": "The skin and popliteal fascia form the roof. The floor is formed by the femur, posterior knee capsule and popliteus with its fascia."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
@@ -225,11 +225,11 @@
           true,
           "The femoral artery becomes the popliteal artery as it enters the popliteal fossa through the adductor hiatus."
         ],
-        [
-          "The popliteal artery terminates by dividing into the anterior and posterior tibial arteries.",
-          true,
-          "This division occurs at the inferior border of popliteus."
-        ],
+        {
+          "text": "The popliteal artery terminates by dividing into the fibular and posterior tibial arteries.",
+          "answer": false,
+          "explain": "The popliteal artery divides into the anterior and posterior tibial arteries. The fibular artery usually arises from the posterior tibial artery."
+        },
         [
           "The small saphenous vein usually terminates in the femoral vein.",
           false,
@@ -240,11 +240,11 @@
           true,
           "They receive lymph from the joint capsule and lymphatics accompanying the deep veins."
         ],
-        [
-          "Efferent lymphatics from popliteal nodes commonly reach the deep inguinal nodes.",
-          true,
-          "Their lymphatic vessels ascend with the femoral vessels to the deep inguinal nodes."
-        ]
+        {
+          "text": "Efferent lymphatics from popliteal nodes commonly reach the superficial inguinal nodes first.",
+          "answer": false,
+          "explain": "They commonly ascend with the femoral vessels to the deep inguinal lymph nodes."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
@@ -356,6 +356,38 @@
           true,
           "Raised pressure in a confined fascial compartment impairs microvascular blood flow and can cause ischaemic necrosis and nerve injury."
         ]
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-gr-lower-limb-025",
+      "type": "tf",
+      "topic": "gr-lower-limb",
+      "level": 1,
+      "sub": "Leg bones and fascia",
+      "q": "Concerning the bones and fascial organisation of the leg:",
+      "items": [
+        {
+          "text": "The tibia is the medial bone of the leg.",
+          "answer": true,
+          "explain": "The tibia lies medially and is the principal weight-bearing bone of the leg."
+        },
+        {
+          "text": "The fibula forms the lateral malleolus.",
+          "answer": true,
+          "explain": "Its distal end forms the lateral malleolus and contributes to the ankle mortise."
+        },
+        {
+          "text": "The deep fascia of the leg is also called the crural fascia.",
+          "answer": true,
+          "explain": "Crural fascia is the deep fascial investment of the leg and contributes to compartment boundaries."
+        },
+        {
+          "text": "The interosseous membrane connects the tibia and fibula along their interosseous borders.",
+          "answer": true,
+          "explain": "The interosseous membrane spans between the interosseous borders of the two leg bones and helps divide the leg into compartments."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
