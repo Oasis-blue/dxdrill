@@ -1,157 +1,445 @@
 {
- "terms": [
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Plasma Membrane",
-   "term": "Glycocalyx",
-   "clues": [
-    "A fuzzy, negatively charged coating on the outer surface of eukaryotic plasma membranes.",
-    "It is composed of oligosaccharide side chains attached to integral membrane glycoproteins and glycolipids.",
-    "It stains positively with periodic acid-Schiff (PAS) and mediates cell-to-cell recognition and adhesion."
-   ],
-   "forbidden": [
-    "carbohydrate",
-    "membrane",
-    "coat",
-    "sugar",
-    "surface"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Nucleus and Nucleolus",
-   "term": "Nucleolus",
-   "clues": [
-    "A prominent, spherical, non-membrane-bound basophilic body inside the interphase nucleus.",
-    "It forms around chromosomal regions containing tandem repeats of ribosomal genes.",
-    "It is the site of rRNA synthesis and assembly of small and large ribosomal subunits."
-   ],
-   "forbidden": [
-    "ribosome",
-    "rRNA",
-    "nucleus",
-    "subunit",
-    "transcription"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Endoplasmic Reticulum and Ribosomes",
-   "term": "Smooth endoplasmic reticulum",
-   "clues": [
-    "A network of anastomosing membrane tubules lacking attached ribosomes.",
-    "It is richly developed in hepatocytes, skeletal muscle fibers, and steroid-producing endocrine cells.",
-    "It carries out lipid and steroid synthesis, cytochrome P450 detoxification, and calcium sequestration."
-   ],
-   "forbidden": [
-    "ribosome",
-    "rough",
-    "steroid",
-    "detoxification",
-    "endoplasmic"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Golgi Apparatus and Vesicular Transport",
-   "term": "Golgi apparatus",
-   "clues": [
-    "A juxtanuclear stack of flattened, curved membrane-bound cisternae with distinct cis and trans faces.",
-    "It appears as a pale unstained halo (negative image) next to the nucleus in plasma cells.",
-    "It modifies, sorts, and packages proteins from the rough ER into secretory vesicles or lysosomes."
-   ],
-   "forbidden": [
-    "cisternae",
-    "vesicle",
-    "packaging",
-    "cis",
-    "trans"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Lysosomes and Peroxisomes",
-   "term": "Peroxisome",
-   "clues": [
-    "A small spherical single-membrane organelle containing oxidative enzymes and often a crystalline nucleoid core.",
-    "It performs beta-oxidation of very-long-chain fatty acids without generating ATP.",
-    "It uses catalase to break down toxic hydrogen peroxide into water and oxygen."
-   ],
-   "forbidden": [
-    "catalase",
-    "hydrogen peroxide",
-    "lysosome",
-    "oxidase",
-    "organelle"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Mitochondria",
-   "term": "Cardiolipin",
-   "clues": [
-    "An unusual four-tailed phospholipid found almost exclusively in one specific double-membrane organelle.",
-    "It makes up roughly one-fifth of the lipids in the inner mitochondrial membrane.",
-    "It restricts proton leakage across cristae to maintain the electrochemical gradient for ATP synthesis."
-   ],
-   "forbidden": [
-    "mitochondria",
-    "inner membrane",
-    "phospholipid",
-    "cristae",
-    "ATP"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Cytoskeleton",
-   "term": "Axonemal dynein",
-   "clues": [
-    "A large ATPase motor protein arranged as inner and outer arms along peripheral microtubule doublets.",
-    "It generates sliding forces between adjacent doublets to bend cilia and flagella.",
-    "Genetic deficiency of this protein causes primary ciliary dyskinesia and Kartagener syndrome."
-   ],
-   "forbidden": [
-    "cilia",
-    "flagella",
-    "microtubule",
-    "Kartagener",
-    "motor"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Cell Inclusions and Cell Cycle",
-   "term": "Lipofuscin",
-   "clues": [
-    "A yellowish-brown granular cytoplasmic inclusion representing indigestible lipid peroxidation remnants.",
-    "It is enclosed within residual bodies and is known as the wear-and-tear pigment of aging.",
-    "It accumulates prominently in long-lived postmitotic neurons and cardiac muscle cells."
-   ],
-   "forbidden": [
-    "pigment",
-    "aging",
-    "wear-and-tear",
-    "lysosome",
-    "brown"
-   ]
-  },
-  {
-   "topic": "gh-cell-structure-and-function",
-   "sub": "Cell Inclusions and Cell Cycle",
-   "term": "Apoptosis",
-   "clues": [
-    "An energy-dependent form of programmed cell death mediated by intracellular caspase proteases.",
-    "Affected cells shrink, condense their chromatin, and bud into membrane-bound fragments.",
-    "Unlike necrosis, it preserves plasma membrane integrity and does not provoke inflammation."
-   ],
-   "forbidden": [
-    "necrosis",
-    "programmed",
-    "death",
-    "caspase",
-    "inflammation"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Plasma Membrane",
+      "term": "Glycocalyx",
+      "clues": [
+        "A fuzzy, negatively charged coating on the outer surface of eukaryotic plasma membranes.",
+        "It is composed of oligosaccharide side chains attached to integral membrane glycoproteins and glycolipids.",
+        "It stains positively with periodic acid-Schiff (PAS) and mediates cell-to-cell recognition and adhesion."
+      ],
+      "forbidden": [
+        "carbohydrate",
+        "membrane",
+        "coat",
+        "sugar",
+        "surface"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Nucleus and Nucleolus",
+      "term": "Nucleolus",
+      "clues": [
+        "A prominent, spherical, non-membrane-bound basophilic body inside the interphase nucleus.",
+        "It forms around chromosomal regions containing tandem repeats of ribosomal genes.",
+        "It is the site of rRNA synthesis and assembly of small and large ribosomal subunits."
+      ],
+      "forbidden": [
+        "ribosome",
+        "rRNA",
+        "nucleus",
+        "subunit",
+        "transcription"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Endoplasmic Reticulum and Ribosomes",
+      "term": "Smooth endoplasmic reticulum",
+      "clues": [
+        "A network of anastomosing membrane tubules lacking attached ribosomes.",
+        "It is richly developed in hepatocytes, skeletal muscle fibers, and steroid-producing endocrine cells.",
+        "It carries out lipid and steroid synthesis, cytochrome P450 detoxification, and calcium sequestration."
+      ],
+      "forbidden": [
+        "ribosome",
+        "rough",
+        "steroid",
+        "detoxification",
+        "endoplasmic"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Golgi Apparatus and Vesicular Transport",
+      "term": "Golgi apparatus",
+      "clues": [
+        "A juxtanuclear stack of flattened, curved membrane-bound cisternae with distinct cis and trans faces.",
+        "It appears as a pale unstained halo (negative image) next to the nucleus in plasma cells.",
+        "It modifies, sorts, and packages proteins from the rough ER into secretory vesicles or lysosomes."
+      ],
+      "forbidden": [
+        "cisternae",
+        "vesicle",
+        "packaging",
+        "cis",
+        "trans"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Lysosomes and Peroxisomes",
+      "term": "Peroxisome",
+      "clues": [
+        "A small spherical single-membrane organelle containing oxidative enzymes and often a crystalline nucleoid core.",
+        "It performs beta-oxidation of very-long-chain fatty acids without generating ATP.",
+        "It uses catalase to break down toxic hydrogen peroxide into water and oxygen."
+      ],
+      "forbidden": [
+        "catalase",
+        "hydrogen peroxide",
+        "lysosome",
+        "oxidase",
+        "organelle"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Mitochondria",
+      "term": "Cardiolipin",
+      "clues": [
+        "An unusual four-tailed phospholipid found almost exclusively in one specific double-membrane organelle.",
+        "It makes up roughly one-fifth of the lipids in the inner mitochondrial membrane.",
+        "It restricts proton leakage across cristae to maintain the electrochemical gradient for ATP synthesis."
+      ],
+      "forbidden": [
+        "mitochondria",
+        "inner membrane",
+        "phospholipid",
+        "cristae",
+        "ATP"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cytoskeleton",
+      "term": "Axonemal dynein",
+      "clues": [
+        "A large ATPase motor protein arranged as inner and outer arms along peripheral microtubule doublets.",
+        "It generates sliding forces between adjacent doublets to bend cilia and flagella.",
+        "Genetic deficiency of this protein causes primary ciliary dyskinesia and Kartagener syndrome."
+      ],
+      "forbidden": [
+        "cilia",
+        "flagella",
+        "microtubule",
+        "Kartagener",
+        "motor"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell Inclusions and Cell Cycle",
+      "term": "Lipofuscin",
+      "clues": [
+        "A yellowish-brown granular cytoplasmic inclusion representing indigestible lipid peroxidation remnants.",
+        "It is enclosed within residual bodies and is known as the wear-and-tear pigment of aging.",
+        "It accumulates prominently in long-lived postmitotic neurons and cardiac muscle cells."
+      ],
+      "forbidden": [
+        "pigment",
+        "aging",
+        "wear-and-tear",
+        "lysosome",
+        "brown"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell Inclusions and Cell Cycle",
+      "term": "Apoptosis",
+      "clues": [
+        "An energy-dependent form of programmed cell death mediated by intracellular caspase proteases.",
+        "Affected cells shrink, condense their chromatin, and bud into membrane-bound fragments.",
+        "Unlike necrosis, it preserves plasma membrane integrity and does not provoke inflammation."
+      ],
+      "forbidden": [
+        "necrosis",
+        "programmed",
+        "death",
+        "caspase",
+        "inflammation"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Histology",
+      "clues": [
+        "The microscopic study of cells, tissues and organs.",
+        "It is also called microanatomy and relates microscopic structure to function."
+      ],
+      "forbidden": [
+        "histology"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Extracellular fluid",
+      "clues": [
+        "The fluid derived from blood plasma that bathes cells and intercellular matrix.",
+        "It delivers nutrients, oxygen and signals and carries wastes and carbon dioxide towards blood and lymph vessels."
+      ],
+      "forbidden": [
+        "extracellular fluid"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Amphipathic phospholipid",
+      "clues": [
+        "A membrane lipid with both water-attracting and water-repelling regions.",
+        "Its polar head is hydrophilic while its fatty acid chains are hydrophobic."
+      ],
+      "forbidden": [
+        "amphipathic phospholipid"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Integral membrane protein",
+      "clues": [
+        "A membrane protein embedded within or spanning the phospholipid bilayer.",
+        "Its functional categories include pumps, channels, receptors, linkers, enzymes and structural proteins."
+      ],
+      "forbidden": [
+        "integral membrane protein"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Peripheral membrane protein",
+      "clues": [
+        "A protein associated closely with the membrane through interactions such as ionic interactions.",
+        "Unlike an integral protein, it is not embedded through the lipid bilayer."
+      ],
+      "forbidden": [
+        "peripheral membrane protein"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Facilitated diffusion",
+      "clues": [
+        "Passive movement of substances down a concentration gradient with the assistance of a membrane protein.",
+        "It may be channel-mediated or carrier-mediated and does not directly require cellular energy."
+      ],
+      "forbidden": [
+        "facilitated diffusion"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Osmosis",
+      "clues": [
+        "Movement of water across a selectively permeable membrane in response to a solute concentration difference.",
+        "Water moves towards the side with the higher effective solute concentration until equilibrium is reached."
+      ],
+      "forbidden": [
+        "osmosis"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Primary active transport",
+      "clues": [
+        "Movement of a substance against its concentration gradient using energy directly from ATP.",
+        "The sodium-potassium pump and calcium pumps are examples."
+      ],
+      "forbidden": [
+        "primary active transport"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Symport",
+      "clues": [
+        "Coupled transport in which two substances move across a membrane in the same direction.",
+        "It is a form of secondary active transport when driven by an ion gradient."
+      ],
+      "forbidden": [
+        "symport"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Antiport",
+      "clues": [
+        "Coupled transport in which two substances move across a membrane in opposite directions.",
+        "The sodium-hydrogen exchanger is an example."
+      ],
+      "forbidden": [
+        "antiport"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Phagocytosis",
+      "clues": [
+        "A form of endocytosis in which a cell engulfs large particles.",
+        "A white blood cell engulfing a bacterium is a typical example."
+      ],
+      "forbidden": [
+        "phagocytosis"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Pinocytosis",
+      "clues": [
+        "A form of endocytosis involving uptake of extracellular fluid in small vesicles.",
+        "It allows cells to internalise dissolved substances in fluid."
+      ],
+      "forbidden": [
+        "pinocytosis"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Nuclear envelope",
+      "clues": [
+        "A double-membrane boundary separating the nucleus from the cytoplasm.",
+        "It contains nuclear pores that regulate exchange between the two compartments."
+      ],
+      "forbidden": [
+        "nuclear envelope"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Nuclear pore",
+      "clues": [
+        "An opening through the nuclear envelope that permits regulated exchange.",
+        "RNA and proteins move between the nucleus and cytoplasm through these pores."
+      ],
+      "forbidden": [
+        "nuclear pore"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Cytosol",
+      "clues": [
+        "The viscous fluid medium within the plasma membrane and outside membrane-bound organelles.",
+        "It contains dissolved ions, proteins and metabolites and supports cellular processes."
+      ],
+      "forbidden": [
+        "cytosol"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Rough endoplasmic reticulum",
+      "clues": [
+        "An extensive interconnected membrane network with ribosomes attached to its cytoplasmic surface.",
+        "It synthesises proteins destined for secretion, membranes and certain organelles."
+      ],
+      "forbidden": [
+        "rough endoplasmic reticulum"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Hematoxylin and eosin stain",
+      "clues": [
+        "The most commonly used routine stain in histology.",
+        "Hematoxylin stains acidic components blue-purple while eosin stains basic components pink-red."
+      ],
+      "forbidden": [
+        "hematoxylin and eosin stain"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Basophilia",
+      "clues": [
+        "The staining property of acidic tissue components that bind basic dyes.",
+        "Nuclei commonly appear blue-purple after hematoxylin staining."
+      ],
+      "forbidden": [
+        "basophilia"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Acidophilia",
+      "clues": [
+        "The staining property of basic tissue components that bind acidic dyes.",
+        "Eosinophilic structures typically appear pink to red."
+      ],
+      "forbidden": [
+        "acidophilia"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Transmission electron microscopy",
+      "clues": [
+        "An electron microscopy technique that examines very thin tissue sections.",
+        "It provides high-resolution internal ultrastructural images."
+      ],
+      "forbidden": [
+        "transmission electron microscopy"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Scanning electron microscopy",
+      "clues": [
+        "An electron microscopy technique that uses larger pieces of tissue to produce three-dimensional images.",
+        "It is used to examine surface topography."
+      ],
+      "forbidden": [
+        "scanning electron microscopy"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Condenser",
+      "clues": [
+        "The microscope component that focuses illumination onto the specimen.",
+        "It commonly incorporates diaphragms and filters to manage light quality and intensity."
+      ],
+      "forbidden": [
+        "condenser"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Revolving nosepiece",
+      "clues": [
+        "The rotating microscope turret that carries objective lenses of different powers.",
+        "It allows the user to select a higher or lower objective magnification."
+      ],
+      "forbidden": [
+        "revolving nosepiece"
+      ]
+    },
+    {
+      "topic": "gh-cell-structure-and-function",
+      "sub": "Cell structure and histological methods",
+      "term": "Total magnification",
+      "clues": [
+        "The overall magnification produced by a compound light microscope.",
+        "It is calculated by multiplying ocular magnification by objective magnification."
+      ],
+      "forbidden": [
+        "total magnification"
+      ]
+    }
+  ]
 }
