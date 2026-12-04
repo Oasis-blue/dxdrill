@@ -727,6 +727,170 @@
       "forbidden": [
         "udp-galactose 4-epimerase"
       ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "NADPH",
+      "clues": [
+        "A reduced pyridine nucleotide generated in the oxidative phase of the pentose phosphate pathway.",
+        "It supplies reducing equivalents for biosynthesis and antioxidant defence.",
+        "It is required to maintain glutathione in its reduced form."
+      ],
+      "forbidden": [
+        "NADP",
+        "glucose 6-phosphate dehydrogenase"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "Reduced glutathione",
+      "clues": [
+        "An intracellular antioxidant present in high concentration in erythrocytes.",
+        "It helps detoxify hydrogen peroxide and other reactive oxygen species.",
+        "Its oxidised form is recycled by an enzyme that uses reducing equivalents from NADPH."
+      ],
+      "forbidden": [
+        "GSH",
+        "NADPH",
+        "glutathione reductase"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "6-Phosphogluconate dehydrogenase",
+      "clues": [
+        "An enzyme of the oxidative branch of the pentose phosphate pathway.",
+        "It catalyses oxidative decarboxylation of 6-phosphogluconate.",
+        "Its reaction produces a pentose phosphate, carbon dioxide and reduced nicotinamide adenine dinucleotide phosphate."
+      ],
+      "forbidden": [
+        "6-phosphogluconate",
+        "NADPH",
+        "ribulose 5-phosphate"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "Transaldolase",
+      "clues": [
+        "An enzyme of the non-oxidative branch of the pentose phosphate pathway.",
+        "It transfers a three-carbon unit between sugar phosphates.",
+        "Its reaction contributes to the formation of fructose 6-phosphate and erythrose 4-phosphate."
+      ],
+      "forbidden": [
+        "transketolase",
+        "three-carbon",
+        "pentose"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "Ribose 5-phosphate",
+      "clues": [
+        "A five-carbon phosphorylated sugar produced from a pentose phosphate intermediate.",
+        "It provides the sugar backbone required for nucleotide and nucleic acid synthesis.",
+        "It can be formed through reversible non-oxidative rearrangements when cellular demand is high."
+      ],
+      "forbidden": [
+        "ribulose",
+        "nucleotide",
+        "pentose"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Pentose phosphate pathway",
+      "term": "Thiamine pyrophosphate",
+      "clues": [
+        "The active coenzyme form of vitamin B1.",
+        "It is required by an enzyme that transfers two-carbon units in the non-oxidative pentose phosphate pathway.",
+        "Deficiency can impair this enzyme's activity and contribute to neurological dysfunction."
+      ],
+      "forbidden": [
+        "TPP",
+        "transketolase",
+        "thiamine"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Enzyme regulation",
+      "term": "Allosteric regulation",
+      "clues": [
+        "A mechanism in which a regulatory molecule binds at a site distinct from the catalytic site.",
+        "Binding changes enzyme conformation and can increase or decrease catalytic activity.",
+        "It allows metabolites to regulate pathway flux rapidly."
+      ],
+      "forbidden": [
+        "active site",
+        "inhibitor",
+        "conformation"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Enzyme regulation",
+      "term": "Feedback inhibition",
+      "clues": [
+        "A regulatory mechanism in which the end product of a pathway inhibits an earlier reaction.",
+        "It limits further synthesis when sufficient product has accumulated.",
+        "It helps match metabolic output to cellular demand."
+      ],
+      "forbidden": [
+        "end product",
+        "enzyme",
+        "pathway"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Enzyme regulation",
+      "term": "Covalent modification",
+      "clues": [
+        "A mechanism of enzyme regulation involving addition or removal of a chemical group.",
+        "Phosphorylation and dephosphorylation are common reversible examples.",
+        "The modification can change enzyme conformation, activity or interactions."
+      ],
+      "forbidden": [
+        "phosphorylation",
+        "kinase",
+        "phosphatase"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Hormonal regulation of carbohydrate metabolism",
+      "term": "GLUT4",
+      "clues": [
+        "An insulin-responsive glucose transporter found prominently in skeletal muscle and adipose tissue.",
+        "Its movement to the plasma membrane increases glucose uptake in response to insulin.",
+        "It is distinct from the insulin-independent transporters GLUT1 and GLUT2 described in basic glucose transport."
+      ],
+      "forbidden": [
+        "insulin",
+        "glucose",
+        "transporter"
+      ]
+    },
+    {
+      "topic": "bc-metabolism-of-biomolecules",
+      "sub": "Hormonal regulation of carbohydrate metabolism",
+      "term": "Cortisol",
+      "clues": [
+        "The principal glucocorticoid hormone in humans, secreted by the adrenal cortex.",
+        "It supports the stress response and promotes gluconeogenesis by increasing enzyme expression and substrate availability.",
+        "It increases amino acid release from muscle and fatty acid mobilisation from adipose tissue."
+      ],
+      "forbidden": [
+        "glucocorticoid",
+        "adrenal",
+        "gluconeogenesis"
+      ]
     }
   ]
 }
