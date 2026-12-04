@@ -84,7 +84,7 @@
       }, function () { F.act = { err: true }; repaint(); });
     }
     var a = F.act;
-    if (!a) return '<section class="section stack"><h2>Activity</h2><p class="muted">Loading…</p></section>';
+    if (!a) return '<section class="section stack"><h2>Activity</h2>' + DX.loadingHtml("Loading activity", "Gathering recent participation data…", 3) + '</section>';
     if (a.err) return '<section class="section stack"><h2>Activity</h2><p class="note bad">Run supabase/update-20.sql in Supabase first.</p></section>';
     var s = a.sum, ppl = a.people.map(function (x) {
       return '<tr><td>' + esc(x.display_name || "?") + '</td><td>' + esc(x.class_id || "") + '</td><td class="n">' + x.answers + '</td><td class="n">' + x.distinct_questions + '</td><td class="n">' + x.repeat_pct + '%</td></tr>'; }).join("");
@@ -213,7 +213,7 @@
       }, function () { F.visits = { err: true }; repaint(); });
     }
     var v = F.visits;
-    if (!v) return '<section class="section stack"><h2>Visitors</h2><p class="muted">Loading…</p></section>';
+    if (!v) return '<section class="section stack"><h2>Visitors</h2>' + DX.loadingHtml("Loading visitor statistics", "Retrieving recent page visits…", 3) + '</section>';
     if (v.err) return '<section class="section stack"><h2>Visitors</h2><p class="note bad">Run supabase/update-13.sql in Supabase first.</p></section>';
     var t = v.tot, rows = v.days.map(function (d) { return '<tr><td>' + esc(d.day) + '</td><td class="n">' + d.visitors + '</td><td class="n">' + d.signed_in + '</td><td class="n">' + d.hits + '</td></tr>'; }).join("");
     return '<section class="section stack" id="admin-visitors"><div class="admin-section-head"><div><h2>Visitors and page usage</h2><p class="hint">Each phone or browser counts once per day, signed in or not. The same person on two devices counts twice, and your own visits are left out. Counts start from the day you run update 13.</p></div><div class="row tight"><button class="btn ghost small" data-act="refvisits">Refresh</button><button class="btn small" data-act="export-visits">Export visitors CSV</button></div></div>' +
