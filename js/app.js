@@ -264,7 +264,8 @@
     }
     if (moreToggle) {
       var moreRoutes = { play: 1, hall: 1, board: 1, polls: 1, account: 1 };
-      moreDisclosure.classList.toggle("is-active", !!moreRoutes[h]);
+      /* Nested Play pages should keep the More destination visibly active too. */
+      moreDisclosure.classList.toggle("is-active", !!moreRoutes[h] || PLAY[h] === "play");
     }
     window.scrollTo(0, 0);
     if (DX.tips) DX.tips.page(h);
