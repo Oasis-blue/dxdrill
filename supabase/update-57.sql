@@ -42,7 +42,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists competitions_legacy_pool_sync on public.competitions;
 create trigger competitions_legacy_pool_sync
