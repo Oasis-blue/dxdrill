@@ -5775,7 +5775,7 @@ create or replace function public._sync_legacy_competition_pool()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     if new.pools is null and new.pool is not null then
@@ -5804,7 +5804,7 @@ language sql
 stable
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
   select exists (
     select 1
     from public.competitions c
@@ -5814,14 +5814,14 @@ as $
         or p_pool = any(coalesce(c.pools, array[c.pool]))
       )
   );
-$;
+$$;
 
 create or replace function public._guard_competition_question_pool()
 returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 begin
   if tg_op = 'UPDATE' or tg_op = 'DELETE' then
     if public._competition_pool_is_locked(old.pool) then
@@ -5836,7 +5836,7 @@ begin
   if tg_op = 'DELETE' then return old; end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists competition_questions_pool_guard on public.competition_questions;
 create trigger competition_questions_pool_guard
@@ -5859,7 +5859,7 @@ language plpgsql
 security definer
 stable
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 begin
   if not public.is_admin() then raise exception 'not allowed'; end if;
   if nullif(btrim(coalesce(p_pool, '')), '') is null then raise exception 'pool name required'; end if;
@@ -5877,7 +5877,7 @@ returns table (state text, q_idx int, q_total int, q_text text, q_options text[]
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 declare
   c public.competitions;
   ids text[];
@@ -5936,7 +5936,7 @@ returns bigint
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 declare
   cid bigint;
   have int;
@@ -6004,7 +6004,7 @@ returns void
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 declare
   c public.competitions;
   have int;
