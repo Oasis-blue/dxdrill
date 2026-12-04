@@ -2,6 +2,21 @@
 (function () {
   var DX = window.DX, esc = DX.esc;
   var app = document.getElementById("app");
+
+  /* Chrome's emulated/mobile visual viewport can be smaller and vertically
+     offset from the layout viewport. Keep fixed mobile controls inside the
+     actually visible area, including when browser chrome or the keyboard moves. */
+  function syncMobileViewport() {
+    var vv = window.visualViewport;
+    var gap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0;
+    document.documentElement.style.setProperty("--dx-vv-bottom-gap", gap.toFixed(2) + "px");
+  }
+  syncMobileViewport();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncMobileViewport);
+    window.visualViewport.addEventListener("scroll", syncMobileViewport);
+  }
+  window.addEventListener("resize", syncMobileViewport);
   var current = null, activeRoute = "home";
 
   function home() {
