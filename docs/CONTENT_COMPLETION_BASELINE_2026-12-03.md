@@ -758,3 +758,18 @@ Expanded existing Anatomy topic banks using the FUHSO lecture document *Vessels 
 - 5 T/F stems added to the existing `tf-core-expansion` bank, comprising 23 independently marked statements. The five stems deliberately use varied answer distributions, including all-true and all-false sets.
 
 The additions cover vessel-wall layers, capillaries and sinusoids, arterial connections, vascular and lymphatic supply, spinal nerve roots and rami, dermatomes, autonomic pathways, neuron classes, neuroglia, peripheral nerve sheaths and nerve injury. Existing topic IDs and manifest registrations were reused; no new topic IDs or manifest entries were required. All newly generated MCQs and T/F stems remain unverified.
+
+
+## Batch 25 — lower limb osteology, anterior thigh, gluteal region and hip joint
+
+Expanded the existing `gr-lower-limb` topic using Prof. Akinlolu's 47-page *Updated Notes on Osteology of Lower Limb and Hip Joint* (24 January 2024):
+
+- 25 original MCQs added to `data/questions/gr-lower-limb.json` (bank total: 190).
+- 13 describe-it terms added to `data/terms-gr-lower-limb.json` (bank total: 55).
+- 5 T/F stems added to `data/questions/tf-core-expansion.json`, each with 4–5 independently explained statements.
+- MCQ answer positions were deliberately varied across all four options. T/F answer distributions vary, including an all-true set and mixed sets; no fixed true/false ratio was imposed.
+- All generated questions remain `verified:false` / `draft-unverified` pending academic review. No new topic IDs or manifest entries were required.
+
+Coverage added includes hip bone development and surface landmarks, avulsion fractures, coxa vara/valga, tibial nutrient artery injury, femoral nerve and anterior thigh muscles, fascia lata and iliotibial tract, gluteal muscle testing and gait, Trendelenburg mechanism, hip joint labrum and capsular ligaments, articular nerve supply, retinacular blood supply and radiographic Shenton line.
+
+The source's diagrams were also inspected: page 40 illustrates gluteus maximus testing and Trendelenburg pelvic drop; page 41 shows abductor testing; pages 42–43 depict the hip joint, capsule and ligaments; page 44 maps hip movements, articular innervation and femoral-head vessels; page 45 illustrates capsular winding in extension and radiographic hip reference lines.
