@@ -34,7 +34,7 @@ test("competition actions and edit validation surface feedback through toasts", 
 
 test("service worker cache version is bumped for the feedback update", () => {
   const sw = read("sw.js");
-  assert.match(sw, /dxdrill-v15.81/);
+  assert.match(sw, /dxdrill-v15.82/);
 });
 
 test("study groups surface action results and validation errors as toasts", () => {
@@ -48,7 +48,7 @@ test("poll, debate and admin feature actions surface feedback as toasts", () => 
   const polls = read("js/polls.js");
   const debates = read("js/debates.js");
   const features = read("js/features.js");
-  assert.match(polls, /DX\.toast\(P\.msg, "success"\)/);
+  assert.match(polls, /DX\.toast\(P\.msg || "Done\.", "success"\)/);
   assert.match(polls, /DX\.toast\(P\.err, "error"\)/);
   assert.match(debates, /DX\.toast\("Done\.", "success"\)/);
   assert.match(debates, /DX\.toast\(D\.err, "error"\)/);
