@@ -832,3 +832,15 @@ Processed **11. IMMUNOLOGY.pptx** (96-slide presentation). Content was mapped to
 - All new content remains `verified: false` / `draft-unverified` pending subject review. Full application regression tests and independent academic verification were not run.
 
 **Source limitation:** The lecture's displayed Nigerian immunisation schedule and some broad contraindication statements may be dated or oversimplified. They were not reproduced as current clinical guidance; schedules and vaccine-specific contraindications should be checked against current national guidance before publication.
+
+
+## Immunology lecture expansion — Physiology mapping — 4 December 2026
+
+The 96-slide 11. IMMUNOLOGY_084103(1).pptx presentation was also mapped to the existing Physiology > Blood and body fluids > White blood cells and immunity topic (pb-white-blood-cells-and-immunity). This complements the separate Pathology Immunology expansion; it does not replace those Pathology topic assignments. The Physiology pass emphasises leukocyte and lymphocyte function, innate and adaptive defence, primary and secondary lymphoid organs, antigen presentation, MHC restriction, antibody classes, complement activity, cytokine signalling and active/passive immunisation.
+
+- Added **20 MCQs** (IDs pb-white-blood-cells-and-immunity-069–088); topic total: **88 MCQs**.
+- Added **5 terminology prompts**; topic total: **18 terms**.
+- Added **5 T/F stems** with **20 independently marked statements** to the existing tf-core-expansion bank. Each stem contains four statements with statement-specific explanations and varied true/false distributions.
+- MCQ answer positions were balanced across A–D (5 each). Distractors are designed to be plausible, and explanations teach the underlying physiology and immunological mechanisms.
+- Structural checks confirmed unique IDs, four options per MCQ, valid answer indices, explanations and open-answer companions; terminology names are unique within the topic bank; T/F sets contain four independently explained statements each.
+- New content remains verified:false / draft-unverified pending academic review. No new topic ID or manifest registration was required. Full application regression tests and independent academic verification were not run.
