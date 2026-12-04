@@ -389,6 +389,7 @@
       E.config.customCount = e.target.value === 'custom';
       if (e.target.value === 'all') E.config.count = 'all';
       else if (e.target.value !== 'custom') E.config.count = Number(e.target.value);
+      else { var available = selectedPool(E.config).length; E.config.count = available ? Math.min(Number(E.config.count) || 10, available) : 1; }
       saveConfig(); render();
     } else if (e.target.id === 'exam-custom-count') {
       E.config.count = e.target.value;
