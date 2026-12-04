@@ -1113,6 +1113,187 @@
           "increased km with unchanged vmax"
         ]
       }
+    },
+    {
+      "id": "enzmeng-51",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bioenergetics and Free Energy",
+      "q": "A biochemical reaction has a positive standard Gibbs free-energy change but proceeds forward in a cell. Which condition can make its actual free-energy change negative?",
+      "options": [
+        "A high product-to-substrate ratio",
+        "A sufficiently low product-to-substrate ratio",
+        "An increase in activation energy",
+        "A decrease in enzyme concentration"
+      ],
+      "answer": 1,
+      "explain": "ΔG = ΔG°′ + RT ln Q. A sufficiently low reaction quotient, such as when products are continuously removed, can make actual ΔG negative even when ΔG°′ is positive. Enzymes alter reaction rates, not thermodynamic free-energy change.",
+      "verified": false,
+      "open": {
+        "q": "A biochemical reaction has a positive standard Gibbs free-energy change but proceeds forward in a cell. Which condition can make its actual free-energy change negative?",
+        "accept": [
+          "a sufficiently low product-to-substrate ratio",
+          "low reaction quotient"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-52",
+      "type": "mcq",
+      "level": 2,
+      "sub": "High-Energy Phosphate Compounds",
+      "q": "Which compound has the highest phosphoryl-group transfer potential among the following metabolites?",
+      "options": [
+        "ATP",
+        "Glucose 6-phosphate",
+        "Phosphoenolpyruvate",
+        "Glycerol 3-phosphate"
+      ],
+      "answer": 2,
+      "explain": "Phosphoenolpyruvate has a more negative standard free energy of hydrolysis than ATP. Its phosphate can be transferred to ADP by pyruvate kinase, generating ATP by substrate-level phosphorylation.",
+      "verified": false,
+      "open": {
+        "q": "Which compound has the highest phosphoryl-group transfer potential among the following metabolites?",
+        "accept": [
+          "phosphoenolpyruvate",
+          "PEP"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-53",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological Oxidation and Electron Transport",
+      "q": "An isolated mitochondrial preparation is supplied with succinate. Which respiratory-chain complex receives electrons directly from the resulting FADH2?",
+      "options": [
+        "Complex I",
+        "Complex II",
+        "Complex III",
+        "Complex IV"
+      ],
+      "answer": 1,
+      "explain": "Succinate dehydrogenase is Complex II. During oxidation of succinate to fumarate, its bound FAD is reduced and electrons pass through iron-sulfur centres to coenzyme Q. Complex II does not pump protons.",
+      "verified": false,
+      "open": {
+        "q": "An isolated mitochondrial preparation is supplied with succinate. Which respiratory-chain complex receives electrons directly from the resulting FADH2?",
+        "accept": [
+          "complex II",
+          "succinate dehydrogenase"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-54",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological Oxidation and Electron Transport",
+      "q": "Which respiratory-chain complexes contribute directly to proton translocation from the mitochondrial matrix to the intermembrane space?",
+      "options": [
+        "Complexes I, III and IV",
+        "Complexes I and II only",
+        "Complexes II, III and IV",
+        "Complexes I, II, III and IV"
+      ],
+      "answer": 0,
+      "explain": "Complexes I, III and IV pump protons across the inner mitochondrial membrane. Complex II transfers electrons from succinate to coenzyme Q but does not pump protons, helping explain the lower ATP yield from FADH2-linked oxidation.",
+      "verified": false,
+      "open": {
+        "q": "Which respiratory-chain complexes contribute directly to proton translocation from the mitochondrial matrix to the intermembrane space?",
+        "accept": [
+          "complexes I, III and IV"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-55",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological Oxidation and Electron Transport",
+      "q": "Which respiratory-chain carrier transfers electrons from Complex III to Complex IV?",
+      "options": [
+        "A lipid-soluble quinone moving within the membrane",
+        "A small soluble haem protein on the intermembrane-space side of the inner membrane",
+        "A flavoprotein bound to Complex II",
+        "A copper-containing enzyme that reduces oxygen"
+      ],
+      "answer": 1,
+      "explain": "Cytochrome c is a small, water-soluble haem protein that transfers electrons from Complex III to Complex IV. Coenzyme Q is the lipid-soluble carrier between Complexes I/II and III.",
+      "verified": false,
+      "open": {
+        "q": "Which respiratory-chain carrier transfers electrons from Complex III to Complex IV?",
+        "accept": [
+          "cytochrome c",
+          "a small soluble haem protein"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-56",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxidative Phosphorylation and Uncoupling",
+      "q": "A defect prevents protons from flowing through the F0 component of ATP synthase. Which immediate consequence is expected in actively respiring mitochondria?",
+      "options": [
+        "Increased ATP synthesis with a lower proton gradient",
+        "Reduced ATP synthesis and progressive slowing of electron transport",
+        "Increased oxygen reduction at Complex II only",
+        "Direct activation of the citric acid cycle independent of ADP"
+      ],
+      "answer": 1,
+      "explain": "Blocking proton re-entry through F0 prevents ATP synthase from using the proton-motive force. The gradient builds up and opposes further proton pumping, slowing electron transport and oxygen consumption. Oligomycin produces this effect.",
+      "verified": false,
+      "open": {
+        "q": "A defect prevents protons from flowing through the F0 component of ATP synthase. Which immediate consequence is expected in actively respiring mitochondria?",
+        "accept": [
+          "reduced ATP synthesis and slowing of electron transport"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-57",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Biological Oxidation and Electron Transport",
+      "q": "Which enzymes act sequentially to remove superoxide and hydrogen peroxide generated during mitochondrial respiration?",
+      "options": [
+        "Catalase and superoxide dismutase",
+        "Hexokinase and phosphofructokinase",
+        "Cytochrome c and coenzyme Q",
+        "Glutamine synthetase and glutamate dehydrogenase"
+      ],
+      "answer": 0,
+      "explain": "Superoxide dismutase converts superoxide radicals to hydrogen peroxide. Catalase then converts hydrogen peroxide to water and oxygen; glutathione peroxidase is another important peroxide-detoxifying enzyme.",
+      "verified": false,
+      "open": {
+        "q": "Which enzymes act sequentially to remove superoxide and hydrogen peroxide generated during mitochondrial respiration?",
+        "accept": [
+          "superoxide dismutase and catalase",
+          "catalase and superoxide dismutase"
+        ]
+      }
+    },
+    {
+      "id": "enzmeng-58",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Bioenergetics and Free Energy",
+      "q": "Which statement best distinguishes standard Gibbs free-energy change (ΔG°′) from actual Gibbs free-energy change (ΔG) in a living cell?",
+      "options": [
+        "Both are fixed constants under all cellular conditions",
+        "ΔG°′ depends on current substrate concentrations, whereas ΔG does not",
+        "ΔG°′ is defined under standard biochemical conditions, whereas ΔG also depends on current concentrations",
+        "ΔG measures activation energy, whereas ΔG°′ measures reaction velocity"
+      ],
+      "answer": 2,
+      "explain": "ΔG°′ is the standard transformed free-energy change under specified biochemical standard conditions. Actual ΔG varies with the intracellular reaction quotient and temperature as substrate and product concentrations change. Neither is a measure of activation energy or reaction rate.",
+      "verified": false,
+      "open": {
+        "q": "Which statement best distinguishes standard Gibbs free-energy change (ΔG°′) from actual Gibbs free-energy change (ΔG) in a living cell?",
+        "accept": [
+          "standard free energy is defined under standard conditions; actual free energy depends on concentrations"
+        ]
+      }
     }
   ]
 }
