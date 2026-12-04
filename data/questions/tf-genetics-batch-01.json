@@ -287,6 +287,78 @@
         "https://medlineplus.gov/genetics/understanding/"
       ],
       "referenceScope": "The supplied Elementary Genetics material covers point mutations, frameshifts and the distinction between germline and somatic mutations."
+    },
+    {
+      "id": "tf-gen-9-001",
+      "type": "tf",
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "level": 2,
+      "sub": "Gene mutations",
+      "q": "Regarding gene mutations and their effects:",
+      "items": [
+        {
+          "text": "A silent mutation may change a nucleotide without changing the amino acid specified by the codon.",
+          "answer": true,
+          "explain": "The genetic code is redundant, so different codons can specify the same amino acid."
+        },
+        {
+          "text": "A missense mutation changes a codon so that a different amino acid is incorporated.",
+          "answer": true,
+          "explain": "A missense substitution changes the amino acid encoded by the affected codon; its functional effect can vary."
+        },
+        {
+          "text": "A nonsense mutation converts a normal amino-acid codon into a premature stop codon.",
+          "answer": true,
+          "explain": "A premature stop signal can terminate translation and produce a shortened polypeptide."
+        },
+        {
+          "text": "Somatic mutations are routinely transmitted to offspring through gametes.",
+          "answer": false,
+          "explain": "Somatic mutations occur in non-germline cells and are generally not inherited through reproduction."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Supplied source: FUHSO Elementary Genetics"
+      ],
+      "referenceScope": "Source-derived statements on silent, missense and nonsense mutations and the distinction between germline and somatic mutations."
+    },
+    {
+      "id": "tf-gen-10-001",
+      "type": "tf",
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "level": 2,
+      "sub": "Chromosome structure and cytogenetics",
+      "q": "Concerning chromosome structure and cytogenetic techniques:",
+      "items": [
+        {
+          "text": "A nucleosome consists of DNA wrapped around histone proteins.",
+          "answer": true,
+          "explain": "Histones help package DNA; DNA wrapped around a histone core forms a nucleosome."
+        },
+        {
+          "text": "The p arm is the longer arm of a chromosome, while the q arm is shorter.",
+          "answer": false,
+          "explain": "The p arm is the short arm and the q arm is the long arm."
+        },
+        {
+          "text": "Karyotyping involves arranging chromosomes into pairs for assessment of their number and structure.",
+          "answer": true,
+          "explain": "A karyotype provides an organised view of an individual's chromosomes and can reveal numerical or structural abnormalities."
+        },
+        {
+          "text": "Fluorescence in situ hybridization uses fluorescently labelled probes to identify specific DNA sequences.",
+          "answer": true,
+          "explain": "FISH probes bind complementary target sequences and are visualised using fluorescence microscopy."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Supplied source: FUHSO Elementary Genetics"
+      ],
+      "referenceScope": "Source-derived statements on nucleosomes, chromosome arms, karyotyping and fluorescence in situ hybridization."
     }
   ]
 }
