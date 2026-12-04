@@ -85,7 +85,7 @@
   }
   function setupHtml() {
     var c = counts(), n = build().length, maxRound = c.due + c.fresh;
-    var customValid = !F.customSize || (/^\\d+$/.test(String(F.size)) && Number.isInteger(Number(F.size)) && Number(F.size) >= 1 && Number(F.size) <= maxRound);
+    var customValid = !F.customSize || (/^\d+$/.test(String(F.size)) && Number.isInteger(Number(F.size)) && Number(F.size) >= 1 && Number(F.size) <= maxRound);
     return '<header><p class="eyebrow">Flashcards</p><h1>Recall it first</h1><p class="lede">Try to remember the answer before you look. Cards you miss come back soon, and cards you know come back later. Progress is saved on this device and syncs to your account when signed in and account sync is configured.</p></header>' +
       '<section class="fc fcf"><div class="field"><label class="label" for="fc-scope">What to study</label><select id="fc-scope">' + scopeOptions() + '</select></div>' +
       '<div class="field"><label class="label" for="fc-kind">Cards</label><select id="fc-kind"><option value="both"' + (F.kind === "both" ? " selected" : "") + '>Terms and questions</option><option value="t"' + (F.kind === "t" ? " selected" : "") + '>Terms only (clues)</option><option value="q"' + (F.kind === "q" ? " selected" : "") + '>Questions only</option></select></div>' +
@@ -162,7 +162,7 @@
     else if (id === "fc-size") { F.customSize = e.target.value === "custom"; if (e.target.value !== "custom") F.size = e.target.value; else { var availableCards = counts(), maxCards = availableCards.due + availableCards.fresh; F.size = maxCards ? Math.min(Number(F.size) || 10, maxCards) : 1; } save(); repaint(); return; }
     else if (id === "fc-custom-size") {
       F.size = e.target.value; save();
-      var c = counts(), maxRound = c.due + c.fresh, n = Number(F.size), valid = /^\\d+$/.test(String(F.size)) && Number.isInteger(n) && n >= 1 && n <= maxRound;
+      var c = counts(), maxRound = c.due + c.fresh, n = Number(F.size), valid = /^\d+$/.test(String(F.size)) && Number.isInteger(n) && n >= 1 && n <= maxRound;
       var button = app && app.querySelector('[data-act="start"]');
       if (button) { button.disabled = !valid; button.textContent = valid ? "Start (" + n + " cards)" : "Enter 1–" + maxRound + " cards"; }
       return;
@@ -185,7 +185,7 @@
     var a = t.getAttribute("data-act");
     if (a === "start") {
       var c = counts(), maxRound = c.due + c.fresh;
-      if (F.customSize && (!/^\\d+$/.test(String(F.size)) || !Number.isInteger(Number(F.size)) || Number(F.size) < 1 || Number(F.size) > maxRound)) return;
+      if (F.customSize && (!/^\d+$/.test(String(F.size)) || !Number.isInteger(Number(F.size)) || Number(F.size) < 1 || Number(F.size) > maxRound)) return;
       begin(build());
     }
     else if (a === "show") reveal();
