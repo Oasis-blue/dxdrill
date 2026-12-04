@@ -3915,9 +3915,9 @@
       "q": "Which enzyme initiates the digestion of dietary starch in the oral cavity?",
       "options": [
         "Salivary alpha-amylase",
-        "Pancreatic lipase",
         "Pepsin",
-        "Lactase"
+        "Lactase",
+        "Pancreatic lipase"
       ],
       "answer": 0,
       "explain": "Salivary alpha-amylase (ptyalin), secreted by the salivary glands, begins starch hydrolysis in the mouth.",
@@ -3930,12 +3930,12 @@
       "sub": "Carbohydrate digestion",
       "q": "The principal site of carbohydrate digestion and absorption is the:",
       "options": [
+        "Oesophagus",
         "Stomach",
         "Small intestine",
-        "Large intestine",
-        "Oesophagus"
+        "Large intestine"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Most enzymatic carbohydrate digestion and monosaccharide absorption occur in the small intestine; the duodenum and upper jejunum have high absorptive capacity.",
       "verified": false
     },
@@ -3946,12 +3946,12 @@
       "sub": "Carbohydrate digestion",
       "q": "Pancreatic alpha-amylase hydrolyses starch mainly by acting on:",
       "options": [
-        "Alpha-1,4 glycosidic bonds",
         "Beta-1,4 glycosidic bonds",
+        "Alpha-1,4 glycosidic bonds",
         "Alpha-1,6 glycosidic bonds exclusively",
         "Peptide bonds"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Salivary and pancreatic alpha-amylases hydrolyse internal alpha-1,4 linkages in starch and glycogen; they do not cleave alpha-1,6 branch points.",
       "verified": false
     },
@@ -3962,12 +3962,12 @@
       "sub": "Carbohydrate digestion",
       "q": "Which enzyme completes the digestion of lactose at the intestinal brush border?",
       "options": [
-        "Maltase",
-        "Lactase",
         "Sucrase",
-        "Isomaltase"
+        "Isomaltase",
+        "Maltase",
+        "Lactase"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Lactase hydrolyses lactose into glucose and galactose at the brush border.",
       "verified": false
     },
@@ -3978,12 +3978,12 @@
       "sub": "Carbohydrate digestion",
       "q": "Hydrolysis of sucrose produces:",
       "options": [
-        "Two glucose molecules",
-        "Glucose and galactose",
+        "Fructose and galactose",
         "Glucose and fructose",
-        "Fructose and galactose"
+        "Two glucose molecules",
+        "Glucose and galactose"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Sucrase hydrolyses sucrose into glucose and fructose.",
       "verified": false
     },
@@ -4010,12 +4010,12 @@
       "sub": "Carbohydrate digestion",
       "q": "Which carbohydrate is hydrolysed by trehalase?",
       "options": [
-        "Lactose",
-        "Trehalose",
         "Sucrose",
-        "Maltose"
+        "Maltose",
+        "Lactose",
+        "Trehalose"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Trehalase splits trehalose into two glucose molecules.",
       "verified": false
     },
@@ -4026,12 +4026,12 @@
       "sub": "Carbohydrate absorption",
       "q": "Glucose and galactose enter intestinal enterocytes primarily through:",
       "options": [
+        "GLUT4",
         "GLUT5",
         "SGLT1",
-        "GLUT2",
-        "GLUT4"
+        "GLUT2"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "SGLT1 cotransports glucose or galactose with sodium across the apical membrane, using the sodium gradient.",
       "verified": false
     },
@@ -4042,12 +4042,12 @@
       "sub": "Carbohydrate absorption",
       "q": "The sodium gradient that drives intestinal SGLT1 is maintained by:",
       "options": [
-        "Na+/K+-ATPase",
         "GLUT2",
         "Lactase",
+        "Na+/K+-ATPase",
         "Adenylate cyclase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The basolateral Na+/K+-ATPase maintains a low intracellular sodium concentration, indirectly powering sodium-dependent glucose uptake.",
       "verified": false
     },
@@ -4058,10 +4058,10 @@
       "sub": "Carbohydrate absorption",
       "q": "Fructose enters intestinal enterocytes across the apical membrane mainly through:",
       "options": [
-        "SGLT1",
-        "GLUT5",
         "GLUT4",
-        "Na+/K+-ATPase"
+        "GLUT5",
+        "Na+/K+-ATPase",
+        "SGLT1"
       ],
       "answer": 1,
       "explain": "Fructose enters enterocytes by sodium-independent facilitated diffusion through GLUT5.",
@@ -4075,9 +4075,9 @@
       "q": "Monosaccharides leave enterocytes across the basolateral membrane mainly through:",
       "options": [
         "GLUT2",
+        "Aquaporin 2",
         "SGLT1",
-        "GLUT5 only",
-        "Aquaporin 2"
+        "GLUT5 only"
       ],
       "answer": 0,
       "explain": "GLUT2 facilitates basolateral movement of glucose, galactose and fructose into the interstitial fluid and blood.",
@@ -4092,10 +4092,10 @@
       "options": [
         "Glucose",
         "Galactose",
-        "Fructose",
-        "All three equally through SGLT1"
+        "All three equally through SGLT1",
+        "Fructose"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Fructose enters via GLUT5 without sodium cotransport, whereas glucose and galactose use SGLT1.",
       "verified": false
     },
@@ -4106,12 +4106,12 @@
       "sub": "Carbohydrate absorption",
       "q": "A patient develops osmotic diarrhoea after consuming a large quantity of a poorly absorbed sugar alcohol. The mechanism is:",
       "options": [
-        "Increased intestinal sodium secretion only",
-        "Retention of osmotically active solute in the intestinal lumen",
         "Increased gastric acid production",
-        "Reduced bile salt synthesis"
+        "Reduced bile salt synthesis",
+        "Increased intestinal sodium secretion only",
+        "Retention of osmotically active solute in the intestinal lumen"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Unabsorbed sugars and sugar alcohols retain water in the intestinal lumen, producing osmotic diarrhoea.",
       "verified": false
     },
@@ -4122,12 +4122,12 @@
       "sub": "Lactose intolerance",
       "q": "The most common mechanism underlying adult-type lactose intolerance is:",
       "options": [
+        "Absence of intestinal GLUT2",
         "Increased intestinal lactase activity",
         "Reduced lactase activity after childhood",
-        "Defective pancreatic amylase secretion",
-        "Absence of intestinal GLUT2"
+        "Defective pancreatic amylase secretion"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Lactase activity commonly declines after childhood, resulting in reduced ability to digest lactose.",
       "verified": false
     },
@@ -4155,9 +4155,9 @@
       "q": "Which test can support the diagnosis of lactose malabsorption by detecting gas generated after lactose ingestion?",
       "options": [
         "Hydrogen breath test",
-        "Serum amylase test",
         "Oral glucose tolerance test",
-        "Faecal occult blood test"
+        "Faecal occult blood test",
+        "Serum amylase test"
       ],
       "answer": 0,
       "explain": "Unabsorbed lactose is fermented by colonic bacteria; the resulting hydrogen is absorbed and measured in expired breath.",
@@ -4170,12 +4170,12 @@
       "sub": "Glycolysis",
       "q": "Where does glycolysis take place in human cells?",
       "options": [
-        "Mitochondrial matrix",
         "Cytosol",
-        "Nucleus",
-        "Lysosome"
+        "Lysosome",
+        "Mitochondrial matrix",
+        "Nucleus"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "All glycolytic reactions occur in the cytosol.",
       "verified": false
     },
@@ -4186,12 +4186,12 @@
       "sub": "Glycolysis",
       "q": "Which enzyme catalyses the conversion of glucose to glucose 6-phosphate in most tissues?",
       "options": [
-        "Hexokinase",
         "Aldolase",
+        "Hexokinase",
         "Enolase",
         "Pyruvate kinase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Hexokinase phosphorylates glucose using ATP, trapping glucose within the cell as glucose 6-phosphate.",
       "verified": false
     },
@@ -4202,12 +4202,12 @@
       "sub": "Glycolysis",
       "q": "Which enzyme catalyses the conversion of fructose 6-phosphate to fructose 1,6-bisphosphate?",
       "options": [
-        "Phosphoglucose isomerase",
-        "Phosphofructokinase-1",
         "Fructose 1,6-bisphosphatase",
-        "Aldolase"
+        "Aldolase",
+        "Phosphofructokinase-1",
+        "Phosphoglucose isomerase"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "PFK-1 catalyses the committed, highly regulated phosphorylation step of glycolysis.",
       "verified": false
     },
@@ -4218,12 +4218,12 @@
       "sub": "Glycolysis",
       "q": "The cleavage of fructose 1,6-bisphosphate produces:",
       "options": [
+        "Lactate and acetyl-CoA",
         "Two molecules of pyruvate",
-        "Glyceraldehyde 3-phosphate and dihydroxyacetone phosphate",
         "Two molecules of glucose 6-phosphate",
-        "Lactate and acetyl-CoA"
+        "Glyceraldehyde 3-phosphate and dihydroxyacetone phosphate"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Aldolase cleaves the six-carbon intermediate into glyceraldehyde 3-phosphate and dihydroxyacetone phosphate.",
       "verified": false
     },
@@ -4234,12 +4234,12 @@
       "sub": "Glycolysis",
       "q": "Which enzyme interconverts dihydroxyacetone phosphate and glyceraldehyde 3-phosphate?",
       "options": [
-        "Triose phosphate isomerase",
         "Aldolase",
         "Enolase",
+        "Triose phosphate isomerase",
         "Phosphoglycerate mutase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Triose phosphate isomerase converts dihydroxyacetone phosphate into glyceraldehyde 3-phosphate, allowing both three-carbon products to proceed through glycolysis.",
       "verified": false
     },
@@ -4250,12 +4250,12 @@
       "sub": "Glycolysis",
       "q": "During glycolysis, NADH is generated at the step catalysed by:",
       "options": [
-        "Glyceraldehyde 3-phosphate dehydrogenase",
-        "Phosphoglycerate kinase",
         "Pyruvate kinase",
-        "Enolase"
+        "Enolase",
+        "Phosphoglycerate kinase",
+        "Glyceraldehyde 3-phosphate dehydrogenase"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Glyceraldehyde 3-phosphate dehydrogenase oxidises glyceraldehyde 3-phosphate and reduces NAD+ to NADH.",
       "verified": false
     },
@@ -4267,9 +4267,9 @@
       "q": "Which glycolytic reaction produces ATP by substrate-level phosphorylation while converting 1,3-bisphosphoglycerate to 3-phosphoglycerate?",
       "options": [
         "Phosphoglycerate kinase",
+        "Hexokinase",
         "Enolase",
-        "Aldolase",
-        "Hexokinase"
+        "Aldolase"
       ],
       "answer": 0,
       "explain": "Phosphoglycerate kinase transfers a phosphate from 1,3-bisphosphoglycerate to ADP, generating ATP.",
@@ -4298,12 +4298,12 @@
       "sub": "Glycolysis",
       "q": "Which enzyme catalyses the final ATP-generating step of glycolysis?",
       "options": [
-        "Pyruvate kinase",
-        "Lactate dehydrogenase",
         "Phosphoglycerate mutase",
-        "Phosphoglucose isomerase"
+        "Pyruvate kinase",
+        "Phosphoglucose isomerase",
+        "Lactate dehydrogenase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Pyruvate kinase transfers phosphate from phosphoenolpyruvate to ADP, forming pyruvate and ATP.",
       "verified": false
     },
@@ -4314,12 +4314,12 @@
       "sub": "Glycolysis",
       "q": "Under anaerobic conditions, pyruvate is converted to lactate primarily to:",
       "options": [
+        "Supply carbon dioxide for the pentose phosphate pathway",
         "Generate additional mitochondrial ATP",
         "Regenerate NAD+ for continued glycolysis",
-        "Produce acetyl-CoA",
-        "Supply carbon dioxide for the pentose phosphate pathway"
+        "Produce acetyl-CoA"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Lactate dehydrogenase reduces pyruvate to lactate while oxidising NADH to NAD+, allowing glycolysis to continue.",
       "verified": false
     },
@@ -4331,11 +4331,11 @@
       "q": "Which tissue depends entirely on glycolysis for its ATP production under normal conditions?",
       "options": [
         "Cardiac muscle",
-        "Mature erythrocytes",
         "Renal cortex",
-        "Hepatocytes"
+        "Hepatocytes",
+        "Mature erythrocytes"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Mature erythrocytes lack mitochondria and rely on glycolysis for ATP.",
       "verified": false
     },
@@ -4346,12 +4346,12 @@
       "sub": "Glycolysis",
       "q": "The net ATP yield from anaerobic glycolysis of one glucose molecule to two lactate molecules is:",
       "options": [
-        "One ATP",
         "Two ATP",
         "Four ATP",
-        "Eight ATP"
+        "Eight ATP",
+        "One ATP"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Four ATP are formed and two are consumed, giving a net yield of two ATP per glucose.",
       "verified": false
     },
@@ -4362,12 +4362,12 @@
       "sub": "Glycolysis",
       "q": "The conversion of pyruvate to acetyl-CoA is catalysed by the:",
       "options": [
-        "Pyruvate dehydrogenase complex",
+        "Phosphoenolpyruvate carboxykinase",
         "Pyruvate carboxylase",
         "Lactate dehydrogenase",
-        "Phosphoenolpyruvate carboxykinase"
+        "Pyruvate dehydrogenase complex"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The mitochondrial pyruvate dehydrogenase complex links glycolysis to the citric acid cycle by oxidative decarboxylation of pyruvate.",
       "verified": false
     },
@@ -4394,12 +4394,12 @@
       "sub": "Gluconeogenesis",
       "q": "Which enzyme catalyses the mitochondrial conversion of pyruvate to oxaloacetate?",
       "options": [
-        "Pyruvate carboxylase",
-        "Pyruvate kinase",
         "PEP carboxykinase",
-        "Fructose 1,6-bisphosphatase"
+        "Pyruvate carboxylase",
+        "Fructose 1,6-bisphosphatase",
+        "Pyruvate kinase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Pyruvate carboxylase uses ATP and biotin to convert pyruvate to oxaloacetate in mitochondria.",
       "verified": false
     },
@@ -4410,12 +4410,12 @@
       "sub": "Gluconeogenesis",
       "q": "Pyruvate carboxylase is allosterically activated by:",
       "options": [
-        "Acetyl-CoA",
+        "ADP",
         "AMP",
-        "Fructose 2,6-bisphosphate",
-        "ADP"
+        "Acetyl-CoA",
+        "Fructose 2,6-bisphosphate"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Acetyl-CoA signals an increased availability of acetyl units and activates pyruvate carboxylase.",
       "verified": false
     },
@@ -4426,12 +4426,12 @@
       "sub": "Gluconeogenesis",
       "q": "Which enzyme converts oxaloacetate to phosphoenolpyruvate during gluconeogenesis?",
       "options": [
-        "PEP carboxykinase",
         "Pyruvate kinase",
         "Enolase",
+        "PEP carboxykinase",
         "Phosphoglycerate kinase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "PEP carboxykinase catalyses decarboxylation and phosphorylation of oxaloacetate using GTP.",
       "verified": false
     },
@@ -4443,9 +4443,9 @@
       "q": "Which enzyme bypasses the phosphofructokinase-1 reaction during gluconeogenesis?",
       "options": [
         "Fructose 1,6-bisphosphatase",
-        "Hexokinase",
         "Aldolase",
-        "Phosphoglucose isomerase"
+        "Phosphoglucose isomerase",
+        "Hexokinase"
       ],
       "answer": 0,
       "explain": "Fructose 1,6-bisphosphatase hydrolyses fructose 1,6-bisphosphate to fructose 6-phosphate.",
@@ -4458,12 +4458,12 @@
       "sub": "Gluconeogenesis",
       "q": "The final step of hepatic gluconeogenesis, release of free glucose from glucose 6-phosphate, requires:",
       "options": [
-        "Glucose 6-phosphatase",
+        "Glucose 6-phosphate dehydrogenase",
         "Hexokinase",
         "Glucokinase",
-        "Glucose 6-phosphate dehydrogenase"
+        "Glucose 6-phosphatase"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Glucose 6-phosphatase hydrolyses glucose 6-phosphate in the endoplasmic reticulum, allowing free glucose to enter the circulation.",
       "verified": false
     },
@@ -4475,11 +4475,11 @@
       "q": "Which tissue cannot release free glucose into the blood from its glycogen stores because it lacks glucose 6-phosphatase?",
       "options": [
         "Liver",
-        "Kidney cortex",
         "Skeletal muscle",
+        "Kidney cortex",
         "Intestinal mucosa"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Skeletal muscle lacks glucose 6-phosphatase; its glycogen-derived glucose 6-phosphate is used locally in glycolysis.",
       "verified": false
     },
@@ -4490,12 +4490,12 @@
       "sub": "Gluconeogenesis",
       "q": "The Cori cycle involves transport of which metabolite from exercising muscle to the liver?",
       "options": [
-        "Lactate",
-        "Acetyl-CoA",
         "Citrate",
-        "Glycogen"
+        "Lactate",
+        "Glycogen",
+        "Acetyl-CoA"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Lactate produced by anaerobic glycolysis enters the blood and is taken up by the liver for conversion to glucose.",
       "verified": false
     },
@@ -4506,12 +4506,12 @@
       "sub": "Gluconeogenesis",
       "q": "Which amino acid is an important glucogenic substrate released during muscle protein breakdown?",
       "options": [
-        "Alanine",
+        "Acetoacetate",
         "Leucine",
         "Lysine",
-        "Acetoacetate"
+        "Alanine"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Alanine can be transported to the liver and converted to pyruvate for gluconeogenesis.",
       "verified": false
     },
@@ -4522,12 +4522,12 @@
       "sub": "Gluconeogenesis",
       "q": "The synthesis of one molecule of glucose from two pyruvate molecules requires:",
       "options": [
-        "Four ATP, two GTP and two NADH",
         "Two ATP and no reducing equivalents",
         "Two GTP and four FADH2",
+        "Four ATP, two GTP and two NADH",
         "Six ATP and six NADPH"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The pathway consumes four ATP, two GTP and two NADH to overcome the irreversible steps of glycolysis.",
       "verified": false
     },
@@ -4539,9 +4539,9 @@
       "q": "Which enzyme initiates glycogen synthesis by providing a primer?",
       "options": [
         "Glycogenin",
-        "Glycogen phosphorylase",
         "Debranching enzyme",
-        "Glucose 6-phosphatase"
+        "Glucose 6-phosphatase",
+        "Glycogen phosphorylase"
       ],
       "answer": 0,
       "explain": "Glycogenin autoglycosylates a tyrosine residue and provides the primer that glycogen synthase extends.",
@@ -4554,12 +4554,12 @@
       "sub": "Glycogen metabolism",
       "q": "The immediate glucose donor used by glycogen synthase is:",
       "options": [
-        "Glucose 6-phosphate",
         "UDP-glucose",
-        "Glucose 1-phosphate",
-        "Free glucose"
+        "Free glucose",
+        "Glucose 6-phosphate",
+        "Glucose 1-phosphate"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Glycogen synthase transfers glucose from UDP-glucose to a non-reducing end of a glycogen chain.",
       "verified": false
     },
@@ -4570,12 +4570,12 @@
       "sub": "Glycogen metabolism",
       "q": "Glycogen synthase forms which glycosidic linkage in the growing glycogen chain?",
       "options": [
-        "Alpha-1,4",
         "Alpha-1,6",
         "Beta-1,4",
+        "Alpha-1,4",
         "Beta-1,6"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Glycogen synthase forms alpha-1,4 linkages; branching enzyme creates alpha-1,6 linkages.",
       "verified": false
     },
@@ -4586,12 +4586,12 @@
       "sub": "Glycogen metabolism",
       "q": "The branching enzyme creates:",
       "options": [
-        "Alpha-1,6 glycosidic bonds",
-        "Beta-1,4 glycosidic bonds",
         "Peptide bonds",
-        "Phosphodiester bonds"
+        "Phosphodiester bonds",
+        "Beta-1,4 glycosidic bonds",
+        "Alpha-1,6 glycosidic bonds"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The branching enzyme transfers a terminal oligosaccharide segment to form an alpha-1,6 branch point.",
       "verified": false
     },
@@ -4602,10 +4602,10 @@
       "sub": "Glycogen metabolism",
       "q": "Glycogen phosphorylase releases glucose residues mainly as:",
       "options": [
-        "Free glucose",
+        "UDP-glucose",
         "Glucose 1-phosphate",
-        "Glucose 6-phosphate",
-        "UDP-glucose"
+        "Free glucose",
+        "Glucose 6-phosphate"
       ],
       "answer": 1,
       "explain": "Glycogen phosphorylase uses inorganic phosphate to cleave alpha-1,4 bonds, releasing glucose 1-phosphate.",
@@ -4618,12 +4618,12 @@
       "sub": "Glycogen metabolism",
       "q": "Which coenzyme is required by glycogen phosphorylase?",
       "options": [
-        "Pyridoxal phosphate",
         "Biotin",
         "Thiamine pyrophosphate",
-        "FAD"
+        "FAD",
+        "Pyridoxal phosphate"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Glycogen phosphorylase requires pyridoxal phosphate, the active coenzyme form of vitamin B6.",
       "verified": false
     },
@@ -4634,12 +4634,12 @@
       "sub": "Glycogen metabolism",
       "q": "The debranching enzyme has which two activities?",
       "options": [
-        "Transferase and alpha-1,6-glucosidase",
-        "Kinase and phosphatase",
         "Isomerase and mutase",
-        "Oxidase and reductase"
+        "Transferase and alpha-1,6-glucosidase",
+        "Oxidase and reductase",
+        "Kinase and phosphatase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The transferase activity moves a short oligosaccharide segment, while alpha-1,6-glucosidase hydrolyses the remaining branch-point glucose.",
       "verified": false
     },
@@ -4650,12 +4650,12 @@
       "sub": "Glycogen metabolism",
       "q": "Which hormone stimulates hepatic glycogen breakdown during fasting?",
       "options": [
-        "Insulin",
         "Glucagon",
-        "Somatostatin",
-        "Aldosterone"
+        "Aldosterone",
+        "Insulin",
+        "Somatostatin"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Glucagon promotes hepatic glycogenolysis through cAMP-dependent signalling.",
       "verified": false
     },
@@ -4667,11 +4667,11 @@
       "q": "Which hormone promotes glycogen synthesis in liver and skeletal muscle after a meal?",
       "options": [
         "Glucagon",
-        "Insulin",
         "Epinephrine",
+        "Insulin",
         "Cortisol"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Insulin favours dephosphorylation and activation of glycogen synthase, promoting glycogenesis.",
       "verified": false
     },
@@ -4682,12 +4682,12 @@
       "sub": "Glycogen metabolism",
       "q": "Which metabolite is an important allosteric activator of muscle glycogen phosphorylase?",
       "options": [
-        "AMP",
-        "ATP",
         "Glucose 6-phosphate",
-        "Citrate"
+        "Citrate",
+        "AMP",
+        "ATP"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "AMP signals low cellular energy and activates muscle glycogen phosphorylase.",
       "verified": false
     },
@@ -4698,12 +4698,12 @@
       "sub": "Glycogen storage diseases",
       "q": "A child has severe fasting hypoglycaemia, hepatomegaly and lactic acidosis due to deficient hepatic glucose 6-phosphatase. Which disorder is most likely?",
       "options": [
-        "Von Gierke disease",
+        "Hers disease",
         "Pompe disease",
         "McArdle disease",
-        "Hers disease"
+        "Von Gierke disease"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Von Gierke disease (type I) results from glucose 6-phosphatase system deficiency, impairing release of free glucose from liver glycogen and gluconeogenesis.",
       "verified": false
     },
@@ -4714,12 +4714,12 @@
       "sub": "Glycogen storage diseases",
       "q": "Which glycogen storage disease is caused by lysosomal acid alpha-glucosidase deficiency?",
       "options": [
-        "Pompe disease",
         "Cori disease",
+        "Pompe disease",
         "McArdle disease",
         "Von Gierke disease"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Pompe disease (type II) is due to lysosomal acid alpha-glucosidase deficiency and causes glycogen accumulation, especially in muscle and heart.",
       "verified": false
     },
@@ -4731,9 +4731,9 @@
       "q": "A patient develops exercise intolerance and muscle cramps, with impaired muscle glycogen breakdown due to muscle glycogen phosphorylase deficiency. The diagnosis is:",
       "options": [
         "McArdle disease",
-        "Hers disease",
         "Von Gierke disease",
-        "Andersen disease"
+        "Andersen disease",
+        "Hers disease"
       ],
       "answer": 0,
       "explain": "McArdle disease (type V) is caused by muscle glycogen phosphorylase deficiency and produces exercise intolerance and cramps.",
@@ -4746,12 +4746,12 @@
       "sub": "Glycogen storage diseases",
       "q": "Which glycogen storage disease results from a debranching enzyme deficiency?",
       "options": [
+        "Von Gierke disease",
         "Cori disease",
         "Pompe disease",
-        "McArdle disease",
-        "Von Gierke disease"
+        "McArdle disease"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Cori disease (type III) is caused by debranching enzyme deficiency, leading to accumulation of limit-dextrin-like glycogen.",
       "verified": false
     },
@@ -4762,12 +4762,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "The pentose phosphate pathway takes place in the:",
       "options": [
-        "Cytosol",
         "Mitochondrial matrix",
         "Nucleus",
+        "Cytosol",
         "Lysosome"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "The pentose phosphate pathway is a cytosolic pathway that branches from glucose 6-phosphate metabolism.",
       "verified": false
     },
@@ -4778,12 +4778,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "The principal reducing equivalent generated by the pentose phosphate pathway is:",
       "options": [
-        "NADH",
         "NADPH",
         "FADH2",
-        "FMNH2"
+        "FMNH2",
+        "NADH"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "The pathway generates NADPH for reductive biosynthesis and antioxidant defence.",
       "verified": false
     },
@@ -4794,12 +4794,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "Which enzyme catalyses the rate-limiting oxidative step of the pentose phosphate pathway?",
       "options": [
-        "Glucose 6-phosphate dehydrogenase",
+        "Glucokinase",
         "Transketolase",
         "Phosphoglucomutase",
-        "Glucokinase"
+        "Glucose 6-phosphate dehydrogenase"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Glucose 6-phosphate dehydrogenase catalyses the first oxidative reaction and is regulated by the NADP+/NADPH ratio.",
       "verified": false
     },
@@ -4810,12 +4810,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "NADPH generated by the pentose phosphate pathway helps erythrocytes by maintaining:",
       "options": [
-        "Reduced glutathione",
         "Oxidised glutathione",
         "Methaemoglobin",
-        "Fibrinogen"
+        "Fibrinogen",
+        "Reduced glutathione"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "NADPH supports glutathione reductase in regenerating reduced glutathione, protecting erythrocytes from oxidative injury.",
       "verified": false
     },
@@ -4826,12 +4826,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "The oxidative phase of the pentose phosphate pathway produces:",
       "options": [
-        "Ribulose 5-phosphate, NADPH and CO2",
-        "Ribose 5-phosphate and ATP",
         "Pyruvate and NADH",
-        "Acetyl-CoA and FADH2"
+        "Ribulose 5-phosphate, NADPH and CO2",
+        "Acetyl-CoA and FADH2",
+        "Ribose 5-phosphate and ATP"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The oxidative phase converts glucose 6-phosphate to ribulose 5-phosphate, generating two NADPH and releasing carbon dioxide.",
       "verified": false
     },
@@ -4842,12 +4842,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "Which enzyme transfers two-carbon units in the non-oxidative phase of the pentose phosphate pathway?",
       "options": [
-        "Transketolase",
+        "6-phosphogluconate dehydrogenase",
         "Transaldolase",
-        "Glucose 6-phosphate dehydrogenase",
-        "6-phosphogluconate dehydrogenase"
+        "Transketolase",
+        "Glucose 6-phosphate dehydrogenase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Transketolase transfers two-carbon fragments and requires thiamine pyrophosphate.",
       "verified": false
     },
@@ -4874,12 +4874,12 @@
       "sub": "Pentose phosphate pathway",
       "q": "A deficiency of glucose 6-phosphate dehydrogenase makes erythrocytes vulnerable to:",
       "options": [
-        "Oxidative haemolysis",
-        "Iron overload",
         "Megaloblastic change",
-        "Reduced osmotic fragility"
+        "Reduced osmotic fragility",
+        "Oxidative haemolysis",
+        "Iron overload"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Reduced NADPH generation impairs glutathione recycling and increases susceptibility to oxidative haemolysis.",
       "verified": false
     },
@@ -4890,12 +4890,12 @@
       "sub": "Fructose metabolism",
       "q": "In the liver, fructose is phosphorylated to fructose 1-phosphate by:",
       "options": [
+        "Aldolase B",
         "Fructokinase",
         "Hexokinase",
-        "Glucokinase",
-        "Aldolase B"
+        "Glucokinase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Hepatic fructokinase converts fructose to fructose 1-phosphate using ATP.",
       "verified": false
     },
@@ -4906,12 +4906,12 @@
       "sub": "Fructose metabolism",
       "q": "Hereditary fructose intolerance is caused by deficiency of:",
       "options": [
-        "Aldolase B",
         "Fructokinase",
         "Hexokinase",
-        "Fructose 1,6-bisphosphatase"
+        "Fructose 1,6-bisphosphatase",
+        "Aldolase B"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Aldolase B deficiency causes accumulation of fructose 1-phosphate after fructose ingestion, trapping phosphate and impairing glucose production.",
       "verified": false
     },
@@ -4923,9 +4923,9 @@
       "q": "Essential fructosuria results from deficiency of:",
       "options": [
         "Fructokinase",
-        "Aldolase B",
         "Galactokinase",
-        "Lactase"
+        "Lactase",
+        "Aldolase B"
       ],
       "answer": 0,
       "explain": "Fructokinase deficiency causes benign essential fructosuria because fructose is not efficiently phosphorylated in the liver.",
@@ -4938,12 +4938,12 @@
       "sub": "Galactose metabolism",
       "q": "The first phosphorylation step in hepatic galactose metabolism is catalysed by:",
       "options": [
+        "Aldolase B",
         "Galactokinase",
         "Galactose 1-phosphate uridyltransferase",
-        "UDP-galactose 4-epimerase",
-        "Aldolase B"
+        "UDP-galactose 4-epimerase"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Galactokinase converts galactose to galactose 1-phosphate.",
       "verified": false
     },
@@ -4954,12 +4954,12 @@
       "sub": "Galactose metabolism",
       "q": "Classic galactosaemia is most commonly caused by deficiency of:",
       "options": [
-        "Galactose 1-phosphate uridyltransferase",
         "Galactokinase",
         "Lactase",
-        "Glucose 6-phosphatase"
+        "Glucose 6-phosphatase",
+        "Galactose 1-phosphate uridyltransferase"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Classic galactosaemia results from GALT deficiency, causing accumulation of galactose 1-phosphate and related metabolites.",
       "verified": false
     },
@@ -4970,12 +4970,12 @@
       "sub": "Galactose metabolism",
       "q": "Which enzyme converts UDP-galactose to UDP-glucose?",
       "options": [
-        "UDP-galactose 4-epimerase",
-        "Galactokinase",
         "Aldolase B",
-        "Galactose 1-phosphate uridyltransferase"
+        "Galactose 1-phosphate uridyltransferase",
+        "UDP-galactose 4-epimerase",
+        "Galactokinase"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "UDP-galactose 4-epimerase interconverts UDP-galactose and UDP-glucose.",
       "verified": false
     },
@@ -4987,9 +4987,9 @@
       "q": "Which hormone favours hepatic glycolysis in the fed state by increasing fructose 2,6-bisphosphate?",
       "options": [
         "Insulin",
+        "Growth hormone",
         "Glucagon",
-        "Cortisol",
-        "Growth hormone"
+        "Cortisol"
       ],
       "answer": 0,
       "explain": "Insulin favours the kinase activity of the bifunctional PFK-2/FBPase-2 enzyme, increasing fructose 2,6-bisphosphate and stimulating PFK-1.",
@@ -5003,11 +5003,11 @@
       "q": "During fasting, glucagon reduces hepatic glycolysis in part by:",
       "options": [
         "Increasing fructose 2,6-bisphosphate",
-        "Reducing fructose 2,6-bisphosphate",
         "Activating hepatic glucokinase",
-        "Increasing insulin secretion"
+        "Increasing insulin secretion",
+        "Reducing fructose 2,6-bisphosphate"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Glucagon signalling favours the phosphatase activity of PFK-2/FBPase-2 in liver, lowering fructose 2,6-bisphosphate and reducing PFK-1 activity.",
       "verified": false
     },
@@ -5018,12 +5018,12 @@
       "sub": "Glycolytic regulation",
       "q": "Which metabolite inhibits phosphofructokinase-1 when cellular energy is abundant?",
       "options": [
-        "ATP",
-        "AMP",
         "Fructose 2,6-bisphosphate",
-        "ADP"
+        "ADP",
+        "ATP",
+        "AMP"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "High ATP allosterically inhibits PFK-1, signalling that cellular energy supply is adequate.",
       "verified": false
     },
@@ -5034,12 +5034,12 @@
       "sub": "Glycolytic regulation",
       "q": "Which metabolite inhibits hepatic fructose 1,6-bisphosphatase and thereby favours glycolysis?",
       "options": [
+        "Glucose 1-phosphate",
         "Fructose 2,6-bisphosphate",
         "Citrate",
-        "Acetyl-CoA",
-        "Glucose 1-phosphate"
+        "Acetyl-CoA"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Fructose 2,6-bisphosphate inhibits fructose 1,6-bisphosphatase while activating PFK-1, coordinating opposing pathways.",
       "verified": false
     }
