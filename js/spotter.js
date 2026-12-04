@@ -2,7 +2,7 @@
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
   var LETTERS = ["A", "B", "C", "D"];
-  var S = { view: "setup", sel: null, n: 10, secs: 45, bell: true, run: null, timer: null, note: "" };
+  var S = { view: "setup", sel: null, n: 10, customN: false, secs: 45, bell: true, run: null, timer: null, note: "" };
 
   function pool() { return DX.questions.filter(function (q) { return q.image && q.options && q.options.length === 4 && typeof q.answer === "number"; }); }
   function topicName(id) { var t = DX.topicById && DX.topicById[id]; return t ? t.name : id; }
@@ -43,17 +43,19 @@
       '<p class="lede">A run of stations. Each shows an image and its linked question or questions for a fixed time, then moves on by itself. You cannot go back, like the real exam.</p></header>' +
       '<section class="section stack"><div class="field"><div class="row tight" style="align-items:center;justify-content:space-between"><span class="label">Stations from</span><span class="row tight"><button class="btn ghost small" data-act="selall">Select all</button><button class="btn ghost small" data-act="selnone">Clear</button></span></div>' + areas +
       '<p class="hint">' + nTop + ' topic' + (nTop === 1 ? "" : "s") + ' selected · ' + avail + ' station' + (avail === 1 ? "" : "s") + '. Numbers beside each topic are stations. More subjects appear here as they get pictures.</p></div>' +
-      '<div class="field"><span class="label">Stations</span>' + seg("Stations", "n", [5, 10, 15, 20, 30], S.n, "") + '</div>' +
+      '<div class="field"><span class="label">Stations</span>' + seg("Stations", "n", [5, 10, 15, 20, 30], S.customN ? 0 : S.n, "") + '<label class="label" for="sp-custom-n">Or enter an exact number</label><input id="sp-custom-n" type="number" min="1" max="' + avail + '" step="1" inputmode="numeric" placeholder="Up to ' + avail + '" value="' + (S.customN ? esc(String(S.n)) : '') + '"><p class="hint">Choose any whole number from 1 to ' + avail + ' available stations.</p></div>' +
       '<div class="field"><span class="label">Seconds per station</span>' + seg("Seconds", "secs", [15, 20, 30, 5, 60], S.secs, " s") + '</div>' +
       '<div class="field"><button class="chip toggle" data-act="bell" aria-pressed="' + S.bell + '">\uD83D\uDD14 Bell at each station change</button><p class="hint">The bell only sounds if Sound is on in the top bar.</p></div>' +
       (avail && avail < S.n ? '<p class="hint">Only ' + avail + ' station' + (avail === 1 ? "" : "s") + ' selected, so the run will have ' + avail + ' station' + (avail === 1 ? "" : "s") + '.</p>' : "") +
       (S.note ? '<p class="note bad" role="status">' + esc(S.note) + '</p>' : "") +
-      '<div class="row"><button class="btn primary" data-act="start"' + (avail ? "" : " disabled") + '>' + (avail ? 'Start ' + n + ' station' + (n === 1 ? "" : "s") + ' · about ' + Math.ceil(n * S.secs / 60) + ' min' : "Tick at least one topic") + '</button></div></section></div>';
+      '<div class="row"><button class="btn primary" data-act="start"' + (!avail || (S.customN && (!Number.isInteger(Number(S.n)) || Number(S.n) < 1 || Number(S.n) > avail)) ? " disabled" : "") + '>' + (avail ? 'Start ' + (S.customN ? S.n : n) + ' station' + ((S.customN ? Number(S.n) : n) === 1 ? "" : "s") + ' · about ' + Math.ceil((S.customN ? Number(S.n) : n) * S.secs / 60) + ' min' : "Tick at least one topic") + '</button></div></section></div>';
   }
 
   function start() {
     var list = pool().filter(function (q) { return S.sel && S.sel[q.topic]; });
-    var grouped = byStation(list), keys = DX.shuffle(grouped.keys).slice(0, S.n);
+    var grouped = byStation(list), requested = S.customN ? Number(S.n) : Math.min(Number(S.n) || 10, grouped.keys.length);
+    if (!Number.isInteger(requested) || requested < 1 || requested > grouped.keys.length) { S.note = "Choose a number within the available stations."; paint(); return; }
+    var keys = DX.shuffle(grouped.keys).slice(0, requested);
     if (!keys.length) { S.note = "Tick at least one topic."; paint(); return; }
     var items = keys.map(function (k) {
       var qs = grouped.map[k];
@@ -127,7 +129,7 @@
   function onClick(e) {
     var b = e.target.closest ? e.target.closest("[data-act]") : null; if (!b) return;
     var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
-    if (a === "n") { S.n = Number(v); paint(); }
+    if (a === "n") { S.n = Number(v); S.customN = false; paint(); }
     else if (a === "tp") { var id = b.getAttribute("data-id"); S.sel[id] = !S.sel[id]; paint(); }
     else if (a === "ar") { var ar = b.getAttribute("data-id"), ts = Object.keys(S.sel).filter(function (t) { return (DX.topicById[t] || {}).area === ar; }), on = ts.every(function (t) { return S.sel[t]; }); ts.forEach(function (t) { S.sel[t] = !on; }); paint(); }
     else if (a === "selall") { Object.keys(S.sel).forEach(function (t) { S.sel[t] = true; }); paint(); }
@@ -141,7 +143,14 @@
     else if (a === "skip") { if (window.confirm("Skip the rest of this station and move on? Any unanswered questions here will remain unanswered.")) next(); }
     else if (a === "quit") { stop(); S.run = null; S.view = "setup"; paint(); }
   }
-  function onInput() { }
+  function onInput(e) {
+    if (!e.target || e.target.id !== "sp-custom-n") return;
+    S.n = e.target.value; S.customN = true;
+    var available = byStation(pool().filter(function (q) { return S.sel && S.sel[q.topic]; })).keys.length;
+    var n = Number(S.n), valid = /^\\d+$/.test(String(S.n)) && Number.isInteger(n) && n >= 1 && n <= available;
+    var button = app && app.querySelector('[data-act="start"]');
+    if (button) { button.disabled = !valid; button.textContent = valid ? "Start " + n + " stations · about " + Math.ceil(n * S.secs / 60) + " min" : "Enter 1–" + available + " stations"; }
+  }
   function onKey(e) {
     if (S.view !== "run" || !S.run || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = LETTERS.indexOf(String(e.key).toUpperCase()); if (k < 0) return;
