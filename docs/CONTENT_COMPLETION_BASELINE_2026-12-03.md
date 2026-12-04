@@ -844,3 +844,16 @@ The 96-slide 11. IMMUNOLOGY_084103(1).pptx presentation was also mapped to the e
 - MCQ answer positions were balanced across A–D (5 each). Distractors are designed to be plausible, and explanations teach the underlying physiology and immunological mechanisms.
 - Structural checks confirmed unique IDs, four options per MCQ, valid answer indices, explanations and open-answer companions; terminology names are unique within the topic bank; T/F sets contain four independently explained statements each.
 - New content remains verified:false / draft-unverified pending academic review. No new topic ID or manifest registration was required. Full application regression tests and independent academic verification were not run.
+
+
+## Smooth and cardiac muscle contraction — Physiology — 5 December 2026
+
+Processed **08. SMOOTH AND CARDIAC MUSCLE CONTRACTION.pptx** (20-slide Physiology presentation). Content was mapped to the existing `phys-muscle` and `pc-cardiac-muscle-and-the-cardiac-cycle` topic IDs. Smooth-muscle coverage includes cell structure, unitary and multi-unit organisation, calcium-calmodulin signalling, MLCK-mediated myosin phosphorylation, latch-bridge maintenance, relaxation by myosin light-chain phosphatase, autonomic varicosities, hormonal and local regulation, nitric oxide, stretch responses and plasticity. Cardiac-muscle coverage includes sarcomeric structure, intercalated discs, desmosomes, gap junctions, L-type calcium entry, ryanodine receptor activation and calcium-induced calcium release. The final slide is a closing meme and contains no examinable physiology content.
+
+- Added **15 MCQs** to `phys-muscle` (IDs `mus-119`–`mus-133`); topic total: **133 MCQs**.
+- Added **10 MCQs** to `pc-cardiac-muscle-and-the-cardiac-cycle` (IDs `pc-cardiac-muscle-and-the-cardiac-cycle-052`–`061`); topic total: **61 MCQs**.
+- Added **5 terminology prompts** to the smooth-muscle term bank (topic total: **25**) and **3 terminology prompts** to the cardiac-muscle term bank (topic total: **15**).
+- Added **5 T/F stems** with **20 independently marked statements** to `tf-core-expansion`: three smooth-muscle sets and two cardiac-muscle sets. Each stem contains four statements with individual explanations and varied answer distributions.
+- MCQ answer positions were balanced across A–D within each topic batch. All new content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application regression tests and independent academic verification were not run.
+
+**Source boundary:** Questions were kept within the presentation's stated scope. More detailed clinical electrophysiology, cardiac-cycle interpretation and additional calcium-handling mechanisms not developed in the slides were not treated as source-derived content.
