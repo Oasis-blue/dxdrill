@@ -8,8 +8,13 @@
      actually visible area, including when browser chrome or the keyboard moves. */
   function syncMobileViewport() {
     var vv = window.visualViewport;
-    var gap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0;
-    document.documentElement.style.setProperty("--dx-vv-bottom-gap", gap.toFixed(2) + "px");
+    var root = document.documentElement;
+    var leftGap = vv ? Math.max(0, vv.offsetLeft) : 0;
+    var rightGap = vv ? Math.max(0, window.innerWidth - (vv.offsetLeft + vv.width)) : 0;
+    var bottomGap = vv ? Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) : 0;
+    root.style.setProperty("--dx-vv-left-gap", leftGap.toFixed(2) + "px");
+    root.style.setProperty("--dx-vv-right-gap", rightGap.toFixed(2) + "px");
+    root.style.setProperty("--dx-vv-bottom-gap", bottomGap.toFixed(2) + "px");
   }
   syncMobileViewport();
   if (window.visualViewport) {
