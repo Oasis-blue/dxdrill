@@ -115,6 +115,10 @@ test("competition edit validates the live datetime-local values before updating"
   assert.match(comps, /closeMs <= openMs/);
   assert.match(comps, /new Date\(openMs\)\.toISOString\(\)/);
   assert.match(comps, /new Date\(closeMs\)\.toISOString\(\)/);
+  assert.match(comps, /var name = String\(field\("cf-name", ef\["cf-name"\] \|\| ""\)\)\.trim\(\)/);
+  assert.match(comps, /p_name: name/);
+  assert.match(comps, /var poolInputs = document\.querySelectorAll\("\[data-pool-choice\]:checked"\)/);
+  assert.match(comps, /var reviewEl = document\.getElementById\("cf-review-open"\)/);
 });
 
 
