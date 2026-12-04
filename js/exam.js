@@ -394,7 +394,7 @@
     } else if (e.target.id === 'exam-custom-count') {
       E.config.count = e.target.value;
       saveConfig();
-      var max = selectedPool(E.config).length, n = Number(E.config.count), valid = /^\\d+$/.test(String(E.config.count)) && Number.isInteger(n) && n >= 1 && n <= max;
+      var max = selectedPool(E.config).length, n = Number(E.config.count), valid = /^\d+$/.test(String(E.config.count)) && Number.isInteger(n) && n >= 1 && n <= max;
       var begin = app && app.querySelector('[data-exam="start"]');
       if (begin) begin.disabled = !valid || !max;
       var summary = app && app.querySelector('.exam-config-summary');
