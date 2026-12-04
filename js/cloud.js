@@ -206,7 +206,7 @@
   }
   function analyticsHtml() {
     var A = C.analytics, d = A.data || {}, days = d.daily || [], topics = d.topics || [];
-    if (!A.loaded || A.loading) return '<h3>Learning trends</h3><p class="muted">Loading your 14-day learning trends…</p>';
+    if (!A.loaded || A.loading) return '<h3>Learning trends</h3>' + DX.loadingHtml("Loading learning trends", "Summarising your recent study activity…", 2);
     if (A.error) return '<h3>Learning trends</h3><p class="hint">' + esc(A.error) + '</p>';
     var max = days.reduce(function (m, x) { return Math.max(m, Number(x.responses || 0)); }, 0) || 1;
     var bars = days.map(function (x) {
@@ -238,7 +238,7 @@
     var mcqSyncNote = (pendingMCQ.length || C.mcqSync.error) ? '<div class="note '+(C.mcqSync.error ? 'bad' : '')+'" role="status"><b>' + pendingMCQ.length + ' MCQ attempts waiting to sync</b><p class="hint">These attempts are retained on this device and have not yet been confirmed as synced to your account.</p>' + (C.mcqSync.error ? '<p class="hint">Sync issue: ' + esc(C.mcqSync.error) + '</p>' : '') + '<button class="btn small" data-act="mcq-sync-retry"' + (C.mcqSync.syncing ? ' disabled' : '') + '>' + (C.mcqSync.syncing ? 'Syncing…' : 'Retry MCQ sync') + '</button></div>' : '';
     var pendingTF = tfQueue(), pendingStatements = pendingTF.reduce(function (n, x) { return n + (Number(x.answered_count) || 0); }, 0);
     var tfSyncNote = (pendingTF.length || C.tfSync.error) ? '<div class="note '+(C.tfSync.error ? 'bad' : '')+'" role="status"><b>' + pendingStatements + ' T/F statements waiting to sync</b><p class="hint">These attempts are retained on this device and have not yet been confirmed as synced to your account.</p>' + (C.tfSync.error ? '<p class="hint">Sync issue: ' + esc(C.tfSync.error) + '</p>' + (C.tfSync.lastError ? '<p class="hint"><b>Technical detail:</b> ' + esc(C.tfSync.lastError) + '</p>' : '') : '') + '<button class="btn small" data-act="tf-sync-retry"' + (C.tfSync.syncing ? ' disabled' : '') + '>' + (C.tfSync.syncing ? 'Syncing…' : 'Retry T/F sync') + '</button></div>' : '';
-    if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2>' + mcqSyncNote + tfSyncNote + '<p class="muted">Loading your synced MCQ and True/False activity…</p></section>';
+    if (!S.loaded || S.loading) return '<section class="section stack"><h2>Your learning progress</h2>' + mcqSyncNote + tfSyncNote + DX.loadingHtml("Loading your learning progress", "Combining your synced MCQ and True/False activity…", 3) + '</section>';
     if (S.error) return '<section class="section stack"><h2>Your learning progress</h2>' + mcqSyncNote + tfSyncNote + '<p class="hint">' + esc(S.error) + '</p>' +
       (S.errorCode ? '<p class="hint">Reference: <b>' + esc(S.errorCode) + '</b></p>' : '') +
       (C.profile && C.profile.is_admin && S.technical ? '<p class="hint"><b>Admin diagnostic:</b> ' + esc(S.technical) + '</p>' : '') +
@@ -614,7 +614,7 @@
     var criticalCount = R.rows.filter(function (x) { return x.severity === "critical"; }).length;
     var highCount = R.rows.filter(function (x) { return x.severity === "high"; }).length;
     var head = errorAnalyticsHtml() + errorCodeDirectoryHtml() + '<section class="section stack" id="admin-errors"><h2>Admin: error reports</h2><p class="hint">' + R.rows.length + ' reports loaded · ' + criticalCount + ' critical · ' + highCount + ' high</p><p class="hint">Student reports and automatically captured diagnostics. Reference codes can be searched in this list. Reports exclude passwords and exam answers.</p><div class="row tight"><button class="btn small' + (R.status === "open" ? " primary" : "") + '" data-act="err-filter" data-v="open">Open</button><button class="btn small' + (R.status === "investigating" ? " primary" : "") + '" data-act="err-filter" data-v="investigating">Investigating</button><button class="btn small' + (R.status === "resolved" ? " primary" : "") + '" data-act="err-filter" data-v="resolved">Resolved</button><button class="btn small' + (R.status === "all" ? " primary" : "") + '" data-act="err-filter" data-v="all">All</button><button class="btn ghost small" data-act="err-refresh">Refresh</button></div><div class="field"><label class="label" for="err-search">Find a reference code or module</label><input id="err-search" type="search" value="' + esc(R.search) + '" maxlength="80" placeholder="e.g. EXAM-LOAD-001"></div><button class="btn small" data-act="err-search">Search reports</button>';
-    if (!R.loaded) return head + '<p class="muted">Loading error reports…</p></section>';
+    if (!R.loaded) return head + DX.loadingHtml("Loading error reports", "Retrieving recent reports for review…", 3) + '</section>';
     if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
     var visible = R.rows.filter(function (x) { var q = R.search.toLowerCase(); return !q || [x.reference_code,x.module,x.user_message,x.description].join(" ").toLowerCase().indexOf(q) >= 0; });
     if (!visible.length) return head + '<p class="muted">No matching reports in this view.</p></section>';
@@ -649,7 +649,7 @@
   function reportsAdminHtml() {
     var R = C.reports;
     var head = '<section class="section stack" id="admin-reports"><h2>Admin: reported questions</h2><p class="hint">Open reports, most reported first. Fix the question in its JSON file, then mark it resolved.</p>';
-    if (!R.loaded) return head + '<p class="muted">Loading…</p></section>';
+    if (!R.loaded) return head + DX.loadingHtml("Loading reported questions", "Collecting open reports from students…", 3) + '</section>';
     if (R.error) return head + '<p class="note bad">' + esc(R.error) + '</p></section>';
     if (!R.rows.length) return head + '<p class="muted">No open reports.</p></section>';
     var by = Object.create(null), order = [];
@@ -691,7 +691,7 @@
       '<div class="field"><label class="label" for="ms-class">Class</label><select id="ms-class"><option value="">All classes</option>' + DX.curriculum.classes.map(function (k) {
         return '<option value="' + k.id + '"' + (M.cls === k.id ? " selected" : "") + '>' + esc(k.label) + '</option>'; }).join("") + '</select></div>' +
       '<button class="btn small primary" data-act="msearch">Search</button></div>';
-    if (!M.loaded) return head + '<p class="muted">Loading…</p></section>';
+    if (!M.loaded) return head + DX.loadingHtml("Loading members", "Retrieving student accounts and class totals…", 3) + '</section>';
     if (M.error) return head + '<p class="note bad">' + esc(M.error) + '</p></section>';
     if (!M.rows.length) return head + '<p class="muted">Nobody matches.</p></section>';
     return head + '<p class="hint">Newest first, up to 50 results. Showing ' + (M.page * pageSize + 1) + '-' + Math.min((M.page + 1) * pageSize, M.rows.length) + '. Search to find someone.</p>' + visibleRows.map(function (m) {
@@ -1123,7 +1123,7 @@
     var tabs='<div class="row tight"><button class="btn small" data-act="board-mode" data-v="points">Practice points</button><button class="btn small" data-act="board-mode" data-v="age">Academic Age</button></div>';
     if(B.mode==="age"){
       var ar=B.academic.map(function(x,i){return '<div class="r'+(i===0?' first':'')+'"><span class="pos">'+(i+1)+'</span><span class="nm">'+esc(x.display_name)+' <span class="muted">· '+esc(classLabel(x.class_id))+' · '+esc(x.age_title)+'</span></span><span class="pt">'+Number(x.academic_age)+(Number(x.academic_age)===1?' yr':' yrs')+'</span></div>';}).join("");
-      return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Academic Age</h1><p class="lede">A separate 2026 ranking based on account tenure and learning activity. It does not change practice points or competition results.</p></header>'+tabs+(B.academicError?'<p class="note bad">'+esc(B.academicError)+'</p>':'')+'<section class="section"><h2>Students</h2><div class="rank">'+(B.academicLoaded?(ar||'<p class="muted">No rankings yet.</p>'):'<p class="muted">Loading Academic Age…</p>')+'</div></section></div>';
+      return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Academic Age</h1><p class="lede">A separate 2026 ranking based on account tenure and learning activity. It does not change practice points or competition results.</p></header>'+tabs+(B.academicError?'<p class="note bad">'+esc(B.academicError)+'</p>':'')+'<section class="section"><h2>Students</h2><div class="rank">'+(B.academicLoaded?(ar||'<p class="muted">No rankings yet.</p>'):DX.loadingHtml("Loading Academic Age", "Calculating the current student ranking…", 3))+'</div></section></div>';
     }
     var periods = [[-1, "Today"], [7, "This week"], [30, "This month"], [0, "All time"]].map(function (p) {
       return '<button class="btn small' + (B.days === p[0] ? " primary" : "") + '" data-act="days" data-v="' + p[0] + '">' + p[1] + '</button>';
@@ -1140,8 +1140,8 @@
     });
     return '<div class="wrap stack"><header><p class="eyebrow">Leaderboards</p><h1>Who is drilling</h1><p class="lede">Each different MCQ answered correctly or True/False stem completed with at least 60% correct earns one point. Repeating a question or stem does not add points.</p></header>' +
       tabs + '<div class="row tight">' + periods + '</div>' + (B.error ? '<p class="note bad">' + esc(B.error) + '</p>' + (B.down ? '<div class="row tight"><button class="btn small" data-act="retry">Try again</button></div>' : "") : "") +
-      '<section class="section"><h2>Classes</h2><p class="hint">Average points per player, so a bigger class has no advantage.</p><div class="rank">' + (B.loaded ? cl : '<p class="muted">Loading…</p>') + '</div></section>' +
-      '<section class="section"><h2>Students</h2><div class="field">' + cls + '</div><div class="rank">' + (B.loaded ? st : '<p class="muted">Loading…</p>') + '</div></section></div>';
+      '<section class="section"><h2>Classes</h2><p class="hint">Average points per player, so a bigger class has no advantage.</p><div class="rank">' + (B.loaded ? cl : DX.loadingHtml("Loading class leaderboard", "Fetching class averages…", 2)) + '</div></section>' +
+      '<section class="section"><h2>Students</h2><div class="field">' + cls + '</div><div class="rank">' + (B.loaded ? st : DX.loadingHtml("Loading student leaderboard", "Fetching student rankings…", 3)) + '</div></section></div>';
   }
   DX.board = {
     render: function (a) { app = a; a.innerHTML = boardView(); if (C.ok && C.user && !C.board.loaded) loadBoard(); },
