@@ -34,5 +34,33 @@ test("competition actions and edit validation surface feedback through toasts", 
 
 test("service worker cache version is bumped for the feedback update", () => {
   const sw = read("sw.js");
-  assert.match(sw, /dxdrill-v15\.80/);
+  assert.match(sw, /dxdrill-v15.81/);
+});
+
+test("study groups surface action results and validation errors as toasts", () => {
+  const js = read("js/study-groups.js");
+  assert.match(js, /function notify\(message, kind\)/);
+  assert.match(js, /notify\(state\.message\)/);
+  assert.match(js, /notify\(state\.error, "error"\)/);
+});
+
+test("poll, debate and admin feature actions surface feedback as toasts", () => {
+  const polls = read("js/polls.js");
+  const debates = read("js/debates.js");
+  const features = read("js/features.js");
+  assert.match(polls, /DX\.toast\(P\.msg, "success"\)/);
+  assert.match(polls, /DX\.toast\(P\.err, "error"\)/);
+  assert.match(debates, /DX\.toast\("Done\.", "success"\)/);
+  assert.match(debates, /DX\.toast\(D\.err, "error"\)/);
+  assert.match(features, /DX\.toast\("Settings saved\.", "success"\)/);
+  assert.match(features, /DX\.toast\(F\.err, "error"\)/);
+});
+
+test("feedback, live rooms and reminder actions surface failures as toasts", () => {
+  const feedback = read("js/feedback.js");
+  const rooms = read("js/rooms.js");
+  const reminders = read("js/reminders.js");
+  assert.match(feedback, /DX\.toast\(K\.err, "error"\)/);
+  assert.match(rooms, /DX\.toast\(R\.err, "error"\)/);
+  assert.match(reminders, /DX\.toast\(R\.error, "error"\)/);
 });
