@@ -6146,6 +6146,258 @@
       "answer": 3,
       "explain": "Malonyl-CoA is produced by acetyl-CoA carboxylase during fatty-acid synthesis and inhibits CPT-I, coordinating synthesis with reduced mitochondrial oxidation.",
       "verified": false
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-309",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "A patient with inflammatory pain is given a selective cyclo-oxygenase-2 inhibitor. Which reaction is most directly reduced?",
+      "options": [
+        "Conversion of arachidonic acid to prostaglandin endoperoxides",
+        "Release of arachidonic acid from membrane phospholipids",
+        "Conversion of leukotriene A4 to leukotriene C4",
+        "Synthesis of phosphatidylinositol 4,5-bisphosphate"
+      ],
+      "answer": 0,
+      "explain": "Cyclo-oxygenase converts arachidonic acid to PGG2 and PGH2, precursors of prostaglandins, prostacyclin and thromboxanes. Phospholipase A2 releases arachidonic acid, whereas leukotrienes arise through the lipoxygenase pathway.",
+      "verified": false,
+      "open": {
+        "q": "A patient with inflammatory pain is given a selective cyclo-oxygenase-2 inhibitor. Which reaction is most directly reduced?",
+        "accept": [
+          "conversion of arachidonic acid to prostaglandin endoperoxides",
+          "COX-mediated synthesis of PGG2 and PGH2"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-310",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "An endothelial cell releases prostacyclin into the circulation. Which effect does this mediator produce?",
+      "options": [
+        "Platelet aggregation and vasoconstriction",
+        "Platelet inhibition and vasodilation",
+        "Platelet activation and bronchoconstriction",
+        "Platelet inhibition and vasoconstriction"
+      ],
+      "answer": 1,
+      "explain": "Prostacyclin (PGI2) is produced mainly by vascular endothelium. It increases platelet cAMP, inhibits platelet aggregation and relaxes vascular smooth muscle, opposing thromboxane A2.",
+      "verified": false,
+      "open": {
+        "q": "An endothelial cell releases prostacyclin into the circulation. Which effect does this mediator produce?",
+        "accept": [
+          "platelet inhibition and vasodilation",
+          "inhibits platelet aggregation and causes vasodilation"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-311",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "A patient with bronchial asthma has increased production of cysteinyl leukotrienes. Which action contributes most directly to airflow obstruction?",
+      "options": [
+        "Relaxation of bronchial smooth muscle",
+        "Inhibition of mucus secretion",
+        "Bronchoconstriction and increased vascular permeability",
+        "Inhibition of eosinophil recruitment"
+      ],
+      "answer": 2,
+      "explain": "LTC4, LTD4 and LTE4 cause potent bronchoconstriction, increase vascular permeability and promote mucus secretion. These effects contribute to airway narrowing in asthma.",
+      "verified": false,
+      "open": {
+        "q": "A patient with bronchial asthma has increased production of cysteinyl leukotrienes. Which action contributes most directly to airflow obstruction?",
+        "accept": [
+          "bronchoconstriction and increased vascular permeability"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-312",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "Which enzyme initiates the conversion of arachidonic acid into leukotrienes?",
+      "options": [
+        "Cyclo-oxygenase-1",
+        "5-lipoxygenase",
+        "Prostaglandin E synthase",
+        "Thromboxane synthase"
+      ],
+      "answer": 1,
+      "explain": "5-Lipoxygenase, assisted by FLAP, converts arachidonic acid to 5-HPETE and then leukotriene A4. The cyclo-oxygenase pathway generates prostaglandins, prostacyclin and thromboxanes.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme initiates the conversion of arachidonic acid into leukotrienes?",
+        "accept": [
+          "5-lipoxygenase",
+          "5-LOX"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-313",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "A patient with rheumatoid arthritis is prescribed a glucocorticoid. Which induced protein contributes to reduced eicosanoid synthesis?",
+      "options": [
+        "Annexin A1 (lipocortin)",
+        "Cyclin-dependent kinase",
+        "Apolipoprotein A-I",
+        "Sterol regulatory element-binding protein"
+      ],
+      "answer": 0,
+      "explain": "Glucocorticoids induce annexin A1, traditionally called lipocortin, which inhibits phospholipase A2 activity and reduces arachidonic acid release. This limits substrate availability for both COX and LOX pathways.",
+      "verified": false,
+      "open": {
+        "q": "A patient with rheumatoid arthritis is prescribed a glucocorticoid. Which induced protein contributes to reduced eicosanoid synthesis?",
+        "accept": [
+          "annexin A1",
+          "lipocortin"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-314",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cholesterol and Lipoprotein Metabolism",
+      "q": "A patient with cholestasis develops steatorrhoea. Which mechanism most directly explains the impaired absorption of dietary lipids?",
+      "options": [
+        "Reduced formation of mixed micelles",
+        "Increased pancreatic lipase secretion",
+        "Enhanced uptake of long-chain fatty acids",
+        "Increased esterification of cholesterol in enterocytes"
+      ],
+      "answer": 0,
+      "explain": "Bile salts emulsify dietary lipids and form mixed micelles that deliver fatty acids, monoacylglycerols, cholesterol and fat-soluble vitamins to the intestinal brush border. Reduced bile salt delivery impairs lipid absorption.",
+      "verified": false,
+      "open": {
+        "q": "A patient with cholestasis develops steatorrhoea. Which mechanism most directly explains the impaired absorption of dietary lipids?",
+        "accept": [
+          "reduced formation of mixed micelles",
+          "impaired mixed micelle formation"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-315",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cholesterol and Lipoprotein Metabolism",
+      "q": "A patient with low sunlight exposure develops reduced intestinal calcium absorption and defective bone mineralisation. Which cholesterol-derived compound is deficient?",
+      "options": [
+        "Cortisol",
+        "Calcitriol",
+        "Aldosterone",
+        "Cholic acid"
+      ],
+      "answer": 1,
+      "explain": "Vitamin D3 is formed in skin from 7-dehydrocholesterol after UVB exposure and is converted in the liver and kidney to calcitriol (1,25-dihydroxyvitamin D). Calcitriol increases intestinal calcium and phosphate absorption.",
+      "verified": false,
+      "open": {
+        "q": "A patient with low sunlight exposure develops reduced intestinal calcium absorption and defective bone mineralisation. Which cholesterol-derived compound is deficient?",
+        "accept": [
+          "calcitriol",
+          "1,25-dihydroxyvitamin D"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-316",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Cholesterol and Lipoprotein Metabolism",
+      "q": "A patient taking a high-intensity statin develops proximal muscle pain and elevated creatine kinase. Reduced synthesis of which cholesterol-pathway product may contribute to impaired mitochondrial ATP production?",
+      "options": [
+        "Coenzyme Q10",
+        "Bile salt",
+        "Calcitriol",
+        "Prostaglandin E2"
+      ],
+      "answer": 0,
+      "explain": "The mevalonate pathway supplies isoprenoid intermediates for coenzyme Q10 synthesis as well as cholesterol. CoQ transfers electrons from Complexes I and II to Complex III; reduced availability may contribute to impaired muscle energy metabolism. Severe muscle injury can progress to rhabdomyolysis.",
+      "verified": false,
+      "open": {
+        "q": "A patient taking a high-intensity statin develops proximal muscle pain and elevated creatine kinase. Reduced synthesis of which cholesterol-pathway product may contribute to impaired mitochondrial ATP production?",
+        "accept": [
+          "coenzyme Q10",
+          "ubiquinone"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-317",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Cholesterol and Lipoprotein Metabolism",
+      "q": "Which reaction is catalysed by the rate-limiting enzyme in the classical pathway of bile acid synthesis?",
+      "options": [
+        "Hydroxylation of cholesterol at carbon 7 alpha",
+        "Reduction of squalene to lanosterol",
+        "Conversion of mevalonate to isopentenyl pyrophosphate",
+        "Esterification of cholesterol with fatty acyl-CoA"
+      ],
+      "answer": 0,
+      "explain": "Cholesterol 7alpha-hydroxylase (CYP7A1) catalyses the initial rate-limiting step in the classical pathway of bile acid synthesis. The primary bile acids include cholic acid and chenodeoxycholic acid.",
+      "verified": false,
+      "open": {
+        "q": "Which reaction is catalysed by the rate-limiting enzyme in the classical pathway of bile acid synthesis?",
+        "accept": [
+          "7alpha-hydroxylation of cholesterol",
+          "CYP7A1"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-318",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "Which eicosanoid is most strongly associated with neutrophil chemotaxis and activation at sites of acute inflammation?",
+      "options": [
+        "Leukotriene B4",
+        "Leukotriene E4",
+        "Thromboxane B2",
+        "Prostacyclin"
+      ],
+      "answer": 0,
+      "explain": "Leukotriene B4 is a potent chemoattractant and activator of neutrophils. Cysteinyl leukotrienes LTC4, LTD4 and LTE4 are more strongly associated with bronchoconstriction and increased vascular permeability.",
+      "verified": false,
+      "open": {
+        "q": "Which eicosanoid is most strongly associated with neutrophil chemotaxis and activation at sites of acute inflammation?",
+        "accept": [
+          "leukotriene B4",
+          "LTB4"
+        ]
+      }
+    },
+    {
+      "id": "bc-metabolism-of-biomolecules-319",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Complex Lipids and Eicosanoids",
+      "q": "Which mediator is synthesised by vascular endothelial cells and acts as a potent inhibitor of platelet aggregation?",
+      "options": [
+        "Thromboxane A2",
+        "Prostacyclin",
+        "Leukotriene B4",
+        "Prostaglandin F2 alpha"
+      ],
+      "answer": 1,
+      "explain": "Prostacyclin (PGI2) is synthesised from PGH2 by prostacyclin synthase in endothelial cells. It increases platelet cAMP, inhibits aggregation and causes vasodilation.",
+      "verified": false,
+      "open": {
+        "q": "Which mediator is synthesised by vascular endothelial cells and acts as a potent inhibitor of platelet aggregation?",
+        "accept": [
+          "prostacyclin",
+          "PGI2"
+        ]
+      }
     }
   ]
 }
