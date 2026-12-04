@@ -6077,7 +6077,7 @@ returns jsonb language plpgsql security definer stable
 set search_path = public, auth, pg_temp
 as $wrapped$
 begin
- if p_year < 2026 or p_year > 2100 then raise exception 'unsupported Wrapped year'; end if;
+ if p_year is null or p_year < 2026 or p_year > 2100 then raise exception 'unsupported Wrapped year'; end if;
  return (with mcq as (
  select a.question_id::text question_id,a.correct,a.created_at,
  coalesce((select k.key from jsonb_each(coalesce(p_map,'{}'::jsonb)) k where k.value ? a.question_id::text limit 1),'Unmapped') topic_id
@@ -6122,14 +6122,14 @@ grant execute on function public.my_wrapped(integer,jsonb) to authenticated;
 comment on function public.my_wrapped(integer,jsonb) is 'Private account-scoped annual learning recap for the requested year, including own account creation date.';
 
 -- Admin-selected year, independent of the visibility switch.
-insert into public.site_settings (key,val) values ('wrapped_year',2026)
+insert into public.site_settings (key,val) values ('wrapped_year',extract(year from now())::int)
 on conflict (key) do nothing;
 
 create or replace function public.wrapped_current_year()
 returns integer language sql security definer stable
 set search_path=public,auth,pg_temp
 as $year$
- select coalesce((select s.val from public.site_settings s where s.key='wrapped_year'),2026)
+ select coalesce((select s.val from public.site_settings s where s.key='wrapped_year'),extract(year from now())::int)
 $year$;
 revoke all on function public.wrapped_current_year() from public;
 grant execute on function public.wrapped_current_year() to anon,authenticated;
