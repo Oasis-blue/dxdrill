@@ -227,7 +227,7 @@
     if (!F.settings.__ok) return "";
     return '<section class="section stack"><h2>Platform settings</h2><p class="hint">Adjust friend-room limits and choose the calendar year used by Annual Wrapped.</p>' +
       SETTINGS.map(function (s) { return '<div class="field"><label class="label" for="st-' + s[0] + '">' + esc(s[1]) + '</label><input type="number" id="st-' + s[0] + '" min="' + (s[0] === "wrapped_year" ? 2026 : 1) + '" max="' + s[2] + '" value="' + esc(F.settings[s[0]]) + '"></div>'; }).join("") +
-      '<div class="row tight"><button class="btn primary" data-act="savesettings"' + (F.busy ? " disabled" : "") + '>Save limits</button></div>' + (F.saved ? '<p class="note" role="status">' + esc(F.saved) + '</p>' : "") + '</section>';
+      '<div class="row tight"><button class="btn primary" data-act="savesettings"' + (F.busy ? " disabled" : "") + '>Save settings</button></div>' + (F.saved ? '<p class="note" role="status">' + esc(F.saved) + '</p>' : "") + '</section>';
   }
   function csvCell(value) {
     var v = value == null ? "" : String(value);
@@ -274,10 +274,11 @@
     if (wtab) { F.tab = wtab.getAttribute("data-v") || "features"; repaint(); return; }
     var sv = e.target.closest ? e.target.closest("[data-act='savesettings']") : null;
     if (sv) {
+      var changes = SETTINGS.map(function (s) { var el = document.getElementById("st-" + s[0]); return { setting: s, value: parseInt(el && el.value, 10) }; });
       F.busy = true; F.saved = ""; F.err = ""; repaint();
-      Promise.all(SETTINGS.map(function (s) { var el = document.getElementById("st-" + s[0]); var v = parseInt(el && el.value, 10); if (!v) return null; return C().sb.rpc("admin_set_setting", { p_key: s[0], p_val: v }).then(function (r) { if (r.error) throw r.error; F.settings[s[0]] = Math.min(v, s[2]); }); }))
+      Promise.all(changes.map(function (x) { var s = x.setting, v = x.value; if (!v) return null; return C().sb.rpc("admin_set_setting", { p_key: s[0], p_val: v }).then(function (r) { if (r.error) throw r.error; F.settings[s[0]] = Math.min(v, s[2]); }); }))
         .then(function () { F.busy = false; F.saved = "Saved."; if (DX.toast) DX.toast("Settings saved.", "success"); repaint(); })
-        .catch(function () { F.busy = false; F.err = "That did not save. Run supabase/update-10.sql first, then try again."; if (DX.toast) DX.toast(F.err, "error"); repaint(); });
+        .catch(function () { F.busy = false; F.err = "Settings were not saved. Check the values and make sure the required database updates have been applied."; if (DX.toast) DX.toast(F.err, "error"); repaint(); });
       return;
     }
     var reviewBtn = e.target.closest ? e.target.closest("[data-act='review-question']") : null;
