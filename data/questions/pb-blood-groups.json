@@ -556,12 +556,12 @@
       "sub": "ABO blood groups",
       "q": "A person with group B blood normally has which ABO antigen-antibody pattern?",
       "options": [
-        "A antigen on erythrocytes and anti-B in plasma",
         "B antigen on erythrocytes and anti-A in plasma",
+        "A antigen on erythrocytes and anti-B in plasma",
         "Both A and B antigens with no antibodies",
         "No A or B antigens with anti-A and anti-B"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Group B erythrocytes express B antigen, while plasma normally contains naturally occurring anti-A antibodies. ABO compatibility is essential before red-cell transfusion.",
       "verified": false,
       "reviewStatus": "draft-unverified",
@@ -580,11 +580,11 @@
       "q": "Which ABO group has both A and B antigens on erythrocytes and normally lacks anti-A and anti-B antibodies in plasma?",
       "options": [
         "A",
-        "B",
         "AB",
+        "B",
         "O"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Group AB red cells express both A and B antigens. Individuals generally lack the corresponding naturally occurring anti-A and anti-B antibodies.",
       "verified": false,
       "reviewStatus": "draft-unverified",
@@ -603,11 +603,11 @@
       "q": "An Rh D-negative individual receives D-positive red cells for the first time. What is the principal immunological risk?",
       "options": [
         "Immediate naturally occurring anti-D IgM haemolysis in every case",
-        "Sensitisation with subsequent formation of anti-D antibodies",
         "Loss of ABO antigens from recipient cells",
+        "Sensitisation with subsequent formation of anti-D antibodies",
         "Suppression of erythropoiesis by donor platelets"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Anti-D is not usually naturally occurring. Exposure to D-positive red cells can sensitise an Rh-negative recipient, leading to anti-D formation and risk during subsequent exposure.",
       "verified": false,
       "reviewStatus": "draft-unverified",
@@ -626,11 +626,11 @@
       "q": "Which procedure tests compatibility between donor red cells and recipient plasma before transfusion?",
       "options": [
         "Bleeding time",
-        "Crossmatching",
         "Erythrocyte sedimentation rate",
-        "Reticulocyte count"
+        "Reticulocyte count",
+        "Crossmatching"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Crossmatching detects clinically significant incompatibility between donor red-cell antigens and recipient antibodies. It complements ABO and Rh typing.",
       "verified": false,
       "reviewStatus": "draft-unverified",
