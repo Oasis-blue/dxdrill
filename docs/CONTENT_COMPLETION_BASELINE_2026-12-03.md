@@ -773,3 +773,14 @@ Expanded the existing `gr-lower-limb` topic using Prof. Akinlolu's 47-page *Upda
 Coverage added includes hip bone development and surface landmarks, avulsion fractures, coxa vara/valga, tibial nutrient artery injury, femoral nerve and anterior thigh muscles, fascia lata and iliotibial tract, gluteal muscle testing and gait, Trendelenburg mechanism, hip joint labrum and capsular ligaments, articular nerve supply, retinacular blood supply and radiographic Shenton line.
 
 The source's diagrams were also inspected: page 40 illustrates gluteus maximus testing and Trendelenburg pelvic drop; page 41 shows abductor testing; pages 42–43 depict the hip joint, capsule and ligaments; page 44 maps hip movements, articular innervation and femoral-head vessels; page 45 illustrates capsular winding in extension and radiographic hip reference lines.
+
+
+## Upper-limb osteology expansion — 4 December 2026
+
+Processed **03. FUHSO Osteology of the upper and lower limbs.pptx** (110-slide presentation). The upper-limb content was mapped to the existing `gr-upper-limb` topic; no new topic ID was created. The pass covered clavicle, scapula, humerus, radius, ulna, carpal bones, metacarpals, phalanges, ossification and clinical fracture patterns. Relevant slide diagrams and clinical summary slides were considered alongside extracted slide text.
+
+- Added **35 MCQs** (IDs `gr-upper-limb-329`–`gr-upper-limb-363`); topic total: **363 MCQs**.
+- Added **20 terms** to `terms-gr-upper-limb.json`; topic total: **105 terms**.
+- Added **5 true/false sets** with **23 statements** to `tf-core-expansion.json`. Each set contains 4–5 statements; truth-value distributions vary.
+- All generated questions and T/F sets remain `verified: false` / `draft-unverified` pending academic review.
+- Structural checks passed for unique IDs, four MCQ options, valid answer indices, explanations, T/F set lengths and statement explanations. Full application tests and independent academic verification were not run.
