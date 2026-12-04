@@ -84,6 +84,201 @@
         "amino acid",
         "electrophoresis"
       ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Water and ionisation",
+      "term": "Ion product of water",
+      "clues": [
+        "The product of hydrogen ion and hydroxide ion concentrations in aqueous solution.",
+        "At 25°C its value is approximately 1.0 × 10−14 M2.",
+        "It relates hydrogen ion concentration to hydroxide ion concentration."
+      ],
+      "forbidden": [
+        "Kw",
+        "pH",
+        "hydroxide"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Water and ionisation",
+      "term": "pH",
+      "clues": [
+        "A logarithmic measure defined as the negative base-10 logarithm of hydrogen ion concentration.",
+        "A one-unit decrease represents a tenfold increase in hydrogen ion concentration.",
+        "It describes the acidity or alkalinity of aqueous solutions."
+      ],
+      "forbidden": [
+        "hydrogen ion",
+        "acid",
+        "logarithm"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Weak acids and bases",
+      "term": "Acid dissociation constant",
+      "clues": [
+        "An equilibrium constant describing dissociation of a weak acid into a proton and conjugate base.",
+        "A larger value indicates greater acid dissociation and acid strength.",
+        "Its negative logarithm is a common measure of acid strength."
+      ],
+      "forbidden": [
+        "Ka",
+        "pKa",
+        "weak acid"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Weak acids and bases",
+      "term": "pKa",
+      "clues": [
+        "The negative base-10 logarithm of the acid dissociation constant.",
+        "A lower value generally indicates a stronger acid.",
+        "At this pH, weak acid and conjugate base are present at equal concentrations."
+      ],
+      "forbidden": [
+        "Ka",
+        "acid strength",
+        "midpoint"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Weak acids and bases",
+      "term": "Conjugate acid-base pair",
+      "clues": [
+        "Two chemical species that differ by one proton.",
+        "The acid donates a proton to form its conjugate base; the base accepts one to form its conjugate acid.",
+        "Both members are present in a weak-acid buffer."
+      ],
+      "forbidden": [
+        "proton donor",
+        "proton acceptor",
+        "buffer"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Titration and buffering",
+      "term": "Henderson-Hasselbalch equation",
+      "clues": [
+        "An equation relating buffer pH to the acid's pKa and the ratio of conjugate base to acid.",
+        "It is written as pH = pKa + log([A−]/[HA]).",
+        "It can calculate pH, pKa or the ratio of buffer components."
+      ],
+      "forbidden": [
+        "pH",
+        "pKa",
+        "buffer"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Buffer systems",
+      "term": "Buffer",
+      "clues": [
+        "An aqueous solution that resists substantial pH changes after small additions of strong acid or base.",
+        "It commonly contains a weak acid and its conjugate base.",
+        "Its buffering capacity is greatest when both components are present in similar concentrations."
+      ],
+      "forbidden": [
+        "conjugate base",
+        "weak acid",
+        "pKa"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Buffer systems",
+      "term": "Buffer capacity",
+      "clues": [
+        "A measure of how effectively a solution resists pH change when acid or base is added.",
+        "It is greatest near the pKa when both conjugate forms are abundant.",
+        "The effective range is approximately one pH unit above and below pKa."
+      ],
+      "forbidden": [
+        "buffer",
+        "titration",
+        "pKa"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Physiological buffer systems",
+      "term": "Histidine imidazole group",
+      "clues": [
+        "The ionisable side-chain group of an amino acid found in many proteins.",
+        "Its pKa is approximately 6.0, allowing reversible protonation near physiological pH.",
+        "It contributes to buffering in proteins and biological fluids."
+      ],
+      "forbidden": [
+        "histidine",
+        "protein",
+        "buffer"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Physiological buffer systems",
+      "term": "Bicarbonate buffer system",
+      "clues": [
+        "A major extracellular buffer involving carbonic acid and bicarbonate.",
+        "Its effectiveness near blood pH 7.4 is supported by rapid equilibration with dissolved and gaseous carbon dioxide.",
+        "Pulmonary ventilation regulates its carbon dioxide component."
+      ],
+      "forbidden": [
+        "HCO3−",
+        "CO2",
+        "blood pH"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Physiological buffer systems",
+      "term": "Phosphate buffer system",
+      "clues": [
+        "An intracellular buffer system based on a weak acid and its conjugate base.",
+        "Its pKa is approximately 6.86 in the lecture.",
+        "It contributes to control of cytosolic pH."
+      ],
+      "forbidden": [
+        "phosphate",
+        "cytosol",
+        "buffer"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Water in biochemical reactions",
+      "term": "Hydrolysis",
+      "clues": [
+        "A chemical reaction in which water is used to split a molecule by breaking a bond.",
+        "It is involved in breakdown of proteins, polysaccharides and nucleic acids.",
+        "It is the reverse of condensation."
+      ],
+      "forbidden": [
+        "water",
+        "condensation",
+        "bond cleavage"
+      ]
+    },
+    {
+      "topic": "bc-chemistry-of-biomolecules",
+      "sub": "Water in biochemical reactions",
+      "term": "Condensation reaction",
+      "clues": [
+        "A reaction in which two components join to form a larger molecule with elimination of water.",
+        "It contributes to formation of biological polymers such as proteins and polysaccharides.",
+        "It is the reverse of hydrolysis."
+      ],
+      "forbidden": [
+        "hydrolysis",
+        "water",
+        "polymer"
+      ]
     }
   ]
 }
