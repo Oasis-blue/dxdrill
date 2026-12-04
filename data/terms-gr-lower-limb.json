@@ -1,351 +1,631 @@
 {
- "terms": [
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Osteology of hip and thigh",
-   "term": "Linea aspera",
-   "clues": [
-    "A prominent linear bone marking on the longest bone of the body.",
-    "It serves as a major attachment site for vasti, adductors, and intermuscular septa.",
-    "It is the rough vertical ridge along the posterior shaft of the femur."
-   ],
-   "forbidden": [
-    "femur",
-    "femoral",
-    "posterior",
-    "ridge",
-    "shaft"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Osteology of leg and foot",
-   "term": "Tibial tuberosity",
-   "clues": [
-    "A palpable bony elevation on the anterior lower limb near the knee.",
-    "It transmits quadriceps extension force from a strong ligament.",
-    "It is the anterior proximal tibial prominence where the patellar ligament attaches."
-   ],
-   "forbidden": [
-    "tibia",
-    "patellar",
-    "ligament",
-    "quadriceps",
-    "anterior"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Osteology of leg and foot",
-   "term": "Calcaneus",
-   "clues": [
-    "A large tarsal bone in the hindfoot.",
-    "It supports the talus and forms the posterior pillar of the foot arch.",
-    "It is the heel bone where the calcaneal tendon inserts."
-   ],
-   "forbidden": [
-    "heel",
-    "tarsal",
-    "talus",
-    "achilles",
-    "arch"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Gluteal region",
-   "term": "Trendelenburg sign",
-   "clues": [
-    "A clinical test/sign assessing hip abductor function and pelvic stability.",
-    "It appears when standing on one leg and the opposite hip drops.",
-    "It reflects gluteus medius or minimus weakness on the supporting side."
-   ],
-   "forbidden": [
-    "gluteus",
-    "medius",
-    "pelvis",
-    "abductor",
-    "hip"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Gluteal region",
-   "term": "Sciatic nerve",
-   "clues": [
-    "The largest nerve in the human body.",
-    "It arises from the sacral plexus and divides into tibial and common fibular parts.",
-    "It usually exits below piriformis and supplies posterior thigh, leg, and foot."
-   ],
-   "forbidden": [
-    "piriformis",
-    "tibial",
-    "fibular",
-    "peroneal",
-    "sacral",
-    "nerve"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Anterior thigh and femoral triangle",
-   "term": "Quadriceps femoris",
-   "clues": [
-    "A powerful four-headed muscle group of the anterior thigh.",
-    "Its tendon incorporates the patella and continues as the patellar ligament.",
-    "It is the chief extensor of the knee joint."
-   ],
-   "forbidden": [
-    "rectus",
-    "vastus",
-    "knee",
-    "extend",
-    "patella",
-    "thigh"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Anterior thigh and femoral triangle",
-   "term": "Femoral triangle",
-   "clues": [
-    "A subfascial triangular space in the upper anterior thigh.",
-    "It is bounded by the inguinal ligament, sartorius, and adductor longus.",
-    "It contains the femoral nerve, femoral artery, and femoral vein."
-   ],
-   "forbidden": [
-    "femoral",
-    "inguinal",
-    "sartorius",
-    "adductor",
-    "artery",
-    "vein"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Medial thigh",
-   "term": "Obturator nerve",
-   "clues": [
-    "A major nerve of the lumbar plexus (L2 to L4) entering the medial thigh.",
-    "It passes through the obturator canal to reach its target compartment.",
-    "It innervates most adductor muscles of the thigh."
-   ],
-   "forbidden": [
-    "adductor",
-    "medial",
-    "canal",
-    "foramen",
-    "thigh",
-    "nerve"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Posterior thigh and popliteal fossa",
-   "term": "Popliteal artery",
-   "clues": [
-    "A deep continuation of the main arterial trunk of the lower limb.",
-    "It lies closest to the femur and knee capsule inside a diamond-shaped fossa.",
-    "It arises at the adductor hiatus and divides into anterior and posterior tibial arteries."
-   ],
-   "forbidden": [
-    "popliteal",
-    "femoral",
-    "tibial",
-    "fossa",
-    "artery"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Leg compartments",
-   "term": "Deep fibular nerve",
-   "clues": [
-    "A branch of the common fibular nerve entering the front of the leg.",
-    "It runs with the anterior tibial artery and continues to the first web space.",
-    "It innervates ankle dorsiflexors and toe extensors in the anterior leg."
-   ],
-   "forbidden": [
-    "peroneal",
-    "dorsiflex",
-    "anterior",
-    "tibialis",
-    "leg",
-    "nerve"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Leg compartments",
-   "term": "Foot drop",
-   "clues": [
-    "A gait and posture finding caused by anterior leg muscle weakness.",
-    "The affected foot hangs plantarflexed and catches or drags during swing phase.",
-    "It results from inability to dorsiflex the ankle, often after fibular nerve injury."
-   ],
-   "forbidden": [
-    "dorsiflex",
-    "fibular",
-    "peroneal",
-    "gait",
-    "foot"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Leg compartments",
-   "term": "Soleus",
-   "clues": [
-    "A broad flat muscle in the superficial posterior calf.",
-    "Unlike gastrocnemius, it attaches only to leg bones rather than the femur.",
-    "It joins gastrocnemius at the calcaneal tendon and aids posture and venous return."
-   ],
-   "forbidden": [
-    "gastrocnemius",
-    "calf",
-    "plantarflex",
-    "calcaneal",
-    "muscle"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Foot and arches",
-   "term": "Spring ligament",
-   "clues": [
-    "A strong plantar ligament in the sole of the foot.",
-    "It stretches from the calcaneus to the navicular bone.",
-    "It supports the head of the talus and helps maintain the medial longitudinal arch."
-   ],
-   "forbidden": [
-    "calcaneonavicular",
-    "talus",
-    "navicular",
-    "arch",
-    "ligament"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Foot and arches",
-   "term": "Medial plantar nerve",
-   "clues": [
-    "One of two terminal branches of the tibial nerve in the foot.",
-    "Its motor and sensory pattern resembles the median nerve in the hand.",
-    "It supplies medial sole skin and muscles such as abductor hallucis and FDB."
-   ],
-   "forbidden": [
-    "tibial",
-    "lateral",
-    "plantar",
-    "hallucis",
-    "sole",
-    "nerve"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Joints of lower limb",
-   "term": "Anterior cruciate ligament",
-   "clues": [
-    "An intracapsular ligament inside the knee joint.",
-    "It runs from the anterior tibial intercondylar area toward the lateral femoral condyle.",
-    "It prevents anterior displacement of the tibia on the femur."
-   ],
-   "forbidden": [
-    "acl",
-    "cruciate",
-    "knee",
-    "tibia",
-    "femur",
-    "ligament"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Joints of lower limb",
-   "term": "Popliteus",
-   "clues": [
-    "A short muscle forming the inferior floor of the popliteal fossa.",
-    "Its tendon passes intracapsularly relative to the lateral meniscus.",
-    "It rotates the femur or tibia to unlock the extended knee joint."
-   ],
-   "forbidden": [
-    "unlock",
-    "knee",
-    "rotate",
-    "popliteal",
-    "muscle"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Joints of lower limb",
-   "term": "Iliofemoral ligament",
-   "clues": [
-    "A very strong Y-shaped ligament over the front of the hip joint.",
-    "It attaches from the ilium to the intertrochanteric line of the femur.",
-    "It resists hyperextension of the hip joint during upright standing."
-   ],
-   "forbidden": [
-    "hyperextension",
-    "hip",
-    "femur",
-    "ilium",
-    "ligament"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Vessels and lymphatics",
-   "term": "Great saphenous vein",
-   "clues": [
-    "The longest superficial vein in the human body.",
-    "It passes anterior to the medial malleolus and ascends the medial leg and thigh.",
-    "It pierces the saphenous opening to drain into the femoral vein."
-   ],
-   "forbidden": [
-    "malleolus",
-    "medial",
-    "femoral",
-    "saphenous",
-    "vein"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Vessels and lymphatics",
-   "term": "Profunda femoris artery",
-   "clues": [
-    "A large branch arising from the femoral artery in the femoral triangle.",
-    "It gives off circumflex and perforating branches.",
-    "It is the chief arterial supply to the thigh muscles and femur."
-   ],
-   "forbidden": [
-    "femoral",
-    "thigh",
-    "perforating",
-    "circumflex",
-    "artery"
-   ]
-  },
-  {
-   "topic": "gr-lower-limb",
-   "sub": "Vessels and lymphatics",
-   "term": "Adductor hiatus",
-   "clues": [
-    "An opening in the distal tendinous part of a large medial thigh muscle.",
-    "It connects the adductor canal with the posterior knee region.",
-    "The femoral artery passes through it to become the popliteal artery."
-   ],
-   "forbidden": [
-    "adductor",
-    "magnus",
-    "femoral",
-    "popliteal",
-    "artery"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Osteology of hip and thigh",
+      "term": "Linea aspera",
+      "clues": [
+        "A prominent linear bone marking on the longest bone of the body.",
+        "It serves as a major attachment site for vasti, adductors, and intermuscular septa.",
+        "It is the rough vertical ridge along the posterior shaft of the femur."
+      ],
+      "forbidden": [
+        "femur",
+        "femoral",
+        "posterior",
+        "ridge",
+        "shaft"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Osteology of leg and foot",
+      "term": "Tibial tuberosity",
+      "clues": [
+        "A palpable bony elevation on the anterior lower limb near the knee.",
+        "It transmits quadriceps extension force from a strong ligament.",
+        "It is the anterior proximal tibial prominence where the patellar ligament attaches."
+      ],
+      "forbidden": [
+        "tibia",
+        "patellar",
+        "ligament",
+        "quadriceps",
+        "anterior"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Osteology of leg and foot",
+      "term": "Calcaneus",
+      "clues": [
+        "A large tarsal bone in the hindfoot.",
+        "It supports the talus and forms the posterior pillar of the foot arch.",
+        "It is the heel bone where the calcaneal tendon inserts."
+      ],
+      "forbidden": [
+        "heel",
+        "tarsal",
+        "talus",
+        "achilles",
+        "arch"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Gluteal region",
+      "term": "Trendelenburg sign",
+      "clues": [
+        "A clinical test/sign assessing hip abductor function and pelvic stability.",
+        "It appears when standing on one leg and the opposite hip drops.",
+        "It reflects gluteus medius or minimus weakness on the supporting side."
+      ],
+      "forbidden": [
+        "gluteus",
+        "medius",
+        "pelvis",
+        "abductor",
+        "hip"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Gluteal region",
+      "term": "Sciatic nerve",
+      "clues": [
+        "The largest nerve in the human body.",
+        "It arises from the sacral plexus and divides into tibial and common fibular parts.",
+        "It usually exits below piriformis and supplies posterior thigh, leg, and foot."
+      ],
+      "forbidden": [
+        "piriformis",
+        "tibial",
+        "fibular",
+        "peroneal",
+        "sacral",
+        "nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Anterior thigh and femoral triangle",
+      "term": "Quadriceps femoris",
+      "clues": [
+        "A powerful four-headed muscle group of the anterior thigh.",
+        "Its tendon incorporates the patella and continues as the patellar ligament.",
+        "It is the chief extensor of the knee joint."
+      ],
+      "forbidden": [
+        "rectus",
+        "vastus",
+        "knee",
+        "extend",
+        "patella",
+        "thigh"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Anterior thigh and femoral triangle",
+      "term": "Femoral triangle",
+      "clues": [
+        "A subfascial triangular space in the upper anterior thigh.",
+        "It is bounded by the inguinal ligament, sartorius, and adductor longus.",
+        "It contains the femoral nerve, femoral artery, and femoral vein."
+      ],
+      "forbidden": [
+        "femoral",
+        "inguinal",
+        "sartorius",
+        "adductor",
+        "artery",
+        "vein"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Medial thigh",
+      "term": "Obturator nerve",
+      "clues": [
+        "A major nerve of the lumbar plexus (L2 to L4) entering the medial thigh.",
+        "It passes through the obturator canal to reach its target compartment.",
+        "It innervates most adductor muscles of the thigh."
+      ],
+      "forbidden": [
+        "adductor",
+        "medial",
+        "canal",
+        "foramen",
+        "thigh",
+        "nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Posterior thigh and popliteal fossa",
+      "term": "Popliteal artery",
+      "clues": [
+        "A deep continuation of the main arterial trunk of the lower limb.",
+        "It lies closest to the femur and knee capsule inside a diamond-shaped fossa.",
+        "It arises at the adductor hiatus and divides into anterior and posterior tibial arteries."
+      ],
+      "forbidden": [
+        "popliteal",
+        "femoral",
+        "tibial",
+        "fossa",
+        "artery"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Leg compartments",
+      "term": "Deep fibular nerve",
+      "clues": [
+        "A branch of the common fibular nerve entering the front of the leg.",
+        "It runs with the anterior tibial artery and continues to the first web space.",
+        "It innervates ankle dorsiflexors and toe extensors in the anterior leg."
+      ],
+      "forbidden": [
+        "peroneal",
+        "dorsiflex",
+        "anterior",
+        "tibialis",
+        "leg",
+        "nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Leg compartments",
+      "term": "Foot drop",
+      "clues": [
+        "A gait and posture finding caused by anterior leg muscle weakness.",
+        "The affected foot hangs plantarflexed and catches or drags during swing phase.",
+        "It results from inability to dorsiflex the ankle, often after fibular nerve injury."
+      ],
+      "forbidden": [
+        "dorsiflex",
+        "fibular",
+        "peroneal",
+        "gait",
+        "foot"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Leg compartments",
+      "term": "Soleus",
+      "clues": [
+        "A broad flat muscle in the superficial posterior calf.",
+        "Unlike gastrocnemius, it attaches only to leg bones rather than the femur.",
+        "It joins gastrocnemius at the calcaneal tendon and aids posture and venous return."
+      ],
+      "forbidden": [
+        "gastrocnemius",
+        "calf",
+        "plantarflex",
+        "calcaneal",
+        "muscle"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Foot and arches",
+      "term": "Spring ligament",
+      "clues": [
+        "A strong plantar ligament in the sole of the foot.",
+        "It stretches from the calcaneus to the navicular bone.",
+        "It supports the head of the talus and helps maintain the medial longitudinal arch."
+      ],
+      "forbidden": [
+        "calcaneonavicular",
+        "talus",
+        "navicular",
+        "arch",
+        "ligament"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Foot and arches",
+      "term": "Medial plantar nerve",
+      "clues": [
+        "One of two terminal branches of the tibial nerve in the foot.",
+        "Its motor and sensory pattern resembles the median nerve in the hand.",
+        "It supplies medial sole skin and muscles such as abductor hallucis and FDB."
+      ],
+      "forbidden": [
+        "tibial",
+        "lateral",
+        "plantar",
+        "hallucis",
+        "sole",
+        "nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Joints of lower limb",
+      "term": "Anterior cruciate ligament",
+      "clues": [
+        "An intracapsular ligament inside the knee joint.",
+        "It runs from the anterior tibial intercondylar area toward the lateral femoral condyle.",
+        "It prevents anterior displacement of the tibia on the femur."
+      ],
+      "forbidden": [
+        "acl",
+        "cruciate",
+        "knee",
+        "tibia",
+        "femur",
+        "ligament"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Joints of lower limb",
+      "term": "Popliteus",
+      "clues": [
+        "A short muscle forming the inferior floor of the popliteal fossa.",
+        "Its tendon passes intracapsularly relative to the lateral meniscus.",
+        "It rotates the femur or tibia to unlock the extended knee joint."
+      ],
+      "forbidden": [
+        "unlock",
+        "knee",
+        "rotate",
+        "popliteal",
+        "muscle"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Joints of lower limb",
+      "term": "Iliofemoral ligament",
+      "clues": [
+        "A very strong Y-shaped ligament over the front of the hip joint.",
+        "It attaches from the ilium to the intertrochanteric line of the femur.",
+        "It resists hyperextension of the hip joint during upright standing."
+      ],
+      "forbidden": [
+        "hyperextension",
+        "hip",
+        "femur",
+        "ilium",
+        "ligament"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Vessels and lymphatics",
+      "term": "Great saphenous vein",
+      "clues": [
+        "The longest superficial vein in the human body.",
+        "It passes anterior to the medial malleolus and ascends the medial leg and thigh.",
+        "It pierces the saphenous opening to drain into the femoral vein."
+      ],
+      "forbidden": [
+        "malleolus",
+        "medial",
+        "femoral",
+        "saphenous",
+        "vein"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Vessels and lymphatics",
+      "term": "Profunda femoris artery",
+      "clues": [
+        "A large branch arising from the femoral artery in the femoral triangle.",
+        "It gives off circumflex and perforating branches.",
+        "It is the chief arterial supply to the thigh muscles and femur."
+      ],
+      "forbidden": [
+        "femoral",
+        "thigh",
+        "perforating",
+        "circumflex",
+        "artery"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Vessels and lymphatics",
+      "term": "Adductor hiatus",
+      "clues": [
+        "An opening in the distal tendinous part of a large medial thigh muscle.",
+        "It connects the adductor canal with the posterior knee region.",
+        "The femoral artery passes through it to become the popliteal artery."
+      ],
+      "forbidden": [
+        "adductor",
+        "magnus",
+        "femoral",
+        "popliteal",
+        "artery"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Saphenous nerve",
+      "clues": [
+        "The longest cutaneous branch of the femoral nerve.",
+        "It supplies the medial side of the leg and foot, extending towards the head of the first metatarsal."
+      ],
+      "forbidden": [
+        "sural nerve",
+        "deep fibular nerve",
+        "motor supply"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Sural nerve",
+      "clues": [
+        "A cutaneous nerve formed usually by contributions from tibial and common fibular nerve branches.",
+        "It supplies the posterolateral leg and lateral margin of the foot."
+      ],
+      "forbidden": [
+        "saphenous nerve",
+        "medial foot",
+        "first web space"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Deep fibular nerve",
+      "clues": [
+        "The terminal branch of the common fibular nerve that supplies the anterior compartment of the leg.",
+        "Its characteristic cutaneous territory is the first dorsal web space."
+      ],
+      "forbidden": [
+        "superficial fibular nerve",
+        "lateral compartment",
+        "sole"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Superficial fibular nerve",
+      "clues": [
+        "A terminal branch of the common fibular nerve that supplies the lateral compartment of the leg.",
+        "It supplies most of the dorsum of the foot, apart from the first web space."
+      ],
+      "forbidden": [
+        "deep fibular nerve",
+        "anterior compartment",
+        "sole"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Lateral femoral cutaneous nerve",
+      "clues": [
+        "A sensory branch of the lumbar plexus, usually derived from L2–L3.",
+        "Compression near the inguinal ligament produces meralgia paraesthetica."
+      ],
+      "forbidden": [
+        "femoral nerve",
+        "motor supply",
+        "quadriceps"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Meralgia paraesthetica",
+      "clues": [
+        "A sensory neuropathy caused by compression of the lateral femoral cutaneous nerve.",
+        "It produces burning, tingling or numbness over the anterolateral thigh without motor weakness."
+      ],
+      "forbidden": [
+        "femoral palsy",
+        "quadriceps paralysis",
+        "sciatica"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Superior clunial nerves",
+      "clues": [
+        "Cutaneous branches of posterior rami of upper lumbar spinal nerves, classically L1–L3.",
+        "They supply skin over the superior and central buttock."
+      ],
+      "forbidden": [
+        "sacral plexus",
+        "inferior buttock",
+        "posterior femoral cutaneous nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Middle clunial nerves",
+      "clues": [
+        "Cutaneous branches of posterior sacral rami, classically S1–S3.",
+        "They supply skin over the medial buttock and intergluteal cleft."
+      ],
+      "forbidden": [
+        "lumbar plexus",
+        "superior buttock",
+        "inferior clunial"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Dermatomes and cutaneous innervation",
+      "term": "Inferior clunial nerves",
+      "clues": [
+        "Gluteal cutaneous branches of the posterior femoral cutaneous nerve.",
+        "They supply skin over the inferior part of the buttock."
+      ],
+      "forbidden": [
+        "superior gluteal nerve",
+        "posterior rami",
+        "medial thigh"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Lumbar and sacral plexuses",
+      "term": "Femoral nerve",
+      "clues": [
+        "A major nerve of the lumbar plexus formed from posterior divisions of L2–L4.",
+        "It supplies the anterior thigh compartment and gives rise to the saphenous nerve."
+      ],
+      "forbidden": [
+        "obturator nerve",
+        "sacral plexus",
+        "medial thigh adductors"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Lumbar and sacral plexuses",
+      "term": "Obturator nerve",
+      "clues": [
+        "A nerve of the lumbar plexus formed from anterior divisions of L2–L4.",
+        "It enters the medial thigh through the obturator canal and supplies most adductor muscles."
+      ],
+      "forbidden": [
+        "femoral nerve",
+        "quadriceps",
+        "obturator artery"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Lumbar and sacral plexuses",
+      "term": "Genitofemoral nerve",
+      "clues": [
+        "A lumbar plexus nerve derived from L1–L2 that pierces psoas major.",
+        "It descends on the anterior surface of psoas major and divides into genital and femoral branches."
+      ],
+      "forbidden": [
+        "obturator nerve",
+        "sacral plexus",
+        "posterior thigh"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Gluteal region and nerve supply",
+      "term": "Superior gluteal nerve",
+      "clues": [
+        "A sacral plexus nerve that exits the greater sciatic foramen superior to piriformis.",
+        "It supplies gluteus medius, gluteus minimus and tensor fasciae latae."
+      ],
+      "forbidden": [
+        "gluteus maximus",
+        "inferior to piriformis",
+        "sciatic nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Gluteal region and nerve supply",
+      "term": "Inferior gluteal nerve",
+      "clues": [
+        "A sacral plexus nerve that exits the greater sciatic foramen inferior to piriformis.",
+        "It supplies gluteus maximus, an important extensor of the hip."
+      ],
+      "forbidden": [
+        "gluteus medius",
+        "superior to piriformis",
+        "femoral nerve"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Gluteal region and sciatic nerve",
+      "term": "Sciatic nerve",
+      "clues": [
+        "The largest nerve of the body, arising from the sacral plexus (L4–S3).",
+        "It usually exits the greater sciatic foramen inferior to piriformis and divides into tibial and common fibular nerves."
+      ],
+      "forbidden": [
+        "femoral nerve",
+        "lumbar plexus",
+        "superior to piriformis"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Leg compartments and innervation",
+      "term": "Common fibular nerve",
+      "clues": [
+        "A terminal division of the sciatic nerve that winds around the neck of the fibula.",
+        "Injury may paralyse the anterior and lateral leg compartments and cause foot drop."
+      ],
+      "forbidden": [
+        "tibial nerve",
+        "medial malleolus",
+        "plantarflexion"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Leg compartments and innervation",
+      "term": "Tibial nerve",
+      "clues": [
+        "The larger terminal division of the sciatic nerve, supplying the posterior compartment of the leg.",
+        "It passes through the tarsal tunnel and divides into medial and lateral plantar nerves."
+      ],
+      "forbidden": [
+        "common fibular nerve",
+        "anterior compartment",
+        "first web space"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Ankle and foot nerves",
+      "term": "Medial plantar nerve",
+      "clues": [
+        "The larger terminal branch of the tibial nerve in the foot.",
+        "It supplies the medial sole, medial three and a half toes and four intrinsic muscles."
+      ],
+      "forbidden": [
+        "lateral plantar nerve",
+        "lateral sole",
+        "most intrinsic muscles"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Ankle and foot nerves",
+      "term": "Lateral plantar nerve",
+      "clues": [
+        "The smaller terminal branch of the tibial nerve in the foot.",
+        "It supplies the lateral sole and most intrinsic muscles of the foot."
+      ],
+      "forbidden": [
+        "medial plantar nerve",
+        "medial three and a half toes",
+        "dorsum"
+      ]
+    },
+    {
+      "topic": "gr-lower-limb",
+      "sub": "Applied and clinical anatomy",
+      "term": "Calcaneal tendon reflex",
+      "clues": [
+        "A deep tendon reflex elicited by tapping the calcaneal tendon.",
+        "It tests predominantly S1, with S2 contribution, and normally produces plantarflexion."
+      ],
+      "forbidden": [
+        "patellar reflex",
+        "L2–L4",
+        "knee extension"
+      ]
+    }
+  ]
 }
