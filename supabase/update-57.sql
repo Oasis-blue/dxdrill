@@ -24,6 +24,31 @@ alter table public.competitions
     )
   );
 
+-- Keep legacy single-pool RPC callers compatible: when an older client
+-- changes only the original pool column, mirror that choice into the new array.
+create or replace function public._sync_legacy_competition_pool()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public, pg_temp
+as $
+begin
+  if tg_op = 'INSERT' then
+    if new.pools is null and new.pool is not null then
+      new.pools := array[new.pool];
+    end if;
+  elsif new.pool is distinct from old.pool
+        and new.pools is not distinct from old.pools then
+    new.pools := case when new.pool is null then null else array[new.pool] end;
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists competitions_legacy_pool_sync on public.competitions;
+create trigger competitions_legacy_pool_sync
+before insert or update of pool, pools on public.competitions
+for each row execute function public._sync_legacy_competition_pool();
+
 -- Central guard: no question can be added to, removed from, moved between,
 -- or edited within a pool currently assigned to a scheduled/open competition.
 -- It complements the existing used-question protections and also covers every
