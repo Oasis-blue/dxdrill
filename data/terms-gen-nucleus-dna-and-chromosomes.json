@@ -350,6 +350,96 @@
         "trypsin",
         "Giemsa"
       ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Nucleus, Chromosomes and Human Genome",
+      "term": "Diploid",
+      "clues": [
+        "It describes a cell containing two sets of chromosomes",
+        "Normal human somatic cells have this chromosome complement",
+        "In humans it corresponds to 46 chromosomes, represented as 2n"
+      ],
+      "forbidden": [
+        "diploid",
+        "2n",
+        "46"
+      ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Nucleus, Chromosomes and Human Genome",
+      "term": "Haploid",
+      "clues": [
+        "It describes a cell containing one set of chromosomes",
+        "Normal human gametes have this chromosome complement",
+        "In humans it corresponds to 23 chromosomes, represented as n"
+      ],
+      "forbidden": [
+        "haploid",
+        "n",
+        "23"
+      ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Nucleus, Chromosomes and Human Genome",
+      "term": "Autosome",
+      "clues": [
+        "It is any human chromosome other than the sex chromosomes",
+        "A normal diploid human cell contains 22 pairs of these chromosomes",
+        "They are present in both sexes"
+      ],
+      "forbidden": [
+        "autosome",
+        "sex",
+        "chromosome"
+      ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Nucleic Acids, Genes and Human Genome",
+      "term": "Allele",
+      "clues": [
+        "It is an alternative form or sequence of a gene",
+        "Different forms at the same locus contribute to genetic variation",
+        "An individual may carry two copies that are identical or different"
+      ],
+      "forbidden": [
+        "allele",
+        "gene",
+        "variant"
+      ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Chromosomal Abnormalities",
+      "term": "Trisomy 21",
+      "clues": [
+        "It is the chromosomal condition associated with Down syndrome",
+        "It results from the presence of an additional copy of chromosome 21",
+        "Nondisjunction is a common mechanism leading to this chromosome count"
+      ],
+      "forbidden": [
+        "trisomy",
+        "21",
+        "Down"
+      ]
+    },
+    {
+      "topic": "gen-nucleus-dna-and-chromosomes",
+      "sub": "Chromosomal Abnormalities",
+      "term": "Turner syndrome",
+      "clues": [
+        "It is classically associated with a 45,X chromosome complement",
+        "It is a sex-chromosome monosomy",
+        "The affected individual has one X chromosome rather than the usual two sex chromosomes"
+      ],
+      "forbidden": [
+        "Turner",
+        "45,X",
+        "monosomy"
+      ]
     }
   ]
 }
