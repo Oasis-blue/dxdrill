@@ -805,3 +805,13 @@ Processed Prof. Akinlolu's 18-page **Surface and Living Anatomy of the Upper Lim
 - Added **10 terms**; topic total: **130 terms**.
 - Added **5 T/F sets** with **21 statements**. Each set contains 4–5 independently explained statements; answer distributions vary.
 - New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
+
+
+## Development of limbs — 4 December 2026
+
+Processed J. Ochai's 28-slide **Development of Limbs** presentation (ANAT 205, April 2023). Content was mapped to the existing `se-musculoskeletal-system-and-ossification` topic. Coverage includes limb bud origin and timing, HOX positioning, AER/progress-zone activity, ZPA patterning, handplate and footplate formation, digital rays and interdigital cell death, nail fields, cartilage models, primary and secondary ossification centres, epiphyseal growth, limb rotation, and congenital limb anomalies. Visual material on pages 4–16 and 21–23 was considered, including limb-bud histology, AER illustrations, digital separation stages (48, 51 and 56 days), cartilage-model sequence, endochondral ossification and anomaly examples.
+
+- Added **40 MCQs** (IDs `se-musculoskeletal-system-and-ossification-026`–`se-musculoskeletal-system-and-ossification-65`); topic total: **65 MCQs**.
+- Added **15 terms** to the matching term bank; topic total: **20 terms**.
+- Added **5 T/F sets** with **23 statements**; each set has 4–5 explained statements and varied answer distributions.
+- New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
