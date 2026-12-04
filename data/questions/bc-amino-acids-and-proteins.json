@@ -1519,12 +1519,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "Which standard amino acid lacks a chiral alpha-carbon?",
       "options": [
-        "Alanine",
         "Glycine",
+        "Alanine",
         "Serine",
         "Valine"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Glycine has two hydrogen atoms attached to its alpha-carbon, so that carbon does not have four different substituents and is achiral.",
       "verified": false
     },
@@ -1535,12 +1535,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "Which amino acid has a side chain containing an imidazole ring that can participate in buffering near physiological pH?",
       "options": [
-        "Histidine",
         "Lysine",
+        "Histidine",
         "Methionine",
         "Phenylalanine"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Histidine contains an imidazole side chain with a pKa near the physiological range. It can accept or donate protons and is important in enzyme catalysis and protein buffering.",
       "verified": false
     },
@@ -1552,11 +1552,11 @@
       "q": "Which pair consists of acidic amino acids with negatively charged side chains at physiological pH?",
       "options": [
         "Lysine and arginine",
-        "Aspartate and glutamate",
         "Serine and threonine",
+        "Aspartate and glutamate",
         "Leucine and isoleucine"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Aspartate and glutamate have additional carboxyl groups in their side chains. These groups are predominantly deprotonated at physiological pH and carry negative charges.",
       "verified": false
     },
@@ -1567,12 +1567,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "Which amino acid is classified as an imino acid because its side chain forms a ring with the alpha-amino nitrogen?",
       "options": [
-        "Proline",
         "Glycine",
         "Glutamate",
-        "Tryptophan"
+        "Tryptophan",
+        "Proline"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Proline has a cyclic side chain that bonds to its alpha-amino nitrogen, giving it a secondary amino group and restricting backbone flexibility.",
       "verified": false
     },
@@ -1583,12 +1583,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "Which amino acid contains sulphur in a thioether side chain?",
       "options": [
-        "Cysteine",
         "Methionine",
+        "Cysteine",
         "Serine",
         "Threonine"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Methionine contains sulphur in a thioether group. Cysteine also contains sulphur, but as a thiol that can form disulphide bonds.",
       "verified": false
     },
@@ -1600,11 +1600,11 @@
       "q": "At the isoelectric point of an amino acid, which statement is correct?",
       "options": [
         "All ionisable groups are uncharged",
-        "The molecule has no ionised groups",
         "The net charge is zero, although charged groups may be present",
+        "The molecule has no ionised groups",
         "The molecule carries its maximum positive charge"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "At the isoelectric point, positive and negative charges balance so that the net charge is zero. Amino acids commonly exist as zwitterions, with both protonated and deprotonated groups.",
       "verified": false
     },
@@ -1615,12 +1615,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "An amino acid is placed in a solution with a pH below its isoelectric point. What is its predominant net charge?",
       "options": [
-        "Positive",
         "Negative",
         "Zero in every case",
+        "Positive",
         "It depends only on its molecular mass"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "At pH below its isoelectric point, the amino acid is more protonated and tends to carry a net positive charge. Above its isoelectric point, it tends to carry a net negative charge.",
       "verified": false
     },
@@ -1631,12 +1631,12 @@
       "sub": "Amino Acid Chemistry",
       "q": "Which group contains only aromatic amino acids?",
       "options": [
-        "Phenylalanine, tyrosine and tryptophan",
         "Leucine, valine and isoleucine",
         "Aspartate, glutamate and asparagine",
-        "Serine, cysteine and methionine"
+        "Serine, cysteine and methionine",
+        "Phenylalanine, tyrosine and tryptophan"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Phenylalanine, tyrosine and tryptophan contain aromatic rings in their side chains. Their structures influence protein packing and, for some, ultraviolet absorption.",
       "verified": false
     },
@@ -1679,12 +1679,12 @@
       "sub": "Protein Structure",
       "q": "Which level of protein structure refers to the linear sequence of amino acid residues?",
       "options": [
-        "Primary",
         "Secondary",
         "Tertiary",
+        "Primary",
         "Quaternary"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Primary structure is the amino acid sequence of a polypeptide. It is linked by covalent peptide bonds and determines the possibilities for higher levels of folding.",
       "verified": false
     },
@@ -1696,11 +1696,11 @@
       "q": "Which feature distinguishes quaternary protein structure from tertiary structure?",
       "options": [
         "Presence of alpha-helices",
-        "Association of two or more polypeptide subunits",
         "Presence of peptide bonds",
-        "Formation of a single polypeptide chain"
+        "Formation of a single polypeptide chain",
+        "Association of two or more polypeptide subunits"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Quaternary structure describes the spatial arrangement and interactions of multiple polypeptide subunits. Tertiary structure describes the three-dimensional fold of one polypeptide chain.",
       "verified": false
     }
