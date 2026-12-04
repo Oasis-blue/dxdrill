@@ -276,8 +276,8 @@
     if (sv) {
       F.busy = true; F.saved = ""; F.err = ""; repaint();
       Promise.all(SETTINGS.map(function (s) { var el = document.getElementById("st-" + s[0]); var v = parseInt(el && el.value, 10); if (!v) return null; return C().sb.rpc("admin_set_setting", { p_key: s[0], p_val: v }).then(function (r) { if (r.error) throw r.error; F.settings[s[0]] = Math.min(v, s[2]); }); }))
-        .then(function () { F.busy = false; F.saved = "Saved."; repaint(); })
-        .catch(function () { F.busy = false; F.err = "That did not save. Run supabase/update-10.sql first, then try again."; repaint(); });
+        .then(function () { F.busy = false; F.saved = "Saved."; if (DX.toast) DX.toast("Settings saved.", "success"); repaint(); })
+        .catch(function () { F.busy = false; F.err = "That did not save. Run supabase/update-10.sql first, then try again."; if (DX.toast) DX.toast(F.err, "error"); repaint(); });
       return;
     }
     var reviewBtn = e.target.closest ? e.target.closest("[data-act='review-question']") : null;
@@ -299,9 +299,9 @@
     var key = t.getAttribute("data-key"), on = t.getAttribute("data-on") === "1";
     F.busy = true; F.err = ""; repaint();
     C().sb.rpc("admin_set_feature", { p_key: key, p_on: on }).then(function (r) {
-      if (r.error) throw r.error; F.map[key] = on; DX.store.set("dx.features", F.map); F.busy = false; repaint(); if (DX.features.onChange) DX.features.onChange();
+      if (r.error) throw r.error; F.map[key] = on; DX.store.set("dx.features", F.map); F.busy = false; if (DX.toast) DX.toast("Feature " + (on ? "enabled" : "disabled") + ".", "success"); repaint(); if (DX.features.onChange) DX.features.onChange();
     }).catch(function (er) {
-      F.busy = false; F.err = /schema cache|does not exist|site_features|admin_set_feature/i.test((er && er.message) || "") ? "Run supabase/update-9.sql in Supabase first." : "That did not save. Try again."; repaint();
+      F.busy = false; F.err = /schema cache|does not exist|site_features|admin_set_feature/i.test((er && er.message) || "") ? "Run supabase/update-9.sql in Supabase first." : "That did not save. Try again."; if (DX.toast) DX.toast(F.err, "error"); repaint();
     });
   }
   document.addEventListener("keydown", function (e) {
