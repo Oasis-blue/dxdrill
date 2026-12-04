@@ -815,3 +815,20 @@ Processed J. Ochai's 28-slide **Development of Limbs** presentation (ANAT 205, A
 - Added **15 terms** to the matching term bank; topic total: **20 terms**.
 - Added **5 T/F sets** with **23 statements**; each set has 4–5 explained statements and varied answer distributions.
 - New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
+
+
+## Immunology lecture expansion — 4 December 2026
+
+Processed **11. IMMUNOLOGY.pptx** (96-slide presentation). Content was mapped to the existing Pathology > Immunology topic IDs; no new curriculum topics or manifest registrations were needed. The pass covered innate and adaptive immunity, lymphoid organs, leukocyte recruitment and phagocytosis, antigen presentation and MHC, immunoglobulin classes, complement, cytokines, immune deficiency, autoimmunity, hypersensitivity, immunisation, vaccine types and herd immunity. Relevant diagrams were considered, including the adaptive immune response pathway (page 12), MHC presentation (pages 37–39), antibody structure (page 50), complement activation (pages 58–60), and primary/secondary antibody response graphs (pages 33–34).
+
+- Added **10 MCQs** to `pai-lymphocytes-immunoglobulins-complement-and-cytok` (bank total: **35**).
+- Added **14 MCQs** to `pai-hla-autoimmunity-and-immunodeficiency` (bank total: **22**).
+- Added **15 MCQs** to `pai-vaccines-and-serology` (bank total: **23**).
+- The existing `pai-hypersensitivity-and-allergy` MCQ bank was retained at **36** because its current coverage already substantially exceeds the lecture's hypersensitivity content; its terminology bank was expanded.
+- Added **20 terminology prompts** across the four matching Immunology term banks. Updated totals: lymphocytes/immunoglobulins/complement/cytokines **11**, hypersensitivity/allergy **14**, HLA/autoimmunity/immunodeficiency **10**, vaccines/serology **10**.
+- Added **5 T/F stems** to the existing `tf-core-expansion` bank, comprising **22 independently marked statements**. Each stem contains 4–5 statements; distributions vary and include all-true, all-false and mixed sets.
+- MCQ answer positions were redistributed across all four options (new-question answer counts: 10-question bank 2/3/3/2; 14-question bank 3/4/4/3; 15-question bank 4/4/4/3). Distractors were reviewed for plausibility and explanations were written to teach the underlying mechanism.
+- Structural checks confirmed unique MCQ/T/F IDs, four options per MCQ, valid answer indices, explanations for every MCQ and T/F statement, unique term names within each term bank, and 4–5 statements per T/F stem.
+- All new content remains `verified: false` / `draft-unverified` pending subject review. Full application regression tests and independent academic verification were not run.
+
+**Source limitation:** The lecture's displayed Nigerian immunisation schedule and some broad contraindication statements may be dated or oversimplified. They were not reproduced as current clinical guidance; schedules and vaccine-specific contraindications should be checked against current national guidance before publication.
