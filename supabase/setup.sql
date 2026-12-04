@@ -6149,4 +6149,5 @@ begin
  end if;
 end $setting$;
 
+notify pgrst, 'reload schema';
 -- ===== End update 58 =====
