@@ -474,6 +474,7 @@
     ["ci-pool", "ci-text", "cf-name", "cf-open", "cf-close", "cf-n", "cf-sec", "cf-pool-search"].forEach(function (id) { var el = document.getElementById(id); if (el && K.form[id] !== undefined) el.value = K.form[id]; });
     var poolSearch=document.getElementById("pool-search"); if(poolSearch) poolSearch.value=K.poolSearch||"";
     var poolQuery=(K.poolSearch||"").trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("[data-pool-search]"),function(row){row.hidden=!!poolQuery&&row.getAttribute("data-pool-search").indexOf(poolQuery)<0;});
+    var cfPoolSearch=document.getElementById("cf-pool-search"), cfPoolQuery=cfPoolSearch?cfPoolSearch.value.trim().toLowerCase():""; Array.prototype.forEach.call(document.querySelectorAll("[data-pool-choice-search]"),function(row){row.hidden=!!cfPoolQuery&&row.getAttribute("data-pool-choice-search").indexOf(cfPoolQuery)<0;});
     if (K.view === "play" && K.st && K.st.state === "question") tick();
     syncCardTicker();
     if (K.view === "list" && K.loaded && sharedCompetitionId()) setTimeout(focusSharedCompetition, 0);
@@ -587,13 +588,17 @@
       act(chain.then(function (n) { return { data: n }; }), function (r) {
         K.msg = "Imported " + r.data + " question" + (r.data === 1 ? "" : "s") + " into “" + pool + "”." + (parsed.skipped ? " Skipped " + parsed.skipped + " that did not fit." : ""); K.form["ci-text"] = ""; K.loaded = false; K.loading = false; });
     } else if (a === "create") {
-      var f = K.form, name = (f["cf-name"] || "").trim(), op = f["cf-open"] || localDT(Date.now()), cl = f["cf-close"] || localDT(Date.now() + 2 * 86400000);
+      var f = K.form, name = (f["cf-name"] || "").trim();
+      var openEl = document.getElementById("cf-open"), closeEl = document.getElementById("cf-close");
+      var op = openEl ? openEl.value : (f["cf-open"] || localDT(Date.now()));
+      var cl = closeEl ? closeEl.value : (f["cf-close"] || localDT(Date.now() + 2 * 86400000));
+      var openMs = op ? Date.parse(op) : NaN, closeMs = cl ? Date.parse(cl) : NaN;
       var n = parseInt(f["cf-n"] || "10", 10), sec = parseInt(f["cf-sec"] || "30", 10);
       if (name.length < 3) { K.err = "Give the competition a name."; return repaint(); }
-      if (new Date(cl) <= new Date(op)) { K.err = "It must close after it opens."; return repaint(); }
+      if (!isFinite(openMs) || !isFinite(closeMs) || closeMs <= openMs) { K.err = "Choose valid competition dates. The closing date and time must be later than the opening date and time."; return repaint(); }
       var reviewOpen = f["cf-review-open"] === "true";
       var selectedPools = Array.isArray(f["cf-pools"]) && f["cf-pools"].length ? f["cf-pools"] : null;
-      var createArgs = { p_name: name, p_opens: new Date(op).toISOString(), p_closes: new Date(cl).toISOString(), p_n: n, p_sec: sec, p_pools: selectedPools, p_review_while_open: reviewOpen };
+      var createArgs = { p_name: name, p_opens: new Date(openMs).toISOString(), p_closes: new Date(closeMs).toISOString(), p_n: n, p_sec: sec, p_pools: selectedPools, p_review_while_open: reviewOpen };
       var createRequest = sb.rpc("admin_create_competition_multi", createArgs);
       act(createRequest, function () {
         K.form["cf-name"] = ""; K.form["cf-review-open"] = "false"; K.msg = "Competition created."; K.loaded = false; K.loading = false; });
