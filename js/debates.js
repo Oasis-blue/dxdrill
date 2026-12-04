@@ -48,7 +48,7 @@
         '<div class="field"><label class="label" for="db-context">Context (optional)</label><textarea id="db-context" rows="3" maxlength="600" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font:inherit">' + esc(D.context) + '</textarea></div>' +
         '<div class="row tight"><button class="btn primary" data-act="post"' + (D.busy ? " disabled" : "") + '>Post debate</button></div></section>';
     }
-    if (D.list === null) { D.list = []; loadList(); out += '<p class="muted">Loading…</p>'; }
+    if (D.list === null) { D.list = []; loadList(); out += DX.loadingHtml("Loading debates", "Fetching active discussions and recent contributions…", 3); }
     else if (!D.list.length) out += '<p class="muted">No debates yet.' + (admin() ? "" : " Suggest a topic below.") + '</p>';
     else out += '<section class="stack">' + D.list.map(function (d) {
       return '<article class="card"><h2 style="overflow-wrap:anywhere">' + esc(d.claim) + '</h2><p>' + d.takes + ' take' + (d.takes === 1 ? "" : "s") + (d.closed ? " · closed" : "") + (d.my_side ? " · you " + d.my_side + "d" : "") + '</p><button class="btn' + (d.my_side ? "" : " primary") + '" data-act="open" data-id="' + d.id + '">' + (d.closed ? "See the result" : d.my_side ? "Open" : "Take a side") + '</button></article>';
@@ -82,7 +82,7 @@
       (admin() ? '<button class="btn ghost small" data-act="hide" data-take="' + t.id + '" data-hide="' + (t.hidden ? "0" : "1") + '">' + (t.hidden ? "Show again" : "Hide") + '</button>' : "") + '</div></article>';
   }
   function detailHtml() {
-    var i = D.info; if (!i) return '<p class="muted">Loading…</p>';
+    var i = D.info; if (!i) return DX.loadingHtml("Opening this debate", "Loading the discussion and classmates’ contributions…", 3);
     var out = '<button class="btn ghost small" data-act="back">← All debates</button><header><p class="eyebrow">' + (i.closed ? "Debate (closed)" : "Debate") + '</p><h1 style="overflow-wrap:anywhere">' + esc(i.claim) + '</h1>' + (i.context ? '<p class="lede" style="white-space:pre-wrap">' + esc(i.context) + '</p>' : "") + '</header>';
     if (!i.closed && (!i.my_side || D.editing)) out += stanceForm(i);
     else if (i.my_side) out += '<p class="note">You ' + i.my_side + 'd.' + (i.my_reason ? ' “' + esc(i.my_reason) + '”' : "") + '</p>' + (i.closed ? "" : '<div class="row tight"><button class="btn small" data-act="edit">Change my take</button></div>');
