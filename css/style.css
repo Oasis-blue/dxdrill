@@ -1196,3 +1196,15 @@ body:has(.practice-run-actions) #totop{display:none!important}
   .wrapped-promo .btn{display:flex;box-sizing:border-box;width:100%;max-width:100%;min-width:0;align-items:center;justify-content:center;gap:7px;padding:10px 11px;font-size:15px;line-height:1.2;white-space:nowrap}
   .wrapped-promo .btn span{flex:0 0 auto}
 }
+
+
+/* Shared loading feedback: indeterminate because remote request progress is not measurable. */
+.dx-loading{display:flex;align-items:center;gap:13px;max-width:720px;padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text)}
+.dx-loading-mark{display:block;flex:0 0 25px;width:25px;height:25px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:dx-loading-spin .8s linear infinite}
+.dx-loading-copy{min-width:0}.dx-loading-copy b{display:block;font-size:14px}.dx-loading-copy p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.dx-skeleton-list{display:grid;gap:10px;max-width:720px;margin-top:12px}
+.dx-skeleton-row{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.dx-skeleton-row i,.dx-skeleton-row span{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--surface2),color-mix(in srgb,var(--surface2) 45%,var(--line)),var(--surface2));background-size:200% 100%;animation:dx-loading-shimmer 1.35s ease-in-out infinite}
+.dx-skeleton-row i{width:24px;height:24px;border-radius:8px;flex:0 0 24px}.dx-skeleton-row span{width:var(--dx-skeleton-width,70%)}
+@keyframes dx-loading-spin{to{transform:rotate(360deg)}}@keyframes dx-loading-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.dx-loading-mark,.dx-skeleton-row i,.dx-skeleton-row span{animation:none}.dx-loading-mark{opacity:.75}}
