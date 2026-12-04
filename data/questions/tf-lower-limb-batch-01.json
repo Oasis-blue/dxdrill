@@ -183,21 +183,21 @@
       "sub": "Popliteal fossa",
       "q": "Concerning the boundaries and contents of the popliteal fossa:",
       "items": [
-        [
-          "The biceps femoris forms its superolateral boundary.",
-          true,
-          "The biceps femoris tendon forms the superolateral boundary of the diamond-shaped fossa."
-        ],
-        [
-          "The medial and lateral heads of gastrocnemius form its superior boundaries.",
-          false,
-          "The gastrocnemius heads form the inferomedial and inferolateral boundaries; the hamstring tendons form the superior boundaries."
-        ],
-        [
-          "The popliteal artery lies deep to the popliteal vein.",
-          true,
-          "The artery is the deepest major central structure, with the vein superficial to it."
-        ],
+        {
+          "text": "The biceps femoris forms its superolateral boundary.",
+          "answer": true,
+          "explain": "The biceps femoris tendon forms the superolateral boundary of the diamond-shaped fossa."
+        },
+        {
+          "text": "The medial and lateral heads of gastrocnemius form its superior boundaries.",
+          "answer": false,
+          "explain": "The gastrocnemius heads form the inferomedial and inferolateral boundaries; the hamstring tendons form the superior boundaries."
+        },
+        {
+          "text": "The popliteal artery lies deep to the popliteal vein.",
+          "answer": true,
+          "explain": "The artery is the deepest major central structure, with the vein superficial to it."
+        },
         {
           "text": "The popliteal artery lies superficial to the popliteal vein.",
           "answer": false,
@@ -220,26 +220,26 @@
       "sub": "Popliteal vessels and lymphatics",
       "q": "Regarding the vessels and lymphatic drainage of the popliteal fossa:",
       "items": [
-        [
-          "The popliteal artery is a continuation of the femoral artery after it passes through the adductor hiatus.",
-          true,
-          "The femoral artery becomes the popliteal artery as it enters the popliteal fossa through the adductor hiatus."
-        ],
+        {
+          "text": "The popliteal artery is a continuation of the femoral artery after it passes through the adductor hiatus.",
+          "answer": true,
+          "explain": "The femoral artery becomes the popliteal artery as it enters the popliteal fossa through the adductor hiatus."
+        },
         {
           "text": "The popliteal artery terminates by dividing into the fibular and posterior tibial arteries.",
           "answer": false,
           "explain": "The popliteal artery divides into the anterior and posterior tibial arteries. The fibular artery usually arises from the posterior tibial artery."
         },
-        [
-          "The small saphenous vein usually terminates in the femoral vein.",
-          false,
-          "It usually pierces the popliteal fascia and drains into the popliteal vein, although its termination is variable."
-        ],
-        [
-          "Deep popliteal lymph nodes receive lymph from the knee joint and deep structures of the leg.",
-          true,
-          "They receive lymph from the joint capsule and lymphatics accompanying the deep veins."
-        ],
+        {
+          "text": "The small saphenous vein usually terminates in the femoral vein.",
+          "answer": false,
+          "explain": "It usually pierces the popliteal fascia and drains into the popliteal vein, although its termination is variable."
+        },
+        {
+          "text": "Deep popliteal lymph nodes receive lymph from the knee joint and deep structures of the leg.",
+          "answer": true,
+          "explain": "They receive lymph from the joint capsule and lymphatics accompanying the deep veins."
+        },
         {
           "text": "Efferent lymphatics from popliteal nodes commonly reach the superficial inguinal nodes first.",
           "answer": false,
@@ -257,31 +257,31 @@
       "sub": "Anterior and lateral compartments of the leg",
       "q": "Concerning the anterior and lateral compartments of the leg:",
       "items": [
-        [
-          "Tibialis anterior is the most medial muscle in the anterior compartment.",
-          true,
-          "The usual medial-to-lateral order is tibialis anterior, extensor hallucis longus, extensor digitorum longus and fibularis tertius."
-        ],
-        [
-          "The anterior compartment is supplied by the superficial fibular nerve.",
-          false,
-          "Its muscles are supplied by the deep fibular nerve; the superficial fibular nerve supplies the lateral compartment."
-        ],
-        [
-          "The anterior tibial artery enters the anterior compartment through the interosseous membrane.",
-          true,
-          "It passes through an opening in the superior part of the membrane."
-        ],
-        [
-          "Fibularis longus and brevis are the principal muscles of the lateral compartment.",
-          true,
-          "These two evertor muscles occupy the lateral compartment and are supplied by the superficial fibular nerve."
-        ],
-        [
-          "The lateral compartment contains a major artery running vertically through its full length.",
-          false,
-          "It has no major vertically coursing artery; it receives perforating branches from the anterior tibial and fibular arteries."
-        ]
+        {
+          "text": "Tibialis anterior is the most medial muscle in the anterior compartment.",
+          "answer": true,
+          "explain": "The usual medial-to-lateral order is tibialis anterior, extensor hallucis longus, extensor digitorum longus and fibularis tertius."
+        },
+        {
+          "text": "The anterior compartment is supplied by the superficial fibular nerve.",
+          "answer": false,
+          "explain": "Its muscles are supplied by the deep fibular nerve; the superficial fibular nerve supplies the lateral compartment."
+        },
+        {
+          "text": "The anterior tibial artery enters the anterior compartment through the interosseous membrane.",
+          "answer": true,
+          "explain": "It passes through an opening in the superior part of the membrane."
+        },
+        {
+          "text": "Fibularis longus and brevis are the principal muscles of the lateral compartment.",
+          "answer": true,
+          "explain": "These two evertor muscles occupy the lateral compartment and are supplied by the superficial fibular nerve."
+        },
+        {
+          "text": "The lateral compartment contains a major artery running vertically through its full length.",
+          "answer": false,
+          "explain": "It has no major vertically coursing artery; it receives perforating branches from the anterior tibial and fibular arteries."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
@@ -294,31 +294,31 @@
       "sub": "Posterior compartment and tarsal tunnel",
       "q": "Regarding the posterior compartment of the leg and the tarsal tunnel:",
       "items": [
-        [
-          "Gastrocnemius, soleus and plantaris form the superficial posterior muscle group.",
-          true,
-          "These superficial muscles converge towards the calcaneal tendon."
-        ],
-        [
-          "Popliteus is a deep posterior muscle that acts on the knee joint.",
-          true,
-          "Popliteus helps unlock the knee at the beginning of flexion."
-        ],
-        [
-          "The tibial nerve passes through the tarsal tunnel posterior to the medial malleolus.",
-          true,
-          "It travels beneath the flexor retinaculum with the posterior tibial vessels and flexor tendons."
-        ],
-        [
-          "The posterior tibial artery terminates as the anterior and posterior tibial arteries.",
-          false,
-          "Those are the terminal branches of the popliteal artery; the posterior tibial artery ends as medial and lateral plantar arteries."
-        ],
-        [
-          "The fibular artery is a major branch of the posterior tibial artery.",
-          true,
-          "It is the largest branch and descends in the deep posterior compartment."
-        ]
+        {
+          "text": "Gastrocnemius, soleus and plantaris form the superficial posterior muscle group.",
+          "answer": true,
+          "explain": "These superficial muscles converge towards the calcaneal tendon."
+        },
+        {
+          "text": "Popliteus is a deep posterior muscle that acts on the knee joint.",
+          "answer": true,
+          "explain": "Popliteus helps unlock the knee at the beginning of flexion."
+        },
+        {
+          "text": "The tibial nerve passes through the tarsal tunnel posterior to the medial malleolus.",
+          "answer": true,
+          "explain": "It travels beneath the flexor retinaculum with the posterior tibial vessels and flexor tendons."
+        },
+        {
+          "text": "The posterior tibial artery terminates as the anterior and posterior tibial arteries.",
+          "answer": false,
+          "explain": "Those are the terminal branches of the popliteal artery; the posterior tibial artery ends as medial and lateral plantar arteries."
+        },
+        {
+          "text": "The fibular artery is a major branch of the posterior tibial artery.",
+          "answer": true,
+          "explain": "It is the largest branch and descends in the deep posterior compartment."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
@@ -331,31 +331,31 @@
       "sub": "Clinical anatomy of the leg",
       "q": "Concerning common injuries and clinical examination of the leg:",
       "items": [
-        [
-          "A common fibular nerve lesion at the fibular neck may impair both dorsiflexion and eversion.",
-          true,
-          "The nerve supplies the deep and superficial fibular divisions, which innervate the anterior and lateral compartments."
-        ],
-        [
-          "An isolated deep fibular nerve lesion may reduce sensation in the first dorsal web space.",
-          true,
-          "The first interdigital cleft is the characteristic cutaneous territory of the deep fibular nerve."
-        ],
-        [
-          "The ankle jerk reflex primarily tests the L2 and L3 nerve roots.",
-          false,
-          "It predominantly tests S1, with S2 contribution."
-        ],
-        [
-          "The posterior tibial pulse is palpated anterior to the lateral malleolus.",
-          false,
-          "It is palpated posterior to the medial malleolus, between it and the calcaneal tendon."
-        ],
-        [
-          "Acute compartment syndrome can compromise muscle and nerve viability by reducing tissue perfusion.",
-          true,
-          "Raised pressure in a confined fascial compartment impairs microvascular blood flow and can cause ischaemic necrosis and nerve injury."
-        ]
+        {
+          "text": "A common fibular nerve lesion at the fibular neck may impair both dorsiflexion and eversion.",
+          "answer": true,
+          "explain": "The nerve supplies the deep and superficial fibular divisions, which innervate the anterior and lateral compartments."
+        },
+        {
+          "text": "An isolated deep fibular nerve lesion may reduce sensation in the first dorsal web space.",
+          "answer": true,
+          "explain": "The first interdigital cleft is the characteristic cutaneous territory of the deep fibular nerve."
+        },
+        {
+          "text": "The ankle jerk reflex primarily tests the L2 and L3 nerve roots.",
+          "answer": false,
+          "explain": "It predominantly tests S1, with S2 contribution."
+        },
+        {
+          "text": "The posterior tibial pulse is palpated anterior to the lateral malleolus.",
+          "answer": false,
+          "explain": "It is palpated posterior to the medial malleolus, between it and the calcaneal tendon."
+        },
+        {
+          "text": "Acute compartment syndrome can compromise muscle and nerve viability by reducing tissue perfusion.",
+          "answer": true,
+          "explain": "Raised pressure in a confined fascial compartment impairs microvascular blood flow and can cause ischaemic necrosis and nerve injury."
+        }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
