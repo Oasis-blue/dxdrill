@@ -247,7 +247,7 @@
     }
     if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && DX.loadingQuestions && DATA_PAGES[h])) {
       current = null;
-      app.innerHTML = '<div class="wrap stack"><p class="lede" role="status"><i class="spin"></i>Loading the question bank…</p><p class="muted">The homepage is ready. Some question files are still downloading. Practice will open as soon as the first usable questions are ready.</p></div>';
+      app.innerHTML = '<div class="wrap stack"><h1>Getting your study session ready</h1>' + DX.loadingHtml("Loading the question bank", "The homepage is ready. Question files are still downloading; practice will open as soon as usable questions are available.", 4) + '</div>';
       return;
     }
     navVisibility();
@@ -365,7 +365,7 @@
   };
   var loaded = false, nTimer = null;
   function nuggetHtml() { return DX.nugget ? '<p class="nugget"><b>Did you know?</b> <span id="nugtext">' + esc(DX.nugget()) + '</span></p>' : ""; }
-  app.innerHTML = '<div class="wrap stack"><p class="muted" role="status"><i class="spin"></i>Loading questions…</p>' + nuggetHtml() + '</div>';
+  app.innerHTML = '<div class="wrap stack"><h1>Preparing DxDrill</h1>' + DX.loadingHtml("Loading question and topic files", "The first files are being prepared. This can take a little longer on a slow connection.", 4) + nuggetHtml() + '</div>';
   nTimer = setInterval(function () { var t = document.getElementById("nugtext"); if (loaded || !t) { clearInterval(nTimer); return; } t.textContent = DX.nugget(); }, 7000);
   function retryBox(title, text, code) {
     app.innerHTML = '<div class="wrap stack"><h1>' + esc(title) + '</h1><p class="lede">' + esc(text) + '</p>' + (code ? '<p class="dx-error-code"><b>' + esc(code) + '</b><button class="btn small" data-dx-copy="' + esc(code) + '">Copy code</button><button class="btn small primary" data-dx-report="' + esc(code) + '">Report problem</button></p>' : '') + '<div class="row"><button class="btn primary" id="ld-retry" type="button">Try again</button><a class="btn" href="help.html" style="text-decoration:none">Check my connection</a></div>' + nuggetHtml() + '</div>';
