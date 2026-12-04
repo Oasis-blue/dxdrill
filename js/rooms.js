@@ -102,7 +102,7 @@
   function act(rpc, args, ok) {
     R.busy = true; R.err = ""; repaint();
     return C().sb.rpc(rpc, args).then(function (r) { if (r.error) throw r.error; R.busy = false; if (ok) ok(r); })
-      .catch(function (e) { R.busy = false; R.err = fail(e, "That did not work. Try again."); repaint(); });
+      .catch(function (e) { R.busy = false; R.err = fail(e, "That did not work. Try again."); if (DX.toast) DX.toast(R.err, "error"); repaint(); });
   }
   function join() {
     var code = (R.join || "").trim().toUpperCase(); if (!code) { R.err = "Type the code on the screen."; repaint(); return; }
@@ -112,7 +112,7 @@
     var s = R.st; if (!s || s.status !== "question" || s.my_choice != null || R.asked) return;
     R.asked = true; s.my_choice = i; R.sig = ""; repaint();
     C().sb.rpc("room_answer", { p_room: R.id, p_idx: s.cur_idx, p_choice: i }).then(function (r) { if (r.error) throw r.error; fetchState(); })
-      .catch(function (e) { R.asked = false; s.my_choice = null; R.err = fail(e, "Could not send your answer. Tap again."); repaint(); });
+      .catch(function (e) { R.asked = false; s.my_choice = null; R.err = fail(e, "Could not send your answer. Tap again."); if (DX.toast) DX.toast(R.err, "error"); repaint(); });
   }
 
   /* ---------- host: creating a room ---------- */
