@@ -1,492 +1,612 @@
 {
- "terms": [
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Osteology of shoulder and arm",
-   "term": "Scaphoid",
-   "clues": [
-    "A boat-shaped bone in the proximal wrist row.",
-    "It has a retrograde blood supply that puts its proximal part at risk.",
-    "It is the carpal bone most often fractured after falling onto an outstretched hand."
-   ],
-   "forbidden": [
-    "carpal",
-    "wrist",
-    "fracture",
-    "outstretched",
-    "avascular"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Osteology of forearm and hand",
-   "term": "Olecranon",
-   "clues": [
-    "A prominent bony process at the proximal end of a forearm bone.",
-    "It enters a fossa on the posterior humerus during elbow extension.",
-    "It forms the tip of the elbow where triceps brachii inserts."
-   ],
-   "forbidden": [
-    "ulna",
-    "elbow",
-    "triceps",
-    "humerus",
-    "fossa"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Pectoral region and breast",
-   "term": "Serratus anterior",
-   "clues": [
-    "A broad muscle arising from slips on the lateral chest wall.",
-    "It protracts the scapula and holds its medial border against the ribs.",
-    "Long thoracic nerve injury paralyzes it, causing a winged scapula."
-   ],
-   "forbidden": [
-    "scapula",
-    "winged",
-    "long",
-    "thoracic",
-    "rib"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Axilla and brachial plexus",
-   "term": "Brachial plexus",
-   "clues": [
-    "A major somatic nerve network serving the shoulder and upper limb.",
-    "It organizes fibers into roots, trunks, divisions, cords, and terminal branches.",
-    "It is formed by the anterior rami of C5 through T1."
-   ],
-   "forbidden": [
-    "c5",
-    "t1",
-    "trunk",
-    "cord",
-    "upper",
-    "limb"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Axilla and brachial plexus",
-   "term": "Erb-Duchenne palsy",
-   "clues": [
-    "A birth or traction palsy involving the upper part of the brachial plexus.",
-    "It affects nerves carrying C5 and C6 fibers.",
-    "It causes an adducted, medially rotated arm and extended forearm."
-   ],
-   "forbidden": [
-    "c5",
-    "c6",
-    "upper",
-    "trunk",
-    "palsy",
-    "arm"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Scapular region and shoulder",
-   "term": "Supraspinatus",
-   "clues": [
-    "One of four muscles reinforcing the shoulder joint capsule.",
-    "It lies above the scapular spine and is supplied by the suprascapular nerve.",
-    "It initiates abduction of the arm at the glenohumeral joint."
-   ],
-   "forbidden": [
-    "abduction",
-    "rotator",
-    "cuff",
-    "shoulder",
-    "scapula"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Scapular region and shoulder",
-   "term": "Quadrangular space",
-   "clues": [
-    "An intermuscular gap in the posterior shoulder region.",
-    "It lies between teres minor, teres major, triceps long head, and surgical neck.",
-    "The axillary nerve and posterior circumflex humeral artery pass through it."
-   ],
-   "forbidden": [
-    "axillary",
-    "nerve",
-    "artery",
-    "teres",
-    "humerus"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Arm compartment and cubital fossa",
-   "term": "Musculocutaneous nerve",
-   "clues": [
-    "A terminal nerve arising from the lateral cord of the brachial plexus.",
-    "It pierces coracobrachialis and continues as a forearm cutaneous nerve.",
-    "It innervates biceps brachii, brachialis, and coracobrachialis."
-   ],
-   "forbidden": [
-    "biceps",
-    "brachialis",
-    "coracobrachialis",
-    "arm",
-    "flexor"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Arm compartment and cubital fossa",
-   "term": "Bicipital aponeurosis",
-   "clues": [
-    "A broad fibrous expansion originating from a major anterior arm muscle.",
-    "It crosses medially across the cubital fossa deep to superficial veins.",
-    "It helps shield the brachial artery and median nerve during venipuncture."
-   ],
-   "forbidden": [
-    "biceps",
-    "cubital",
-    "fossa",
-    "brachial",
-    "median"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Forearm compartments",
-   "term": "Posterior interosseous nerve",
-   "clues": [
-    "A deep motor nerve branch in the posterior forearm.",
-    "It emerges after piercing through the supinator muscle.",
-    "It supplies posterior forearm extensors and is the continuation of deep radial nerve."
-   ],
-   "forbidden": [
-    "radial",
-    "supinator",
-    "extensor",
-    "forearm",
-    "motor"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Forearm compartments",
-   "term": "Anterior interosseous nerve",
-   "clues": [
-    "A purely motor branch arising in the forearm from the median nerve.",
-    "It runs along the anterior interosseous membrane toward the wrist.",
-    "It innervates flexor pollicis longus, pronator quadratus, and lateral FDP."
-   ],
-   "forbidden": [
-    "median",
-    "pronator",
-    "quadratus",
-    "pollicis",
-    "motor"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Wrist and hand",
-   "term": "Flexor retinaculum",
-   "clues": [
-    "A thick fibrous band on the palmar aspect of the wrist.",
-    "It bridges between the scaphoid/trapezium and pisiform/hook of hamate.",
-    "It forms the roof of the carpal tunnel."
-   ],
-   "forbidden": [
-    "carpal",
-    "tunnel",
-    "wrist",
-    "median",
-    "ligament"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Wrist and hand",
-   "term": "Anatomical snuffbox",
-   "clues": [
-    "A small triangular depression on the dorsolateral wrist when extending the thumb.",
-    "Its floor contains the radial artery and scaphoid bone.",
-    "It is bounded by tendons of abductor pollicis longus, EPB, and EPL."
-   ],
-   "forbidden": [
-    "thumb",
-    "scaphoid",
-    "radial",
-    "pollicis",
-    "wrist"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Intrinsic muscles of hand",
-   "term": "Thenar eminence",
-   "clues": [
-    "A rounded muscular pad on the palmar hand.",
-    "It contains muscles that abduct, oppose, and flex the first digit.",
-    "It forms the fleshy prominence at the base of the thumb."
-   ],
-   "forbidden": [
-    "thumb",
-    "opponens",
-    "abductor",
-    "median",
-    "hand"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Intrinsic muscles of hand",
-   "term": "Lumbricals",
-   "clues": [
-    "Four small worm-like intrinsic muscles of the hand.",
-    "They arise from flexor digitorum profundus tendons and join extensor expansions.",
-    "They flex MCP joints while extending interphalangeal joints of the fingers."
-   ],
-   "forbidden": [
-    "mcp",
-    "ip",
-    "profundus",
-    "flex",
-    "extend",
-    "finger"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Intrinsic muscles of hand",
-   "term": "Adductor pollicis",
-   "clues": [
-    "An intrinsic hand muscle with oblique and transverse heads.",
-    "It is supplied by the deep branch of the ulnar nerve.",
-    "It draws the thumb toward the palm and index finger."
-   ],
-   "forbidden": [
-    "thumb",
-    "adduct",
-    "ulnar",
-    "pinch",
-    "hand"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Joints of upper limb",
-   "term": "Glenoid labrum",
-   "clues": [
-    "A ring-like structure attached around a shallow articular socket.",
-    "It is composed of fibrocartilage rather than hyaline articular cartilage.",
-    "It deepens the glenoid cavity of the scapula."
-   ],
-   "forbidden": [
-    "glenoid",
-    "shoulder",
-    "scapula",
-    "fibrocartilage",
-    "socket"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Joints of upper limb",
-   "term": "Annular ligament",
-   "clues": [
-    "A ring-like fibrous band near the elbow joint.",
-    "It attaches to the ulna around the proximal end of the radius.",
-    "It holds the radial head in the radial notch while allowing rotation."
-   ],
-   "forbidden": [
-    "radius",
-    "radial",
-    "head",
-    "ulna",
-    "elbow"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Vessels and drainage",
-   "term": "Cephalic vein",
-   "clues": [
-    "A major superficial vein of the upper limb.",
-    "It runs along the deltopectoral groove before piercing the clavipectoral fascia.",
-    "It ascends on the lateral side of the forearm and arm to join the axillary vein."
-   ],
-   "forbidden": [
-    "lateral",
-    "basilic",
-    "axillary",
-    "vein",
-    "deltopectoral"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Vessels and drainage",
-   "term": "Volkmann ischemic contracture",
-   "clues": [
-    "A serious musculoskeletal complication in the anterior forearm.",
-    "It follows impaired arterial inflow and tissue ischemia after trauma.",
-    "It causes permanent flexion deformity and fibrosis after brachial artery injury."
-   ],
-   "forbidden": [
-    "ischemia",
-    "ischemic",
-    "brachial",
-    "artery",
-    "contracture",
-    "forearm"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Pectoral, scapular and deltoid regions",
-   "term": "Rotator cuff",
-   "clues": [
-    "A group of four muscles around a ball-and-socket joint",
-    "It holds the head of the humerus in the glenoid cavity",
-    "It consists of supraspinatus, infraspinatus, teres minor and subscapularis"
-   ],
-   "forbidden": [
-    "shoulder",
-    "supraspinatus",
-    "tendon",
-    "tear",
-    "humerus",
-    "SITS"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Hand",
-   "term": "Carpal tunnel",
-   "clues": [
-    "A narrow passage on the front of the wrist",
-    "Nine tendons and a nerve pass through it under a fibrous band",
-    "Compression of its nerve causes tingling in the thumb, index and middle fingers"
-   ],
-   "forbidden": [
-    "median nerve",
-    "wrist",
-    "flexor retinaculum",
-    "syndrome",
-    "tendons",
-    "numbness"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Pectoral, scapular and deltoid regions",
-   "term": "Winged scapula",
-   "clues": [
-    "A visible deformity of the upper back",
-    "The medial border of a flat triangular bone lifts away from the ribs",
-    "It is caused by paralysis of serratus anterior"
-   ],
-   "forbidden": [
-    "long thoracic nerve",
-    "serratus anterior",
-    "shoulder blade",
-    "pushing",
-    "wall",
-    "protrude"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Pectoral, scapular and deltoid regions",
-   "term": "Axillary nerve",
-   "clues": [
-    "A nerve from the posterior cord of a plexus",
-    "It passes through the quadrangular space with the posterior circumflex humeral artery",
-    "It supplies deltoid and teres minor"
-   ],
-   "forbidden": [
-    "deltoid",
-    "shoulder",
-    "quadrangular space",
-    "regimental badge",
-    "surgical neck",
-    "teres minor"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Axilla and brachial plexus",
-   "term": "Erb palsy",
-   "clues": [
-    "A birth injury or fall injury affecting the arm",
-    "It results from damage to the upper trunk of a nerve plexus at C5-C6",
-    "The arm hangs adducted and medially rotated in the waiter's tip position"
-   ],
-   "forbidden": [
-    "upper trunk",
-    "C5",
-    "waiter's tip",
-    "brachial plexus",
-    "newborn",
-    "Duchenne"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Arm and cubital fossa",
-   "term": "Radial nerve",
-   "clues": [
-    "A large nerve that continues from the posterior cord",
-    "It winds around the humerus in the spiral groove with the profunda brachii artery",
-    "Injury to it causes wrist drop"
-   ],
-   "forbidden": [
-    "wrist drop",
-    "posterior cord",
-    "spiral groove",
-    "humerus",
-    "triceps",
-    "extensors"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Arm and cubital fossa",
-   "term": "Cubital fossa",
-   "clues": [
-    "A triangular hollow in front of the elbow",
-    "Its contents include the biceps tendon, brachial artery and median nerve",
-    "The median cubital vein here is used for taking blood"
-   ],
-   "forbidden": [
-    "elbow",
-    "venepuncture",
-    "brachial artery",
-    "median nerve",
-    "biceps tendon",
-    "triangle"
-   ]
-  },
-  {
-   "topic": "gr-upper-limb",
-   "sub": "Hand",
-   "term": "Dupuytren contracture",
-   "clues": [
-    "A condition of the palm that progresses slowly",
-    "Fibrous thickening draws the ring and little fingers toward the palm",
-    "It involves fibrosis of the palmar aponeurosis"
-   ],
-   "forbidden": [
-    "palmar aponeurosis",
-    "palmar fascia",
-    "fingers",
-    "contracture",
-    "flexion",
-    "ring finger"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Osteology of shoulder and arm",
+      "term": "Scaphoid",
+      "clues": [
+        "A boat-shaped bone in the proximal wrist row.",
+        "It has a retrograde blood supply that puts its proximal part at risk.",
+        "It is the carpal bone most often fractured after falling onto an outstretched hand."
+      ],
+      "forbidden": [
+        "carpal",
+        "wrist",
+        "fracture",
+        "outstretched",
+        "avascular"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Osteology of forearm and hand",
+      "term": "Olecranon",
+      "clues": [
+        "A prominent bony process at the proximal end of a forearm bone.",
+        "It enters a fossa on the posterior humerus during elbow extension.",
+        "It forms the tip of the elbow where triceps brachii inserts."
+      ],
+      "forbidden": [
+        "ulna",
+        "elbow",
+        "triceps",
+        "humerus",
+        "fossa"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Pectoral region and breast",
+      "term": "Serratus anterior",
+      "clues": [
+        "A broad muscle arising from slips on the lateral chest wall.",
+        "It protracts the scapula and holds its medial border against the ribs.",
+        "Long thoracic nerve injury paralyzes it, causing a winged scapula."
+      ],
+      "forbidden": [
+        "scapula",
+        "winged",
+        "long",
+        "thoracic",
+        "rib"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Brachial plexus",
+      "clues": [
+        "A major somatic nerve network serving the shoulder and upper limb.",
+        "It organizes fibers into roots, trunks, divisions, cords, and terminal branches.",
+        "It is formed by the anterior rami of C5 through T1."
+      ],
+      "forbidden": [
+        "c5",
+        "t1",
+        "trunk",
+        "cord",
+        "upper",
+        "limb"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Erb-Duchenne palsy",
+      "clues": [
+        "A birth or traction palsy involving the upper part of the brachial plexus.",
+        "It affects nerves carrying C5 and C6 fibers.",
+        "It causes an adducted, medially rotated arm and extended forearm."
+      ],
+      "forbidden": [
+        "c5",
+        "c6",
+        "upper",
+        "trunk",
+        "palsy",
+        "arm"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Scapular region and shoulder",
+      "term": "Supraspinatus",
+      "clues": [
+        "One of four muscles reinforcing the shoulder joint capsule.",
+        "It lies above the scapular spine and is supplied by the suprascapular nerve.",
+        "It initiates abduction of the arm at the glenohumeral joint."
+      ],
+      "forbidden": [
+        "abduction",
+        "rotator",
+        "cuff",
+        "shoulder",
+        "scapula"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Scapular region and shoulder",
+      "term": "Quadrangular space",
+      "clues": [
+        "An intermuscular gap in the posterior shoulder region.",
+        "It lies between teres minor, teres major, triceps long head, and surgical neck.",
+        "The axillary nerve and posterior circumflex humeral artery pass through it."
+      ],
+      "forbidden": [
+        "axillary",
+        "nerve",
+        "artery",
+        "teres",
+        "humerus"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Arm compartment and cubital fossa",
+      "term": "Musculocutaneous nerve",
+      "clues": [
+        "A terminal nerve arising from the lateral cord of the brachial plexus.",
+        "It pierces coracobrachialis and continues as a forearm cutaneous nerve.",
+        "It innervates biceps brachii, brachialis, and coracobrachialis."
+      ],
+      "forbidden": [
+        "biceps",
+        "brachialis",
+        "coracobrachialis",
+        "arm",
+        "flexor"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Arm compartment and cubital fossa",
+      "term": "Bicipital aponeurosis",
+      "clues": [
+        "A broad fibrous expansion originating from a major anterior arm muscle.",
+        "It crosses medially across the cubital fossa deep to superficial veins.",
+        "It helps shield the brachial artery and median nerve during venipuncture."
+      ],
+      "forbidden": [
+        "biceps",
+        "cubital",
+        "fossa",
+        "brachial",
+        "median"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Forearm compartments",
+      "term": "Posterior interosseous nerve",
+      "clues": [
+        "A deep motor nerve branch in the posterior forearm.",
+        "It emerges after piercing through the supinator muscle.",
+        "It supplies posterior forearm extensors and is the continuation of deep radial nerve."
+      ],
+      "forbidden": [
+        "radial",
+        "supinator",
+        "extensor",
+        "forearm",
+        "motor"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Forearm compartments",
+      "term": "Anterior interosseous nerve",
+      "clues": [
+        "A purely motor branch arising in the forearm from the median nerve.",
+        "It runs along the anterior interosseous membrane toward the wrist.",
+        "It innervates flexor pollicis longus, pronator quadratus, and lateral FDP."
+      ],
+      "forbidden": [
+        "median",
+        "pronator",
+        "quadratus",
+        "pollicis",
+        "motor"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Wrist and hand",
+      "term": "Flexor retinaculum",
+      "clues": [
+        "A thick fibrous band on the palmar aspect of the wrist.",
+        "It bridges between the scaphoid/trapezium and pisiform/hook of hamate.",
+        "It forms the roof of the carpal tunnel."
+      ],
+      "forbidden": [
+        "carpal",
+        "tunnel",
+        "wrist",
+        "median",
+        "ligament"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Wrist and hand",
+      "term": "Anatomical snuffbox",
+      "clues": [
+        "A small triangular depression on the dorsolateral wrist when extending the thumb.",
+        "Its floor contains the radial artery and scaphoid bone.",
+        "It is bounded by tendons of abductor pollicis longus, EPB, and EPL."
+      ],
+      "forbidden": [
+        "thumb",
+        "scaphoid",
+        "radial",
+        "pollicis",
+        "wrist"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Intrinsic muscles of hand",
+      "term": "Thenar eminence",
+      "clues": [
+        "A rounded muscular pad on the palmar hand.",
+        "It contains muscles that abduct, oppose, and flex the first digit.",
+        "It forms the fleshy prominence at the base of the thumb."
+      ],
+      "forbidden": [
+        "thumb",
+        "opponens",
+        "abductor",
+        "median",
+        "hand"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Intrinsic muscles of hand",
+      "term": "Lumbricals",
+      "clues": [
+        "Four small worm-like intrinsic muscles of the hand.",
+        "They arise from flexor digitorum profundus tendons and join extensor expansions.",
+        "They flex MCP joints while extending interphalangeal joints of the fingers."
+      ],
+      "forbidden": [
+        "mcp",
+        "ip",
+        "profundus",
+        "flex",
+        "extend",
+        "finger"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Intrinsic muscles of hand",
+      "term": "Adductor pollicis",
+      "clues": [
+        "An intrinsic hand muscle with oblique and transverse heads.",
+        "It is supplied by the deep branch of the ulnar nerve.",
+        "It draws the thumb toward the palm and index finger."
+      ],
+      "forbidden": [
+        "thumb",
+        "adduct",
+        "ulnar",
+        "pinch",
+        "hand"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Joints of upper limb",
+      "term": "Glenoid labrum",
+      "clues": [
+        "A ring-like structure attached around a shallow articular socket.",
+        "It is composed of fibrocartilage rather than hyaline articular cartilage.",
+        "It deepens the glenoid cavity of the scapula."
+      ],
+      "forbidden": [
+        "glenoid",
+        "shoulder",
+        "scapula",
+        "fibrocartilage",
+        "socket"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Joints of upper limb",
+      "term": "Annular ligament",
+      "clues": [
+        "A ring-like fibrous band near the elbow joint.",
+        "It attaches to the ulna around the proximal end of the radius.",
+        "It holds the radial head in the radial notch while allowing rotation."
+      ],
+      "forbidden": [
+        "radius",
+        "radial",
+        "head",
+        "ulna",
+        "elbow"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Vessels and drainage",
+      "term": "Cephalic vein",
+      "clues": [
+        "A major superficial vein of the upper limb.",
+        "It runs along the deltopectoral groove before piercing the clavipectoral fascia.",
+        "It ascends on the lateral side of the forearm and arm to join the axillary vein."
+      ],
+      "forbidden": [
+        "lateral",
+        "basilic",
+        "axillary",
+        "vein",
+        "deltopectoral"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Vessels and drainage",
+      "term": "Volkmann ischemic contracture",
+      "clues": [
+        "A serious musculoskeletal complication in the anterior forearm.",
+        "It follows impaired arterial inflow and tissue ischemia after trauma.",
+        "It causes permanent flexion deformity and fibrosis after brachial artery injury."
+      ],
+      "forbidden": [
+        "ischemia",
+        "ischemic",
+        "brachial",
+        "artery",
+        "contracture",
+        "forearm"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Pectoral, scapular and deltoid regions",
+      "term": "Rotator cuff",
+      "clues": [
+        "A group of four muscles around a ball-and-socket joint",
+        "It holds the head of the humerus in the glenoid cavity",
+        "It consists of supraspinatus, infraspinatus, teres minor and subscapularis"
+      ],
+      "forbidden": [
+        "shoulder",
+        "supraspinatus",
+        "tendon",
+        "tear",
+        "humerus",
+        "SITS"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Hand",
+      "term": "Carpal tunnel",
+      "clues": [
+        "A narrow passage on the front of the wrist",
+        "Nine tendons and a nerve pass through it under a fibrous band",
+        "Compression of its nerve causes tingling in the thumb, index and middle fingers"
+      ],
+      "forbidden": [
+        "median nerve",
+        "wrist",
+        "flexor retinaculum",
+        "syndrome",
+        "tendons",
+        "numbness"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Pectoral, scapular and deltoid regions",
+      "term": "Winged scapula",
+      "clues": [
+        "A visible deformity of the upper back",
+        "The medial border of a flat triangular bone lifts away from the ribs",
+        "It is caused by paralysis of serratus anterior"
+      ],
+      "forbidden": [
+        "long thoracic nerve",
+        "serratus anterior",
+        "shoulder blade",
+        "pushing",
+        "wall",
+        "protrude"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Pectoral, scapular and deltoid regions",
+      "term": "Axillary nerve",
+      "clues": [
+        "A nerve from the posterior cord of a plexus",
+        "It passes through the quadrangular space with the posterior circumflex humeral artery",
+        "It supplies deltoid and teres minor"
+      ],
+      "forbidden": [
+        "deltoid",
+        "shoulder",
+        "quadrangular space",
+        "regimental badge",
+        "surgical neck",
+        "teres minor"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Erb palsy",
+      "clues": [
+        "A birth injury or fall injury affecting the arm",
+        "It results from damage to the upper trunk of a nerve plexus at C5-C6",
+        "The arm hangs adducted and medially rotated in the waiter's tip position"
+      ],
+      "forbidden": [
+        "upper trunk",
+        "C5",
+        "waiter's tip",
+        "brachial plexus",
+        "newborn",
+        "Duchenne"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Arm and cubital fossa",
+      "term": "Radial nerve",
+      "clues": [
+        "A large nerve that continues from the posterior cord",
+        "It winds around the humerus in the spiral groove with the profunda brachii artery",
+        "Injury to it causes wrist drop"
+      ],
+      "forbidden": [
+        "wrist drop",
+        "posterior cord",
+        "spiral groove",
+        "humerus",
+        "triceps",
+        "extensors"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Arm and cubital fossa",
+      "term": "Cubital fossa",
+      "clues": [
+        "A triangular hollow in front of the elbow",
+        "Its contents include the biceps tendon, brachial artery and median nerve",
+        "The median cubital vein here is used for taking blood"
+      ],
+      "forbidden": [
+        "elbow",
+        "venepuncture",
+        "brachial artery",
+        "median nerve",
+        "biceps tendon",
+        "triangle"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Hand",
+      "term": "Dupuytren contracture",
+      "clues": [
+        "A condition of the palm that progresses slowly",
+        "Fibrous thickening draws the ring and little fingers toward the palm",
+        "It involves fibrosis of the palmar aponeurosis"
+      ],
+      "forbidden": [
+        "palmar aponeurosis",
+        "palmar fascia",
+        "fingers",
+        "contracture",
+        "flexion",
+        "ring finger"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Prefixed brachial plexus",
+      "clues": [
+        "A variation in the segmental composition of the upper-limb nerve plexus",
+        "It has a large contribution from C4",
+        "T2 is often absent"
+      ],
+      "forbidden": [
+        "brachial",
+        "plexus",
+        "C4",
+        "T2",
+        "prefixed"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Postfixed brachial plexus",
+      "clues": [
+        "A variation in the segmental composition of the upper-limb nerve plexus",
+        "C4 is absent and C5 is reduced",
+        "T1 contribution is large and T2 is present"
+      ],
+      "forbidden": [
+        "brachial",
+        "plexus",
+        "C4",
+        "T1",
+        "T2",
+        "postfixed"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Erb's point",
+      "clues": [
+        "A region associated with injury to the upper trunk",
+        "Its lesion mainly affects C5 and partly C6",
+        "Traction between the head and shoulder can injure this region"
+      ],
+      "forbidden": [
+        "Erb",
+        "upper trunk",
+        "C5",
+        "C6",
+        "point"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Klumpke paralysis",
+      "clues": [
+        "A palsy following injury to the inferior part of the brachial plexus",
+        "It mainly involves T1 and partly C8",
+        "It may produce intrinsic hand muscle paralysis and claw hand"
+      ],
+      "forbidden": [
+        "Klumpke",
+        "lower trunk",
+        "T1",
+        "C8",
+        "claw"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Axilla and brachial plexus",
+      "term": "Axillary sheath",
+      "clues": [
+        "An extension of prevertebral fascia from the neck",
+        "It surrounds the axillary artery and cords of the brachial plexus",
+        "Local anaesthetic may be injected around it for a nerve block"
+      ],
+      "forbidden": [
+        "axillary",
+        "sheath",
+        "fascia",
+        "artery",
+        "block"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Brachial Plexus and Peripheral Nerves",
+      "term": "Medial cutaneous nerve of the arm",
+      "clues": [
+        "The smallest nerve of the brachial plexus",
+        "It supplies skin on the medial side of the arm",
+        "It communicates with the intercostobrachial nerve"
+      ],
+      "forbidden": [
+        "medial",
+        "cutaneous",
+        "arm",
+        "smallest",
+        "intercostobrachial"
+      ]
+    },
+    {
+      "topic": "gr-upper-limb",
+      "sub": "Brachial Plexus and Peripheral Nerves",
+      "term": "Medial cutaneous nerve of the forearm",
+      "clues": [
+        "A sensory branch from the medial cord",
+        "It supplies skin on the medial forearm as far as the wrist",
+        "It divides into anterior and posterior branches"
+      ],
+      "forbidden": [
+        "medial",
+        "cutaneous",
+        "forearm",
+        "wrist",
+        "branch"
+      ]
+    }
+  ]
 }
