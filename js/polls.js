@@ -66,8 +66,8 @@
   function act(p, ok) {
     P.busy = true; P.err = ""; P.msg = ""; repaint();
     p.then(function (r) { if (r && r.error) throw r.error; return ok ? ok(r) : null; })
-      .then(function () { P.busy = false; repaint(); })
-      .catch(function (e) { P.busy = false; P.err = fail(e, "That did not work. Try again."); repaint(); });
+      .then(function () { P.busy = false; if (P.msg && DX.toast) DX.toast(P.msg, "success"); repaint(); })
+      .catch(function (e) { P.busy = false; P.err = fail(e, "That did not work. Try again."); if (DX.toast) DX.toast(P.err, "error"); repaint(); });
   }
 
   function pollHtml(p) {
@@ -145,8 +145,8 @@
     } else if (a === "pcancel") { P.showForm = false; repaint();
     } else if (a === "pcreate") {
       var f = P.form, opts = f.opts.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-      if (f.q.trim().length < 3) { P.err = "Write the question first."; return repaint(); }
-      if (opts.length < 2 || opts.length > 5) { P.err = "Give 2 to 5 options, one per line."; return repaint(); }
+      if (f.q.trim().length < 3) { P.err = "Write the question first."; if (DX.toast) DX.toast(P.err, "error"); return repaint(); }
+      if (opts.length < 2 || opts.length > 5) { P.err = "Give 2 to 5 options, one per line."; if (DX.toast) DX.toast(P.err, "error"); return repaint(); }
       var closes = f.closes ? new Date(f.closes + "T23:59:00").toISOString() : null;
       act(sb.rpc("admin_create_poll", { p_question: f.q.trim(), p_options: opts, p_closes: closes, p_allow_change: !!f.change }), function () {
         P.form = { q: "", opts: "", closes: "", change: true }; P.showForm = false; P.msg = "Poll published."; P.loaded = false; P.loading = false;
@@ -160,7 +160,7 @@
       act(sb.rpc("admin_delete_poll", { p_id: poll }), function () { P.polls = P.polls.filter(function (x) { return x.id !== poll; }); P.msg = "Poll deleted."; });
     } else if (a === "sgsend") {
       var t = P.suggText.trim();
-      if (t.length < 5) { P.err = "Write your idea in a few words."; return repaint(); }
+      if (t.length < 5) { P.err = "Write your idea in a few words."; if (DX.toast) DX.toast(P.err, "error"); return repaint(); }
       act(sb.from("poll_suggestions").insert({ text: t }), function () { P.suggText = ""; P.msg = "Thanks. The admin will take a look."; });
     } else if (a === "sguse") {
       var id = b.getAttribute("data-id"), s = P.sugg.filter(function (x) { return String(x.id) === id; })[0];
