@@ -276,7 +276,9 @@
   /* Toasts: one at a time, polite for screen readers, never blocks a tap. */
   var queue = [], showing = false;
   DX.toast = function (msg, kind) {
-    queue.push({ message: String(msg), kind: kind === "loading" || kind === "success" ? kind : "" });
+    var allowed = ["loading", "success", "error", "warning", "info"];
+    kind = allowed.indexOf(kind) > -1 ? kind : "";
+    queue.push({ message: String(msg), kind: kind });
     if (!showing) next();
   };
   function next() {
@@ -285,17 +287,17 @@
     showing = true;
     var d = document.createElement("div");
     d.className = "dxtoast" + (item.kind ? " dxtoast--" + item.kind : "");
-    d.setAttribute("role", "status");
+    d.setAttribute("role", item.kind === "error" ? "alert" : "status");
     if (item.kind) {
       var icon = document.createElement("span");
       icon.className = "dxtoast__icon";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = item.kind === "success" ? "✓" : "";
+      icon.textContent = item.kind === "success" ? "✓" : item.kind === "error" ? "!" : item.kind === "warning" ? "!" : item.kind === "info" ? "i" : "";
       var copy = document.createElement("span");
       copy.className = "dxtoast__copy";
       var title = document.createElement("strong");
       title.className = "dxtoast__title";
-      title.textContent = item.kind === "loading" ? "Loading more questions" : "Question bank ready";
+      title.textContent = item.kind === "loading" ? "Working" : item.kind === "success" ? "Done" : item.kind === "error" ? "Something went wrong" : item.kind === "warning" ? "Needs attention" : "Notice";
       var detail = document.createElement("span");
       detail.className = "dxtoast__detail";
       detail.textContent = item.message;
