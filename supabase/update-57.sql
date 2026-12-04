@@ -30,7 +30,7 @@ create or replace function public._sync_legacy_competition_pool()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     if new.pools is null and new.pool is not null then
