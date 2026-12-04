@@ -1,7 +1,7 @@
-/* DxDrill Wrapped 2026: animated, personal, account-scoped learning story. */
+/* DxDrill annual Wrapped: animated, personal, account-scoped learning story. */
 (function () {
   var DX = window.DX, app = document.getElementById("app");
-  var W = { data: null, slide: 0, loading: false, error: "", touchX: null };
+  var W = { data: null, slide: 0, loading: false, error: "", touchX: null, year: null };
   function topicMap() {
     var map = {};
     (DX.questions || []).forEach(function (q) {
@@ -40,10 +40,14 @@
     if (DX.features && !DX.features.on("wrapped")) { W.error = "The annual Wrapped experience is currently switched off by the DxDrill admin."; paint(); return; }
     if (!DX.cloud || !DX.cloud.ok || !DX.cloud.user) { W.error = "Sign in to see the learning activity saved to your DxDrill account."; paint(); return; }
     W.loading = true; W.error = ""; paint();
-    DX.cloud.sb.rpc("my_wrapped_2026", { p_map: topicMap() }).then(function (r) {
+    DX.cloud.sb.rpc("wrapped_current_year").then(function (yr) {
+      if (yr.error || !Number.isInteger(Number(yr.data)) || Number(yr.data) < 2026) throw yr.error || new Error("Invalid Wrapped year");
+      W.year = Number(yr.data);
+      return DX.cloud.sb.rpc("my_wrapped", { p_year: W.year, p_map: topicMap() });
+    }).then(function (r) {
       W.loading = false;
-      if (r.error) { W.error = /my_wrapped_2026|schema cache|does not exist|PGRST202|42883/i.test(String(r.error.message || r.error)) ?
-        "The Wrapped database update has not been applied yet. Ask the DxDrill admin to run supabase/update-48.sql in Supabase." :
+      if (r.error) { W.error = /my_wrapped|wrapped_current_year|schema cache|does not exist|PGRST202|42883/i.test(String(r.error.message || r.error)) ?
+        "The annual Wrapped database update has not been applied yet. Ask the DxDrill admin to run supabase/update-58.sql in Supabase." :
         "We could not load your account activity. Please try again."; }
       else W.data = Array.isArray(r.data) ? r.data[0] : r.data;
       paint();
@@ -66,7 +70,8 @@
     var signup = d.account_created_at ? new Date(d.account_created_at) : null;
     var launch = new Date("2025-12-22T00:00:00Z");
     var start = signup && signup > launch ? signup : launch;
-    var tenureDays = Math.max(0,Math.floor((Date.now()-start.getTime())/86400000));
+    var yearEnd = new Date(Number(d.year || W.year), 11, 31, 23, 59, 59);
+    var tenureDays = Math.max(0,Math.floor((yearEnd.getTime()-start.getTime())/86400000));
     var academicPoints = tenureDays + Math.floor(total/25)*30 + days*3;
     var academicAge = Math.min(27,Math.floor(academicPoints/365));
     /* The earned academic age determines the title. Newborn/Infant are the first-year stages only. */
@@ -81,7 +86,7 @@
     var consistency = days >= 100 ? "A remarkably consistent learner" : days >= 40 ? "A regular on the revision circuit" : days >= 10 ? "Building a learning rhythm" : days ? "Every study session counts" : "Your next chapter starts here";
     var breadth = topics.length >= 12 ? "You explored widely across the curriculum." : topics.length >= 5 ? "You built experience across several topics." : topics.length ? "You went deep on a focused set of topics." : "Your topic map will grow as more activity syncs.";
     return [
-      {emoji:"🌯",k:"DXDRILL WRAPPED · 2026",h:"Your year. Your questions. Your progress.",p:"A little look at the work you put in. Ready? Let's unwrap it.",tone:"cover"},
+      {emoji:"🌯",k:"DXDRILL WRAPPED · "+(d.year || W.year),h:"Your year. Your questions. Your progress.",p:"A little look at the work you put in. Ready? Let's unwrap it.",tone:"cover"},
       {emoji:"🔥",k:"YOU SHOWED UP",n:number(total),h:"learning responses recorded",p:number(days)+" active days · "+range+". "+consistency+".",tone:"activity"},
       {emoji:"🧠",k:"YOUR LEARNING FOOTPRINT",n:number(unique),h:"different MCQs answered",p:number(topics.length)+" curriculum topics with recorded activity. "+breadth,tone:"footprint"},
       {emoji:"⚖️",k:"YOUR PRACTICE MIX",n:number(mcq),h:"MCQ responses",p:number(tf)+" True / False statements answered across "+number(d.tf_stems)+" recorded T/F stem attempts.",tone:"mix"},
@@ -92,30 +97,30 @@
       {emoji:"🎯",k:"ACCURACY CHECK",n:total ? accuracy+"%" : "—",h:"overall recorded accuracy",p:total ? "You got "+number(Number(d.mcq_correct)+Number(d.tf_correct))+" responses correct out of "+number(total)+". Every attempt is part of the learning process." : "No scored responses were recorded yet.",tone:"accuracy"},
       {emoji:"🎂",k:"YOUR ACADEMIC AGE",n:academicAgeLabel,h:ageTitle,p:"Measured in questions, not birthdays. "+ageComment+" Your account journey began "+(signup ? signup.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}) : "after DxDrill's public launch")+".",tone:"age"},
       {emoji:"🪪",k:"YOUR LEARNING PERSONALITY",h:days>=100 ? "The Consistency Champion" : days>=40 ? "The Steady Driller" : unique>=100 ? "The Question Collector" : topics.length>=8 ? "The Curriculum Explorer" : total>=50 ? "The Determined Returner" : "The Learning Starter",p:days>=100 ? "100+ active days: showing up became part of your routine. That's earned, not luck." : days>=40 ? "40+ active days: you kept returning to the work. Quiet consistency deserves applause." : unique>=100 ? "100+ different MCQs: curiosity kept moving you from one question to the next." : topics.length>=8 ? "You practised across "+topics.length+" topics. You explored the curriculum widely." : total>=50 ? "You recorded "+number(total)+" responses. Every return to practice built momentum." : "Every expert starts somewhere. Keep practising and this title can evolve with you.",tone:"personality"},
-      {emoji:"✨",k:"THAT'S A WRAP",h:"Keep becoming the doctor you set out to be.",p:"Your 2026 story is still being written. See you in the next question.",tone:"closing"}
+      {emoji:"✨",k:"THAT'S A WRAP",h:"Keep becoming the doctor you set out to be.",p:"Your "+(d.year || W.year)+" story is complete. Keep becoming the doctor you set out to be.",tone:"closing"}
     ];
   }
   function paint() {
     if (!app || location.hash !== "#wrapped") return;
     if (W.loading) { app.innerHTML='<div class="wrap stack wrapped-loading">'+DX.loadingHtml("Preparing your learning story", "Gathering your synced practice activity…", 3)+'</div>'; return; }
-    if (W.error) { app.innerHTML='<div class="wrap stack"><header><p class="eyebrow">DxDrill Wrapped 2026</p><h1>Your year in learning</h1><p class="lede">'+DX.esc(W.error)+'</p></header><div class="row"><button class="btn primary" data-wrapped="retry">Try again</button>'+(W.error.indexOf("Sign in")===0?'<a class="btn" href="#account">Sign in</a>':'')+'</div></div>'; return; }
+    if (W.error) { app.innerHTML='<div class="wrap stack"><header><p class="eyebrow">DxDrill Wrapped '+(W.year || 2026)+'</p><h1>Your year in learning</h1><p class="lede">'+DX.esc(W.error)+'</p></header><div class="row"><button class="btn primary" data-wrapped="retry">Try again</button>'+(W.error.indexOf("Sign in")===0?'<a class="btn" href="#account">Sign in</a>':'')+'</div></div>'; return; }
     if (!W.data) return;
     if (!wrappedOpened) { wrappedOpened=true; celebrate(); }
     var list=slides(W.data), s=list[W.slide]||list[0];
-    app.innerHTML='<div class="wrap stack wrapped-page"><header class="wrapped-heading"><p class="eyebrow">🌯 DxDrill Wrapped · 2026</p><h1>Your year in learning</h1><p class="lede">A personal recap of the activity synced to your account.</p></header><section class="wrapped-story wrapped-'+s.tone+'" aria-live="polite" aria-label="Story '+(W.slide+1)+' of '+list.length+'"><div class="wrapped-progress">'+list.map(function(_,i){return '<i class="'+(i<=W.slide?'done':'')+'"></i>';}).join('')+'</div><div class="wrapped-slide" key="'+W.slide+'"><div class="wrapped-emoji" aria-hidden="true">'+s.emoji+'</div><p class="eyebrow">'+DX.esc(s.k)+'</p>'+(s.n?'<div class="wrapped-number">'+DX.esc(s.n)+'</div>':'')+'<h2>'+DX.esc(s.h)+'</h2><p class="wrapped-copy">'+DX.esc(s.p)+'</p></div><div class="row wrapped-controls"><button class="btn" data-wrapped="prev" '+(W.slide===0?'disabled':'')+'>← Back</button><button class="btn primary" data-wrapped="next">'+(W.slide===list.length-1?'Replay ↻':'Next →')+'</button></div><p class="wrapped-hint">Swipe or use the buttons</p></section><div class="row wrapped-actions"><button class="btn primary" data-wrapped="share-image">Share this card as an image</button><button class="btn" data-wrapped="download-image">Download this card</button><button class="btn" data-wrapped="download-recap">Download full recap</button><button class="btn" data-wrapped="download-age">Download Academic Age</button><button class="btn" data-wrapped="share">Share text</button><a class="btn" href="#practice">Keep practising</a></div><p class="muted wrapped-note">Your recap uses account-synced activity only. Device-only practice that has not synced is not included. Response totals include repeat attempts; unique MCQ questions are counted separately.</p></div>';
+    app.innerHTML='<div class="wrap stack wrapped-page"><header class="wrapped-heading"><p class="eyebrow">🌯 DxDrill Wrapped · '+(W.year || 2026)+'</p><h1>Your year in learning</h1><p class="lede">A personal recap of the activity synced to your account.</p></header><section class="wrapped-story wrapped-'+s.tone+'" aria-live="polite" aria-label="Story '+(W.slide+1)+' of '+list.length+'"><div class="wrapped-progress">'+list.map(function(_,i){return '<i class="'+(i<=W.slide?'done':'')+'"></i>';}).join('')+'</div><div class="wrapped-slide" key="'+W.slide+'"><div class="wrapped-emoji" aria-hidden="true">'+s.emoji+'</div><p class="eyebrow">'+DX.esc(s.k)+'</p>'+(s.n?'<div class="wrapped-number">'+DX.esc(s.n)+'</div>':'')+'<h2>'+DX.esc(s.h)+'</h2><p class="wrapped-copy">'+DX.esc(s.p)+'</p></div><div class="row wrapped-controls"><button class="btn" data-wrapped="prev" '+(W.slide===0?'disabled':'')+'>← Back</button><button class="btn primary" data-wrapped="next">'+(W.slide===list.length-1?'Replay ↻':'Next →')+'</button></div><p class="wrapped-hint">Swipe or use the buttons</p></section><div class="row wrapped-actions"><button class="btn primary" data-wrapped="share-image">Share this card as an image</button><button class="btn" data-wrapped="download-image">Download this card</button><button class="btn" data-wrapped="download-recap">Download full recap</button><button class="btn" data-wrapped="download-age">Download Academic Age</button><button class="btn" data-wrapped="share">Share text</button><a class="btn" href="#practice">Keep practising</a></div><p class="muted wrapped-note">Your recap uses account-synced activity only. Device-only practice that has not synced is not included. Response totals include repeat attempts; unique MCQ questions are counted separately.</p></div>';
   }
   function renderShareImage(card,done){
     var canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");canvas.width=1080;canvas.height=1350;
     var g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#071f2b");g.addColorStop(.55,"#123e50");g.addColorStop(1,"#087f70");ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
     ctx.fillStyle="rgba(255,255,255,.08)";ctx.beginPath();ctx.arc(930,170,280,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#a7f3d0";ctx.font="700 34px Arial";ctx.fillText("DXDRILL WRAPPED · 2026",86,125);
+    ctx.fillStyle="#a7f3d0";ctx.font="700 34px Arial";ctx.fillText("DXDRILL WRAPPED · "+(W.year || 2026),86,125);
     ctx.fillStyle="#fff";ctx.font="700 76px Arial";var words=String(card.h||"Your year in learning").split(/\\s+/),line="",y=440;
     words.forEach(function(word){var test=line?line+" "+word:word;if(ctx.measureText(test).width>900){ctx.fillText(line,86,y);y+=92;line=word;}else line=test;});if(line){ctx.fillText(line,86,y);y+=120;}
     if(card.n){ctx.fillStyle="#6ee7b7";ctx.font="700 112px Arial";ctx.fillText(String(card.n).slice(0,24),86,y+30);y+=155;}
     ctx.fillStyle="#d8f3ec";ctx.font="36px Arial";var copy=String(card.p||""),lines=[],cur="";
     copy.split(/\\s+/).forEach(function(word){var test=cur?cur+" "+word:word;if(ctx.measureText(test).width>900){lines.push(cur);cur=word;}else cur=test;});if(cur)lines.push(cur);lines.slice(0,6).forEach(function(v,i){ctx.fillText(v,86,y+i*58);});
     ctx.fillStyle="rgba(255,255,255,.72)";ctx.font="600 28px Arial";ctx.fillText("KEEP DRILLING. KEEP GROWING.",86,1210);ctx.fillStyle="rgba(255,255,255,.55)";ctx.font="24px Arial";ctx.fillText("oasis-blue.github.io/dxdrill",86,1260);
-    canvas.toBlob(function(blob){if(blob)done(new File([blob],"dxdrill-wrapped-2026.png",{type:"image/png"}));else if(DX.toast)DX.toast("Could not create the image in this browser.","warning");},"image/png");
+    canvas.toBlob(function(blob){if(blob)done(new File([blob],"dxdrill-wrapped-"+(W.year || 2026)+".png",{type:"image/png"}));else if(DX.toast)DX.toast("Could not create the image in this browser.","warning");},"image/png");
   }
   function downloadBlob(file){var url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);if(DX.toast)DX.toast("Your Wrapped image is ready.","success");}
   /* Lightweight celebratory confetti. It is decorative, never intercepts taps/swipes,
@@ -173,10 +178,10 @@
     if(act==="next"){W.slide=W.slide===slides(W.data).length-1?0:W.slide+1;paint();return;}
     if((act==="share" || act==="share-image" || act==="download-image" || act==="download-recap" || act==="download-age") && W.data){
       var d=W.data, list=slides(d), total=(Number(d.mcq_responses)||0)+(Number(d.tf_responses)||0);
-      var msg="My DxDrill Wrapped 2026 🌯: "+number(total)+" learning responses, "+number(d.unique_questions)+" different MCQs and "+number(d.active_days)+" active days. Keep drilling! https://oasis-blue.github.io/dxdrill/#wrapped";
-      if(act==="share"){if(navigator.share)navigator.share({title:"My DxDrill Wrapped 2026",text:msg}).catch(function(){});else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg);return;}
-      var card=act==="download-recap"?{k:"MY DXDRILL WRAPPED · 2026",h:"A year of showing up.",p:number(total)+" learning responses · "+number(d.unique_questions)+" different MCQs · "+number(d.active_days)+" active days",n:"2026"}:act==="download-age"?list.filter(function(x){return x.tone==="age";})[0]:list[W.slide];
-      renderShareImage(card,function(file){if(act==="share-image"&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({title:"My DxDrill Wrapped 2026",text:msg,files:[file]}).catch(function(){downloadBlob(file);});else downloadBlob(file);});
+      var msg="My DxDrill Wrapped "+(W.year || 2026)+" 🌯: "+number(total)+" learning responses, "+number(d.unique_questions)+" different MCQs and "+number(d.active_days)+" active days. Keep drilling! https://oasis-blue.github.io/dxdrill/#wrapped";
+      if(act==="share"){if(navigator.share)navigator.share({title:"My DxDrill Wrapped "+(W.year || 2026),text:msg}).catch(function(){});else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg);return;}
+      var card=act==="download-recap"?{k:"MY DXDRILL WRAPPED · "+(W.year || 2026),h:"A year of showing up.",p:number(total)+" learning responses · "+number(d.unique_questions)+" different MCQs · "+number(d.active_days)+" active days",n:String(W.year || 2026)}:act==="download-age"?list.filter(function(x){return x.tone==="age";})[0]:list[W.slide];
+      renderShareImage(card,function(file){if(act==="share-image"&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({title:"My DxDrill Wrapped "+(W.year || 2026),text:msg,files:[file]}).catch(function(){downloadBlob(file);});else downloadBlob(file);});
     }
   });
   document.addEventListener("pointerdown",function(e){if(e.target.closest(".wrapped-story") && !e.target.closest("button")) W.touchX=e.clientX;});
