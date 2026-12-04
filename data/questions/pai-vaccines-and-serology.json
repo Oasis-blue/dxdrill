@@ -184,6 +184,349 @@
           "past exposure or vaccination"
         ]
       }
+    },
+    {
+      "id": "pathva-2026-009",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Immunisation Principles",
+      "q": "Which statement best distinguishes immunisation from vaccination?",
+      "options": [
+        "Immunisation is the process of inducing immunity; vaccination is administration of a vaccine",
+        "Vaccination always produces passive immunity; immunisation is always natural",
+        "Immunisation refers only to antibody transfer",
+        "Vaccination is treatment of established infection"
+      ],
+      "answer": 0,
+      "explain": "Immunisation describes the acquisition of immunity, whereas vaccination is the administration of a vaccine to stimulate protective immune responses.",
+      "verified": false,
+      "open": {
+        "q": "Distinguish immunisation from vaccination.",
+        "accept": [
+          "Immunisation is induction of immunity; vaccination is administration of a vaccine",
+          "Vaccination administers vaccine; immunisation is the process of becoming immune"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-010",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Active and Passive Immunisation",
+      "q": "A neonate receives maternal IgG across the placenta. Which type of immunity does this represent?",
+      "options": [
+        "Naturally acquired passive immunity",
+        "Naturally acquired active immunity",
+        "Artificially acquired active immunity",
+        "Artificially acquired passive immunity"
+      ],
+      "answer": 0,
+      "explain": "Maternal IgG is transferred to the fetus without the fetus producing it, so this is naturally acquired passive immunity.",
+      "verified": false,
+      "open": {
+        "q": "What type of immunity is conferred by maternal IgG crossing the placenta?",
+        "accept": [
+          "Naturally acquired passive immunity",
+          "Passive transplacental immunity"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Active and Passive Immunisation",
+      "q": "A patient receives rabies immunoglobulin after a high-risk exposure while also beginning vaccination. The immunoglobulin provides:",
+      "options": [
+        "Immediate temporary protection",
+        "Delayed long-lasting protection with memory-cell formation",
+        "Protection only after the patient's B cells class-switch",
+        "Cell-mediated immunity without antibodies"
+      ],
+      "answer": 0,
+      "explain": "Administered immunoglobulin supplies preformed antibodies and acts immediately, but protection is temporary and does not create immune memory.",
+      "verified": false,
+      "open": {
+        "q": "What is the principal advantage and limitation of passive immunisation?",
+        "accept": [
+          "Immediate protection that is temporary",
+          "Immediate but short-lived antibody protection"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Types",
+      "q": "Which property is characteristic of a live attenuated vaccine?",
+      "options": [
+        "The organism retains limited ability to replicate",
+        "The organism is completely unable to replicate",
+        "It contains only preformed antibodies",
+        "It consists solely of an inactivated toxin"
+      ],
+      "answer": 0,
+      "explain": "Live attenuated organisms replicate to a limited extent and often produce strong, durable humoral and cellular responses.",
+      "verified": false,
+      "open": {
+        "q": "What distinguishes a live attenuated vaccine from an inactivated vaccine?",
+        "accept": [
+          "It contains a weakened organism that retains limited replication ability",
+          "Limited replication of an attenuated organism"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Types",
+      "q": "Which vaccine preparation consists of a bacterial toxin that has been inactivated while retaining its antigenicity?",
+      "options": [
+        "Toxoid",
+        "Conjugate",
+        "Live attenuated",
+        "Polysaccharide-protein subunit"
+      ],
+      "answer": 0,
+      "explain": "A toxoid is an inactivated toxin that retains the epitopes needed to induce toxin-neutralising antibodies; diphtheria and tetanus vaccines use toxoids.",
+      "verified": false,
+      "open": {
+        "q": "Define a toxoid vaccine.",
+        "accept": [
+          "An inactivated toxin that remains antigenic",
+          "Inactivated bacterial toxin used to induce neutralising antibodies"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Types",
+      "q": "Why are booster doses commonly required with many inactivated vaccines?",
+      "options": [
+        "They do not replicate and may induce a less durable response without repeated antigen exposure",
+        "They replicate rapidly and cause persistent infection",
+        "They eliminate memory B cells after the first dose",
+        "They cannot stimulate antibody production"
+      ],
+      "answer": 0,
+      "explain": "Inactivated vaccines cannot replicate and often require a primary series and boosters to maintain protective antibody concentrations.",
+      "verified": false,
+      "open": {
+        "q": "Why do many inactivated vaccines require booster doses?",
+        "accept": [
+          "They do not replicate and protection may wane without repeated antigen exposure",
+          "Non-replicating vaccines may require repeated doses to sustain immunity"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Types",
+      "q": "A vaccine links a bacterial capsular polysaccharide to a protein carrier. What is the principal immunological advantage?",
+      "options": [
+        "Recruitment of T-cell help and improved immune memory",
+        "Prevention of antigen processing by B cells",
+        "Induction of immediate passive antibody protection",
+        "Conversion of the polysaccharide into a live organism"
+      ],
+      "answer": 0,
+      "explain": "Protein conjugation allows polysaccharide-specific B cells to present carrier peptides to helper T cells, supporting class switching and memory responses.",
+      "verified": false,
+      "open": {
+        "q": "How does protein conjugation improve responses to a bacterial polysaccharide antigen?",
+        "accept": [
+          "It recruits helper T-cell responses and promotes memory",
+          "T-dependent B-cell activation and memory"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-016",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Safety",
+      "q": "Which situation is a major contraindication to administering a live attenuated vaccine?",
+      "options": [
+        "Severe immunodeficiency",
+        "Mild upper respiratory tract infection",
+        "Breastfeeding",
+        "Low-grade fever without systemic illness"
+      ],
+      "answer": 0,
+      "explain": "Because live attenuated organisms retain replicative capacity, severe immunodeficiency can permit uncontrolled replication and serious vaccine-associated disease.",
+      "verified": false,
+      "open": {
+        "q": "Why are live attenuated vaccines generally avoided in severe immunodeficiency?",
+        "accept": [
+          "The attenuated organism may replicate and cause disease",
+          "Impaired immune control may permit vaccine-organism replication"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-017",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Safety",
+      "q": "A patient develops anaphylaxis after a previous dose of a vaccine. What is the most appropriate interpretation for future doses containing the same responsible component?",
+      "options": [
+        "A severe allergic reaction is a contraindication to further doses unless specialist assessment identifies a safe alternative",
+        "It is an expected local reaction and does not affect future vaccination",
+        "It indicates successful immunisation and requires an immediate repeat dose",
+        "It is a reason to give the same vaccine by a different route without assessment"
+      ],
+      "answer": 0,
+      "explain": "Anaphylaxis to a previous dose or a vaccine component is a serious contraindication to routine repeat administration; the suspected component and alternatives require clinical assessment.",
+      "verified": false,
+      "open": {
+        "q": "What is the significance of anaphylaxis after a previous vaccine dose?",
+        "accept": [
+          "It is a contraindication to routine repeat dosing with the responsible component",
+          "A severe allergic reaction requires specialist assessment before further exposure"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-018",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Safety",
+      "q": "Which finding alone is generally not a reason to defer routine vaccination in an otherwise stable child?",
+      "options": [
+        "Mild diarrhoea",
+        "Anaphylaxis to a previous dose",
+        "Severe immunodeficiency before a live vaccine",
+        "Encephalopathy after a pertussis-containing vaccine"
+      ],
+      "answer": 0,
+      "explain": "Mild intercurrent illness, including mild diarrhoea, is generally not a contraindication; severe reactions and specific immune conditions require vaccine-specific assessment.",
+      "verified": false,
+      "open": {
+        "q": "Which mild intercurrent condition is generally not a contraindication to routine vaccination?",
+        "accept": [
+          "Mild diarrhoea",
+          "Mild diarrhoea in an otherwise stable child"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-019",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Response and Herd Immunity",
+      "q": "A community has high vaccine coverage against a transmissible infection. How does herd immunity reduce disease spread?",
+      "options": [
+        "It reduces the number of susceptible hosts and interrupts chains of transmission",
+        "It makes every vaccinated individual completely resistant to infection",
+        "It directly eliminates pathogens from the environment",
+        "It replaces the need for individual immune responses"
+      ],
+      "answer": 0,
+      "explain": "High population immunity reduces the probability that an infectious person encounters a susceptible host, indirectly protecting some people who are not immune.",
+      "verified": false,
+      "open": {
+        "q": "How does herd immunity reduce transmission in a population?",
+        "accept": [
+          "By reducing susceptible hosts and interrupting transmission chains",
+          "It lowers the proportion of susceptible individuals"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-020",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Response and Herd Immunity",
+      "q": "Which feature most directly explains the stronger antibody response after a booster dose of the same antigen?",
+      "options": [
+        "Activation and expansion of antigen-specific memory B cells",
+        "Conversion of neutrophils into plasma cells",
+        "Loss of antigen specificity in naive T cells",
+        "Inhibition of antibody class switching"
+      ],
+      "answer": 0,
+      "explain": "Memory B cells generated during the primary response respond more rapidly and produce larger amounts of higher-affinity antibody after re-exposure.",
+      "verified": false,
+      "open": {
+        "q": "Which cells are primarily responsible for the enhanced antibody response after a booster dose?",
+        "accept": [
+          "Memory B cells"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-021",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Response and Herd Immunity",
+      "q": "Which host factor can influence the magnitude of the immune response to a vaccine?",
+      "options": [
+        "Nutritional status",
+        "Hair colour",
+        "Hand dominance",
+        "Blood group alone"
+      ],
+      "answer": 0,
+      "explain": "Age, nutrition, genetics, pregnancy and underlying immune status can influence vaccine immunogenicity and response.",
+      "verified": false,
+      "open": {
+        "q": "Name two host factors that influence vaccine immunogenicity.",
+        "accept": [
+          "Age and nutritional status",
+          "Age, nutrition, genetics or immune status"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-022",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Vaccine Response and Herd Immunity",
+      "q": "A vaccine is administered to prevent a future infection in a healthy person. This use is best described as:",
+      "options": [
+        "Immunoprophylaxis",
+        "Immunotherapy",
+        "Passive serotherapy",
+        "Desensitisation"
+      ],
+      "answer": 0,
+      "explain": "Immunoprophylaxis uses vaccination to prevent disease before infection; immunotherapy uses immune-based interventions to treat an existing condition, including selected cancers.",
+      "verified": false,
+      "open": {
+        "q": "What is vaccination for prevention of future infection called?",
+        "accept": [
+          "Immunoprophylaxis"
+        ]
+      }
+    },
+    {
+      "id": "pathva-2026-023",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Serology",
+      "q": "A patient has detectable pathogen-specific IgM and IgG. Why should these results be interpreted alongside symptom onset and the assay used?",
+      "options": [
+        "Antibody kinetics and persistence vary, so a single result does not establish the timing or activity of infection",
+        "IgM is always absent after vaccination",
+        "IgG is produced only during active infection",
+        "The presence of both classes proves lifelong sterilising immunity"
+      ],
+      "answer": 0,
+      "explain": "IgM may suggest recent exposure in some infections, while IgG can persist after infection or vaccination; assay performance and timing are essential to interpretation.",
+      "verified": false,
+      "open": {
+        "q": "Why must pathogen-specific IgM and IgG results be interpreted with clinical timing?",
+        "accept": [
+          "Antibody classes have different kinetics and may persist after exposure or vaccination",
+          "Antibody timing and persistence vary by pathogen and assay"
+        ]
+      }
     }
   ]
 }
