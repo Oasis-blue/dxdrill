@@ -66,6 +66,17 @@ window.DX = window.DX || {};
 
   DX.pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
 
+  /* Honest, shared loading feedback. Remote requests do not expose reliable progress. */
+  DX.loadingHtml = function (title, detail, rows) {
+    var count = Math.max(0, Math.min(5, Number(rows) || 0)), e = DX.esc;
+    return '<section class="dx-loading" role="status" aria-live="polite" aria-atomic="true">' +
+      '<span class="dx-loading-mark" aria-hidden="true"></span><div class="dx-loading-copy"><b>' + e(title || "Loading") + '</b>' +
+      (detail ? '<p>' + e(detail) + '</p>' : '') + '</div></section>' +
+      (count ? '<div class="dx-skeleton-list" aria-hidden="true">' + Array.from({ length: count }).map(function (_, i) {
+        return '<div class="dx-skeleton-row"><i></i><span style="--dx-skeleton-width:' + (58 + (i % 3) * 13) + '%"></span></div>';
+      }).join('') + '</div>' : '');
+  };
+
   /* Per-question history on this device: { id: {n: attempts, c: correct, last: 1|0} } */
   DX.stats = function () { return DX.store.get("dx.stats", {}); };
   DX.record = function (items) {
