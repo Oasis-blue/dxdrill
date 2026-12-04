@@ -52,7 +52,7 @@
     var s = S.st;
     if (!S.code) return '<div class="bs-center"><h1>Big screen</h1><p>Type the room code to show that room here.</p><div class="row"><input id="bs-code" maxlength="8" autocomplete="off" placeholder="CODE" style="font-size:28px;text-transform:uppercase;width:9em"><button class="btn primary" data-act="bsgo">Show</button></div></div>';
     if (S.err && !s) return '<div class="bs-center"><h1>' + esc(S.err) + '</h1></div>';
-    if (!s) return '<div class="bs-center"><h1>Loading…</h1></div>';
+    if (!s) return '<div class="bs-center dx-screen-loading"><h1>Connecting to the live room</h1><p>Waiting for the latest room state…</p><span class="dx-loading-mark" aria-hidden="true"></span></div>';
     var site = esc(siteUrl().replace(/^https?:\/\//, ""));
     if (s.status === "lobby") {
       return '<div class="bs-center"><p class="bs-eyebrow">' + esc(s.name) + '</p><p class="bs-how">Open <b>' + site + '</b>, tap <b>Play</b>, then <b>Live quiz</b>, and type</p><div class="bs-code" aria-label="Room code">' + esc(s.code) + '</div>' +
