@@ -25064,6 +25064,154 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-carbohydrate-001",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 2,
+      "sub": "Pentose phosphate pathway",
+      "q": "Regarding the pentose phosphate pathway:",
+      "items": [
+        {
+          "text": "The oxidative phase generates NADPH.",
+          "answer": true,
+          "explain": "The oxidative phase produces NADPH through the reactions catalysed by glucose 6-phosphate dehydrogenase and 6-phosphogluconate dehydrogenase."
+        },
+        {
+          "text": "The pathway produces ribulose 5-phosphate during its oxidative phase.",
+          "answer": true,
+          "explain": "Oxidative decarboxylation of 6-phosphogluconate yields ribulose 5-phosphate, carbon dioxide and NADPH."
+        },
+        {
+          "text": "Transketolase transfers three-carbon units between sugar phosphates.",
+          "answer": false,
+          "explain": "Transketolase transfers two-carbon units and requires thiamine pyrophosphate. Transaldolase transfers three-carbon units."
+        },
+        {
+          "text": "The non-oxidative reactions can interconvert pentose phosphates with glycolytic intermediates.",
+          "answer": true,
+          "explain": "Reversible rearrangements produce fructose 6-phosphate and glyceraldehyde 3-phosphate, linking the pathway to glycolysis."
+        },
+        {
+          "text": "The pentose phosphate pathway directly produces ATP by substrate-level phosphorylation.",
+          "answer": false,
+          "explain": "Its major functions are to generate NADPH and pentose phosphates; it is not an ATP-generating pathway by substrate-level phosphorylation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-carbohydrate-002",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 2,
+      "sub": "NADPH, glutathione and G6PD deficiency",
+      "q": "Concerning the roles of NADPH and reduced glutathione:",
+      "items": [
+        {
+          "text": "NADPH is required by glutathione reductase to regenerate reduced glutathione from its oxidised form.",
+          "answer": true,
+          "explain": "Glutathione reductase uses NADPH to convert GSSG into GSH."
+        },
+        {
+          "text": "Reduced glutathione helps protect erythrocyte membranes from oxidative damage.",
+          "answer": true,
+          "explain": "GSH supports removal of peroxides and protects membrane components from oxidative injury."
+        },
+        {
+          "text": "Glucose 6-phosphate dehydrogenase deficiency can predispose to oxidant-induced haemolysis.",
+          "answer": true,
+          "explain": "Reduced NADPH generation limits glutathione recycling and makes red cells vulnerable to oxidative stress."
+        },
+        {
+          "text": "Erythrocytes can compensate for reduced pentose phosphate pathway activity by synthesising new mitochondria.",
+          "answer": false,
+          "explain": "Mature erythrocytes lack mitochondria and depend heavily on the pentose phosphate pathway for NADPH."
+        },
+        {
+          "text": "Primaquine and some sulpha drugs may precipitate haemolysis in susceptible individuals with G6PD deficiency.",
+          "answer": true,
+          "explain": "These oxidant exposures can increase red-cell oxidative stress beyond the capacity of deficient cells to maintain reduced glutathione."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-carbohydrate-003",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 2,
+      "sub": "Enzyme regulation",
+      "q": "Regarding mechanisms that regulate metabolic enzymes:",
+      "items": [
+        {
+          "text": "Phosphorylation is a reversible covalent modification of many enzymes.",
+          "answer": true,
+          "explain": "Kinases add phosphate groups and phosphatases remove them, altering enzyme activity or interactions."
+        },
+        {
+          "text": "A competitive inhibitor binds to a regulatory site distinct from the enzyme's active site.",
+          "answer": false,
+          "explain": "Competitive inhibitors bind at the active site and compete with substrate."
+        },
+        {
+          "text": "Allosteric regulation involves binding at a site other than the active site.",
+          "answer": true,
+          "explain": "Allosteric effectors bind regulatory sites and alter enzyme conformation and activity."
+        },
+        {
+          "text": "Feedback inhibition allows a pathway product to reduce its own further production.",
+          "answer": true,
+          "explain": "An accumulated product inhibits an earlier pathway step, limiting additional synthesis."
+        },
+        {
+          "text": "Compartmentalisation can contribute to regulation by separating metabolic enzymes into different organelles.",
+          "answer": true,
+          "explain": "Different pathways or pathway steps may be localised to organelles, helping control substrate access and reaction activity."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-carbohydrate-004",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 2,
+      "sub": "Hormonal regulation of carbohydrate metabolism",
+      "q": "Concerning hormonal control of carbohydrate metabolism:",
+      "items": [
+        {
+          "text": "Insulin is secreted by pancreatic beta cells in response to increased blood glucose.",
+          "answer": true,
+          "explain": "Elevated blood glucose stimulates insulin secretion from pancreatic beta cells."
+        },
+        {
+          "text": "Glucagon is secreted by pancreatic alpha cells and supports hepatic glucose output during fasting.",
+          "answer": true,
+          "explain": "Glucagon promotes hepatic glycogenolysis and gluconeogenesis when blood glucose is low."
+        },
+        {
+          "text": "Insulin increases glucose uptake in skeletal muscle and adipose tissue partly by increasing cell-surface GLUT4.",
+          "answer": true,
+          "explain": "Insulin promotes translocation of GLUT4 transporters to the plasma membrane in these insulin-sensitive tissues."
+        },
+        {
+          "text": "Cortisol promotes gluconeogenesis partly by increasing the availability of amino acid substrates.",
+          "answer": true,
+          "explain": "Cortisol supports protein breakdown and induces enzymes involved in gluconeogenesis."
+        },
+        {
+          "text": "Epinephrine inhibits glycogen breakdown in skeletal muscle during acute stress.",
+          "answer": false,
+          "explain": "Epinephrine stimulates glycogenolysis through cAMP-dependent signalling, supporting rapid energy supply."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
