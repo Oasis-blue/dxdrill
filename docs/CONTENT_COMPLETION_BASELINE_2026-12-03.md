@@ -857,3 +857,16 @@ Processed **08. SMOOTH AND CARDIAC MUSCLE CONTRACTION.pptx** (20-slide Physiolog
 - MCQ answer positions were balanced across A–D within each topic batch. All new content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application regression tests and independent academic verification were not run.
 
 **Source boundary:** Questions were kept within the presentation's stated scope. More detailed clinical electrophysiology, cardiac-cycle interpretation and additional calcium-handling mechanisms not developed in the slides were not treated as source-derived content.
+
+
+## Introduction to Physiology and the Autonomic Nervous System — 5 December 2026
+
+Processed **12. INTRODUCTION TO PHYSIOLOGY AND THE AUTONOMIC NERVOUS SYSTEM.pptx** (24 slides). Neuron material was mapped to `pl-excitable-tissues-and-action-potentials`; autonomic organisation and chemical transmission were mapped to `pl-synapses-and-neurotransmitters`. No new curriculum topic IDs were introduced.
+
+- Added **15 neuron MCQs** (classification by number of poles, function and axon length; cell body, dendrites, axon, Nissl bodies and neurotrophins). Topic total: **189 MCQs**.
+- Added **15 autonomic nervous system MCQs** (homeostatic role, effector distribution, sympathetic and parasympathetic divisions, craniosacral/thoracolumbar outflow, cranial and sacral origins, ganglionic relay and autonomic transmitters). Topic total: **89 MCQs**.
+- Added **6 neuron terminology prompts** and **8 autonomic terminology prompts**.
+- Added **5 T/F stems** with **20 independently explained statements** (two neuron-focused and three ANS-focused). All stems contain four statements and use varied true/false distributions.
+- Correct-option positions were balanced across A–D within each MCQ batch. All new items remain `verified: false` / `draft-unverified`. Structural validation passed; full app regression tests and independent academic verification were not run.
+
+**Source handling:** The autonomic pathway diagram on slide 22 was used to ground the distribution of sympathetic and parasympathetic pathways to organs. Slide 23 requests an organ-specific action table, but the presentation does not provide the corresponding actions; no unsupported table was invented. The sweat-gland cholinergic exception was retained. The slide's additional claim about cholinergic sympathetic fibres to skeletal-muscle blood vessels was not used as a general rule because it is context-dependent and requires clarification before assessment use.
