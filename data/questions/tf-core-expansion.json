@@ -25074,19 +25074,19 @@
       "q": "Regarding the pentose phosphate pathway:",
       "items": [
         {
-          "text": "The oxidative phase generates NADPH.",
-          "answer": true,
-          "explain": "The oxidative phase produces NADPH through the reactions catalysed by glucose 6-phosphate dehydrogenase and 6-phosphogluconate dehydrogenase."
-        },
-        {
-          "text": "The pathway produces ribulose 5-phosphate during its oxidative phase.",
-          "answer": true,
-          "explain": "Oxidative decarboxylation of 6-phosphogluconate yields ribulose 5-phosphate, carbon dioxide and NADPH."
-        },
-        {
-          "text": "Transketolase transfers three-carbon units between sugar phosphates.",
+          "text": "The oxidative phase of the pentose phosphate pathway consumes NADPH to reduce glucose 6-phosphate.",
           "answer": false,
-          "explain": "Transketolase transfers two-carbon units and requires thiamine pyrophosphate. Transaldolase transfers three-carbon units."
+          "explain": "The oxidative phase produces NADPH by oxidising glucose 6-phosphate and subsequent intermediates."
+        },
+        {
+          "text": "The oxidative phase produces ribose 5-phosphate directly as its principal pentose product.",
+          "answer": false,
+          "explain": "The oxidative phase produces ribulose 5-phosphate. Ribose 5-phosphate is formed from ribulose 5-phosphate by phosphopentose isomerase."
+        },
+        {
+          "text": "Transketolase transfers two-carbon units between sugar phosphates.",
+          "answer": true,
+          "explain": "Transketolase transfers two-carbon fragments and requires thiamine pyrophosphate as a coenzyme."
         },
         {
           "text": "The non-oxidative reactions can interconvert pentose phosphates with glycolytic intermediates.",
