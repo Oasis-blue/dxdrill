@@ -1,123 +1,318 @@
 {
- "terms": [
-  {
-   "topic": "phys-muscle",
-   "sub": "Molecular Architecture of Myofilaments",
-   "term": "Nebulin",
-   "clues": [
-    "It is an inelastic giant sarcomeric protein anchored at the Z-disc",
-    "It acts as a molecular ruler specifying the exact length of thin actin filaments",
-    "Unlike titin, which associates with myosin, this protein runs along the entire length of F-actin"
-   ],
-   "forbidden": [
-    "actin",
-    "thin",
-    "ruler",
-    "titin",
-    "filament"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Excitation-Contraction Coupling Across Muscle Types",
-   "term": "Calcium-induced calcium release",
-   "clues": [
-    "It explains why cardiac muscle contraction fails immediately in calcium-free extracellular solution",
-    "Small amounts of Ca2+ entering through L-type Cav1.2 channels bind and open RyR2 channels on the sarcoplasmic reticulum",
-    "This amplification mechanism couples cardiac action potential Phase 2 depolarization to myocardial contraction"
-   ],
-   "forbidden": [
-    "CICR",
-    "cardiac",
-    "RyR2",
-    "L-type",
-    "sarcoplasmic"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Muscle Mechanics: Length-Tension and Force-Velocity",
-   "term": "Frank-Starling mechanism",
-   "clues": [
-    "It relies on length-dependent activation and increased troponin C sensitivity to Ca2+ as sarcomeres stretch toward 2.2 um",
-    "It intrinsic-autoregulates stroke volume to match venous return without requiring extrinsic nerves",
-    "It states that the force of ventricular contraction increases proportionally to end-diastolic muscle fiber stretch"
-   ],
-   "forbidden": [
-    "Starling",
-    "preload",
-    "stretch",
-    "stroke",
-    "volume"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Muscle Mechanics: Length-Tension and Force-Velocity",
-   "term": "Fenn effect",
-   "clues": [
-    "It reflects accelerated myosin ATPase turnover during cross-bridge shortening",
-    "It demonstrates that muscle energy liberation is not fixed but scales with mechanical load",
-    "It states that a muscle performing external work liberates more total energy (heat plus work) than an isometric contraction"
-   ],
-   "forbidden": [
-    "work",
-    "heat",
-    "energy",
-    "isometric",
-    "ATPase"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Smooth Muscle Regulation and Tone",
-   "term": "Myogenic response",
-   "clues": [
-    "Also known as the Bayliss effect, it operates independently of autonomic nerves and endothelium",
-    "Stretch-activated cation channels depolarize vascular smooth muscle and open L-type Ca2+ channels",
-    "It causes resistance arterioles to constrict intrinsically when transmural blood pressure rises"
-   ],
-   "forbidden": [
-    "Bayliss",
-    "arteriole",
-    "stretch",
-    "autoregulation",
-    "pressure"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Clinical Correlations",
-   "term": "Rhabdomyolysis",
-   "clues": [
-    "Crush injury, statin toxicity, or extreme exertion triggers sarcolemmal breakdown and serum CK surges",
-    "Massive release of intracellular potassium can provoke fatal cardiac arrhythmias",
-    "Necrosis of skeletal muscle releases nephrotoxic myoglobin into the blood, causing dark brown urine and acute kidney injury"
-   ],
-   "forbidden": [
-    "myoglobin",
-    "crush",
-    "necrosis",
-    "kidney",
-    "creatine"
-   ]
-  },
-  {
-   "topic": "phys-muscle",
-   "sub": "Clinical Correlations",
-   "term": "Myotonia",
-   "clues": [
-    "It is classically demonstrated when a patient cannot promptly release their grip after shaking hands",
-    "Loss of resting ClC-1 chloride conductance or impaired Nav1.4 inactivation underlies this phenomenon",
-    "It is delayed relaxation of skeletal muscle after voluntary contraction due to repetitive sarcolemmal after-discharges"
-   ],
-   "forbidden": [
-    "relaxation",
-    "grip",
-    "chloride",
-    "delayed",
-    "contraction"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "phys-muscle",
+      "sub": "Molecular Architecture of Myofilaments",
+      "term": "Nebulin",
+      "clues": [
+        "It is an inelastic giant sarcomeric protein anchored at the Z-disc",
+        "It acts as a molecular ruler specifying the exact length of thin actin filaments",
+        "Unlike titin, which associates with myosin, this protein runs along the entire length of F-actin"
+      ],
+      "forbidden": [
+        "actin",
+        "thin",
+        "ruler",
+        "titin",
+        "filament"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Excitation-Contraction Coupling Across Muscle Types",
+      "term": "Calcium-induced calcium release",
+      "clues": [
+        "It explains why cardiac muscle contraction fails immediately in calcium-free extracellular solution",
+        "Small amounts of Ca2+ entering through L-type Cav1.2 channels bind and open RyR2 channels on the sarcoplasmic reticulum",
+        "This amplification mechanism couples cardiac action potential Phase 2 depolarization to myocardial contraction"
+      ],
+      "forbidden": [
+        "CICR",
+        "cardiac",
+        "RyR2",
+        "L-type",
+        "sarcoplasmic"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Muscle Mechanics: Length-Tension and Force-Velocity",
+      "term": "Frank-Starling mechanism",
+      "clues": [
+        "It relies on length-dependent activation and increased troponin C sensitivity to Ca2+ as sarcomeres stretch toward 2.2 um",
+        "It intrinsic-autoregulates stroke volume to match venous return without requiring extrinsic nerves",
+        "It states that the force of ventricular contraction increases proportionally to end-diastolic muscle fiber stretch"
+      ],
+      "forbidden": [
+        "Starling",
+        "preload",
+        "stretch",
+        "stroke",
+        "volume"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Muscle Mechanics: Length-Tension and Force-Velocity",
+      "term": "Fenn effect",
+      "clues": [
+        "It reflects accelerated myosin ATPase turnover during cross-bridge shortening",
+        "It demonstrates that muscle energy liberation is not fixed but scales with mechanical load",
+        "It states that a muscle performing external work liberates more total energy (heat plus work) than an isometric contraction"
+      ],
+      "forbidden": [
+        "work",
+        "heat",
+        "energy",
+        "isometric",
+        "ATPase"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Smooth Muscle Regulation and Tone",
+      "term": "Myogenic response",
+      "clues": [
+        "Also known as the Bayliss effect, it operates independently of autonomic nerves and endothelium",
+        "Stretch-activated cation channels depolarize vascular smooth muscle and open L-type Ca2+ channels",
+        "It causes resistance arterioles to constrict intrinsically when transmural blood pressure rises"
+      ],
+      "forbidden": [
+        "Bayliss",
+        "arteriole",
+        "stretch",
+        "autoregulation",
+        "pressure"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Clinical Correlations",
+      "term": "Rhabdomyolysis",
+      "clues": [
+        "Crush injury, statin toxicity, or extreme exertion triggers sarcolemmal breakdown and serum CK surges",
+        "Massive release of intracellular potassium can provoke fatal cardiac arrhythmias",
+        "Necrosis of skeletal muscle releases nephrotoxic myoglobin into the blood, causing dark brown urine and acute kidney injury"
+      ],
+      "forbidden": [
+        "myoglobin",
+        "crush",
+        "necrosis",
+        "kidney",
+        "creatine"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Clinical Correlations",
+      "term": "Myotonia",
+      "clues": [
+        "It is classically demonstrated when a patient cannot promptly release their grip after shaking hands",
+        "Loss of resting ClC-1 chloride conductance or impaired Nav1.4 inactivation underlies this phenomenon",
+        "It is delayed relaxation of skeletal muscle after voluntary contraction due to repetitive sarcolemmal after-discharges"
+      ],
+      "forbidden": [
+        "relaxation",
+        "grip",
+        "chloride",
+        "delayed",
+        "contraction"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Motor unit",
+      "clues": [
+        "The functional unit consisting of one motor neuron and all skeletal muscle fibres it innervates.",
+        "It is the structural basis for interpreting motor unit activity during electromyography.",
+        "Recruitment of additional motor units contributes to increased muscle force."
+      ],
+      "forbidden": [
+        "motor neuron",
+        "muscle fibres",
+        "recruitment"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Electromyography",
+      "clues": [
+        "The study or recording-based assessment of electrical activity in muscle and motor neurons.",
+        "It is used to evaluate motor neuron lesions, peripheral nerve injuries and myopathies.",
+        "It may also be used in research, fatigue assessment and myoelectric prosthetic control."
+      ],
+      "forbidden": [
+        "EMG",
+        "electrical activity",
+        "motor unit"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Electromyogram",
+      "clues": [
+        "The graphical registration of electrical activity generated by muscle.",
+        "It is recorded using an electromyograph.",
+        "Its pattern changes with muscle activation and motor unit recruitment."
+      ],
+      "forbidden": [
+        "EMG",
+        "electromyograph",
+        "recording"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Surface electrode",
+      "clues": [
+        "An electrode placed on the skin over a muscle to record its electrical activity.",
+        "It is used to study activity of a muscle as a whole.",
+        "The recording site is cleaned before placement."
+      ],
+      "forbidden": [
+        "skin electrode",
+        "surface EMG",
+        "muscle belly"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Needle electrode",
+      "clues": [
+        "An intramuscular electrode introduced through the skin into a muscle.",
+        "It can be used to study electrical activity of a single motor unit.",
+        "It is distinct from a surface electrode, which records activity over a muscle."
+      ],
+      "forbidden": [
+        "hypodermic needle",
+        "needle EMG",
+        "motor unit"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Electromyography and motor unit assessment",
+      "term": "Myoelectric prosthesis",
+      "clues": [
+        "An artificial limb controlled using electrical signals generated by muscle activity.",
+        "EMG signals are detected and interpreted to control prosthetic movement.",
+        "It is an application of muscle bioelectric activity."
+      ],
+      "forbidden": [
+        "prosthetic limb",
+        "EMG",
+        "muscle signal"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Muscular dystrophy",
+      "term": "Dystrophin",
+      "clues": [
+        "A protein associated with the cytoskeleton and sarcolemma of skeletal muscle fibres.",
+        "It contributes to sarcolemmal stability during contraction.",
+        "Its absence causes Duchenne muscular dystrophy; reduced or altered dystrophin is associated with Becker muscular dystrophy."
+      ],
+      "forbidden": [
+        "sarcolemma",
+        "Duchenne",
+        "Becker"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Muscular dystrophy",
+      "term": "Duchenne muscular dystrophy",
+      "clues": [
+        "An X-linked muscular dystrophy caused by absence of dystrophin.",
+        "It typically begins in early childhood and causes progressive muscle weakness.",
+        "Calf pseudohypertrophy, Gowers sign and later respiratory muscle weakness may occur."
+      ],
+      "forbidden": [
+        "dystrophin",
+        "Gowers sign",
+        "pseudohypertrophy"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Muscular dystrophy",
+      "term": "Becker muscular dystrophy",
+      "clues": [
+        "An X-linked dystrophinopathy associated with reduced quantity or altered dystrophin.",
+        "It is generally milder than Duchenne muscular dystrophy.",
+        "Symptoms commonly begin later than in Duchenne disease."
+      ],
+      "forbidden": [
+        "dystrophin",
+        "X-linked",
+        "muscular dystrophy"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Disorders of muscle tone",
+      "term": "Hypertonia",
+      "clues": [
+        "An increase in muscle tone with increased resistance to passive stretch.",
+        "It is associated with upper motor neuron lesions.",
+        "Spasticity is a common clinical pattern of increased tone in central motor pathway disorders."
+      ],
+      "forbidden": [
+        "muscle tone",
+        "upper motor neuron",
+        "spasticity"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Disorders of muscle tone",
+      "term": "Hypotonia",
+      "clues": [
+        "A reduction in resting muscle tone and resistance to passive movement.",
+        "It may occur with lower motor neuron lesions.",
+        "It is distinct from myotonia, which is delayed relaxation after contraction."
+      ],
+      "forbidden": [
+        "muscle tone",
+        "lower motor neuron",
+        "flaccidity"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Neuromuscular junction disorders",
+      "term": "Myasthenia gravis",
+      "clues": [
+        "An autoimmune disorder of the neuromuscular junction involving antibodies against postsynaptic acetylcholine receptors.",
+        "It causes fatigable weakness, often affecting ocular, facial and bulbar muscles.",
+        "Symptoms may worsen with repeated activity."
+      ],
+      "forbidden": [
+        "acetylcholine receptor",
+        "ptosis",
+        "fatigability"
+      ]
+    },
+    {
+      "topic": "phys-muscle",
+      "sub": "Neuromuscular junction disorders",
+      "term": "Lambert–Eaton myasthenic syndrome",
+      "clues": [
+        "An autoimmune presynaptic neuromuscular junction disorder involving antibodies against voltage-gated calcium channels.",
+        "Reduced calcium entry decreases quantal acetylcholine release.",
+        "Strength may improve after activity, and the syndrome is associated with malignancy, especially small-cell lung carcinoma."
+      ],
+      "forbidden": [
+        "presynaptic calcium channel",
+        "acetylcholine release",
+        "paraneoplastic"
+      ]
+    }
+  ]
 }
