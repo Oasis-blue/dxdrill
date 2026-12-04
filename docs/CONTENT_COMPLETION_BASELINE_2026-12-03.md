@@ -795,3 +795,13 @@ Processed **05. Anatomy of the Pectoral Region** (30-slide presentation by Dr. O
 - Added **10 terms** to `terms-gr-upper-limb.json`; topic total: **120 terms**.
 - Added **5 T/F sets** with **23 statements**. Each set contains 4–5 independently explained statements; truth-value distributions vary.
 - New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
+
+
+## Surface and living anatomy of the upper limb — 4 December 2026
+
+Processed Prof. Akinlolu's 18-page **Surface and Living Anatomy of the Upper Limb** lecture (17 January 2024). Content was mapped to existing `gr-upper-limb`; no new topic ID was created. Coverage includes surface regions, scapular and elbow landmarks, limb measurement, superficial veins and venepuncture, brachial and radial arterial palpation, anatomical snuffbox, Kaplan's cardinal line, superficial palmar arch and triangle of auscultation. Diagrams on pages 2–4 and 7–18 were considered, including elbow alignment, median cubital vein and bicipital aponeurosis, radial pulse and snuffbox, and Kaplan's line.
+
+- Added **32 MCQs** (IDs `gr-upper-limb-411`–`gr-upper-limb-442`); topic total: **442 MCQs**.
+- Added **10 terms**; topic total: **130 terms**.
+- Added **5 T/F sets** with **21 statements**. Each set contains 4–5 independently explained statements; answer distributions vary.
+- New content remains `verified: false` / `draft-unverified` pending academic review. Structural checks passed; full application tests and independent academic verification were not run.
