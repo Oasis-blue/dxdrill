@@ -62,7 +62,7 @@ test("answer review defaults to close-only and can be enabled per challenge with
   assert.match(migration55, /admin_daily_challenge_analytics/i);
   assert.match(comps, /p_review_while_open: reviewOpen/i);
   assert.match(comps, /admin_daily_challenge_analytics/i);
-  assert.match(comps, /createRequest = createRequest\.then/i);
+  assert.match(comps, /admin_create_competition_multi/);
   assert.match(comps, /review_while_open/i);
   assert.match(comps, /Allow students to review their own answers immediately after finishing/i);
   assert.match(comps, /Review my answers/i);
