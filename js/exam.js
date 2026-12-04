@@ -9,13 +9,14 @@
     full: { label: "Full curriculum", subjects: null }
   };
   var allSubjects = function () { return (DX.curriculum && DX.curriculum.subjects || []).map(function (s) { return s.id; }); };
-  function defaultConfig() { return { subjects: allSubjects(), topics: [], count: 20, seconds: 90, distribution: "balanced", preset: "full", questionType: "mixed" }; }
+  function defaultConfig() { return { subjects: allSubjects(), topics: [], count: 20, customCount: false, seconds: 90, distribution: "balanced", preset: "full", questionType: "mixed" }; }
   function readConfig() {
     var c = DX.store.get(CONFIG, null), d = defaultConfig();
     if (!c || typeof c !== "object") return d;
     d.subjects = Array.isArray(c.subjects) ? c.subjects.filter(function (id) { return allSubjects().indexOf(id) > -1; }) : d.subjects;
     d.topics = Array.isArray(c.topics) ? c.topics.filter(function (id) { return !!DX.topicById[id]; }) : [];
-    d.count = c.count === "all" ? "all" : Math.max(5, Math.min(200, Number(c.count) || 20));
+    d.count = c.count === "all" ? "all" : Math.max(1, Math.min(200, Number(c.count) || 20));
+    d.customCount = !!c.customCount;
     d.seconds = [60, 75, 90, 120].indexOf(Number(c.seconds)) > -1 ? Number(c.seconds) : 90;
     d.distribution = c.distribution === "random" ? "random" : "balanced";
     d.questionType = ["mcq", "tf", "mixed"].indexOf(c.questionType) > -1 ? c.questionType : "mixed";
@@ -120,7 +121,7 @@
   }
   function start() {
     var cfg = E.config, pool = selectedPool(cfg);
-    if (!pool.length) return;
+    if (!pool.length || (cfg.customCount && (!Number.isInteger(Number(cfg.count)) || Number(cfg.count) < 1 || Number(cfg.count) > pool.length))) return;
     var qs = makePaper(pool, cfg.count, cfg.distribution, cfg.questionType);
     if (!qs.length) return;
     var duration = qs.reduce(function (sum, q) { return sum + (isTF(q) ? q.items.length : 1) * cfg.seconds * 1000; }, 0);
@@ -217,6 +218,8 @@
     }).join("");
     if (max > 0 && cfg.count !== "all" && Number(cfg.count) > max) countOptions = '<option value="' + Number(cfg.count) + '" selected>' + Number(cfg.count) + ' requested · uses all ' + max + ' available</option>' + countOptions;
     countOptions += '<option value="all"' + (cfg.count === "all" ? ' selected' : '') + '>All available · ' + max + '</option>';
+    countOptions += '<option value="custom"' + (cfg.customCount ? ' selected' : '') + '>Custom number…</option>';
+    var customValid = !cfg.customCount || (Number.isInteger(Number(cfg.count)) && Number(cfg.count) >= 1 && Number(cfg.count) <= max);
     var subjectHtml = subjects.map(function (s) {
       var n = cfg.questionType === "tf" ? s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0) : (DX.subjectCount(s.id) || 0);
       if (cfg.questionType === "mixed") n += s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0);
@@ -249,11 +252,13 @@
       '<p class="hint">' + (cfg.topics.length ? cfg.topics.length + ' selected topics. Only questions from these topics will be used.' : 'No topic filter applied: all available topics within your selected subjects are included.') + '</p></div>' +
       '<div class="exam-config-row"><label>Paper length<select id="exam-count">' + countOptions + '</select></label>' +
       '<label>Time per question<select id="exam-seconds">' + [60,75,90,120].map(function (n) { return '<option value="' + n + '"' + (cfg.seconds === n ? ' selected' : '') + '>' + n + ' seconds</option>'; }).join("") + '</select></label></div>' +
+      (cfg.customCount ? '<div class="exam-config-group"><label for="exam-custom-count">Custom paper length</label><input id="exam-custom-count" type="number" min="1" max="' + max + '" step="1" inputmode="numeric" value="' + esc(String(cfg.count)) + '"><p class="hint">Enter a whole number from 1 to ' + max + ' eligible questions.</p></div>' : '') +
       '<div class="exam-config-group"><h3>Question distribution</h3><div class="exam-distribution">' +
       '<button type="button" data-exam="distribution" data-value="balanced" class="' + (cfg.distribution === "balanced" ? 'active' : '') + '"><b>Balanced by topic</b><small>Spread questions as evenly as possible across selected topics.</small></button>' +
       '<button type="button" data-exam="distribution" data-value="random" class="' + (cfg.distribution === "random" ? 'active' : '') + '"><b>Fully random</b><small>Randomly sample from all eligible questions.</small></button></div></div>' +
       '<div class="exam-config-summary"><div><b>' + max + '</b><span>eligible questions</span></div><div><b>' + (cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) + '</b><span>in this paper</span></div><div><b>' + Math.ceil((cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) * cfg.seconds / 60) + ' min</b><span>time allowed</span></div></div>' +
-      '<button type="button" class="btn primary exam-begin" data-exam="start"' + (!max ? ' disabled' : '') + '>Begin examination</button>' +
+      (cfg.customCount && !customValid ? '<p class="note">Choose a whole number between 1 and ' + max + ' to continue.</p>' : '') +
+      '<button type="button" class="btn primary exam-begin" data-exam="start"' + (!max || !customValid ? ' disabled' : '') + '>Begin examination</button>' +
       (!max ? '<p class="note">No eligible questions match this selection yet. Choose another subject or clear the topic filters.</p>' : '') + '</section>';
   }
   function startView() {
@@ -381,8 +386,18 @@
   function onInput(e) {
     if (!e.target) return;
     if (e.target.id === 'exam-count') {
-      E.config.count = e.target.value === 'all' ? 'all' : Number(e.target.value);
+      E.config.customCount = e.target.value === 'custom';
+      if (e.target.value === 'all') E.config.count = 'all';
+      else if (e.target.value !== 'custom') E.config.count = Number(e.target.value);
       saveConfig(); render();
+    } else if (e.target.id === 'exam-custom-count') {
+      E.config.count = e.target.value;
+      saveConfig();
+      var max = selectedPool(E.config).length, n = Number(E.config.count), valid = /^\\d+$/.test(String(E.config.count)) && Number.isInteger(n) && n >= 1 && n <= max;
+      var begin = app && app.querySelector('[data-exam="start"]');
+      if (begin) begin.disabled = !valid || !max;
+      var summary = app && app.querySelector('.exam-config-summary');
+      if (summary) { var cells = summary.querySelectorAll('div b'); if (cells[1]) cells[1].textContent = valid ? n : '—'; if (cells[2]) cells[2].textContent = valid ? Math.ceil(n * E.config.seconds / 60) + ' min' : '—'; }
     } else if (e.target.id === 'exam-seconds') {
       E.config.seconds = Number(e.target.value) || 90; saveConfig(); render();
     }
