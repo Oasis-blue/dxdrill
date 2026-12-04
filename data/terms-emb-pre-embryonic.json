@@ -1,72 +1,378 @@
 {
- "terms": [
-  {
-   "topic": "emb-pre-embryonic",
-   "sub": "Week 2: Bilaminar Germ Disc",
-   "term": "Epiblast",
-   "clues": [
-    "The dorsal layer of tall columnar cells in the week-2 bilaminar embryonic disc.",
-    "It forms the floor of the amniotic cavity and gives rise to amnioblasts.",
-    "During gastrulation, cells from this layer migrate through the primitive streak to form all three definitive germ layers."
-   ],
-   "forbidden": [
-    "hypoblast",
-    "bilaminar",
-    "gastrulation",
-    "primitive streak",
-    "germ layer"
-   ]
-  },
-  {
-   "topic": "emb-pre-embryonic",
-   "sub": "Week 3: Gastrulation and Primitive Streak",
-   "term": "Primitive streak",
-   "clues": [
-    "A narrow midline groove with slightly bulging margins that appears on the caudal dorsal surface of the epiblast at the start of week 3.",
-    "It establishes the cranial-caudal, dorsal-ventral, and left-right axes of the embryo.",
-    "Epiblast cells invaginate through it during gastrulation to form endoderm and intraembryonic mesoderm."
-   ],
-   "forbidden": [
-    "gastrulation",
-    "epiblast",
-    "node",
-    "groove",
-    "week 3"
-   ]
-  },
-  {
-   "topic": "emb-pre-embryonic",
-   "sub": "Week 3: Notochord and Neurulation",
-   "term": "Notochord",
-   "clues": [
-    "A flexible midline cellular rod extending beneath the neural tube from the cranial base to the coccyx.",
-    "It secretes noggin, chordin, and follistatin to induce the overlying ectoderm to become the neural plate.",
-    "In adults, it persists solely as the nucleus pulposus of the intervertebral discs."
-   ],
-   "forbidden": [
-    "nucleus pulposus",
-    "neural plate",
-    "rod",
-    "axial",
-    "mesoderm"
-   ]
-  },
-  {
-   "topic": "emb-pre-embryonic",
-   "sub": "Week 3: Notochord and Neurulation",
-   "term": "Neural crest cells",
-   "clues": [
-    "A transient migratory population of multipotent cells arising along the lateral margins of the neural folds.",
-    "They undergo epithelial-to-mesenchymal transition as the neural tube closes.",
-    "They differentiate into dorsal root ganglia, sympathetic ganglia, Schwann cells, melanocytes, and the adrenal medulla."
-   ],
-   "forbidden": [
-    "neural tube",
-    "ganglia",
-    "melanocytes",
-    "ectoderm",
-    "fourth germ layer"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Bilaminar Germ Disc",
+      "term": "Epiblast",
+      "clues": [
+        "The dorsal layer of tall columnar cells in the week-2 bilaminar embryonic disc.",
+        "It forms the floor of the amniotic cavity and gives rise to amnioblasts.",
+        "During gastrulation, cells from this layer migrate through the primitive streak to form all three definitive germ layers."
+      ],
+      "forbidden": [
+        "hypoblast",
+        "bilaminar",
+        "gastrulation",
+        "primitive streak",
+        "germ layer"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 3: Gastrulation and Primitive Streak",
+      "term": "Primitive streak",
+      "clues": [
+        "A narrow midline groove with slightly bulging margins that appears on the caudal dorsal surface of the epiblast at the start of week 3.",
+        "It establishes the cranial-caudal, dorsal-ventral, and left-right axes of the embryo.",
+        "Epiblast cells invaginate through it during gastrulation to form endoderm and intraembryonic mesoderm."
+      ],
+      "forbidden": [
+        "gastrulation",
+        "epiblast",
+        "node",
+        "groove",
+        "week 3"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 3: Notochord and Neurulation",
+      "term": "Notochord",
+      "clues": [
+        "A flexible midline cellular rod extending beneath the neural tube from the cranial base to the coccyx.",
+        "It secretes noggin, chordin, and follistatin to induce the overlying ectoderm to become the neural plate.",
+        "In adults, it persists solely as the nucleus pulposus of the intervertebral discs."
+      ],
+      "forbidden": [
+        "nucleus pulposus",
+        "neural plate",
+        "rod",
+        "axial",
+        "mesoderm"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 3: Notochord and Neurulation",
+      "term": "Neural crest cells",
+      "clues": [
+        "A transient migratory population of multipotent cells arising along the lateral margins of the neural folds.",
+        "They undergo epithelial-to-mesenchymal transition as the neural tube closes.",
+        "They differentiate into dorsal root ganglia, sympathetic ganglia, Schwann cells, melanocytes, and the adrenal medulla."
+      ],
+      "forbidden": [
+        "neural tube",
+        "ganglia",
+        "melanocytes",
+        "ectoderm",
+        "fourth germ layer"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Trophoblast differentiation and implantation",
+      "term": "Cytotrophoblast",
+      "clues": [
+        "The inner cellular layer of the trophoblast during implantation.",
+        "It consists of distinct mononucleated cells and contains mitotic figures.",
+        "Its daughter cells migrate into the outer invasive layer and fuse with it."
+      ],
+      "forbidden": [
+        "syncytiotrophoblast",
+        "mitosis",
+        "inner layer",
+        "mononucleated",
+        "trophoblast"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Bilaminar embryonic disc and amnion",
+      "term": "Hypoblast",
+      "clues": [
+        "The thinner layer of the bilaminar embryonic disc made of small cuboidal cells.",
+        "It lies next to the exocoelomic cavity and contributes to the lining of the primary umbilical vesicle.",
+        "It is positioned opposite the columnar layer associated with the amniotic cavity."
+      ],
+      "forbidden": [
+        "epiblast",
+        "cuboidal",
+        "bilaminar",
+        "yolk sac",
+        "embryonic disc"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Bilaminar embryonic disc and amnion",
+      "term": "Amnioblasts",
+      "clues": [
+        "Amnion-forming cells that separate from the epiblast.",
+        "They line the developing amniotic cavity and enclose it within a membrane.",
+        "Their differentiation accompanies formation of the early embryonic disc."
+      ],
+      "forbidden": [
+        "epiblast",
+        "amnion",
+        "amniotic cavity",
+        "cells",
+        "membrane"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Bilaminar embryonic disc and amnion",
+      "term": "Exocoelomic membrane",
+      "clues": [
+        "A thin membrane continuous with the hypoblast.",
+        "Together with the hypoblast, it lines the primary umbilical vesicle.",
+        "It forms the boundary of the early exocoelomic cavity."
+      ],
+      "forbidden": [
+        "hypoblast",
+        "Heuser",
+        "primary umbilical vesicle",
+        "membrane",
+        "yolk sac"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Bilaminar embryonic disc and amnion",
+      "term": "Primary umbilical vesicle",
+      "clues": [
+        "The first large extraembryonic vesicle lined by hypoblast and a thin extraembryonic membrane.",
+        "It is initially adjacent to the bilaminar embryonic disc, opposite the amniotic cavity.",
+        "It becomes smaller as a secondary vesicle develops."
+      ],
+      "forbidden": [
+        "primary yolk sac",
+        "hypoblast",
+        "secondary",
+        "vesicle",
+        "yolk"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Extraembryonic mesoderm",
+      "clues": [
+        "A connective-tissue layer that develops around the amnion and umbilical vesicle.",
+        "It is later separated into somatic and splanchnic layers by a large fluid-filled space.",
+        "It contributes to formation of the chorion."
+      ],
+      "forbidden": [
+        "mesoderm",
+        "somatic",
+        "splanchnic",
+        "coelom",
+        "chorion"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Lacunae",
+      "clues": [
+        "Small spaces that develop within the invasive trophoblastic layer.",
+        "They become filled with maternal blood and debris from eroded uterine glands.",
+        "Their communication with maternal capillaries establishes early maternal-embryonic exchange."
+      ],
+      "forbidden": [
+        "syncytiotrophoblast",
+        "blood",
+        "spaces",
+        "uteroplacental",
+        "maternal"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Embryotroph",
+      "clues": [
+        "Nutritive fluid present in the early trophoblastic spaces.",
+        "It contains material derived from maternal blood and eroded uterine glands.",
+        "It reaches the embryonic disc by diffusion."
+      ],
+      "forbidden": [
+        "lacunae",
+        "nutrition",
+        "fluid",
+        "maternal blood",
+        "diffusion"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Maternal sinusoids",
+      "clues": [
+        "Thin-walled terminal maternal vessels that become enlarged and congested around the implanted conceptus.",
+        "They arise from dilated endometrial capillaries.",
+        "Their erosion allows maternal blood to enter the trophoblastic lacunar network."
+      ],
+      "forbidden": [
+        "capillaries",
+        "lacunae",
+        "maternal blood",
+        "endometrium",
+        "vessels"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Decidual reaction",
+      "clues": [
+        "The transformation undergone by endometrial connective-tissue cells during implantation.",
+        "It provides nutritional support to the early embryo.",
+        "It also creates an immunologically privileged environment for the conceptus."
+      ],
+      "forbidden": [
+        "endometrium",
+        "implantation",
+        "nutrition",
+        "immune",
+        "reaction"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Extraembryonic coelom",
+      "clues": [
+        "A large fluid-filled cavity formed by the fusion of spaces within extraembryonic mesoderm.",
+        "It surrounds the amnion and umbilical vesicle except at their attachment to the chorion.",
+        "It is the primordium of the chorionic cavity."
+      ],
+      "forbidden": [
+        "chorionic cavity",
+        "mesoderm",
+        "fluid",
+        "connecting stalk",
+        "coelom"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Extraembryonic structures and circulation",
+      "term": "Connecting stalk",
+      "clues": [
+        "The region where the amnion and umbilical vesicle remain attached to the chorion.",
+        "It traverses the extraembryonic coelom and suspends the developing conceptus within the chorionic sac.",
+        "It later contributes to formation of the umbilical cord."
+      ],
+      "forbidden": [
+        "chorion",
+        "umbilical cord",
+        "stalk",
+        "extraembryonic coelom",
+        "attachment"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Chorion and chorionic villi",
+      "term": "Chorion",
+      "clues": [
+        "The outermost fetal membrane forming the wall of the chorionic sac.",
+        "It is composed of extraembryonic somatic mesoderm and both trophoblastic layers.",
+        "It gives rise to the fetal component of the placenta."
+      ],
+      "forbidden": [
+        "trophoblast",
+        "somatic mesoderm",
+        "placenta",
+        "outermost",
+        "membrane"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Chorion and chorionic villi",
+      "term": "Primary chorionic villus",
+      "clues": [
+        "The earliest stage of chorionic villus development.",
+        "It consists of a cellular column extending from the trophoblast with a syncytial covering.",
+        "Its appearance is characteristic of the end of the second week."
+      ],
+      "forbidden": [
+        "cytotrophoblast",
+        "syncytiotrophoblast",
+        "column",
+        "chorion",
+        "villus"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Clinical correlations",
+      "term": "Placenta previa",
+      "clues": [
+        "A placental implantation disorder associated with the lower uterine segment.",
+        "Placental tissue partially or completely covers the internal cervical os.",
+        "It may cause significant vaginal bleeding during pregnancy or delivery."
+      ],
+      "forbidden": [
+        "placenta",
+        "internal os",
+        "lower uterine segment",
+        "bleeding",
+        "cervix"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Clinical correlations",
+      "term": "Heterotopic pregnancy",
+      "clues": [
+        "A pregnancy in which an intrauterine and an extrauterine gestation occur simultaneously.",
+        "It combines normal-site and ectopic implantation in the same patient.",
+        "It can be overlooked if an intrauterine pregnancy is identified without assessing for a second implantation."
+      ],
+      "forbidden": [
+        "ectopic",
+        "intrauterine",
+        "simultaneous",
+        "pregnancy",
+        "two"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Clinical correlations",
+      "term": "Missed abortion",
+      "clues": [
+        "A form of early pregnancy loss in which the conceptus remains within the uterus after embryonic or fetal death.",
+        "It differs from a complete abortion, in which all products of conception have been expelled.",
+        "The absence of expulsion is central to its definition."
+      ],
+      "forbidden": [
+        "retention",
+        "conceptus",
+        "uterus",
+        "death",
+        "abortion"
+      ]
+    },
+    {
+      "topic": "emb-pre-embryonic",
+      "sub": "Week 2: Clinical correlations",
+      "term": "Threatened abortion",
+      "clues": [
+        "A clinical presentation involving bleeding during early pregnancy.",
+        "Pregnancy loss is possible, but expulsion has not necessarily occurred.",
+        "A proportion of affected pregnancies continue, while others progress to pregnancy loss."
+      ],
+      "forbidden": [
+        "bleeding",
+        "early pregnancy",
+        "miscarriage",
+        "threatened",
+        "abortion"
+      ]
+    }
+  ]
 }
