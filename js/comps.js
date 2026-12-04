@@ -98,6 +98,7 @@
   function clsLabel(id) { var c = DX.curriculum.classes.filter(function (x) { return x.id === id; })[0]; return c ? c.label : (id || ""); }
   function mmss(ms) { var s = Math.round(Number(ms) / 1000), m = Math.floor(s / 60); return m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
   function status(c) { var n = Date.now(); return n < new Date(c.opens_at).getTime() ? "soon" : n > new Date(c.closes_at).getTime() ? "closed" : "open"; }
+  function competitionPoolsLabel(c) { return Array.isArray(c.pools) && c.pools.length ? c.pools.join(", ") : c.pool || "Whole bank"; }
   function fail(e, fb) {
     var m = (e && e.message) || "";
     if (C().isDown(e)) return "DxDrill’s online part is not answering. It may be waking up, so try again in a minute.";
@@ -106,6 +107,7 @@
     if (/not enough questions/i.test(m)) return "The hidden bank does not have enough questions for that. " + (/have (\d+)/.test(m) ? "It has " + m.match(/have (\d+)/)[1] + "." : "");
     if (/results not open/i.test(m)) return "Results open when the competition closes.";
     if (/4 options/i.test(m)) return m.replace(/^.*question/i, "Question");
+    if (/admin_create_competition_multi|admin_update_competition_multi/i.test(m) && /schema cache|does not exist|could not find|function/i.test(m)) return "Run supabase/update-57.sql in Supabase to enable multi-pool competitions.";
     if (/admin_create_competition|admin_daily_challenge_analytics|review_while_open/i.test(m) && /schema cache|does not exist|could not find|function/i.test(m)) return "Run supabase/update-55.sql in Supabase to enable the new challenge settings and analytics.";
     if (/schema cache|does not exist|comp_state|competitions/i.test(m)) return "Competitions are not switched on yet. Run supabase/update-4.sql in Supabase.";
     if (/not allowed/i.test(m)) return "Only the admin can do that.";
@@ -332,7 +334,7 @@
       '<dt>Time per question</dt><dd>' + Number(c.seconds_per_q) + ' seconds</dd>' +
       '<dt>Attempts</dt><dd>One per student</dd>' +
       '<dt>Answer review</dt><dd>' + (c.review_while_open ? "Immediately after finishing" : "After closing") + '</dd>' +
-      (admin() ? '<dt>Question pool</dt><dd>' + esc(c.pool || "Whole bank") + '</dd>' : '') +
+      (admin() ? '<dt>Question pools</dt><dd>' + esc(competitionPoolsLabel(c)) + '</dd>' : '') +
       '</dl></section>' : "";
     var adm = !admin() ? "" : '<div class="row tight">' + (st !== "closed" ? '<button class="btn ghost small" data-act="cedit" data-id="' + c.id + '">Edit</button><button class="btn ghost small" data-act="cend" data-id="' + c.id + '">End now</button>' : "") +
       '<button class="btn ghost small" data-act="cdel" data-id="' + c.id + '">Delete</button></div>' +
