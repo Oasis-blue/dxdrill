@@ -259,9 +259,9 @@
 
   function playHtml() {
     var s = K.st, c = K.cur;
-    if (!s) return '<p class="muted">Starting…</p>';
+    if (!s) return DX.loadingHtml("Starting your challenge", "Preparing your first question…", 2);
     if (s.state === "finished") return '<section class="cmp"><h3>You have finished</h3><p>Your answers are saved. Your provisional score is available now. ' + (c.review_while_open ? "You can review your answers now; the leaderboard remains hidden until the challenge closes." : "The full answer review and leaderboard will be available when the challenge closes.") + '</p><div class="row tight"><button class="btn primary" data-act="provisional">View your result</button><button class="btn ghost" data-act="back">Back to competitions</button></div></section>';
-    if (s.state !== "question") return '<p class="muted">Loading…</p>';
+    if (s.state !== "question") return DX.loadingHtml("Loading the next question", "Your answer is being checked and the next question is being prepared.", 2);
     var letters = ["A", "B", "C", "D"];
     return '<section class="cmp"><div class="row tight" style="justify-content:space-between"><span class="tag">Question ' + (Number(s.q_idx) + 1) + ' of ' + s.q_total + '</span><span class="ctime" id="cd-t" aria-live="off"></span></div>' +
       '<div class="cbar" id="cd-b"><i style="width:100%"></i></div><h3>' + esc(s.q_text) + '</h3>' +
@@ -288,7 +288,7 @@
   function provisionalHtml() {
     var c = K.cur, R = K.res;
     var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back to competitions</button></div><header><p class="eyebrow">Provisional result</p><h1>' + esc(c.name) + '</h1></header>';
-    if (K.busy || !R) return head + '<p class="muted">Loading your score…</p>';
+    if (K.busy || !R) return head + DX.loadingHtml("Loading your score", "Retrieving your saved competition result…", 2);
     var score = '<section class="cmp"><h3>Your provisional score: ' + R.score + ' of ' + R.q_total + '</h3><p class="tag">Time taken: ' + mmss(R.total_ms) + '</p><p class="muted">This is your personal score only. The leaderboard and class rankings will be available when the challenge closes.</p>' +
       (c.review_while_open ? '<div class="row tight"><button class="btn primary" data-act="review"' + (K.busy ? " disabled" : "") + '>Review my answers</button></div>' : '<p class="muted">Answer review opens when the challenge closes.</p>') + '</section>';
     var review = !K.review ? "" : '<section class="section stack"><h2>Your answers</h2>' + K.review.map(function (x) {
@@ -302,7 +302,7 @@
   function resultsHtml() {
     var c = K.cur, R = K.res;
     var head = '<div class="row tight"><button class="btn ghost small" data-act="back">Back</button></div><header><p class="eyebrow">Results</p><h1>' + esc(c.name) + '</h1></header>';
-    if (!R) return head + '<p class="muted">Loading…</p>';
+    if (!R) return head + DX.loadingHtml("Loading competition results", "Fetching your result and the class rankings…", 3);
     var me = R.me ? '<section class="cmp"><h3>Your result: ' + R.me.score + ' of ' + R.me.q_total + '</h3><p class="tag">Rank ' + R.me.my_rank + ' of ' + R.me.participants + ' · time ' + mmss(R.me.total_ms) + '</p></section>' : '<p class="muted">You did not take part in this one.</p>';
     var lb = R.lb.length ? '<section class="section stack"><h2>Top scores</h2><div class="cscroll"><table class="ctable"><thead><tr><th class="n">#</th><th>Name</th><th>Class</th><th class="n">Score</th><th class="n">Time</th></tr></thead><tbody>' +
       R.lb.slice(0, 50).map(function (x, i) { return '<tr><td class="n">' + (i + 1) + '</td><td>' + esc(x.display_name) + '</td><td>' + esc(clsLabel(x.class_id)) + '</td><td class="n">' + x.score + '/' + x.q_total + '</td><td class="n">' + mmss(x.total_ms) + '</td></tr>'; }).join("") +
@@ -459,7 +459,7 @@
     if (!c || !c.ok) { a.innerHTML = '<div class="wrap stack"><h1>Challenges</h1><p class="lede">Challenges could not load. Check your connection and refresh.</p></div>'; return; }
     if (!c.user) { a.innerHTML = '<div class="wrap stack"><header><p class="eyebrow">Challenges</p><h1>Sign in to play</h1><p class="lede">Ranked, timed rounds for the whole school.</p></header><a class="btn primary" href="#account" style="text-decoration:none;align-self:flex-start">Sign in or create an account</a></div>'; return; }
     var body = "";
-    if (!K.loaded && K.view === "list") { body = '<p class="muted">Loading…</p>'; if (!K.loading) { K.loading = true; load(); } }
+    if (!K.loaded && K.view === "list") { body = DX.loadingHtml("Loading challenges", "Checking current, upcoming and past competitions…", 4); if (!K.loading) { K.loading = true; load(); } }
     var note = (K.err ? '<p class="note bad" role="alert">' + esc(K.err) + '</p>' + (K.retry ? '<div class="row tight"><button class="btn small" data-act="resume">Try again</button></div>' : K.down ? '<div class="row tight"><button class="btn small" data-act="back">Try again</button></div>' : "") : "") + (K.msg ? '<p class="note">' + esc(K.msg) + '</p>' : "");
     if (K.view === "play") body = playHtml();
     else if (K.view === "provisional") body = provisionalHtml();
