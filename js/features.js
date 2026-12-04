@@ -12,7 +12,7 @@
     ["friends", "Peer challenges", "Students create their own topic-based live challenges and invite friends. Uses the Live Rooms page but has its own student-hosted flow."],
     ["wrapped", "Annual Wrapped", "The yearly student learning recap, including the Academic Age story."]
   ];
-  var SETTINGS = [["friend_max_players", "Players per friend room", 150], ["friend_active_rooms", "Friend rooms in play at once", 500], ["friend_rooms_per_day", "Rooms one student can make per day", 500]];
+  var SETTINGS = [["friend_max_players", "Players per friend room", 150], ["friend_active_rooms", "Friend rooms in play at once", 500], ["friend_rooms_per_day", "Rooms one student can make per day", 500], ["wrapped_year", "Annual Wrapped year", 2100]];
   var F = { settings: null, saved: "", map: DX.store.get("dx.features", null) || FALLBACK, loaded: false, err: "", busy: false, reviewId: null, tab: "features" };
   var app = null;
   function C() { return DX.cloud; }
@@ -225,8 +225,8 @@
   function settingsHtml() {
     if (F.settings === null) { F.settings = {}; C().sb.rpc("admin_site_settings").then(function (r) { if (!r.error && r.data) { r.data.forEach(function (x) { F.settings[x.key] = x.val; }); F.settings.__ok = true; repaint(); } }); }
     if (!F.settings.__ok) return "";
-    return '<section class="section stack"><h2>Practice with friends: limits</h2><p class="hint">These keep the free plan safe. Raise them slowly after you see how the pilot goes.</p>' +
-      SETTINGS.map(function (s) { return '<div class="field"><label class="label" for="st-' + s[0] + '">' + esc(s[1]) + '</label><input type="number" id="st-' + s[0] + '" min="1" max="' + s[2] + '" value="' + esc(F.settings[s[0]]) + '"></div>'; }).join("") +
+    return '<section class="section stack"><h2>Platform settings</h2><p class="hint">Adjust friend-room limits and choose the calendar year used by Annual Wrapped.</p>' +
+      SETTINGS.map(function (s) { return '<div class="field"><label class="label" for="st-' + s[0] + '">' + esc(s[1]) + '</label><input type="number" id="st-' + s[0] + '" min="' + (s[0] === "wrapped_year" ? 2026 : 1) + '" max="' + s[2] + '" value="' + esc(F.settings[s[0]]) + '"></div>'; }).join("") +
       '<div class="row tight"><button class="btn primary" data-act="savesettings"' + (F.busy ? " disabled" : "") + '>Save limits</button></div>' + (F.saved ? '<p class="note" role="status">' + esc(F.saved) + '</p>' : "") + '</section>';
   }
   function csvCell(value) {
