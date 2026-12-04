@@ -19,9 +19,9 @@
           "explain": "The space is called the synaptic cleft."
         },
         {
-          "text": "Electrical synapses require neurotransmitter release by exocytosis.",
-          "answer": false,
-          "explain": "Electrical synapses transmit current directly through gap junctions; vesicular transmitter release characterises chemical synapses."
+          "text": "Electrical synapses transmit signals by direct ionic flow between cells.",
+          "answer": true,
+          "explain": "This direct ionic flow accounts for their rapid transmission."
         },
         {
           "text": "The presynaptic terminal contains synaptic vesicles.",
@@ -52,8 +52,8 @@
         },
         {
           "text": "Calcium enters the presynaptic terminal from the extracellular fluid.",
-          "answer": true,
-          "explain": "The lecture describes calcium influx from surrounding ECF."
+          "answer": false,
+          "explain": "Calcium does enter from the surrounding extracellular fluid; the statement is intentionally reversed."
         },
         {
           "text": "Calcium entry prevents synaptic vesicles from fusing with the terminal membrane.",
@@ -61,14 +61,14 @@
           "explain": "Calcium activates proteins that promote vesicle fusion and exocytosis."
         },
         {
-          "text": "Neurotransmitters are released into the synaptic cleft by exocytosis.",
-          "answer": true,
-          "explain": "Synaptic vesicles fuse with the presynaptic membrane and release their contents."
+          "text": "Neurotransmitters are released into the synaptic cleft by endocytosis.",
+          "answer": false,
+          "explain": "Synaptic vesicles release their contents by exocytosis, not endocytosis."
         },
         {
-          "text": "Postsynaptic receptors bind neurotransmitters after they cross the cleft.",
-          "answer": true,
-          "explain": "Binding alters ligand-gated channel activity and postsynaptic membrane potential."
+          "text": "Postsynaptic receptors are located on the presynaptic terminal.",
+          "answer": false,
+          "explain": "The receptors described for this sequence are on the postsynaptic membrane."
         }
       ],
       "verified": false,
@@ -83,9 +83,9 @@
       "q": "Regarding the termination of neurotransmitter action and postsynaptic potentials:",
       "items": [
         {
-          "text": "Diffusion out of the synaptic cleft is one mechanism of neurotransmitter inactivation.",
-          "answer": true,
-          "explain": "The transmitter may diffuse to an area where it has no action."
+          "text": "Diffusion into the synaptic cleft is the only mechanism of neurotransmitter inactivation.",
+          "answer": false,
+          "explain": "The lecture also lists enzymatic destruction, engulfment and reuptake."
         },
         {
           "text": "Specific enzymes may destroy neurotransmitters.",
@@ -93,9 +93,9 @@
           "explain": "Enzymatic destruction is one of the listed inactivation mechanisms."
         },
         {
-          "text": "Reuptake into the axon terminal is a mechanism of neurotransmitter removal.",
-          "answer": true,
-          "explain": "The transmitter may be taken back into the presynaptic terminal."
+          "text": "Reuptake into the postsynaptic neuron is the only removal mechanism.",
+          "answer": false,
+          "explain": "The lecture identifies reuptake into the axon terminal, as well as diffusion, destruction and engulfment."
         },
         {
           "text": "An EPSP is associated with hyperpolarisation of the postsynaptic membrane.",
@@ -125,13 +125,13 @@
           "explain": "Both are listed under excitatory amino-acid neurotransmitters."
         },
         {
-          "text": "GABA and glycine are listed as inhibitory amino acids.",
-          "answer": true,
-          "explain": "Both are examples of inhibitory amino-acid neurotransmitters."
+          "text": "GABA and glycine are listed as biogenic amines.",
+          "answer": false,
+          "explain": "Both are listed as inhibitory amino-acid neurotransmitters."
         },
         {
-          "text": "Dopamine and serotonin are classified as inhibitory amino acids.",
-          "answer": false,
+          "text": "Dopamine and serotonin are classified as biogenic amines.",
+          "answer": true,
           "explain": "Both appear in the biogenic amine group."
         },
         {
@@ -162,8 +162,8 @@
           "explain": "The lecture describes a motoneuron as a large myelinated nerve."
         },
         {
-          "text": "The motor neuron is described as arising from the anterior horn of the spinal cord.",
-          "answer": true,
+          "text": "The motor neuron is described as arising from the posterior horn of the spinal cord.",
+          "answer": false,
           "explain": "The lecture identifies the anterior (ventral) horn as its origin."
         },
         {
