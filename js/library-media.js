@@ -92,7 +92,7 @@
     if (!panel) {
       panel = document.createElement("section");
       panel.className = "library-media-panel library-workflow-block";
-      panel.innerHTML = '<h5>Question images</h5><div class="library-media-list"><p class="muted">Loading attached images…</p></div>' +
+      panel.innerHTML = '<h5>Question images</h5><div class="library-media-list">' + DX.loadingHtml("Loading question images", "Retrieving attached source images…", 2) + '</div>' +
         '<div class="library-item-form"><div class="field"><label class="label" for="library-media-file-' + esc(itemId) + '">Image file (JPEG, PNG, WebP or GIF; max 5 MB)</label>' +
         '<input type="file" id="library-media-file-' + esc(itemId) + '" accept="image/jpeg,image/png,image/webp,image/gif"></div>' +
         '<div class="field"><label class="label" for="library-media-alt-' + esc(itemId) + '">Accessible description</label>' +

@@ -24,5 +24,7 @@ test("account, leaderboard and admin loading states use shared feedback", () => 
   assert.match(read("js/library.js"),/Loading the learning library/);
   assert.match(read("js/comps.js"),/Loading Daily Challenge analytics/);
   assert.match(cloud,/Loading incident analytics/);
+  assert.match(read("js/cards.js"),/Loading flashcards/);
+  assert.match(read("js/library-media.js"),/Loading question images/);
 });
-test("service worker cache is bumped for the loading UI assets", () => assert.match(read("sw.js"),/dxdrill-v15\.84/));
+test("service worker cache is bumped for the loading UI assets", () => assert.match(read("sw.js"),/dxdrill-v15\.85/));

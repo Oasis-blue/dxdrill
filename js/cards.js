@@ -124,7 +124,7 @@
   function refreshProgress() { repaint(); }
   function render(a) {
     app = a;
-    if (!DX.questions.length && !DX.terms.length) { a.innerHTML = '<div class="wrap stack"><h1>Flashcards</h1><p class="lede">Loading the cards…</p></div>'; return; }
+    if (!DX.questions.length && !DX.terms.length) { a.innerHTML = '<div class="wrap stack"><h1>Flashcards</h1>' + (DX.loadingQuestions ? DX.loadingHtml("Loading flashcards", "Waiting for the question and term banks…", 3) : '<p class="lede">No flashcards are available yet. Check back after the content banks are updated.</p>') + '</div>'; return; }
     var body = F.view === "setup" ? setupHtml() : F.view === "done" ? doneHtml() : cardHtml();
     a.innerHTML = '<div class="wrap stack">' + body + '</div>';
   }
