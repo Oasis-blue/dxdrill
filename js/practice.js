@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc, app;
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
   var LEVELS = { 1: "Core", 2: "Applied", 3: "Challenge" };
-  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", run: null, showAll: false, report: null, resumeAvailable: false };
+  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", customCount: false, run: null, showAll: false, report: null, resumeAvailable: false };
 
   function scopeQs(sc) {
     var qs = DX.questions, st = DX.stats();
@@ -285,8 +285,8 @@
       '<button data-act="mode" data-v="exam" aria-pressed="' + (P.mode === "exam") + '"><b>Exam</b><span>No feedback until you finish</span></button></div></section>' +
       '<section class="section"><p class="label">How many</p><div class="chips">' + counts.map(function (c) {
         return '<button class="chip toggle" data-act="count" data-v="' + c[0] + '" aria-pressed="' + (P.count === c[0]) + '">' + c[1] + '</button>';
-      }).join("") + '</div></section>' +
-      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (sel ? "" : " disabled") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10))) + ' questions</button>' +
+      }).join("") + '</div><div class="field"><label class="label" for="pk-count">Or enter an exact number</label><input id="pk-count" type="number" min="1" max="' + sel + '" step="1" inputmode="numeric" placeholder="Up to ' + sel + '" value="' + (P.customCount ? esc(P.count) : '') + '"><p class="hint">Choose any whole number from 1 to ' + sel + ' available questions.</p></div></section>' +
+      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (sel ? "" : " disabled") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10) || 0)) + ' questions</button>' +
       '<button class="btn ghost" data-act="topics">Back</button></section></div>';
     return h;
   }
@@ -594,10 +594,11 @@
       } else P.subs = a === "suball" ? unique(scopeQs(P.scope).map(subOf)) : [];
       P.secOpen = true; var y0 = window.scrollY; render(); window.scrollTo(0, y0);
     } else if (a === "mode") { P.mode = b.getAttribute("data-v"); render(); }
-    else if (a === "count") { P.count = b.getAttribute("data-v"); render(); }
+    else if (a === "count") { P.count = b.getAttribute("data-v"); P.customCount = false; render(); }
     else if (a === "start") {
-      var list = filtered();
-      if (P.count !== "all") list = DX.shuffle(list).slice(0, parseInt(P.count, 10));
+      var list = filtered(), requested = P.count === "all" ? list.length : Number(P.count);
+      if (!Number.isInteger(requested) || requested < 1 || requested > list.length) return;
+      if (P.count !== "all") list = DX.shuffle(list).slice(0, requested);
       startRun(list); render(); scrollToQuestion();
     } else if (a === "pick") pickAnswer(parseInt(b.getAttribute("data-oi"), 10));
     else if (a === "next" || a === "skip" || a === "advance") next();
@@ -621,7 +622,15 @@
   }
 
   function onInput(e) {
-    if (!e.target || e.target.id !== "pk-find") return;
+    if (!e.target) return;
+    if (e.target.id === "pk-count") {
+      P.customCount = true; P.count = e.target.value;
+      var amount = Number(P.count), available = filtered().length, valid = /^\\d+$/.test(P.count) && Number.isInteger(amount) && amount >= 1 && amount <= available;
+      var startButton = app && app.querySelector('[data-act="start"]');
+      if (startButton) { startButton.disabled = !valid; startButton.textContent = valid ? "Start · " + amount + " questions" : "Enter 1–" + available + " questions"; }
+      return;
+    }
+    if (e.target.id !== "pk-find") return;
     var q = e.target.value.trim().toLowerCase(), root = document.getElementById("app"), any = false;
     Array.prototype.forEach.call(root.querySelectorAll("details.subj"), function (sub) {
       var subHit = false;
