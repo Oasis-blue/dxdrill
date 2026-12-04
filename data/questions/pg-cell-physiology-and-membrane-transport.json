@@ -1258,12 +1258,12 @@
       "sub": "Cell membrane transport",
       "q": "Which type of transport moves a solute down its electrochemical gradient through a membrane protein without direct expenditure of ATP?",
       "options": [
-        "Primary active transport",
         "Facilitated diffusion",
+        "Primary active transport",
         "Secondary active transport",
         "Endocytosis"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Facilitated diffusion uses channel or carrier proteins to move substances down their electrochemical gradient without directly consuming ATP. It is saturable when carrier-mediated.",
       "verified": false,
       "open": {
@@ -1281,11 +1281,11 @@
       "q": "A cell takes up glucose through GLUT4 in response to insulin. Which mechanism is involved?",
       "options": [
         "Primary active transport",
-        "Simple diffusion through lipid bilayer",
         "Facilitated diffusion",
+        "Simple diffusion through lipid bilayer",
         "Receptor-mediated endocytosis"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "GLUT4 is an insulin-responsive carrier that facilitates glucose movement down its concentration gradient into skeletal muscle and adipose cells.",
       "verified": false,
       "open": {
@@ -1303,11 +1303,11 @@
       "q": "The sodium-potassium ATPase transports which combination of ions per ATP hydrolysed?",
       "options": [
         "Two Na+ out and three K+ in",
-        "Three Na+ out and two K+ in",
         "Three Na+ in and two K+ out",
+        "Three Na+ out and two K+ in",
         "Equal numbers of Na+ and K+ in opposite directions"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "The Na+/K+-ATPase exports three sodium ions and imports two potassium ions per ATP. It is electrogenic and helps maintain ionic gradients and cell volume.",
       "verified": false,
       "open": {
@@ -1325,11 +1325,11 @@
       "q": "A transporter moves sodium and glucose into an intestinal epithelial cell in the same direction. It is an example of:",
       "options": [
         "Antiport",
-        "Symport",
         "Uniport",
-        "Primary active transport"
+        "Primary active transport",
+        "Symport"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "The sodium-glucose cotransporter is a symport. It uses the inward sodium electrochemical gradient, maintained by Na+/K+-ATPase, to drive glucose uptake.",
       "verified": false,
       "open": {
@@ -1346,12 +1346,12 @@
       "sub": "Cell membrane transport",
       "q": "Which process accounts for uptake of a specific ligand after it binds to receptors concentrated in clathrin-coated pits?",
       "options": [
-        "Pinocytosis",
         "Receptor-mediated endocytosis",
+        "Pinocytosis",
         "Simple diffusion",
         "Exocytosis"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Receptor-mediated endocytosis selectively internalises ligands bound to membrane receptors, commonly through clathrin-coated pits and vesicles.",
       "verified": false,
       "open": {
@@ -1369,11 +1369,11 @@
       "q": "A red blood cell placed in a markedly hypertonic solution will most likely:",
       "options": [
         "Swell and undergo lysis",
-        "Remain unchanged in volume",
         "Lose water and become crenated",
+        "Remain unchanged in volume",
         "Take up sodium and enlarge"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "A hypertonic extracellular solution draws water out of the erythrocyte by osmosis, causing shrinkage and crenation.",
       "verified": false,
       "open": {
@@ -1391,11 +1391,11 @@
       "q": "Which force is primarily responsible for filtration of fluid across the glomerular filtration barrier?",
       "options": [
         "Plasma oncotic pressure alone",
-        "Glomerular capillary hydrostatic pressure",
         "Tubular osmotic pressure",
+        "Glomerular capillary hydrostatic pressure",
         "Intracellular hydrostatic pressure"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Glomerular capillary hydrostatic pressure is the major force favouring filtration. Plasma oncotic pressure and Bowman's space hydrostatic pressure oppose it.",
       "verified": false,
       "open": {
@@ -1412,12 +1412,12 @@
       "sub": "Cell membrane transport",
       "q": "A drug crosses a cell membrane directly through the phospholipid bilayer. Which property most favours this movement?",
       "options": [
-        "High lipid solubility",
         "Large molecular size",
         "Permanent ionic charge",
-        "Strong binding to plasma proteins"
+        "Strong binding to plasma proteins",
+        "High lipid solubility"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Small non-polar or lipid-soluble molecules diffuse readily through the hydrophobic core of the lipid bilayer. Charged and large polar molecules generally require transport proteins.",
       "verified": false,
       "open": {
@@ -1434,12 +1434,12 @@
       "sub": "Intracellular transport",
       "q": "Which pair of motor proteins is responsible for movement of vesicles along microtubules in opposite directions?",
       "options": [
-        "Actin and myosin",
         "Kinesin and dynein",
+        "Actin and myosin",
         "Tubulin and actin",
         "Clathrin and caveolin"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Kinesins generally move cargo towards microtubule plus ends, while dyneins generally move cargo towards minus ends. Myosins move along actin filaments.",
       "verified": false,
       "open": {
@@ -1500,12 +1500,12 @@
       "sub": "Cellular respiration",
       "q": "Under aerobic conditions, pyruvate is converted to acetyl-CoA primarily in the:",
       "options": [
-        "Mitochondrial matrix",
         "Cytosol",
         "Golgi apparatus",
-        "Lysosomal lumen"
+        "Lysosomal lumen",
+        "Mitochondrial matrix"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "The pyruvate dehydrogenase complex in the mitochondrial matrix converts pyruvate to acetyl-CoA, generating NADH and releasing carbon dioxide.",
       "verified": false,
       "open": {
@@ -1522,12 +1522,12 @@
       "sub": "Cell cycle",
       "q": "During which phase of the cell cycle is nuclear DNA replicated?",
       "options": [
-        "G1 phase",
         "S phase",
+        "G1 phase",
         "G2 phase",
         "M phase"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "DNA synthesis occurs during S phase. G1 and G2 are growth and preparation phases, while M phase includes mitosis and cytokinesis.",
       "verified": false,
       "open": {
@@ -1545,11 +1545,11 @@
       "q": "A cell with duplicated chromosomes is preparing for mitosis. Which cell-cycle phase immediately precedes M phase?",
       "options": [
         "G1",
-        "S",
         "G2",
+        "S",
         "G0"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "G2 follows DNA synthesis and precedes mitosis. The cell checks replicated DNA and prepares the machinery required for chromosome segregation.",
       "verified": false,
       "open": {
@@ -1566,12 +1566,12 @@
       "sub": "Cell division",
       "q": "Crossing over between homologous chromosomes normally occurs during:",
       "options": [
-        "Prophase I of meiosis",
         "Metaphase II of meiosis",
         "Anaphase of mitosis",
+        "Prophase I of meiosis",
         "Telophase I of meiosis"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Crossing over occurs during pachytene of prophase I, producing genetic recombination between non-sister chromatids of homologous chromosomes.",
       "verified": false,
       "open": {
@@ -1589,11 +1589,11 @@
       "q": "Which feature distinguishes meiosis from mitosis?",
       "options": [
         "DNA replication occurs before every division",
-        "Meiosis produces genetically varied haploid cells",
         "Homologous chromosomes never pair in meiosis",
-        "Mitosis reduces chromosome number by half"
+        "Mitosis reduces chromosome number by half",
+        "Meiosis produces genetically varied haploid cells"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Meiosis involves two divisions after one round of DNA replication and produces haploid cells, with genetic variation arising through recombination and independent assortment.",
       "verified": false,
       "open": {
@@ -1610,12 +1610,12 @@
       "sub": "Cell signaling",
       "q": "A hormone released by a cell acts on receptors on that same cell. This is an example of:",
       "options": [
+        "Autocrine signalling",
         "Endocrine signalling",
         "Paracrine signalling",
-        "Autocrine signalling",
         "Juxtacrine signalling"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Autocrine signalling occurs when a cell responds to a signal that it itself releases. Paracrine signals act locally on nearby cells.",
       "verified": false,
       "open": {
@@ -1655,11 +1655,11 @@
       "q": "Which event is characteristic of the intrinsic pathway of apoptosis?",
       "options": [
         "Activation of caspase-8 by a death receptor",
-        "Release of cytochrome c from mitochondria",
         "Immediate rupture of the plasma membrane",
+        "Release of cytochrome c from mitochondria",
         "Neutrophil-mediated phagocytosis as the initiating event"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Mitochondrial outer membrane permeabilisation releases cytochrome c, which binds Apaf-1 to form the apoptosome and activate caspase-9.",
       "verified": false,
       "open": {
@@ -1678,10 +1678,10 @@
       "options": [
         "Cell swelling with membrane rupture",
         "Leakage of intracellular enzymes into surrounding tissue",
-        "Cell shrinkage with formation of apoptotic bodies",
-        "Marked acute inflammation around the dying cell"
+        "Marked acute inflammation around the dying cell",
+        "Cell shrinkage with formation of apoptotic bodies"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Apoptosis features cell shrinkage, chromatin condensation and membrane-bound apoptotic bodies, usually with minimal inflammation because contents remain contained.",
       "verified": false,
       "open": {
@@ -1698,12 +1698,12 @@
       "sub": "Stem cells",
       "q": "A stem cell capable of generating all embryonic and extraembryonic tissues is described as:",
       "options": [
+        "Totipotent",
         "Unipotent",
         "Multipotent",
-        "Pluripotent",
-        "Totipotent"
+        "Pluripotent"
       ],
-      "answer": 3,
+      "answer": 0,
       "explain": "Totipotent cells can generate an entire organism, including embryonic and extraembryonic tissues. Pluripotent cells form derivatives of all three germ layers but not a complete organism.",
       "verified": false,
       "open": {
@@ -1721,11 +1721,11 @@
       "q": "Haematopoietic stem cells in bone marrow are best classified as:",
       "options": [
         "Totipotent",
-        "Pluripotent",
         "Multipotent",
+        "Pluripotent",
         "Unipotent"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Haematopoietic stem cells can self-renew and differentiate into multiple blood cell lineages, but their potential is restricted to the haematopoietic system.",
       "verified": false,
       "open": {
@@ -1743,11 +1743,11 @@
       "q": "Which junction forms a seal between adjacent epithelial cells and limits paracellular movement?",
       "options": [
         "Gap junction",
-        "Tight junction",
         "Desmosome",
+        "Tight junction",
         "Focal adhesion"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Tight junctions, formed by proteins including claudins and occludin, regulate paracellular permeability and help maintain epithelial polarity.",
       "verified": false,
       "open": {
@@ -1764,12 +1764,12 @@
       "sub": "Cell junctions",
       "q": "Gap junction channels are formed by the docking of two structures composed of connexins. These structures are called:",
       "options": [
-        "Connexons",
         "Desmosomes",
         "Integrins",
-        "Cadherins"
+        "Cadherins",
+        "Connexons"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A connexon is a hexamer of connexin proteins. Connexons in adjacent cells align to form channels that permit ions and small molecules to pass directly between cells.",
       "verified": false,
       "open": {
@@ -1786,12 +1786,12 @@
       "sub": "Cell junctions",
       "q": "Which junction is especially important for resisting mechanical stress between epithelial cells?",
       "options": [
+        "Desmosome",
         "Tight junction",
         "Gap junction",
-        "Desmosome",
         "Occluding junction"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "Desmosomes anchor intermediate filaments between neighbouring cells, providing strong cell-to-cell adhesion in tissues exposed to mechanical stress.",
       "verified": false,
       "open": {
