@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc, app = null;
   var DAYS = [1, 2, 4, 8, 16, 32];                     /* how many days until a card in box 1..6 is due again */
   var CFG = DX.store.get("dx.cards.cfg", {});
-  var F = { view: "setup", scope: CFG.scope || "", kind: CFG.kind || "both", size: CFG.size || 20, q: [], i: 0, shown: false, clue: 1, got: 0, missed: [], total: 0, again: {} };
+  var F = { view: "setup", scope: CFG.scope || "", kind: CFG.kind || "both", size: CFG.size || 20, customSize: !!CFG.customSize, q: [], i: 0, shown: false, clue: 1, got: 0, missed: [], total: 0, again: {} };
   DX.cards = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, getDueCount: getDueCount, refreshProgress: refreshProgress };
 
   var css = document.createElement("style");
@@ -66,7 +66,7 @@
     var n = F.size === "all" ? 9999 : Number(F.size);
     return due.slice(0, n).concat(fresh.slice(0, Math.max(0, n - due.length)));
   }
-  function save() { DX.store.set("dx.cards.cfg", { scope: F.scope, kind: F.kind, size: F.size }); }
+  function save() { DX.store.set("dx.cards.cfg", { scope: F.scope, kind: F.kind, size: F.size, customSize: F.customSize }); }
 
   /* ---------- screens ---------- */
   function scopeOptions() {
@@ -84,14 +84,15 @@
     return out;
   }
   function setupHtml() {
-    var c = counts(), n = build().length;
+    var c = counts(), n = build().length, maxRound = c.due + c.fresh;
+    var customValid = !F.customSize || (/^\\d+$/.test(String(F.size)) && Number.isInteger(Number(F.size)) && Number(F.size) >= 1 && Number(F.size) <= maxRound);
     return '<header><p class="eyebrow">Flashcards</p><h1>Recall it first</h1><p class="lede">Try to remember the answer before you look. Cards you miss come back soon, and cards you know come back later. Progress is saved on this device and syncs to your account when signed in and account sync is configured.</p></header>' +
       '<section class="fc fcf"><div class="field"><label class="label" for="fc-scope">What to study</label><select id="fc-scope">' + scopeOptions() + '</select></div>' +
       '<div class="field"><label class="label" for="fc-kind">Cards</label><select id="fc-kind"><option value="both"' + (F.kind === "both" ? " selected" : "") + '>Terms and questions</option><option value="t"' + (F.kind === "t" ? " selected" : "") + '>Terms only (clues)</option><option value="q"' + (F.kind === "q" ? " selected" : "") + '>Questions only</option></select></div>' +
-      '<div class="field"><label class="label" for="fc-size">Cards this round</label><select id="fc-size">' + ["10", "20", "40", "all"].map(function (v) { return '<option value="' + v + '"' + (String(F.size) === v ? " selected" : "") + '>' + (v === "all" ? "All that are due and new" : v) + '</option>'; }).join("") + '</select></div>' +
+      '<div class="field"><label class="label" for="fc-size">Cards this round</label><select id="fc-size">' + ["10", "20", "40", "all"].map(function (v) { return '<option value="' + v + '"' + (!F.customSize && String(F.size) === v ? " selected" : "") + '>' + (v === "all" ? "All that are due and new" : v) + '</option>'; }).join("") + '<option value="custom"' + (F.customSize ? " selected" : "") + '>Custom number…</option></select>' + (F.customSize ? '<label class="label" for="fc-custom-size">Enter number of cards</label><input id="fc-custom-size" type="number" min="1" max="' + maxRound + '" step="1" inputmode="numeric" value="' + esc(String(F.size)) + '"><p class="hint">Choose any whole number from 1 to ' + maxRound + ' cards currently due or new.</p>' : '') + '</div>' +
       (DX.cloud && DX.cloud.cardReviews && DX.cloud.cardReviews.error ? '<p class="hint">' + esc(DX.cloud.cardReviews.error) + '</p>' : '') +
       '<div class="fcstats"><span>' + c.all + ' cards</span><span>' + c.due + ' due</span><span>' + c.fresh + ' new</span><span>' + c.known + ' well known</span></div>' +
-      (n ? '<div class="row tight"><button class="btn primary" data-act="start">Start (' + n + ' cards)</button></div>' : '<p class="muted">Nothing is due here right now. Come back tomorrow, or pick something wider.</p>') +
+      (n ? '<div class="row tight"><button class="btn primary" data-act="start"' + (!customValid ? ' disabled' : '') + '>Start (' + n + ' cards)</button></div>' : '<p class="muted">Nothing is due here right now. Come back tomorrow, or pick something wider.</p>') +
       '</section>';
   }
   function cardHtml() {
@@ -158,8 +159,14 @@
     var id = e.target && e.target.id;
     if (id === "fc-scope") F.scope = e.target.value;
     else if (id === "fc-kind") F.kind = e.target.value;
-    else if (id === "fc-size") F.size = e.target.value;
-    else return;
+    else if (id === "fc-size") { F.customSize = e.target.value === "custom"; if (e.target.value !== "custom") F.size = e.target.value; save(); repaint(); return; }
+    else if (id === "fc-custom-size") {
+      F.size = e.target.value; save();
+      var c = counts(), maxRound = c.due + c.fresh, n = Number(F.size), valid = /^\\d+$/.test(String(F.size)) && Number.isInteger(n) && n >= 1 && n <= maxRound;
+      var button = app && app.querySelector('[data-act="start"]');
+      if (button) { button.disabled = !valid; button.textContent = valid ? "Start (" + n + " cards)" : "Enter 1–" + maxRound + " cards"; }
+      return;
+    } else return;
     save(); repaint();
   }
   function onKey(e) {
@@ -176,7 +183,11 @@
     var t = e.target.closest ? e.target.closest("[data-act]") : null; if (!t) return;
     if (DX.fx && DX.fx.unlock) DX.fx.unlock();
     var a = t.getAttribute("data-act");
-    if (a === "start") begin(build());
+    if (a === "start") {
+      var c = counts(), maxRound = c.due + c.fresh;
+      if (F.customSize && (!/^\\d+$/.test(String(F.size)) || !Number.isInteger(Number(F.size)) || Number(F.size) < 1 || Number(F.size) > maxRound)) return;
+      begin(build());
+    }
     else if (a === "show") reveal();
     else if (a === "clue") { F.clue++; repaint(); }
     else if (a === "got") answer(true);
