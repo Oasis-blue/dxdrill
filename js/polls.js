@@ -66,7 +66,7 @@
   function act(p, ok) {
     P.busy = true; P.err = ""; P.msg = ""; repaint();
     p.then(function (r) { if (r && r.error) throw r.error; return ok ? ok(r) : null; })
-      .then(function () { P.busy = false; if (P.msg && DX.toast) DX.toast(P.msg, "success"); repaint(); })
+      .then(function () { P.busy = false; if (DX.toast) DX.toast(P.msg || "Done.", "success"); repaint(); })
       .catch(function (e) { P.busy = false; P.err = fail(e, "That did not work. Try again."); if (DX.toast) DX.toast(P.err, "error"); repaint(); });
   }
 
