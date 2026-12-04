@@ -159,7 +159,7 @@
     var id = e.target && e.target.id;
     if (id === "fc-scope") F.scope = e.target.value;
     else if (id === "fc-kind") F.kind = e.target.value;
-    else if (id === "fc-size") { F.customSize = e.target.value === "custom"; if (e.target.value !== "custom") F.size = e.target.value; save(); repaint(); return; }
+    else if (id === "fc-size") { F.customSize = e.target.value === "custom"; if (e.target.value !== "custom") F.size = e.target.value; else { var availableCards = counts(), maxCards = availableCards.due + availableCards.fresh; F.size = maxCards ? Math.min(Number(F.size) || 10, maxCards) : 1; } save(); repaint(); return; }
     else if (id === "fc-custom-size") {
       F.size = e.target.value; save();
       var c = counts(), maxRound = c.due + c.fresh, n = Number(F.size), valid = /^\\d+$/.test(String(F.size)) && Number.isInteger(n) && n >= 1 && n <= maxRound;
