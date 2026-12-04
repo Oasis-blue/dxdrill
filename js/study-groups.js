@@ -11,21 +11,21 @@
     state.loading = true; state.error = ""; paint();
     c.sb.rpc("study_group_dashboard").then(function (r) {
       state.loading = false;
-      if (r.error) state.error = "Could not load study groups. Check that supabase/update-29.sql has been run.";
+      if (r.error) { state.error = "Could not load study groups. Check that supabase/update-29.sql has been run."; notify(state.error, "error"); }
       else state.groups = Array.isArray(r.data) ? r.data : [];
       if (state.selected && !state.groups.some(function (g) { return g.id === state.selected; })) { state.selected = null; state.detail = null; }
       paint();
       if (state.selected) loadDetail(state.selected);
-    }).catch(function () { state.loading = false; state.error = "Could not reach the server."; paint(); });
+    }).catch(function () { state.loading = false; state.error = "Could not reach the server."; notify(state.error, "error"); paint(); });
   }
   function loadDetail(id) {
     var c = cloud(); if (!c || !c.user) return;
     state.selected = id; state.detail = null; state.error = ""; paint();
     c.sb.rpc("study_group_detail", { p_group_id: id }).then(function (r) {
-      if (r.error) state.error = r.error.message || "Could not load this group.";
+      if (r.error) { state.error = r.error.message || "Could not load this group."; notify(state.error, "error"); }
       else state.detail = r.data || null;
       paint();
-    }).catch(function () { state.error = "Could not reach the server."; paint(); });
+    }).catch(function () { state.error = "Could not reach the server."; notify(state.error, "error"); paint(); });
   }
   function topicChoices(selected) {
     var out = [], subjects = DX.curriculum && DX.curriculum.subjects || [], questions = DX.questions || [];
