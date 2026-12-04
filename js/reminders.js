@@ -24,10 +24,10 @@
   R.load = function (force) {
     var sb = client();
     if (!sb || R.loading || (R.loaded && !force)) return Promise.resolve();
-    R.loading = true;
+    R.loading = true; repaint();
     return sb.from("study_reminder_preferences").select("*").maybeSingle().then(function (res) {
       R.loading = false; R.loaded = true;
-      if (res.error) { R.error = "Reminder settings are not available yet. The database update-24.sql must be run first."; return; }
+      if (res.error) { R.error = "Reminder settings are not available yet. The database update-24.sql must be run first."; repaint(); return; }
       R.prefs = res.data || defaults();
       R.prefs.local_time = normalizeTime(R.prefs.local_time);
       return Promise.all([
@@ -43,7 +43,7 @@
         R.otherSubscriptions = rows.filter(function (row) { return !localEndpoint || row.endpoint !== localEndpoint; }).length;
         repaint();
       });
-    }).catch(function () { R.loading = false; R.loaded = true; R.error = "Could not load reminder settings. Check your connection."; });
+    }).catch(function () { R.loading = false; R.loaded = true; R.error = "Could not load reminder settings. Check your connection."; repaint(); });
   };
   function b64url(s) {
     var p = "=".repeat((4 - s.length % 4) % 4), raw = atob((s + p).replace(/-/g, "+").replace(/_/g, "/"));
@@ -214,6 +214,7 @@
     return '<article class="card reminder-home"><p class="eyebrow">Build a study habit</p><h2>' + (enabled ? "Your reminders are on" : "A little reminder can help") + '</h2><p>' + (enabled ? "DxDrill is set to remind you at " + DX.esc(normalizeTime(p.local_time)) + " on your selected days." : "Choose your preferred days and time, and let DxDrill nudge you to practise.") + '</p><a class="btn primary" href="#account" style="text-decoration:none">' + (enabled ? "Manage reminders" : "Set a reminder") + '</a></article>';
   };
   R.html = function () {
+    if (R.loading && !R.loaded) return '<section class="section stack"><h2>Study reminders</h2>' + DX.loadingHtml("Loading reminder settings", "Checking your saved schedule and device subscription…", 3) + '</section>';
     var p = R.prefs || defaults(), days = [[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[7,"Sun"]];
     var checks = days.map(function (d) {
       return '<label class="rem-day"><input type="checkbox" data-rem-day value="' + d[0] + '"' + (p.days_of_week.indexOf(d[0]) >= 0 ? " checked" : "") + '> ' + d[1] + '</label>';
