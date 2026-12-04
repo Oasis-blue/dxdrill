@@ -23,7 +23,8 @@
   function call(rpc, args, ok) {
     D.busy = true; D.err = ""; repaint();
     return C().sb.rpc(rpc, args).then(function (r) { if (r.error) throw r.error; D.busy = false; if (ok) ok(r); else repaint(); })
-      .catch(function (e) { D.busy = false; D.err = fail(e); repaint(); });
+      .then(function () { if (DX.toast) DX.toast("Done.", "success"); })
+      .catch(function (e) { D.busy = false; D.err = fail(e); if (DX.toast) DX.toast(D.err, "error"); repaint(); });
   }
   function loadList() {
     C().sb.rpc("debate_list").then(function (r) { if (r.error) throw r.error; D.list = r.data || []; repaint(); })
