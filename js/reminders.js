@@ -125,7 +125,7 @@
       return R.save().then(function () {
       repaint();
       });
-    }).catch(function (e) { R.busy = false; var message = e && e.message ? e.message : "Could not enable reminders."; if (message === "Failed to fetch" || (e && e.name === "TypeError" && /fetch/i.test(message))) message = "Can’t reach the reminder service. Check the Supabase function deployment and logs."; R.error = message; repaint(); throw new Error(message); });
+    }).catch(function (e) { R.busy = false; var message = e && e.message ? e.message : "Could not enable reminders."; if (message === "Failed to fetch" || (e && e.name === "TypeError" && /fetch/i.test(message))) message = "Can’t reach the reminder service. Check the Supabase function deployment and logs."; R.error = message; if (DX.toast) DX.toast(message, "error"); repaint(); throw new Error(message); });
   };
   R.localTest = function () {
     if (!("serviceWorker" in navigator) || !("Notification" in window)) return Promise.reject(new Error("This browser does not support device notifications."));
@@ -145,7 +145,7 @@
       R.busy = false; R.error = ""; repaint();
       if (DX.toast) DX.toast("The browser created a local notification. Check whether it appears on your phone.");
     }).catch(function (e) {
-      R.busy = false; R.error = "Device notification test failed: " + (e.message || "unknown error"); repaint(); throw e;
+      R.busy = false; R.error = "Device notification test failed: " + (e.message || "unknown error"); if (DX.toast) DX.toast(R.error, "error"); repaint(); throw e;
     });
   };
   R.test = function () {
@@ -182,7 +182,7 @@
       var failureCode = e.code || (/session has expired|sign in again/i.test(e.message || "") ? "AUTH-SESSION-001" : "REMINDER-TEST-001");
       var incident = DX.errors ? DX.errors.capture(failureCode, e, "Study reminder test push", false) : null;
       R.error = (e.message || "Could not send a test reminder.") + (incident ? " Reference: " + incident.code : "");
-      repaint(); throw e;
+      if (DX.toast) DX.toast(R.error, "error"); repaint(); throw e;
     });
   };
   R.disable = function () {
@@ -207,7 +207,7 @@
         if (saved.error) throw saved.error;
         repaint();
       });
-    }).catch(function (e) { R.busy = false; R.error = e.message || "Could not disable reminders."; repaint(); throw e; });
+    }).catch(function (e) { R.busy = false; R.error = e.message || "Could not disable reminders."; if (DX.toast) DX.toast(R.error, "error"); repaint(); throw e; });
   };
   R.homeHtml = function () {
     var p = R.prefs || defaults(), enabled = !!(R.subscription && p.enabled);
