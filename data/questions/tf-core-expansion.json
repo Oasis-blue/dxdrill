@@ -23407,9 +23407,9 @@
           "explain": "Sesamoid bones form within tendons, often where they pass over a joint or bony prominence."
         },
         {
-          "text": "A facet is an elongated depression or furrow in a bone.",
-          "answer": false,
-          "explain": "An elongated depression is a groove. A facet is a smooth, usually flat articular surface."
+          "text": "A facet is a smooth, usually flat articular surface on a bone.",
+          "answer": true,
+          "explain": "A facet is a smooth, generally flat area where one bone articulates with another."
         },
         {
           "text": "The periosteum covers the external surface of bone except where articular cartilage is present.",
@@ -23417,9 +23417,9 @@
           "explain": "Periosteum surrounds the external bone surface but is absent over articular cartilage."
         },
         {
-          "text": "The nutrient artery supplies most of the outer compact bone.",
-          "answer": false,
-          "explain": "Periosteal arteries supply most of the outer compact bone. Nutrient arteries supply marrow, spongy bone and deeper compact bone."
+          "text": "Periosteal arteries supply much of the outer compact bone.",
+          "answer": true,
+          "explain": "Small branches from periosteal arteries nourish most of the compact bone near the external surface."
         }
       ],
       "references": [
@@ -23439,14 +23439,14 @@
       "q": "Regarding bone development and the classification of joints:",
       "items": [
         {
-          "text": "Intramembranous ossification involves direct bone formation from mesenchyme.",
-          "answer": true,
-          "explain": "Mesenchymal cells differentiate into osteoblasts and form bone without a cartilage model."
+          "text": "Intramembranous ossification requires a temporary cartilage model.",
+          "answer": false,
+          "explain": "Intramembranous ossification forms bone directly from mesenchyme; a cartilage model is characteristic of endochondral ossification."
         },
         {
-          "text": "Endochondral ossification involves replacement of a cartilage model by bone.",
-          "answer": true,
-          "explain": "Most long bones develop by endochondral ossification, in which bone replaces a pre-existing cartilage model."
+          "text": "Endochondral ossification forms bone directly from mesenchyme without a cartilage precursor.",
+          "answer": false,
+          "explain": "Endochondral ossification replaces a cartilage model. Direct formation from mesenchyme is intramembranous ossification."
         },
         {
           "text": "The pubic symphysis is a primary cartilaginous joint.",
@@ -23454,9 +23454,9 @@
           "explain": "The pubic symphysis is a secondary cartilaginous joint (symphysis), united by fibrocartilage."
         },
         {
-          "text": "Cranial sutures are examples of fibrous joints.",
-          "answer": true,
-          "explain": "Cranial bones are united by fibrous connective tissue at sutures."
+          "text": "Cranial sutures are examples of synovial joints.",
+          "answer": false,
+          "explain": "Cranial sutures are fibrous joints united by dense connective tissue."
         },
         {
           "text": "A pivot joint is classified as a biaxial synovial joint.",
@@ -23491,9 +23491,9 @@
           "explain": "These are major components of the hyaline cartilage extracellular matrix."
         },
         {
-          "text": "Elastic cartilage is typically found in intervertebral discs.",
+          "text": "Elastic cartilage is typically found in the intervertebral discs.",
           "answer": false,
-          "explain": "Intervertebral discs contain fibrocartilage. Elastic cartilage is found in the external ear and epiglottis."
+          "explain": "Intervertebral discs contain fibrocartilage; elastic cartilage is found in structures such as the external ear and epiglottis."
         },
         {
           "text": "Fibrocartilage is adapted to resist both tensile and compressive forces.",
@@ -23501,9 +23501,9 @@
           "explain": "Its dense collagen bundles provide tensile strength, while its matrix helps resist compression."
         },
         {
-          "text": "Articular cartilage is normally covered by a perichondrium.",
-          "answer": false,
-          "explain": "Articular cartilage lacks a perichondrium; it receives nutrients mainly by diffusion from synovial fluid."
+          "text": "Articular cartilage lacks a perichondrium.",
+          "answer": true,
+          "explain": "Articular cartilage has no perichondrium and receives nutrients mainly by diffusion from synovial fluid."
         }
       ],
       "references": [
@@ -23530,22 +23530,22 @@
         {
           "text": "The periosteum is the connective tissue covering of cartilage.",
           "answer": false,
-          "explain": "Perichondrium covers most cartilage; periosteum covers bone."
+          "explain": "Perichondrium covers most cartilage, whereas periosteum covers bone."
         },
         {
-          "text": "Osteons are characteristic structural units of compact bone.",
-          "answer": true,
-          "explain": "Osteons consist of concentric lamellae surrounding a central canal."
-        },
-        {
-          "text": "Chondrocytes synthesise and maintain the cartilage extracellular matrix.",
-          "answer": true,
-          "explain": "They produce and maintain matrix components including proteoglycans and collagen or elastic fibres."
-        },
-        {
-          "text": "Mature cartilage normally receives nutrients from vessels running directly through its matrix.",
+          "text": "Osteons are not structural units of compact bone.",
           "answer": false,
-          "explain": "Cartilage is avascular. Nutrients reach chondrocytes by diffusion from surrounding tissues or synovial fluid."
+          "explain": "Osteons are characteristic structural units of compact bone, consisting of concentric lamellae around a central canal."
+        },
+        {
+          "text": "Chondrocytes do not synthesise or maintain cartilage extracellular matrix.",
+          "answer": false,
+          "explain": "Chondrocytes synthesise and maintain the cartilage extracellular matrix."
+        },
+        {
+          "text": "Mature cartilage is avascular and receives nutrients by diffusion.",
+          "answer": true,
+          "explain": "Cartilage has no blood vessels; nutrients reach chondrocytes by diffusion through the matrix."
         }
       ],
       "references": [
