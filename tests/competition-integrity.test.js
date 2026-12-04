@@ -124,7 +124,7 @@ test("competition edit validates the live datetime-local values before updating"
 
 test("multi-pool competitions draw from the union of selected pools and preserve legacy competitions", () => {
   assert.match(migration57, /add column if not exists pools text\[\]/i);
-  assert.doesNotMatch(migration57, /^as \$|^\$;?$/m, "PL/pgSQL function bodies must use valid dollar-quote delimiters");
+  assert.doesNotMatch(migration57, /^as \$(?!\$)|^\$(?!\$);?$/m, "PL/pgSQL function bodies must use valid dollar-quote delimiters");
   assert.match(migration57, /set pools = array\[pool\]/i);
   assert.match(migration57, /cq\.pool = any\(coalesce\(c\.pools, array\[c\.pool\]\)\)/i);
   assert.match(migration57, /admin_create_competition_multi/);
