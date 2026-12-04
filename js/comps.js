@@ -550,22 +550,33 @@
     } else if (a === "ceditcancel") { K.editCompId=null;K.form={};repaint();
     } else if (a === "cupdate") {
       var ef = K.form, eid = K.editCompId;
-      /* Read date controls at submit time as well as tracking input events.
-         datetime-local controls can otherwise leave stale/empty delegated state
-         in some browser interactions (especially when the picker is used). */
-      var openEl = document.getElementById("cf-open"), closeEl = document.getElementById("cf-close");
-      var eo = openEl ? openEl.value : ef["cf-open"], ec = closeEl ? closeEl.value : ef["cf-close"];
+      /* Read every editable field from the live form at submit time. The edit
+         form is prefilled from the competition record, but K.form is only
+         populated after an input event; untouched fields must not become empty. */
+      var field = function(id, fallback) { var el = document.getElementById(id); return el ? el.value : fallback; };
+      var name = String(field("cf-name", ef["cf-name"] || "")).trim();
+      var eo = field("cf-open", ef["cf-open"]), ec = field("cf-close", ef["cf-close"]);
       var openMs = eo ? Date.parse(eo) : NaN, closeMs = ec ? Date.parse(ec) : NaN;
-      if (!eid || !isFinite(openMs) || !isFinite(closeMs) || closeMs <= openMs) {
+      var nQuestions = parseInt(field("cf-n", ef["cf-n"]), 10);
+      var secondsPerQuestion = parseInt(field("cf-sec", ef["cf-sec"]), 10);
+      var poolInputs = document.querySelectorAll("[data-pool-choice]:checked"), selectedPools = [];
+      Array.prototype.forEach.call(poolInputs, function(input) { selectedPools.push(input.value); });
+      var reviewEl = document.getElementById("cf-review-open");
+      var reviewWhileOpen = reviewEl ? reviewEl.checked : ef["cf-review-open"] === "true";
+      if (!eid || name.length < 3 || name.length > 80) {
+        K.err = "Competition name must contain 3 to 80 characters.";
+        return repaint();
+      }
+      if (!isFinite(openMs) || !isFinite(closeMs) || closeMs <= openMs) {
         K.err = "Enter valid competition dates. The closing date and time must be later than the opening date and time.";
         return repaint();
       }
       act(sb.rpc("admin_update_competition_multi", {
-        p_id: eid, p_name: (ef["cf-name"] || "").trim(),
+        p_id: eid, p_name: name,
         p_opens: new Date(openMs).toISOString(), p_closes: new Date(closeMs).toISOString(),
-        p_n: parseInt(ef["cf-n"], 10), p_sec: parseInt(ef["cf-sec"], 10),
-        p_pools: Array.isArray(ef["cf-pools"]) && ef["cf-pools"].length ? ef["cf-pools"] : null,
-        p_review_while_open: ef["cf-review-open"] === "true"
+        p_n: nQuestions, p_sec: secondsPerQuestion,
+        p_pools: selectedPools.length ? selectedPools : null,
+        p_review_while_open: reviewWhileOpen
       }), function () {
         K.editCompId = null; K.form = {}; K.loaded = false; K.loading = false; K.msg = "Competition updated.";
       });
