@@ -1,0 +1,189 @@
+{
+  "questions": [
+    {
+      "id": "tf-molecular-genetics-bioinformatics-01-01",
+      "type": "tf",
+      "topic": "ba-molecular-biology",
+      "level": 1,
+      "sub": "Nucleic Acids, Genes and Human Genome",
+      "q": "Regarding nucleic acids and the human genome:",
+      "items": [
+        {
+          "text": "RNA contains ribose sugar.",
+          "answer": true,
+          "explain": "RNA nucleotides contain ribose, whereas DNA nucleotides contain deoxyribose."
+        },
+        {
+          "text": "Uracil is present in RNA in place of thymine.",
+          "answer": true,
+          "explain": "RNA uses uracil rather than thymine."
+        },
+        {
+          "text": "Adenine and guanine are pyrimidines.",
+          "answer": false,
+          "explain": "Adenine and guanine are purines; cytosine and thymine are pyrimidines."
+        },
+        {
+          "text": "A codon consists of three successive nucleotides in mRNA.",
+          "answer": true,
+          "explain": "A codon is a triplet in mRNA that specifies an amino acid or stop signal."
+        },
+        {
+          "text": "AUG is the usual start codon and specifies methionine.",
+          "answer": true,
+          "explain": "AUG initiates translation and codes for methionine."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-molecular-genetics-bioinformatics-01-02",
+      "type": "tf",
+      "topic": "ba-molecular-biology",
+      "level": 1,
+      "sub": "Translation and Protein Synthesis",
+      "q": "Concerning gene expression and protein synthesis:",
+      "items": [
+        {
+          "text": "Transcription is the copying of a DNA segment into RNA.",
+          "answer": true,
+          "explain": "Transcription uses DNA as a template to produce RNA."
+        },
+        {
+          "text": "Translation takes place on ribosomes.",
+          "answer": true,
+          "explain": "Ribosomes decode mRNA and assemble amino acids into a polypeptide."
+        },
+        {
+          "text": "Transfer RNA carries amino acids to the ribosome.",
+          "answer": true,
+          "explain": "tRNA delivers amino acids and pairs its anticodon with mRNA codons."
+        },
+        {
+          "text": "Glycosylation is an example of a post-translational modification.",
+          "answer": true,
+          "explain": "Glycosylation modifies proteins after translation."
+        },
+        {
+          "text": "Introns are the coding sequences retained in mature mRNA after splicing.",
+          "answer": false,
+          "explain": "Splicing removes introns and joins exons in the mature transcript."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-molecular-genetics-bioinformatics-01-03",
+      "type": "tf",
+      "topic": "ba-molecular-biology",
+      "level": 1,
+      "sub": "Molecular Techniques and Genetic Testing",
+      "q": "Regarding molecular techniques and genetic testing:",
+      "items": [
+        {
+          "text": "ELISA uses antigen-antibody binding for detection.",
+          "answer": true,
+          "explain": "The assay uses specific immune binding and an enzyme-linked detection system."
+        },
+        {
+          "text": "Western blotting is used to detect specific RNA sequences.",
+          "answer": false,
+          "explain": "Western blotting detects proteins; Northern blotting detects RNA."
+        },
+        {
+          "text": "FISH uses fluorescent probes to identify selected DNA sequences in cells.",
+          "answer": true,
+          "explain": "Fluorescent probes hybridise to complementary DNA sequences in situ."
+        },
+        {
+          "text": "Amniocentesis can provide material for prenatal genetic investigation.",
+          "answer": true,
+          "explain": "Amniotic fluid can be sampled for fetal genetic or chromosomal analysis."
+        },
+        {
+          "text": "Predictive testing is performed only after a person has developed symptoms.",
+          "answer": false,
+          "explain": "Predictive testing can identify variants associated with future risk in an asymptomatic individual."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-molecular-genetics-bioinformatics-01-04",
+      "type": "tf",
+      "topic": "ba-molecular-biology",
+      "level": 1,
+      "sub": "Human Genetics and Chromosomal Abnormalities",
+      "q": "Concerning human genetics and chromosomal abnormalities:",
+      "items": [
+        {
+          "text": "A normal human diploid somatic cell contains 46 chromosomes.",
+          "answer": true,
+          "explain": "The diploid complement consists of 23 pairs."
+        },
+        {
+          "text": "A normal human gamete contains 46 chromosomes.",
+          "answer": false,
+          "explain": "Human gametes are haploid and contain 23 chromosomes."
+        },
+        {
+          "text": "Down syndrome is associated with an additional copy of chromosome 21.",
+          "answer": true,
+          "explain": "Trisomy 21 is the characteristic chromosomal finding."
+        },
+        {
+          "text": "Turner syndrome is classically associated with a 45,X karyotype.",
+          "answer": true,
+          "explain": "Turner syndrome is a sex-chromosome monosomy."
+        },
+        {
+          "text": "A germline mutation can be transmitted to offspring.",
+          "answer": true,
+          "explain": "Germline variants can be passed through gametes."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-molecular-genetics-bioinformatics-01-05",
+      "type": "tf",
+      "topic": "ba-molecular-biology",
+      "level": 1,
+      "sub": "Bioinformatics and Sequence Analysis",
+      "q": "Regarding bioinformatics and evolutionary analysis:",
+      "items": [
+        {
+          "text": "Bioinformatics uses computational methods to analyse biological data.",
+          "answer": true,
+          "explain": "It develops software and methods for analysing data such as DNA, RNA and protein sequences."
+        },
+        {
+          "text": "Sequence alignment can reveal similarities between DNA or protein sequences.",
+          "answer": true,
+          "explain": "Similarities may reflect structural, functional or evolutionary relationships."
+        },
+        {
+          "text": "Smith–Waterman is a classical global sequence alignment algorithm.",
+          "answer": false,
+          "explain": "Smith–Waterman performs local alignment; Needleman–Wunsch performs global alignment."
+        },
+        {
+          "text": "A rooted phylogenetic tree indicates a common ancestral direction.",
+          "answer": true,
+          "explain": "The root represents the common ancestral direction of the branches."
+        },
+        {
+          "text": "An unrooted phylogenetic tree specifies the exact common ancestor of all included organisms.",
+          "answer": false,
+          "explain": "An unrooted tree represents relatedness without making an assumption about ancestry."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    }
+  ]
+}
