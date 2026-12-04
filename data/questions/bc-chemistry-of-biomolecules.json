@@ -2331,11 +2331,11 @@
       "q": "At 25°C, the ion product of water (Kw) is approximately?",
       "options": [
         "1.0 × 10⁻⁷ M²",
-        "1.0 × 10⁻¹⁴ M²",
+        "1.8 × 10⁻¹⁶ M²",
         "5.5 × 10⁻¹⁴ M²",
-        "1.8 × 10⁻¹⁶ M²"
+        "1.0 × 10⁻¹⁴ M²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "At 25°C, Kw = [H+][OH−] = 1.0 × 10−14 M2.",
       "verified": false
     },
@@ -2346,12 +2346,12 @@
       "sub": "Water and ionisation",
       "q": "In pure water at 25°C, what is the hydrogen ion concentration?",
       "options": [
-        "1.0 × 10⁻⁷ M",
-        "1.0 × 10⁻¹⁴ M",
         "1.0 × 10⁻⁴ M",
+        "1.0 × 10⁻¹⁴ M",
+        "1.0 × 10⁻⁷ M",
         "5.5 M"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "In pure water [H+] = [OH−] = √Kw = 1.0 × 10−7 M.",
       "verified": false
     },
@@ -2362,12 +2362,12 @@
       "sub": "Water and ionisation",
       "q": "A solution has [H+] = 1.0 × 10⁻⁵ M. What is its pH?",
       "options": [
-        "5",
-        "7",
         "9",
+        "7",
+        "5",
         "−5"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "pH = −log[H+]; a concentration of 10−5 M gives pH 5.",
       "verified": false
     },
@@ -2379,11 +2379,11 @@
       "q": "A solution has a pH of 8.0. What is its hydrogen ion concentration?",
       "options": [
         "1.0 × 10⁻⁶ M",
-        "1.0 × 10⁻⁸ M",
+        "8.0 M",
         "1.0 × 10⁻⁸⁰ M",
-        "8.0 M"
+        "1.0 × 10⁻⁸ M"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "[H+] = 10−pH, so pH 8 corresponds to 10−8 M.",
       "verified": false
     },
@@ -2411,11 +2411,11 @@
       "q": "Which expression represents Ka for HA ⇌ H+ + A−?",
       "options": [
         "[HA]/([H+][A−])",
-        "[H+][A−]/[HA]",
+        "[A−]/[HA]",
         "[H+][HA]/[A−]",
-        "[A−]/[HA]"
+        "[H+][A−]/[HA]"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Ka is [H+][A−]/[HA]; a larger value indicates greater acid dissociation.",
       "verified": false
     },
@@ -2426,12 +2426,12 @@
       "sub": "Weak acids and bases",
       "q": "Which statement correctly relates pKa to acid strength?",
       "options": [
-        "A lower pKa indicates a stronger acid",
+        "All weak acids have the same pKa",
         "A higher pKa indicates a stronger acid",
         "pKa is independent of Ka",
-        "All weak acids have the same pKa"
+        "A lower pKa indicates a stronger acid"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "pKa = −log Ka. Stronger acids have larger Ka and lower pKa.",
       "verified": false
     },
@@ -2459,11 +2459,11 @@
       "q": "During titration of a weak acid with strong base, when does pH equal pKa?",
       "options": [
         "Before base is added",
-        "At the midpoint, when half the acid is neutralised",
+        "Only after excess base",
         "At complete neutralisation",
-        "Only after excess base"
+        "At the midpoint, when half the acid is neutralised"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "At the midpoint [HA] = [A−], so Henderson–Hasselbalch gives pH = pKa.",
       "verified": false
     },
@@ -2491,11 +2491,11 @@
       "q": "A weak acid is at a pH one unit below its pKa. What is [A−]:[HA]?",
       "options": [
         "10:1",
-        "1:10",
+        "100:1",
         "1:1",
-        "100:1"
+        "1:10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "At pH = pKa − 1, [A−]/[HA] = 0.1, or 1:10.",
       "verified": false
     },
@@ -2523,11 +2523,11 @@
       "q": "Which mixture forms an effective buffer?",
       "options": [
         "Strong acid and strong base",
-        "Weak acid and its conjugate base",
+        "Neutral salt alone",
         "Strong acid alone",
-        "Neutral salt alone"
+        "Weak acid and its conjugate base"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "A weak acid and its conjugate base can absorb added base or acid, respectively.",
       "verified": false
     },
