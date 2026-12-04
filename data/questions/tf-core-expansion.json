@@ -25249,6 +25249,154 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-water-001",
+      "type": "tf",
+      "topic": "bc-chemistry-of-biomolecules",
+      "level": 2,
+      "sub": "Water ionisation and pH",
+      "q": "Regarding the ionisation of water and the pH scale:",
+      "items": [
+        {
+          "text": "At 25°C, the ion product of water is approximately 1.0 × 10−14 M2.",
+          "answer": true,
+          "explain": "At 25°C, Kw = [H+][OH−] = 1.0 × 10−14 M2."
+        },
+        {
+          "text": "In pure water at 25°C, hydrogen ion concentration is approximately 1.0 × 10−7 M.",
+          "answer": true,
+          "explain": "Neutral pure water has equal [H+] and [OH−], each 10−7 M."
+        },
+        {
+          "text": "A solution with pH 5 has a lower hydrogen ion concentration than a solution with pH 6.",
+          "answer": false,
+          "explain": "A pH 5 solution has ten times the [H+] of a pH 6 solution."
+        },
+        {
+          "text": "A change of one pH unit corresponds to a tenfold change in hydrogen ion concentration.",
+          "answer": true,
+          "explain": "The pH scale is logarithmic."
+        },
+        {
+          "text": "At 25°C, a solution with pH 7 is acidic.",
+          "answer": false,
+          "explain": "At 25°C, pH 7 is neutral because [H+] = [OH−]."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-water-002",
+      "type": "tf",
+      "topic": "bc-chemistry-of-biomolecules",
+      "level": 2,
+      "sub": "Weak acids, pKa and titration",
+      "q": "Concerning weak acid dissociation and titration:",
+      "items": [
+        {
+          "text": "A higher Ka indicates a stronger acid.",
+          "answer": true,
+          "explain": "A larger Ka indicates greater dissociation."
+        },
+        {
+          "text": "A lower pKa indicates a stronger acid.",
+          "answer": true,
+          "explain": "pKa = −log Ka, so stronger acids have lower pKa."
+        },
+        {
+          "text": "At the midpoint of a weak acid titration, pH equals pKa.",
+          "answer": true,
+          "explain": "At the midpoint [HA] = [A−]."
+        },
+        {
+          "text": "At pH = pKa + 1, conjugate acid and conjugate base are present equally.",
+          "answer": false,
+          "explain": "At pH one unit above pKa, [A−]/[HA] = 10."
+        },
+        {
+          "text": "The most effective buffering range is approximately pKa ± 1.",
+          "answer": true,
+          "explain": "Both acid and conjugate base are present in useful amounts within this range."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-water-003",
+      "type": "tf",
+      "topic": "bc-chemistry-of-biomolecules",
+      "level": 2,
+      "sub": "Buffer systems and Henderson-Hasselbalch equation",
+      "q": "Regarding buffer solutions:",
+      "items": [
+        {
+          "text": "A buffer resists pH changes after small additions of strong acid or base.",
+          "answer": true,
+          "explain": "The conjugate pair consumes added acid or base."
+        },
+        {
+          "text": "A buffer is generally most effective when weak acid and conjugate base concentrations are similar.",
+          "answer": true,
+          "explain": "Buffering is greatest near pH = pKa."
+        },
+        {
+          "text": "The Henderson–Hasselbalch equation is pH = pKa + log([A−]/[HA]).",
+          "answer": true,
+          "explain": "This relates pH to pKa and the conjugate base-to-acid ratio."
+        },
+        {
+          "text": "Adding acid to a buffer causes all buffer components to disappear.",
+          "answer": false,
+          "explain": "Added H+ converts some A− into HA; the ratio changes."
+        },
+        {
+          "text": "A strong acid alone is an effective buffer.",
+          "answer": false,
+          "explain": "An effective buffer requires a weak acid/base and its conjugate partner."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-water-004",
+      "type": "tf",
+      "topic": "bc-chemistry-of-biomolecules",
+      "level": 2,
+      "sub": "Physiological buffers and water in reactions",
+      "q": "Regarding physiological buffering and the role of water:",
+      "items": [
+        {
+          "text": "Histidine residues contribute to protein buffering through the imidazole side chain.",
+          "answer": true,
+          "explain": "The imidazole group undergoes reversible protonation and has pKa near 6."
+        },
+        {
+          "text": "The phosphate buffer system contributes to buffering in the cytosol.",
+          "answer": true,
+          "explain": "The lecture gives phosphate a pKa of approximately 6.86."
+        },
+        {
+          "text": "Pulmonary ventilation influences blood pH by changing carbon dioxide elimination.",
+          "answer": true,
+          "explain": "Ventilation changes pCO2 and shifts bicarbonate buffer equilibria."
+        },
+        {
+          "text": "Hydrolysis eliminates water to join two molecules.",
+          "answer": false,
+          "explain": "Hydrolysis uses water to break bonds; condensation eliminates water during bond formation."
+        },
+        {
+          "text": "The bicarbonate system is effective near blood pH 7.4 partly because dissolved CO2 is in rapid equilibrium with carbonic acid.",
+          "answer": true,
+          "explain": "Dissolved CO2 replenishes carbonic acid, while lungs regulate CO2 removal."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
