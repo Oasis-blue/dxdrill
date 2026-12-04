@@ -277,7 +277,7 @@
     if (!e.target || e.target.id !== "tf-custom-n") return;
     T.n = e.target.value; T.customN = true;
     var stems = DX.tfStems.filter(function (s) { return T.sel && T.sel[s.topic] && (!T.only || missedStem(s, stats())); }).length;
-    var n = Number(T.n), valid = /^\\d+$/.test(String(T.n)) && Number.isInteger(n) && n >= 1 && n <= stems;
+    var n = Number(T.n), valid = /^\d+$/.test(String(T.n)) && Number.isInteger(n) && n >= 1 && n <= stems;
     var button = app && app.querySelector('[data-act="start"]');
     if (button) { button.disabled = !valid; button.textContent = valid ? "Start " + n + " stems" : "Enter 1–" + stems + " stems"; }
   }
