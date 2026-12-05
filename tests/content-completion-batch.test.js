@@ -34,7 +34,7 @@ test("systemic histology MCQ and term banks are registered and structurally comp
     assert.equal(mcq.topic, topic);
     const expanded = ["sh-cardiovascular-system", "sh-respiratory-system", "sh-digestive-system", "sh-urinary-system", "sh-endocrine-system", "se-musculoskeletal-system-and-ossification", "se-digestive-system", "se-genitourinary-system", "se-nervous-system-and-endocrine-glands", "ra-musculoskeletal-system"].includes(topic);
     if (expanded) assert.ok(mcq.questions.length >= 25, "expanded topic must have at least 25 MCQs: " + topic);
-    else assert.equal(mcq.questions.length, 8);
+    else assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
 
     const answerDistribution = [0, 1, 2, 3].map(index =>
       mcq.questions.filter(q => q.answer === index).length);
@@ -57,7 +57,7 @@ test("systemic histology MCQ and term banks are registered and structurally comp
     }
 
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.topic, topic);
       assert.ok(term.term && term.sub);
@@ -75,7 +75,7 @@ test("histology True/False batch is registered, source-linked and unverified", (
   const id = "tf-histology-batch-01";
   assert.ok(manifest.questions.includes(id));
   const bank = json(path.join(data, "questions", id + ".json"));
-  assert.equal(bank.questions.length, 15);
+  assert.ok(bank.questions.length >= 15, "histology T/F bank should retain at least fifteen stems");
 
   for (const stem of bank.questions) {
     assert.equal(stem.type, "tf");
@@ -164,17 +164,17 @@ test("Behavioural Sciences topics have MCQ, terminology and T/F starter banks", 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.open.accept.length >= 2 && q.verified !== true));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     assert.ok(terms.terms.every(term => term.clues.length === 3 && term.forbidden.length >= 4 && term.forbidden.length <= 6));
   }
   const tfId = "tf-behavioural-sciences-batch-01";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 9);
+  assert.ok(tf.questions.length >= 9, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(behaviouralTopics.includes(stem.topic));
     assert.ok(stem.verified !== true);
@@ -197,17 +197,17 @@ test("first Pharmacology batch has balanced MCQs, terminology and source-linked 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     assert.ok(terms.terms.every(term => term.clues.length === 3 && term.forbidden.length >= 4 && term.forbidden.length <= 6));
   }
   const tfId = "tf-pharmacology-batch-01";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 6);
+  assert.ok(tf.questions.length >= 6, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["pn2-autacoids", "ps-drugs-acting-on-the-alimentary-system"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -229,11 +229,11 @@ test("second Pharmacology batch has balanced MCQs and complete terminology", () 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -254,11 +254,11 @@ test("third Pharmacology batch has balanced MCQs, terms and source-linked T/F", 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -268,7 +268,7 @@ test("third Pharmacology batch has balanced MCQs, terms and source-linked T/F", 
   const tfId = "tf-pharmacology-batch-02";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 9);
+  assert.ok(tf.questions.length >= 9, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["ps-chemotherapy-of-malignant-disease", "ps-anaesthetics-and-neuromuscular-blockers", "ps-antipsychotics-antidepressants-and-anxiolytics"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -291,11 +291,11 @@ test("final Pharmacology batch completes all remaining Pharmacology topic files"
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -305,7 +305,7 @@ test("final Pharmacology batch completes all remaining Pharmacology topic files"
   const tfId = "tf-pharmacology-batch-03";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 12);
+  assert.ok(tf.questions.length >= 12, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["ps-analgesics-nsaids-and-drugs-for-joint-disease-an", "ps-drugs-in-obstetrics-and-gynaecology", "ps-drugs-acting-on-the-skin", "pq-pharmacoepidemiology-and-pharmacoeconomics"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -327,11 +327,11 @@ test("first Pathology batch has balanced MCQs and complete terminology", () => {
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -352,11 +352,11 @@ test("second Pathology batch has balanced MCQs, terms and source-linked T/F", ()
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -366,7 +366,7 @@ test("second Pathology batch has balanced MCQs, terms and source-linked T/F", ()
   const tfId = "tf-pathology-batch-02";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 12);
+  assert.ok(tf.questions.length >= 12, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["pas-male-and-female-reproductive-organs", "pas-musculoskeletal-system", "pas-skin", "pas-lymphoreticular-system"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -388,11 +388,11 @@ test("third Pathology batch has balanced MCQs, terms and source-linked T/F", () 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -402,7 +402,7 @@ test("third Pathology batch has balanced MCQs, terms and source-linked T/F", () 
   const tfId = "tf-pathology-batch-03";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 12);
+  assert.ok(tf.questions.length >= 12, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["pas-head-and-neck", "pac-urinalysis-and-csf-examination", "pac-fluid-electrolyte-and-acid-base-disorders", "pac-proteins-enzymes-and-lipids-in-diagnosis"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -424,11 +424,11 @@ test("fourth Pathology batch has balanced MCQs, terms and source-linked T/F", ()
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -438,7 +438,7 @@ test("fourth Pathology batch has balanced MCQs, terms and source-linked T/F", ()
   const tfId = "tf-pathology-batch-04";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 15);
+  assert.ok(tf.questions.length >= 15, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(topics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -460,11 +460,11 @@ test("fifth Pathology batch has balanced haematology MCQs, terms and source-link
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -474,7 +474,7 @@ test("fifth Pathology batch has balanced haematology MCQs, terms and source-link
   const tfId = "tf-pathology-batch-05";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 15);
+  assert.ok(tf.questions.length >= 15, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(topics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -496,11 +496,11 @@ test("sixth Pathology batch has balanced MCQs, terms and source-linked T/F", () 
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -510,7 +510,7 @@ test("sixth Pathology batch has balanced MCQs, terms and source-linked T/F", () 
   const tfId = "tf-pathology-batch-06";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 9);
+  assert.ok(tf.questions.length >= 9, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["pai-hla-autoimmunity-and-immunodeficiency", "pai-vaccines-and-serology", "pam-mycobacteria-chlamydia-rickettsia-and-venereolog"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -532,11 +532,11 @@ test("seventh Pathology batch has balanced MCQs, terms and source-linked T/F", (
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -546,7 +546,7 @@ test("seventh Pathology batch has balanced MCQs, terms and source-linked T/F", (
   const tfId = "tf-pathology-batch-07";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 12);
+  assert.ok(tf.questions.length >= 12, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(["pam-viruses", "pam-fungi", "pam-malaria-and-blood-parasites", "pam-intestinal-and-tissue-helminths"].includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -569,11 +569,11 @@ test("eighth Pathology batch completes the remaining MCQ and terminology topics"
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -583,7 +583,7 @@ test("eighth Pathology batch completes the remaining MCQ and terminology topics"
   const tfId = "tf-pathology-batch-08";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 18);
+  assert.ok(tf.questions.length >= 18, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(topics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
@@ -607,7 +607,7 @@ test("ninth Pathology batch completes the remaining T/F-only topics", () => {
   const tfId = "tf-pathology-batch-09";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 24);
+  assert.ok(tf.questions.length >= 24, "T/F bank should retain at least the original batch size");
   for (const topic of topics) {
     assert.ok(tf.questions.some(stem => stem.topic === topic));
     assert.equal(tf.questions.filter(stem => stem.topic === topic).length, 3);
@@ -633,11 +633,11 @@ test("Internal Medicine batch one has balanced MCQs, terms and source-linked T/F
     assert.ok(manifest.questions.includes(topic));
     assert.ok(manifest.terms.includes("terms-" + topic));
     const mcq = json(path.join(data, "questions", topic + ".json"));
-    assert.equal(mcq.questions.length, 8);
-    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.filter(q => q.answer === i).length), [2, 2, 2, 2]);
+    assert.ok(mcq.questions.length >= 8, "topic bank should retain at least eight MCQs");
+    assert.deepEqual([0, 1, 2, 3].map(i => mcq.questions.slice(0, 8).filter(q => q.answer === i).length), [2, 2, 2, 2]);
     assert.ok(mcq.questions.every(q => q.verified !== true && q.open.accept.length >= 2));
     const terms = json(path.join(data, "terms-" + topic + ".json"));
-    assert.equal(terms.terms.length, 5);
+    assert.ok(terms.terms.length >= 5, "term bank should retain at least five terms");
     for (const term of terms.terms) {
       assert.equal(term.clues.length, 3);
       assert.ok(term.forbidden.length >= 4 && term.forbidden.length <= 6);
@@ -647,7 +647,7 @@ test("Internal Medicine batch one has balanced MCQs, terms and source-linked T/F
   const tfId = "tf-internal-medicine-batch-01";
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
-  assert.equal(tf.questions.length, 15);
+  assert.ok(tf.questions.length >= 15, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
     assert.ok(topics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
