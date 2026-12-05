@@ -6406,10 +6406,10 @@
       "sub": "Introduction to Lipids",
       "q": "Which property is most characteristic of lipids as a broad group?",
       "options": [
-        "Relatively insoluble in water and soluble in non-polar organic solvents",
-        "Freely soluble in water and insoluble in organic solvents",
-        "Composed exclusively of amino acids",
-        "Polymers of monosaccharides"
+        "Poorly soluble in water; soluble in non-polar solvents",
+        "Freely soluble in water but poorly soluble in non-polar solvents",
+        "Built mainly from amino acids joined by peptide bonds",
+        "Long chains of monosaccharides joined by glycosidic bonds"
       ],
       "answer": 0,
       "explain": "Lipids are heterogeneous compounds that are relatively insoluble in water but dissolve in non-polar organic solvents such as benzene, chloroform and ether.",
@@ -6450,10 +6450,10 @@
       "sub": "Classification of Lipids",
       "q": "Beeswax is formed by esterification of fatty acids with which alcohol?",
       "options": [
-        "Glycerol",
+        "Cetyl alcohol",
         "Myricyl alcohol",
         "Sphingosine",
-        "Choline"
+        "Cholesterol"
       ],
       "answer": 1,
       "explain": "Beeswax is described as an ester of fatty acids with myricyl alcohol. Waxes contain fatty acids esterified to long-chain alcohols.",
@@ -6474,7 +6474,7 @@
       "options": [
         "Palmitic acid",
         "Sphingomyelin",
-        "Cholesterol",
+        "Cholesteryl ester",
         "Glycerol"
       ],
       "answer": 1,
@@ -6561,10 +6561,10 @@
       "sub": "Fatty Acid Structure and Nomenclature",
       "q": "In the notation C18:1 Δ9, what does the number 1 represent?",
       "options": [
-        "The fatty acid contains one carbon atom",
+        "The chain contains 18 carbon atoms",
         "There is one double bond in the hydrocarbon chain",
         "The double bond begins at carbon 1",
-        "The molecule contains one carboxyl group"
+        "The molecule has one carboxyl group"
       ],
       "answer": 1,
       "explain": "C18:1 Δ9 indicates an 18-carbon fatty acid with one double bond. Δ9 places it between carbon 9 and carbon 10 when counting from the carboxyl end.",
@@ -6628,10 +6628,10 @@
       "sub": "Fatty Acid Classification",
       "q": "Which fatty acid is identified as an essential dietary fatty acid?",
       "options": [
-        "Palmitic acid",
-        "Stearic acid",
-        "Linoleic acid",
-        "Butyric acid"
+        "Palmitic acid (16:0)",
+        "Stearic acid (18:0)",
+        "Linoleic acid (18:2)",
+        "Butyric acid (4:0)"
       ],
       "answer": 2,
       "explain": "Linoleic acid is essential because humans cannot synthesise it and must obtain it from the diet. Alpha-linolenic acid is another essential fatty acid.",
@@ -6650,10 +6650,10 @@
       "sub": "Functions and Biological Importance of Lipids",
       "q": "Which property explains why triglycerides are an efficient long-term energy store compared with glycogen?",
       "options": [
-        "They contain less energy per gram but bind more water",
-        "They have a higher energy content and are stored without water of hydration",
-        "They are directly converted into amino acids",
-        "They are stored only in the liver"
+        "They yield less energy and are stored with associated water",
+        "They yield more energy and are stored with little associated water",
+        "They are converted directly into amino acids during fasting",
+        "They are stored mainly as glycogen in the liver"
       ],
       "answer": 1,
       "explain": "Lipids provide substantially more energy per unit mass than carbohydrate and can be stored without the associated water of hydration required for glycogen.",
@@ -6695,10 +6695,10 @@
       "sub": "Digestion of Lipids",
       "q": "What is the principal role of bile salts in intestinal lipid digestion?",
       "options": [
-        "Hydrolysis of peptide bonds",
-        "Emulsification of lipids and facilitation of micelle formation",
-        "Direct oxidation of fatty acids",
-        "Conversion of cholesterol into triglycerides"
+        "They hydrolyse peptide bonds in the intestinal lumen",
+        "They disperse fat droplets and assist mixed micelle formation",
+        "They oxidise fatty acids to acetyl-CoA in enterocytes",
+        "They convert free cholesterol into triacylglycerol"
       ],
       "answer": 1,
       "explain": "Bile salts emulsify dietary lipids, reducing surface tension and increasing the surface area available to pancreatic enzymes. They also facilitate mixed micelle formation.",
@@ -6784,10 +6784,10 @@
       "sub": "Absorption and Transport of Lipids",
       "q": "Which route is taken by newly formed chylomicrons after assembly in intestinal epithelial cells?",
       "options": [
-        "Direct entry into the hepatic portal vein",
-        "Entry into lymphatic vessels before reaching systemic circulation",
-        "Transport through renal tubules",
-        "Diffusion directly into the intestinal lumen"
+        "Direct passage into the hepatic portal circulation",
+        "Passage through intestinal lymph before entering blood",
+        "Transport through renal vessels to the systemic blood",
+        "Return to the intestinal lumen through the epithelial surface"
       ],
       "answer": 1,
       "explain": "Chylomicrons are exported from enterocytes into intestinal lymphatic vessels (lacteals) and subsequently enter the bloodstream.",
@@ -6807,10 +6807,10 @@
       "sub": "Absorption and Transport of Lipids",
       "q": "How do short-chain fatty acids differ from long-chain fatty acids during intestinal absorption?",
       "options": [
-        "They require chylomicron assembly",
-        "They can enter portal blood without prior re-esterification",
-        "They are transported only through lymph",
-        "They must first be converted into cholesterol"
+        "They are re-esterified and assembled into chylomicrons",
+        "They can enter portal blood without re-esterification",
+        "They enter lymphatic vessels only as intact triacylglycerols",
+        "They must first be converted into cholesterol esters"
       ],
       "answer": 1,
       "explain": "Short-chain fatty acids do not require re-esterification or chylomicron assembly. They can enter blood capillaries and travel through the portal vein to the liver.",
@@ -6831,8 +6831,8 @@
       "options": [
         "Acyl-CoA synthetase (thiokinase)",
         "Acetyl-CoA carboxylase",
-        "Carnitine acyltransferase II",
-        "Thiolase"
+        "Carnitine palmitoyltransferase II",
+        "Mitochondrial thiolase"
       ],
       "answer": 0,
       "explain": "Fatty acid activation is catalysed by acyl-CoA synthetase, also called thiokinase. ATP is converted to AMP and pyrophosphate.",
@@ -6853,9 +6853,9 @@
       "q": "What is the principal role of carnitine in oxidation of long-chain fatty acids?",
       "options": [
         "It converts acetyl-CoA into malonyl-CoA",
-        "It transports long-chain acyl groups across the inner mitochondrial membrane",
-        "It directly catalyses thiolytic cleavage",
-        "It supplies NADPH"
+        "It transfers long-chain acyl groups into the mitochondrial matrix",
+        "It catalyses cleavage of beta-ketoacyl-CoA",
+        "It supplies reducing equivalents for fatty acid synthesis"
       ],
       "answer": 1,
       "explain": "The carnitine shuttle transfers long-chain acyl groups into the mitochondrial matrix. CPT-I forms acylcarnitine, translocase moves it across the inner membrane, and CPT-II regenerates fatty acyl-CoA.",
@@ -6874,10 +6874,10 @@
       "sub": "Beta-Oxidation of Fatty Acids",
       "q": "Which sequence correctly lists the four reactions in one cycle of mitochondrial beta-oxidation?",
       "options": [
-        "Hydration, thiolysis, dehydrogenation, reduction",
-        "FAD-linked dehydrogenation, hydration, NAD+-linked dehydrogenation, thiolysis",
-        "NAD+-linked dehydrogenation, carboxylation, hydration, thiolysis",
-        "Thiolysis, hydration, reduction, decarboxylation"
+        "Hydration, thiolysis, oxidation and reduction",
+        "FAD-dependent oxidation, hydration, NAD-dependent oxidation and thiolysis",
+        "NAD-dependent oxidation, carboxylation, hydration and cleavage",
+        "Thiolysis, hydration, reduction and decarboxylation"
       ],
       "answer": 1,
       "explain": "Each cycle consists of FAD-dependent dehydrogenation, hydration, NAD+-dependent dehydrogenation and thiolytic cleavage. The cycle releases acetyl-CoA and leaves an acyl-CoA shortened by two carbon atoms.",
@@ -6896,10 +6896,10 @@
       "sub": "Beta-Oxidation of Fatty Acids",
       "q": "Which product is released when beta-ketoacyl-CoA undergoes thiolytic cleavage?",
       "options": [
-        "One acetyl-CoA and an acyl-CoA shortened by two carbon atoms",
-        "Two molecules of malonyl-CoA",
-        "One propionyl-CoA and one pyruvate",
-        "One glycerol and three free fatty acids"
+        "Acetyl-CoA plus an acyl-CoA shortened by two carbons",
+        "Two molecules of malonyl-CoA from one cleavage reaction",
+        "Propionyl-CoA and pyruvate from a three-carbon fragment",
+        "Glycerol and three free fatty acids from one acyl chain"
       ],
       "answer": 0,
       "explain": "Thiolase uses CoA-SH to cleave beta-ketoacyl-CoA, releasing acetyl-CoA and an acyl-CoA molecule two carbons shorter.",
@@ -6985,7 +6985,7 @@
       "sub": "De Novo Fatty Acid Synthesis",
       "q": "Which enzyme catalyses ATP-dependent carboxylation of acetyl-CoA to malonyl-CoA?",
       "options": [
-        "Fatty acid synthase",
+        "Fatty acid synthase complex",
         "Acetyl-CoA carboxylase",
         "ATP-citrate lyase",
         "Acyl-CoA dehydrogenase"
