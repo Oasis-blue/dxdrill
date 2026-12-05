@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "status": "biochemistry_draft_for_review",
+  "generated_from": {
+    "tracker_path": "mb-tracker/mb-tracker.html",
+    "tracker_blob_sha": "ae9795daa07ce2e0ab45e5733504de414f28a6d9",
+    "curriculum_path": "data/curriculum.json",
+    "curriculum_blob_sha": "db618fc4c71ee4d76abd1c6962d060c1a1226fe4",
+    "manifest_path": "data/manifest.json",
+    "manifest_blob_sha": "73340e3a3f91316db01fa2df752e354655cf560f"
+  },
+  "rules": [
+    "Tracker labels, grouping, high-yield flags and study-day positions are preserved verbatim.",
+    "Mappings use stable DxDrill curriculum IDs; cross-subject mappings are explicitly identified where the tracker subject and DxDrill curriculum classification differ.",
+    "Broad mappings point to a parent/regional topic and do not prove each tracker subtopic is adequately represented in its question bank.",
+    "Multiple targets preserve the full scope of combined tracker topics; do not collapse them to one ID.",
+    "Partial mappings identify content outside the explicit scope of the mapped curriculum topic.",
+    "Question-bank flags indicate manifest presence only, not a question-level quality or coverage audit.",
+    "This draft does not synchronize mastery or question-attempt data."
+  ],
+  "summary": {
+    "tracker_topics": 30,
+    "high_yield": 18,
+    "mapping_status": {
+      "direct_or_broad_match": 17,
+      "multi_topic": 8,
+      "partial_coverage": 4,
+      "cross_subject_mapping": 1
+    },
+    "unique_dxdrill_ids": 15,
+    "topics_with_all_target_question_banks": 30,
+    "topics_with_partial_target_bank_coverage": 0,
+    "topics_without_target_question_banks": 0,
+    "target_ids_without_mcq_bank": []
+  },
+  "topics": [
+    {
+      "tracker_topic_id": "biochemistry-001",
+      "tracker_index": 88,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "Carbohydrate chemistry",
+      "high_yield": false,
+      "study_day": 1,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-chemistry-of-biomolecules",
+          "name": "Chemistry of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Carbohydrate chemistry maps to the general chemistry of biomolecules topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-002",
+      "tracker_index": 89,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "Glycolysis & pyruvate dehydrogenase",
+      "high_yield": true,
+      "study_day": 2,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-enzymes-and-bioenergetics",
+          "name": "Enzymes and bioenergetics",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Glycolysis and pyruvate dehydrogenase span intermediary metabolism and bioenergetics/enzymology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-003",
+      "tracker_index": 90,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "TCA cycle & electron transport chain",
+      "high_yield": true,
+      "study_day": 3,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-enzymes-and-bioenergetics",
+          "name": "Enzymes and bioenergetics",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "TCA cycle and electron transport span intermediary metabolism and bioenergetics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-004",
+      "tracker_index": 91,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "Gluconeogenesis, Cori cycle & HMP shunt (G6PD)",
+      "high_yield": true,
+      "study_day": 4,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gluconeogenesis, Cori cycle and HMP shunt are carbohydrate metabolism pathways.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-005",
+      "tracker_index": 92,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "Glycogen metabolism & diabetes",
+      "high_yield": true,
+      "study_day": 5,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Glycogen metabolism maps to intermediary metabolism; diabetes is a clinical crossover not fully represented by this topic alone.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-006",
+      "tracker_index": 93,
+      "subject": "biochemistry",
+      "group": "Carbohydrates",
+      "topic": "Carbohydrate inborn errors (GSDs, galactosemia)",
+      "high_yield": true,
+      "study_day": 6,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-inborn-errors-of-metabolism",
+          "name": "Inborn errors of metabolism",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Carbohydrate storage diseases and galactosaemia are inborn errors of metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-007",
+      "tracker_index": 94,
+      "subject": "biochemistry",
+      "group": "Cell biology, pH & buffers",
+      "topic": "Cell organelles",
+      "high_yield": false,
+      "study_day": 6,
+      "mapping_status": "cross_subject_mapping",
+      "mapping_type": "cross_subject",
+      "dxdrill_topics": [
+        {
+          "id": "gh-cell-structure-and-function",
+          "name": "Cell structure and function",
+          "area": "General histology",
+          "subject": "anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Cell organelles are represented under Anatomy/general histology in the current DxDrill curriculum, not as a separate Biochemistry topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-008",
+      "tracker_index": 95,
+      "subject": "biochemistry",
+      "group": "Cell biology, pH & buffers",
+      "topic": "pH, buffers & Henderson-Hasselbalch",
+      "high_yield": true,
+      "study_day": 7,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-chemistry-of-biomolecules",
+          "name": "Chemistry of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "pH, buffers and Henderson-Hasselbalch are part of general biomolecular chemistry.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-009",
+      "tracker_index": 96,
+      "subject": "biochemistry",
+      "group": "Amino acids",
+      "topic": "Amino acid chemistry & isoelectric point",
+      "high_yield": false,
+      "study_day": 8,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-amino-acids-and-proteins",
+          "name": "Amino acids and proteins",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to amino-acid chemistry and protein chemistry.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-010",
+      "tracker_index": 97,
+      "subject": "biochemistry",
+      "group": "Amino acids",
+      "topic": "Transamination, deamination & urea cycle",
+      "high_yield": true,
+      "study_day": 9,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-amino-acids-and-proteins",
+          "name": "Amino acids and proteins",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Amino-acid reactions and the urea cycle span amino-acid chemistry and intermediary metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-011",
+      "tracker_index": 98,
+      "subject": "biochemistry",
+      "group": "Amino acids",
+      "topic": "Amino acid biosynthesis families",
+      "high_yield": false,
+      "study_day": 10,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-amino-acids-and-proteins",
+          "name": "Amino acids and proteins",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Amino-acid biosynthesis families map to amino acids and proteins.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-012",
+      "tracker_index": 99,
+      "subject": "biochemistry",
+      "group": "Amino acids",
+      "topic": "Amino acid inborn errors (PKU, MSUD, alkaptonuria)",
+      "high_yield": true,
+      "study_day": 11,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-inborn-errors-of-metabolism",
+          "name": "Inborn errors of metabolism",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-amino-acids-and-proteins",
+          "name": "Amino acids and proteins",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Amino-acid inborn errors span inherited metabolic disorders and amino-acid chemistry.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-013",
+      "tracker_index": 100,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Lipid classification & fatty acids",
+      "high_yield": false,
+      "study_day": 12,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-chemistry-of-biomolecules",
+          "name": "Chemistry of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Lipid classification and fatty-acid chemistry span biomolecule chemistry and metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-014",
+      "tracker_index": 101,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Lipid digestion & lipoproteins",
+      "high_yield": true,
+      "study_day": 13,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Lipid digestion and lipoprotein metabolism map to metabolism of biomolecules.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-015",
+      "tracker_index": 102,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Beta-oxidation & carnitine shuttle",
+      "high_yield": true,
+      "study_day": 14,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Beta-oxidation and the carnitine shuttle are lipid metabolism pathways.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-016",
+      "tracker_index": 103,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Ketone body metabolism",
+      "high_yield": true,
+      "study_day": 15,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Ketone-body metabolism maps to intermediary metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-017",
+      "tracker_index": 104,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Fatty acid & cholesterol synthesis",
+      "high_yield": true,
+      "study_day": 16,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Fatty-acid and cholesterol synthesis are lipid metabolism pathways.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-018",
+      "tracker_index": 105,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Eicosanoids & NSAIDs",
+      "high_yield": false,
+      "study_day": 17,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "bc-metabolism-of-biomolecules",
+          "name": "Metabolism of biomolecules",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Eicosanoid biochemistry is a metabolism topic; NSAID pharmacology is outside the Biochemistry curriculum topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-019",
+      "tracker_index": 106,
+      "subject": "biochemistry",
+      "group": "Lipids",
+      "topic": "Lipid storage diseases",
+      "high_yield": false,
+      "study_day": 17,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "bc-inborn-errors-of-metabolism",
+          "name": "Inborn errors of metabolism",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Lipid storage diseases map to inborn errors of metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-020",
+      "tracker_index": 107,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Purine & pyrimidine metabolism, gout, Lesch-Nyhan",
+      "high_yield": true,
+      "study_day": 18,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "bc-nucleotides-and-nucleic-acids",
+          "name": "Nucleotides and nucleic acids",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "bc-inborn-errors-of-metabolism",
+          "name": "Inborn errors of metabolism",
+          "area": "General biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Purine/pyrimidine metabolism maps to nucleotides; Lesch-Nyhan is an inborn error. Gout is a clinical crossover.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-021",
+      "tracker_index": 108,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Energy values, BMR & nutritional requirements",
+      "high_yield": true,
+      "study_day": 20,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-nutrition-vitamin-and-mineral-metabolism",
+          "name": "Nutrition, vitamin and mineral metabolism",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Energy values, BMR and nutritional requirements map to applied nutrition and metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-022",
+      "tracker_index": 109,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Protein-energy malnutrition & the female athlete triad",
+      "high_yield": true,
+      "study_day": 20,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-nutrition-vitamin-and-mineral-metabolism",
+          "name": "Nutrition, vitamin and mineral metabolism",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Protein-energy malnutrition and nutritional physiology map to applied nutrition and metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-023",
+      "tracker_index": 110,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Nutritional assessment, breastfeeding & anaemia diagnosis",
+      "high_yield": false,
+      "study_day": 21,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "ba-nutrition-vitamin-and-mineral-metabolism",
+          "name": "Nutrition, vitamin and mineral metabolism",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ba-haemoproteins-and-haemoglobin-metabolism",
+          "name": "Haemoproteins and haemoglobin metabolism",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Nutrition and breastfeeding map to nutrition; anaemia diagnosis overlaps haemoprotein/haemoglobin metabolism and clinical pathology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-024",
+      "tracker_index": 111,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Drug–nutrient interactions & heavy metal toxicity",
+      "high_yield": false,
+      "study_day": 22,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "ba-detoxification-and-xenobiotics",
+          "name": "Detoxification and xenobiotics",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Heavy-metal toxicity maps to detoxification/xenobiotics; drug-nutrient interactions are not explicit in the Biochemistry curriculum.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-025",
+      "tracker_index": 112,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "DNA replication, transcription & translation",
+      "high_yield": true,
+      "study_day": 23,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-molecular-biology",
+          "name": "Molecular biology (genetic code, protein synthesis, PCR)",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to molecular biology, genetic code and protein synthesis.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-026",
+      "tracker_index": 113,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Molecular pathology: sickle cell, thalassaemia, CF, Marfan",
+      "high_yield": true,
+      "study_day": 24,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "ba-molecular-biology",
+          "name": "Molecular biology (genetic code, protein synthesis, PCR)",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ba-recombinant-dna-and-genetic-diagnosis",
+          "name": "Recombinant DNA and genetic diagnosis",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ba-haemoproteins-and-haemoglobin-metabolism",
+          "name": "Haemoproteins and haemoglobin metabolism",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Molecular pathology spans molecular biology, genetic diagnosis and haemoglobin-related disorders.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-027",
+      "tracker_index": 114,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Hormones, RAAS & catecholamines",
+      "high_yield": false,
+      "study_day": 25,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-hormones-special-organs-and-neurochemistry",
+          "name": "Hormones, special organs and neurochemistry",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to hormones and special organs; RAAS and catecholamine biochemistry fit this topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-028",
+      "tracker_index": 115,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Membrane biochemistry & transport",
+      "high_yield": false,
+      "study_day": 26,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-biomembranes",
+          "name": "Biomembranes",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to biomembranes and membrane transport.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-029",
+      "tracker_index": 116,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "Xenobiotics: phase I & II metabolism",
+      "high_yield": true,
+      "study_day": 27,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ba-detoxification-and-xenobiotics",
+          "name": "Detoxification and xenobiotics",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to xenobiotic detoxification and phase I/II metabolism.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "biochemistry-030",
+      "tracker_index": 117,
+      "subject": "biochemistry",
+      "group": "300L: nucleic acids to xenobiotics",
+      "topic": "HIV, tropical diseases & forensic biochemistry",
+      "high_yield": false,
+      "study_day": 28,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "ba-immunochemistry",
+          "name": "Immunochemistry",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ba-detoxification-and-xenobiotics",
+          "name": "Detoxification and xenobiotics",
+          "area": "Applied biochemistry",
+          "subject": "biochemistry",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "HIV-related biochemical/immunochemical material may map to immunochemistry; tropical disease and forensic biochemistry are not explicitly represented by these Biochemistry curriculum topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    }
+  ]
+}
