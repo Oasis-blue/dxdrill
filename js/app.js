@@ -242,6 +242,7 @@
     });
   }
 
+  /* Tracker handoffs keep Study in Practice and route Test yourself to the timed Examination Hall. */
   function applyTrackerPracticeLink() {
     var routeName = (location.hash || "").slice(1).split(/[?\\/]/)[0];
     if ((routeName !== "practice" && routeName !== "exam") || !DX.practiceTopics || !DX.examTopics) return false;
