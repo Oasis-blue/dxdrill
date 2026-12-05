@@ -876,7 +876,7 @@ Processed **12. INTRODUCTION TO PHYSIOLOGY AND THE AUTONOMIC NERVOUS SYSTEM.pptx
 
 Processed **1. BCHM 204.pptx** (73 slides), using extracted slide text and rendered diagrams/tables. Content was mapped to existing topics: `bc-amino-acids-and-proteins`, `bc-metabolism-of-biomolecules`, and `bc-inborn-errors-of-metabolism`. No new topic IDs were created.
 
-- Added **20 MCQs** to Amino acids and proteins (classification, chirality, pI, glucogenic/ketogenic fates, peptide bonds, protein structure, conjugated proteins, gastric and intestinal digestion, and amino acid absorption). Topic total: **97**.
+- Added **20 MCQs** to Amino acids and proteins (classification, chirality, pI, glucogenic/ketogenic fates, peptide bonds, protein structure, conjugated proteins, gastric and intestinal digestion, and amino acid absorption). Topic total: **140**.
 - Added **22 MCQs** to Metabolism of biomolecules (transamination, PLP, oxidative and non-oxidative deamination, glutamine and alanine nitrogen transport, nitrogen balance, urea-cycle reactions, regulation and ammonia toxicity). Topic total: **370**.
 - Added **5 MCQs** to Inborn errors of metabolism (proximal urea-cycle defects, OTC deficiency, orotic aciduria and argininosuccinic aciduria). Topic total: **55**.
 - Added **18 terminology prompts** across the three corresponding term banks (6, 9 and 3 respectively; existing overlapping entries were reused rather than duplicated).
