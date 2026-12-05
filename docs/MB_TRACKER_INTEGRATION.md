@@ -66,7 +66,7 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 ## Current release
 
-- DxDrill shell version: 16.07
+- DxDrill shell version: 16.08
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
 - Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
 - Mastery progress sync: not implemented
