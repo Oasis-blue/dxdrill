@@ -491,6 +491,411 @@
         "LexA",
         "damage"
       ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Morphology",
+      "term": "Coccus",
+      "clues": [
+        "A spherical bacterial cell form",
+        "It may occur singly, in pairs, chains or clusters",
+        "Its arrangement can provide a preliminary clue to identification"
+      ],
+      "forbidden": [
+        "spherical",
+        "bacteria",
+        "cell"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Morphology",
+      "term": "Bacillus",
+      "clues": [
+        "A rod-shaped bacterial cell form",
+        "It may occur singly, in pairs, chains or palisades",
+        "Its shape is assessed on stained smears"
+      ],
+      "forbidden": [
+        "rod",
+        "bacteria",
+        "cell"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Morphology",
+      "term": "Coccobacillus",
+      "clues": [
+        "A short, plump bacterial rod intermediate in appearance between cocci and bacilli",
+        "It is a morphological description rather than a taxonomic group",
+        "Its shape may be recognised on stained smears"
+      ],
+      "forbidden": [
+        "short rod",
+        "bacteria",
+        "cocci"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial cell structures",
+      "term": "Fimbriae",
+      "clues": [
+        "Short, numerous external structures commonly involved in attachment to host cells or surfaces",
+        "They can contribute to colonisation of mucosal surfaces",
+        "They are distinct from flagella, which mediate motility"
+      ],
+      "forbidden": [
+        "attachment",
+        "pili",
+        "flagella"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial cell structures",
+      "term": "Sex pilus",
+      "clues": [
+        "A surface appendage that facilitates conjugative transfer of genetic material",
+        "It helps establish contact between donor and recipient cells",
+        "It is distinct from numerous attachment fimbriae"
+      ],
+      "forbidden": [
+        "conjugation",
+        "pilus",
+        "transfer"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial nutrition",
+      "term": "Growth factor",
+      "clues": [
+        "An organic compound required in preformed form by some microorganisms",
+        "Examples include vitamins, amino acids, purines and pyrimidines",
+        "It is needed because the organism cannot synthesise enough of it"
+      ],
+      "forbidden": [
+        "vitamin",
+        "amino acid",
+        "nutrient"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial nutrition",
+      "term": "Photoautotroph",
+      "clues": [
+        "An organism that obtains energy from light",
+        "It uses carbon dioxide as its principal carbon source",
+        "Cyanobacteria are an example"
+      ],
+      "forbidden": [
+        "light",
+        "carbon dioxide",
+        "autotroph"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial nutrition",
+      "term": "Chemolithotroph",
+      "clues": [
+        "An organism that obtains electrons from reduced inorganic compounds",
+        "Electron donors may include ferrous iron and reduced sulphur compounds",
+        "It differs from organotrophs, which use organic electron donors"
+      ],
+      "forbidden": [
+        "inorganic",
+        "electron",
+        "energy"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen requirements",
+      "term": "Facultative anaerobe",
+      "clues": [
+        "An organism capable of growth with or without oxygen",
+        "It commonly grows better when oxygen is available",
+        "Many staphylococci and Enterobacteriaceae show this pattern"
+      ],
+      "forbidden": [
+        "oxygen",
+        "anaerobe",
+        "bacteria"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen requirements",
+      "term": "Aerotolerant anaerobe",
+      "clues": [
+        "An organism that does not use oxygen for respiration but tolerates its presence",
+        "It can grow in an oxygenated environment",
+        "Streptococci and lactobacilli are examples in the supplied classification"
+      ],
+      "forbidden": [
+        "oxygen",
+        "respiration",
+        "anaerobe"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen requirements",
+      "term": "Microaerophile",
+      "clues": [
+        "An organism that requires oxygen below atmospheric concentration",
+        "It grows poorly or not at all at normal atmospheric oxygen levels",
+        "Campylobacter jejuni is a clinical example"
+      ],
+      "forbidden": [
+        "oxygen",
+        "low",
+        "atmospheric"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen requirements",
+      "term": "Capnophile",
+      "clues": [
+        "An organism that grows preferentially in an atmosphere enriched with carbon dioxide",
+        "The supplied material gives a preferred range of approximately 3–10% carbon dioxide",
+        "Some microaerophiles also have this preference"
+      ],
+      "forbidden": [
+        "carbon dioxide",
+        "CO2",
+        "3–10"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen toxicity",
+      "term": "Superoxide dismutase",
+      "clues": [
+        "An enzyme involved in bacterial defence against reactive oxygen species",
+        "It converts superoxide into less reactive products, including hydrogen peroxide and oxygen",
+        "Its activity reduces superoxide-mediated damage"
+      ],
+      "forbidden": [
+        "superoxide",
+        "enzyme",
+        "catalase"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen toxicity",
+      "term": "Catalase",
+      "clues": [
+        "An enzyme that decomposes hydrogen peroxide into water and oxygen",
+        "Its activity can be detected by bubbling after hydrogen peroxide is added to a colony",
+        "It protects cells from peroxide toxicity"
+      ],
+      "forbidden": [
+        "hydrogen peroxide",
+        "bubbles",
+        "oxygen"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial cell division",
+      "term": "FtsZ",
+      "clues": [
+        "A bacterial protein that polymerises at the division plane",
+        "It forms the Z-ring that recruits the divisome",
+        "It coordinates septum formation during binary fission"
+      ],
+      "forbidden": [
+        "Z-ring",
+        "divisome",
+        "septum"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Generation time",
+      "clues": [
+        "The time required for a bacterial cell to divide or a population to double",
+        "It varies with organism, nutrients and physical conditions",
+        "It is related to population growth rate"
+      ],
+      "forbidden": [
+        "doubling",
+        "time",
+        "growth rate"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Colony-forming unit",
+      "clues": [
+        "A unit used to estimate viable microorganisms capable of producing colonies",
+        "A colony may arise from a single cell, spore or group of attached cells",
+        "It is commonly reported per millilitre in viable plate counts"
+      ],
+      "forbidden": [
+        "CFU",
+        "colony",
+        "viable"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Lag phase",
+      "clues": [
+        "The initial growth-curve phase in which cells adapt to a new environment",
+        "The population count remains approximately constant while cells prepare for multiplication",
+        "It may be prolonged after transfer from an old or refrigerated culture"
+      ],
+      "forbidden": [
+        "growth curve",
+        "adaptation",
+        "stationary"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Logarithmic phase",
+      "clues": [
+        "The growth-curve phase in which bacteria multiply at the fastest rate under the available conditions",
+        "The population increases exponentially with successive generations",
+        "It is commonly used for research on actively growing cells"
+      ],
+      "forbidden": [
+        "log phase",
+        "exponential",
+        "growth"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Stationary phase",
+      "clues": [
+        "The growth-curve phase in which population size levels off",
+        "The rate of new cell formation is approximately equal to cell death",
+        "Nutrient depletion and waste accumulation contribute to its onset"
+      ],
+      "forbidden": [
+        "growth curve",
+        "death",
+        "nutrient"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial population growth",
+      "term": "Death phase",
+      "clues": [
+        "The growth-curve phase in which viable cell numbers decline",
+        "The number of cells dying exceeds the number of new cells formed",
+        "Nutrient depletion and toxic waste accumulation contribute to this phase"
+      ],
+      "forbidden": [
+        "decline",
+        "growth curve",
+        "viable"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Environmental requirements",
+      "term": "Plasmolysis",
+      "clues": [
+        "The shrinkage of bacterial cytoplasm following water loss in a hypertonic environment",
+        "It occurs when the surrounding solution has a higher effective solute concentration",
+        "It contrasts with osmotic lysis associated with excessive water entry"
+      ],
+      "forbidden": [
+        "hypertonic",
+        "water",
+        "cytoplasm"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial communication",
+      "term": "Quorum sensing",
+      "clues": [
+        "A bacterial communication process based on extracellular signalling molecules called autoinducers",
+        "Signal concentration rises as population density increases",
+        "At a threshold, coordinated gene expression can regulate virulence and biofilm maturation"
+      ],
+      "forbidden": [
+        "autoinducer",
+        "population",
+        "signalling"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Microbial metabolism",
+      "term": "Catabolism",
+      "clues": [
+        "The set of metabolic reactions that break down substrates",
+        "These reactions release energy that can be conserved by the cell",
+        "It contrasts with anabolic synthesis"
+      ],
+      "forbidden": [
+        "breakdown",
+        "energy",
+        "metabolism"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Microbial metabolism",
+      "term": "Anabolism",
+      "clues": [
+        "The set of metabolic reactions that build complex cellular components",
+        "These reactions require energy and precursor molecules",
+        "It contrasts with catabolic breakdown"
+      ],
+      "forbidden": [
+        "synthesis",
+        "energy",
+        "metabolism"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Measurement of growth",
+      "term": "Turbidity",
+      "clues": [
+        "An indirect method of estimating microbial density by measuring light scattering",
+        "It is rapid but does not directly establish cell viability",
+        "Optical density measurements require calibration"
+      ],
+      "forbidden": [
+        "optical density",
+        "light",
+        "viability"
+      ]
+    },
+    {
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Measurement of growth",
+      "term": "Coulter counter",
+      "clues": [
+        "An instrument that counts particles by detecting electrical resistance changes as they pass through an aperture",
+        "It can estimate cell numbers rapidly",
+        "It does not distinguish live cells from dead cells"
+      ],
+      "forbidden": [
+        "electrical resistance",
+        "aperture",
+        "viability"
+      ]
     }
   ]
 }
