@@ -2,6 +2,23 @@
   "terms": [
     {
       "topic": "pb-red-blood-cells",
+      "sub": "Erythropoiesis and Its Regulation",
+      "term": "Reticulocyte",
+      "clues": [
+        "It normally represents 0.5 to 2.0 percent of circulating red cells in peripheral blood",
+        "Supravital stains like brilliant cresyl blue reveal remnants of ribosomal RNA inside it",
+        "It is the immediate anucleate precursor stage released from bone marrow just before becoming a mature erythrocyte"
+      ],
+      "forbidden": [
+        "immature",
+        "erythrocyte",
+        "marrow",
+        "RNA",
+        "precursor"
+      ]
+    },
+    {
+      "topic": "pb-red-blood-cells",
       "sub": "Structure and Properties of Erythrocytes",
       "term": "Spectrin",
       "clues": [
@@ -87,6 +104,20 @@
     },
     {
       "topic": "pb-red-blood-cells",
+      "sub": "Erythropoiesis and Its Regulation",
+      "term": "Erythropoietin",
+      "clues": [
+        "Its production rises in response to tissue hypoxia",
+        "The kidney is the major source in adults",
+        "It stimulates erythroid progenitor survival and maturation"
+      ],
+      "forbidden": [
+        "Erythropoietin",
+        "Erythropoiesis"
+      ]
+    },
+    {
+      "topic": "pb-red-blood-cells",
       "sub": "Haemoglobin derivatives",
       "term": "Carboxyhaemoglobin",
       "clues": [
@@ -125,6 +156,36 @@
       "forbidden": [
         "Osmotic",
         "Erythrocyte"
+      ]
+    },
+    {
+      "topic": "pb-red-blood-cells",
+      "sub": "Erythrocyte physiology",
+      "term": "Haematocrit",
+      "clues": [
+        "The fraction of whole-blood volume occupied by erythrocytes",
+        "It is also called packed cell volume",
+        "It is influenced by red-cell mass and plasma volume"
+      ],
+      "forbidden": [
+        "packed cell volume",
+        "haemoglobin",
+        "CBC"
+      ]
+    },
+    {
+      "topic": "pb-red-blood-cells",
+      "sub": "Erythrocyte physiology",
+      "term": "Mean corpuscular volume",
+      "clues": [
+        "An index estimating the average volume of circulating erythrocytes",
+        "An adult reference interval is commonly about 80–100 fL",
+        "It is used to classify anaemia as microcytic, normocytic or macrocytic"
+      ],
+      "forbidden": [
+        "MCV",
+        "microcytic",
+        "femtolitre"
       ]
     }
   ]
