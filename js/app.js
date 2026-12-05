@@ -242,6 +242,18 @@
     });
   }
 
+  function applyTrackerPracticeLink() {
+    if ((location.hash || "").slice(1).split(/[?\\/]/)[0] !== "practice" || !DX.practiceTopics) return false;
+    var queryText = (location.hash || "").split("?")[1] || "", params = {};
+    queryText.split("&").forEach(function (part) {
+      if (!part) return;
+      var pair = part.split("=");
+      try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\\+/g, " ")); } catch (e) { }
+    });
+    if (!params.tracker || !params.topics) return false;
+    return DX.practiceTopics(params.topics.split(",").filter(Boolean), params.mode, params.tracker + ":" + (params.t || ""));
+  }
+
   function route() {
     closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
@@ -272,18 +284,7 @@
     }
     navVisibility();
     current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
-    if (h === "practice" && DX.practiceTopics) {
-      var queryText = (location.hash || "").split("?")[1] || "", params = {};
-      queryText.split("&").forEach(function (part) {
-        if (!part) return;
-        var pair = part.split("=");
-        try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\+/g, " ")); } catch (e) { }
-      });
-      if (params.tracker && params.topics) {
-        var mappedIds = params.topics.split(",").filter(Boolean);
-        DX.practiceTopics(mappedIds, params.mode, params.tracker + ":" + (params.t || ""));
-      }
-    }
+    if (h === "practice") applyTrackerPracticeLink();
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -410,7 +411,11 @@
     if (h === "practice" || h === "exam") route();
   };
   DX.onQuestionsProgress = function () {
-    var h = (location.hash || "#home").slice(1);
+    var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
+    if (h === "practice" && applyTrackerPracticeLink()) {
+      if (current === DX.practice && DX.practice) DX.practice.render(app);
+      return;
+    }
     if (h === "practice" && DX.practice && DX.practice.needsDataRefresh && DX.practice.needsDataRefresh()) {
       if (DX.practice.refreshProgress) DX.practice.refreshProgress();
       else route();
