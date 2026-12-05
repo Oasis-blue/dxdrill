@@ -50,4 +50,8 @@ test("tracker handoffs preserve active sessions instead of discarding them", () 
   assert.match(practice, /P\.run && !P\.run\.done/);
   assert.match(exam, /E\.run && !E\.run\.done/);
   assert.match(exam, /DX\.store\.get\(KEY, null\)/);
+  assert.match(practice, /trackerContext: P\.trackerContext/);
+  assert.match(practice, /P\.trackerContext = s\.trackerContext \|\| null/);
+  assert.match(exam, /trackerContext: E\.trackerContext/);
+  assert.match(exam, /E\.trackerContext = saved\.trackerContext \|\| null/);
 });
