@@ -66,7 +66,7 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 ## Current release
 
-- DxDrill shell version: 16.06
+- DxDrill shell version: 16.07
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
 - Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
 - Mastery progress sync: not implemented
@@ -76,3 +76,11 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 The GitHub Actions run after the question-bank and test-fixture repairs executed all 116 Node tests: **116 passed and 0 failed**. The run completed successfully on 5 December 2026 (run ID 47539825824). This includes the MB Tracker crosswalk, standalone tracker, offline navigation/cache, all 117 mapped practice targets, Study/Exam deep-link routing, question-bank integrity, content-batch checks and selected MCQ-quality checks.
 
+
+## December 2026 navigation and loading improvements
+
+- Tracker practice launches now open/reuse a named DxDrill tab instead of replacing the tracker tab. The tracker remains open with its current topic sheet, progress and scroll position.
+- The service worker now serves versioned curriculum, question and terminology JSON from its cache immediately after the first successful download. The app-shell version is bumped when these static data files change, so releases invalidate stale copies safely.
+- Question-bank files and terminology files now load in separate queues. Practice readiness is no longer held hostage by completion of the optional terminology bank.
+- Normal connections use up to eight concurrent question-file requests; connections identified as 3G use two, and 2G/data-saver connections use one. Terminology downloads use a separate queue capped at four.
+- These changes improve repeat visits and remove avoidable waiting, but first-time downloads still depend on network quality and the device/browser. A real-device timing check is still required.
