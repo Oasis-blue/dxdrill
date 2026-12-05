@@ -900,3 +900,16 @@ Processed **5. EMBRYOLOGY OF THE CVS.pdf** (74 pages). Content was mapped to the
 - All new MCQs and T/F stems remain `verified: false` / `draft-unverified` pending academic review. Structural validation passed for unique IDs, four distinct options, answer-index bounds, explanations, open-answer companions, term uniqueness and T/F set shape.
 
 **Source boundary:** The document lists fetal circulation in its scope but does not provide substantive fetal-circulation teaching content in its 74 pages. No fetal-circulation question set was generated from this source. Questions were limited to topics supported by the document; detailed conducting-system development was not expanded because the source only names it in the scope.
+
+
+## Embryology of the urinary system — Anatomy — 5 December 2026
+
+Processed **33. FUHSO EMBRYOLOGY OF THE URINARY SYSTEM.pptx** (68 slides). Content was mapped to the existing Anatomy > Systemic embryology topic `se-genitourinary-system`; the topic already contains general genitourinary and reproductive-duct questions, so urinary-development items were added to that matching bank without creating a new topic ID. Slide diagrams were considered alongside the text, including urogenital-ridge formation (slides 3–5), successive renal systems (slides 10–14), metanephric induction and nephron formation (slides 18–30), renal ascent and vascular changes (slides 32–35), bladder and urethral development (slides 38–53), and congenital anomalies (slides 54–67).
+
+- Added **40 MCQs** (IDs `se-genitourinary-system-026`–`se-genitourinary-system-065`); topic bank total: **65 MCQs**.
+- Added **13 terminology prompts** to `terms-se-genitourinary-system.json`; topic total: **18 terms**.
+- Added **5 T/F stems** to `tf-core-expansion.json`, each with five independently explained statements (**25 statements**).
+- Coverage includes pronephros, mesonephros and metanephros; ureteric-bud and metanephric-blastema derivatives; nephron formation; molecular regulation (WT1, GDNF/RET, PAX2 and WNT4); fetal renal function; kidney ascent and vascularisation; cloacal and urogenital-sinus partitioning; bladder, trigone, urachus and urethral development; and selected congenital anomalies.
+- MCQs have four distinct options, explanations and open-answer companions. Correct answer positions were distributed across A–D. T/F sets use varied truth-value distributions and explain each statement. All new items remain unverified pending academic review.
+
+**Source boundary:** Questions were restricted to content presented in the 68-slide deck. The deck's stated gene pathways and clinical descriptions were retained at the level presented; no additional disease mechanisms or external embryology details were silently introduced.
