@@ -426,7 +426,7 @@
   DX.onQuestionsProgress = function () {
     var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
     if (h === "practice" && DX.practice && DX.practice.needsDataRefresh && DX.practice.needsDataRefresh() && applyTrackerPracticeLink()) {
-      if (current === DX.practice && DX.practice) DX.practice.render(app);
+      if (current === DX.practice && DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
       return;
     }
     if (h === "practice" && DX.practice && DX.practice.needsDataRefresh && DX.practice.needsDataRefresh()) {
