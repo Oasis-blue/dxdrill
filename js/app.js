@@ -286,7 +286,7 @@
       navVisibility(); return;
     }
     var trackerExamLaunch = h === "exam" && (location.hash || "").indexOf("tracker=") > -1;
-    if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && (trackerExamLaunch || !(DX.questions.length || DX.tfStems.length)))) {
+    if ((h === "practice" && !DX.questions.length) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && !(DX.questions.length || DX.tfStems.length))) {
       current = null;
       app.innerHTML = '<div class="wrap stack"><h1>Getting your study session ready</h1>' + DX.loadingHtml("Loading the question bank", "The homepage is ready. Question files are still downloading; practice will open as soon as usable questions are available.", 4) + '</div>';
       return;
@@ -420,7 +420,7 @@
   }
   setTimeout(function () { if (!loaded) retryBox("Still loading…", "Your connection looks slow. Wait a little longer, or tap Try again. Nothing has been lost: your scores are saved on this phone."); }, 9000);
   DX.onQuestionsReady = function () {
-    var h = (location.hash || "#home").slice(1);
+    var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
     if (h === "practice" || h === "exam") route();
   };
   DX.onQuestionsProgress = function () {
@@ -438,7 +438,7 @@
     }
   };
   DX.onTfProgress = function () {
-    var h = (location.hash || "#home").slice(1);
+    var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
     if (h === "truefalse" && DX.truefalse && DX.truefalse.refreshProgress) DX.truefalse.refreshProgress();
     else if (h === "exam" && DX.tfStems.length) {
       if (current === DX.exam && DX.exam && DX.exam.refreshProgress) DX.exam.refreshProgress();
