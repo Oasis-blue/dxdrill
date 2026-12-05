@@ -503,7 +503,7 @@
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-act");
     if (a === "resume") { if (restoreRun(true)) { render(); scrollToQuestion(); } else render(); }
-    else if (a === "fresh") { DX.store.set(KEY, null); P.resumeAvailable = false; restored = true; render(); }
+    else if (a === "fresh") { DX.store.set(KEY, null); P.trackerContext = null; DX.store.set(TRACKER_KEY, null); P.resumeAvailable = false; restored = true; render(); }
     else if (a === "media") {
       var item = P.run && P.run.items[P.run.i], target = document.getElementById("dx-media-results");
       if (item && target && DX.media) DX.media.render(target, mediaContext(item.q));
@@ -607,7 +607,7 @@
     else if (a === "next" || a === "skip" || a === "advance") next();
     else if (a === "previous") { if (P.run && P.run.i > 0) { P.run.i--; render(); scrollToQuestion(); } }
     else if (a === "goto") { var targetIndex = parseInt(b.getAttribute("data-index"), 10); if (Number.isInteger(targetIndex) && targetIndex >= 0 && targetIndex < P.run.items.length) { P.run.i = targetIndex; render(); scrollToQuestion(); } }
-    else if (a === "quit" || a === "topics") { P.run = null; P.view = "pick"; render(); window.scrollTo(0, 0); }
+    else if (a === "quit" || a === "topics") { P.run = null; P.trackerContext = null; DX.store.set(TRACKER_KEY, null); P.view = "pick"; render(); window.scrollTo(0, 0); }
     else if (a === "toggle") { P.showAll = !P.showAll; var y = window.scrollY; render(); window.scrollTo(0, y); }
     else if (a === "retry") { startRun(P.run.items.filter(function (x) { return x.pick !== x.q.answer; }).map(function (x) { return x.q; })); render(); scrollToQuestion(); }
     else if (a === "totf") {
