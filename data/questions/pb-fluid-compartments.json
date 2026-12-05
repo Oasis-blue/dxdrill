@@ -1357,6 +1357,270 @@
           "Urinary loss of plasma proteins with reduced oncotic pressure"
         ]
       }
+    },
+    {
+      "id": "pb-fluid-compartments-061",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Indicator-dilution technique",
+      "q": "A tracer is being selected to measure the volume of a body-fluid compartment. Which property would make the tracer unsuitable?",
+      "options": [
+        "It mixes uniformly throughout the target compartment",
+        "It is non-toxic at the administered dose",
+        "It is rapidly metabolised during the equilibration period",
+        "Its concentration can be measured accurately"
+      ],
+      "answer": 2,
+      "explain": "The indicator must remain chemically stable during measurement. Rapid metabolism changes the measurable amount of tracer and produces an inaccurate volume estimate.",
+      "verified": false,
+      "open": {
+        "q": "Why should an indicator used for measuring body-fluid volume not be rapidly metabolised?",
+        "accept": [
+          "Metabolism changes the measurable amount of tracer and makes the calculated volume inaccurate"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-062",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Indicator-dilution technique",
+      "q": "A researcher injects 400 mg of a suitable indicator. After complete mixing, the measured concentration is 2 mg/mL. What is the volume of the compartment?",
+      "options": [
+        "100 mL",
+        "200 mL",
+        "400 mL",
+        "800 mL"
+      ],
+      "answer": 1,
+      "explain": "Using V = amount injected/concentration, V = 400 mg ÷ 2 mg/mL = 200 mL.",
+      "verified": false,
+      "open": {
+        "q": "Calculate the distribution volume when 400 mg of indicator produces a concentration of 2 mg/mL.",
+        "accept": [
+          "200 mL"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-063",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Indicator-dilution technique",
+      "q": "A 60 kg adult has a total body water volume of 35 L and an extracellular fluid volume of 8 L. What is the estimated intracellular fluid volume?",
+      "options": [
+        "5 L",
+        "8 L",
+        "27 L",
+        "32 L"
+      ],
+      "answer": 2,
+      "explain": "Intracellular fluid is calculated as total body water minus extracellular fluid: 35 − 8 = 27 L.",
+      "verified": false,
+      "open": {
+        "q": "Calculate ICF volume when TBW is 35 L and ECF is 8 L.",
+        "accept": [
+          "27 L"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-064",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Indicator-dilution technique",
+      "q": "A subject has an ECF volume of 8 L and a plasma volume of 3 L. Which value represents the interstitial fluid volume?",
+      "options": [
+        "3 L",
+        "5 L",
+        "8 L",
+        "11 L"
+      ],
+      "answer": 1,
+      "explain": "Interstitial fluid is the non-plasma portion of the extracellular compartment: ISF = ECF − plasma volume = 8 − 3 = 5 L.",
+      "verified": false,
+      "open": {
+        "q": "Calculate interstitial fluid volume from an ECF volume of 8 L and plasma volume of 3 L.",
+        "accept": [
+          "5 L"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-065",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dehydration and fluid shifts",
+      "q": "A patient loses isotonic fluid through acute haemorrhage. Which combination of changes is expected initially?",
+      "options": [
+        "Reduced ECF volume with little change in ECF osmolality",
+        "Increased ECF osmolality with cellular shrinkage",
+        "Reduced ECF osmolality with cellular swelling",
+        "Increased ICF volume with unchanged ECF volume"
+      ],
+      "answer": 0,
+      "explain": "Loss of isotonic fluid contracts the ECF without materially changing its osmolality. No significant osmotic gradient is created, so there is little net water shift between ECF and ICF.",
+      "verified": false,
+      "open": {
+        "q": "What happens to ECF volume and osmolality during isosmotic volume contraction?",
+        "accept": [
+          "ECF volume decreases while osmolality remains approximately unchanged"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-066",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dehydration and fluid shifts",
+      "q": "A person loses more water than sodium during prolonged sweating and does not replace the loss. Which change in red blood cells is most likely?",
+      "options": [
+        "They swell because water enters from the plasma",
+        "They remain unchanged because ECF volume alone has fallen",
+        "They shrink as water moves from the cells into the hyperosmotic ECF",
+        "They lyse because intracellular osmolality falls below zero"
+      ],
+      "answer": 2,
+      "explain": "Sweat is hypotonic relative to plasma. Losing proportionally more water raises ECF osmolality, so water leaves red blood cells and other cells, reducing their volume.",
+      "verified": false,
+      "open": {
+        "q": "What happens to red-cell volume during hyperosmotic dehydration?",
+        "accept": [
+          "Red cells shrink as water leaves them"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-067",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Dehydration and fluid shifts",
+      "q": "A patient with untreated adrenal insufficiency loses more sodium chloride than water. Which immediate osmotic response occurs?",
+      "options": [
+        "ECF osmolality rises and water leaves cells",
+        "ECF osmolality falls and water moves into cells",
+        "ECF osmolality remains constant and cells shrink",
+        "ICF osmolality rises and water moves into the ECF"
+      ],
+      "answer": 1,
+      "explain": "Renal sodium loss lowers ECF solute concentration. Water moves into cells until osmotic equilibrium is approached; ECF volume falls while ICF volume increases.",
+      "verified": false,
+      "open": {
+        "q": "Describe the direction of water movement during hyposmotic volume contraction caused by sodium loss.",
+        "accept": [
+          "Water moves from ECF into ICF/cells"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-068",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Overhydration and fluid shifts",
+      "q": "A patient receives a large volume of isotonic 0.9% sodium chloride. Which change is expected in the intracellular compartment?",
+      "options": [
+        "ICF volume increases while its osmolality falls",
+        "ICF volume decreases while its osmolality rises",
+        "ICF volume and osmolality remain approximately unchanged",
+        "ICF volume doubles because sodium enters cells"
+      ],
+      "answer": 2,
+      "explain": "Isotonic saline expands ECF without creating a sustained osmotic gradient across cell membranes. Water therefore does not shift appreciably into or out of cells.",
+      "verified": false,
+      "open": {
+        "q": "What happens to ICF volume after infusion of isotonic saline?",
+        "accept": [
+          "It remains approximately unchanged"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-069",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Overhydration and fluid shifts",
+      "q": "A person drinks a very large volume of water over a short period. Which fluid change is expected if the kidneys cannot excrete the excess water rapidly enough?",
+      "options": [
+        "ECF osmolality falls and water shifts into cells",
+        "ECF osmolality rises and water leaves cells",
+        "ECF volume falls and ICF volume falls",
+        "Both compartments become hypertonic"
+      ],
+      "answer": 0,
+      "explain": "Excess water dilutes ECF and lowers its osmolality. Water moves into cells, expanding ICF volume; severe acute water excess can cause cellular swelling.",
+      "verified": false,
+      "open": {
+        "q": "What happens to ECF osmolality and ICF volume during hypo-osmotic overhydration?",
+        "accept": [
+          "ECF osmolality decreases and ICF volume increases"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-070",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Capillary fluid exchange and oedema",
+      "q": "At the arterial end of a capillary, hydrostatic pressure is 35 mmHg and plasma oncotic pressure is 25 mmHg. Considering only these two forces, what is the net pressure?",
+      "options": [
+        "10 mmHg favouring filtration",
+        "10 mmHg favouring reabsorption",
+        "25 mmHg favouring filtration",
+        "60 mmHg favouring reabsorption"
+      ],
+      "answer": 0,
+      "explain": "Hydrostatic pressure pushes fluid outward and plasma oncotic pressure draws it inward. The net pressure is 35 − 25 = 10 mmHg outward, favouring filtration.",
+      "verified": false,
+      "open": {
+        "q": "Calculate the net pressure when capillary hydrostatic pressure is 35 mmHg and plasma oncotic pressure is 25 mmHg.",
+        "accept": [
+          "10 mmHg favouring filtration"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-071",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Capillary fluid exchange and oedema",
+      "q": "At the venous end of a capillary, hydrostatic pressure is 17 mmHg while plasma oncotic pressure is 25 mmHg. What is the net effect of these two forces?",
+      "options": [
+        "Filtration at 42 mmHg",
+        "Filtration at 8 mmHg",
+        "Reabsorption at 8 mmHg",
+        "No net movement"
+      ],
+      "answer": 2,
+      "explain": "Oncotic pressure exceeds hydrostatic pressure by 25 − 17 = 8 mmHg. This inward force favours reabsorption of fluid into the capillary.",
+      "verified": false,
+      "open": {
+        "q": "Calculate the net pressure when venous-end hydrostatic pressure is 17 mmHg and oncotic pressure is 25 mmHg.",
+        "accept": [
+          "8 mmHg favouring reabsorption"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-072",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Capillary fluid exchange and oedema",
+      "q": "A patient with advanced liver disease develops bilateral pitting oedema. Which change most directly favours movement of fluid into the interstitial space?",
+      "options": [
+        "Increased plasma albumin concentration",
+        "Reduced plasma colloid osmotic pressure",
+        "Reduced capillary hydrostatic pressure",
+        "Increased lymphatic drainage"
+      ],
+      "answer": 1,
+      "explain": "Reduced hepatic albumin synthesis lowers plasma colloid oncotic pressure. The inward force retaining fluid within capillaries is weakened, favouring filtration and interstitial fluid accumulation.",
+      "verified": false,
+      "open": {
+        "q": "How can reduced hepatic albumin synthesis cause oedema?",
+        "accept": [
+          "It lowers plasma oncotic pressure and reduces capillary reabsorption"
+        ]
+      }
     }
   ]
 }
