@@ -895,7 +895,7 @@ Processed **5. EMBRYOLOGY OF THE CVS.pdf** (74 pages). Content was mapped to the
 
 - Added **25 MCQs** (IDs `se-cardiovascular-system-031`–`se-cardiovascular-system-055`); topic total: **55 MCQs**.
 - Added **12 terminology prompts** to `terms-se-cardiovascular-system.json`; topic total: **22 terms**.
-- Added **5 T/F stems** to `tf-core-expansion.json`, each containing **4–5 independently explained statements** (22 statements total). Truth-value distributions vary, including an all-true set, an all-false set and mixed sets.
+- Added **5 T/F stems** to `tf-core-expansion.json`, each containing **4–5 independently explained statements** (22 statements total). Truth-value distributions vary, including an all-false set and mixed sets (4 true/1 false, 0/4, 3/1, 1/3 and 3/2).
 - MCQs retain four options, valid answer indices, explanations and open-answer companions. Correct-option positions were varied across A–D; distractors were written to test nearby embryological concepts rather than implausible alternatives.
 - All new MCQs and T/F stems remain `verified: false` / `draft-unverified` pending academic review. Structural validation passed for unique IDs, four distinct options, answer-index bounds, explanations, open-answer companions, term uniqueness and T/F set shape.
 
