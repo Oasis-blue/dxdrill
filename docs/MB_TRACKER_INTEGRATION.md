@@ -28,13 +28,26 @@ A previously reported inventory was Anatomy 49, Physiology 33, Biochemistry 35, 
 5. Design any progress import/export or account sync as an explicit, reversible operation. Never overwrite existing local or account progress without a preview and user confirmation.
 6. Test the crosswalk for complete coverage, ambiguous matches, and duplicate mappings before enabling any sync.
 
-## Anatomy crosswalk — draft
+## Subject crosswalks — drafts
 
-A first-pass Anatomy crosswalk is stored at `mb-tracker/topic-crosswalk-anatomy.draft.json`. It preserves all 54 Anatomy tracker entries and maps them to 32 unique stable Anatomy curriculum IDs. The mapping distinguishes direct, broad, multi-topic and partial-coverage relationships; it is a review artifact, not an approved sync map.
+Three first-pass crosswalk files now preserve all 117 tracker entries:
 
-The draft's manifest check finds that all 54 tracker topics map to curriculum targets with corresponding MCQ banks. This is only a bank-presence check, not a question-quality or subtopic-coverage audit. Several tracker topics still have scope caveats (for example lymphatics, histological techniques, placental detail and the clinical component of myocardial infarction); these must be checked against actual question content before progress sync is enabled.
+| Subject | Tracker topics | High-yield | Unique DxDrill curriculum IDs referenced | Tracker topics whose mapped targets have MCQ banks |
+|---|---:|---:|---:|---:|
+| Anatomy | 54 | 29 | 32 | 54/54 |
+| Physiology | 33 | 17 | 48 | 33/33 |
+| Biochemistry | 30 | 18 | 15 | 30/30 |
 
-A regression test validates tracker-to-crosswalk row preservation, stable curriculum IDs, manifest bank flags and the no-sync safety rule.
+Files:
+- `mb-tracker/topic-crosswalk-anatomy.draft.json`
+- `mb-tracker/topic-crosswalk-physiology.draft.json`
+- `mb-tracker/topic-crosswalk-biochemistry.draft.json`
+
+These are draft mappings, not approved sync rules. They distinguish direct, broad, multi-topic, partial-coverage and cross-subject relationships. Cross-subject mappings are explicit where the tracker classifies a topic differently from DxDrill's curriculum (for example, genetics/biotechnology in the Physiology tracker section and cell organelles in the Biochemistry section).
+
+Manifest checks show that every mapped target currently has an MCQ bank. This only confirms bank-file presence; it does not prove that every subtopic in a tracker entry is adequately represented or that question quality is sufficient. Scope caveats include autonomic physiology, EMG, diabetes, eicosanoids/NSAIDs, drug–nutrient interactions, tropical/forensic biochemistry, lymphatics, histological techniques, placental detail and several clinical crossovers. These require question-level review.
+
+The regression test checks all 117 rows against the original tracker, validates every target ID against the curriculum, checks MCQ/terminology bank flags against the manifest, and ensures the files remain explicitly draft-only. No mastery progress is synchronized.
 
 ## Current release
 
