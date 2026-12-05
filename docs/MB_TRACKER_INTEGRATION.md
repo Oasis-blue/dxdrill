@@ -70,3 +70,9 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
 - Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
 - Mastery progress sync: not implemented
+
+
+## Validation snapshot
+
+The GitHub Actions run for the completed tracker-launch changes executed 116 Node tests: **94 passed and 22 failed**. All MB Tracker-specific tests passed, including the 117-topic crosswalk validation, standalone tracker integrity, offline navigation/cache coverage, all 117 mapped practice targets, and Study/Exam deep-link routing. The remaining failures are existing question-bank/data-quality assertions across unrelated Biochemistry, Histology, Physiology terminology, Pharmacology, Pathology and selected MCQ-quality checks; they are not tracker-launch test failures. The full repository suite is therefore not green and should not be represented as such.
+
