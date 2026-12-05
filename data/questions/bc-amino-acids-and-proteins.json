@@ -1703,6 +1703,952 @@
       "answer": 3,
       "explain": "Quaternary structure describes the spatial arrangement and interactions of multiple polypeptide subunits. Tertiary structure describes the three-dimensional fold of one polypeptide chain.",
       "verified": false
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-078",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Transamination",
+      "q": "During transamination, the amino group of most amino acids is transferred to which molecule?",
+      "options": [
+        "α-Ketoglutarate",
+        "Pyruvate",
+        "Oxaloacetate",
+        "Fumarate"
+      ],
+      "answer": 0,
+      "explain": "α-Ketoglutarate is the common amino-group acceptor in many transamination reactions, producing glutamate and the corresponding α-keto acid.",
+      "verified": false,
+      "open": {
+        "q": "During transamination, the amino group of most amino acids is transferred to which molecule?",
+        "accept": [
+          "α-Ketoglutarate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-079",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Transamination",
+      "q": "Which coenzyme is required for aminotransferase reactions?",
+      "options": [
+        "Biotin",
+        "Pyridoxal phosphate",
+        "Tetrahydrofolate",
+        "Thiamine pyrophosphate"
+      ],
+      "answer": 1,
+      "explain": "Pyridoxal phosphate (PLP), derived from vitamin B6, temporarily carries the amino group during transamination.",
+      "verified": false,
+      "open": {
+        "q": "Which coenzyme is required for aminotransferase reactions?",
+        "accept": [
+          "Pyridoxal phosphate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-080",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Transamination",
+      "q": "Aminotransferases commonly catalyse a reversible exchange between an amino acid and an α-keto acid. Which pair is produced when alanine transfers its amino group to α-ketoglutarate?",
+      "options": [
+        "Pyruvate and glutamate",
+        "Lactate and glutamine",
+        "Acetyl-CoA and aspartate",
+        "Oxaloacetate and ammonia"
+      ],
+      "answer": 0,
+      "explain": "Alanine aminotransferase transfers alanine's amino group to α-ketoglutarate, forming pyruvate and glutamate. The reaction is reversible.",
+      "verified": false,
+      "open": {
+        "q": "Aminotransferases commonly catalyse a reversible exchange between an amino acid and an α-keto acid. Which pair is produced when alanine transfers its amino group to α-ketoglutarate?",
+        "accept": [
+          "Pyruvate and glutamate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-081",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Transamination",
+      "q": "Which amino acid is formed when aspartate transfers its amino group to α-ketoglutarate?",
+      "options": [
+        "Alanine",
+        "Glutamine",
+        "Glutamate",
+        "Asparagine"
+      ],
+      "answer": 2,
+      "explain": "Aspartate aminotransferase transfers the amino group from aspartate to α-ketoglutarate, producing oxaloacetate and glutamate.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid is formed when aspartate transfers its amino group to α-ketoglutarate?",
+        "accept": [
+          "Glutamate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-082",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Transamination",
+      "q": "Which statement best describes the usual role of transamination in amino acid degradation?",
+      "options": [
+        "It releases free ammonia directly from every amino acid",
+        "It transfers amino groups to form glutamate while generating carbon skeletons",
+        "It converts all amino acids directly to urea",
+        "It removes the carboxyl group as carbon dioxide"
+      ],
+      "answer": 1,
+      "explain": "Transamination collects amino nitrogen on glutamate while leaving the corresponding α-keto acid carbon skeleton. Glutamate can subsequently release ammonium by oxidative deamination.",
+      "verified": false,
+      "open": {
+        "q": "Which statement best describes the usual role of transamination in amino acid degradation?",
+        "accept": [
+          "It transfers amino groups to form glutamate while generating carbon skeletons"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-083",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "q": "Which enzyme catalyses the oxidative deamination of glutamate in mitochondria?",
+      "options": [
+        "Glutamine synthetase",
+        "Glutaminase",
+        "Glutamate dehydrogenase",
+        "Alanine aminotransferase"
+      ],
+      "answer": 2,
+      "explain": "Glutamate dehydrogenase catalyses oxidative deamination of glutamate to α-ketoglutarate and ammonium, using NAD⁺ or NADP⁺ as an electron acceptor.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme catalyses the oxidative deamination of glutamate in mitochondria?",
+        "accept": [
+          "Glutamate dehydrogenase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-084",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "q": "Which products are formed during oxidative deamination of glutamate by glutamate dehydrogenase?",
+      "options": [
+        "α-Ketoglutarate and ammonium",
+        "Pyruvate and urea",
+        "Oxaloacetate and glutamine",
+        "Acetyl-CoA and carbon dioxide"
+      ],
+      "answer": 0,
+      "explain": "Oxidative deamination removes the amino group of glutamate as ammonium and regenerates α-ketoglutarate. NAD(P)H is also produced.",
+      "verified": false,
+      "open": {
+        "q": "Which products are formed during oxidative deamination of glutamate by glutamate dehydrogenase?",
+        "accept": [
+          "α-Ketoglutarate and ammonium"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-085",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "q": "Which enzyme converts glutamine to glutamate and free ammonia?",
+      "options": [
+        "Glutamine synthetase",
+        "Glutaminase",
+        "Glutamate dehydrogenase",
+        "Carbamoyl phosphate synthetase I"
+      ],
+      "answer": 1,
+      "explain": "Glutaminase hydrolyses glutamine to glutamate and ammonium. This reaction is important in tissues such as liver and kidney.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme converts glutamine to glutamate and free ammonia?",
+        "accept": [
+          "Glutaminase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-086",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "q": "Which reaction provides a major route for safe transport of ammonia from peripheral tissues in the blood?",
+      "options": [
+        "Conversion of ammonia to carbamoyl phosphate in muscle",
+        "Binding of ammonia to albumin",
+        "Conversion of glutamate to α-ketoglutarate",
+        "Synthesis of glutamine from glutamate and ammonia"
+      ],
+      "answer": 3,
+      "explain": "Glutamine synthetase incorporates ammonium into glutamate to form glutamine. Glutamine is a non-toxic carrier of nitrogen in the circulation.",
+      "verified": false,
+      "open": {
+        "q": "Which reaction provides a major route for safe transport of ammonia from peripheral tissues in the blood?",
+        "accept": [
+          "Synthesis of glutamine from glutamate and ammonia"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-087",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "q": "In the glucose-alanine cycle, which tissue primarily converts alanine arriving from skeletal muscle into pyruvate for gluconeogenesis?",
+      "options": [
+        "Liver",
+        "Kidney cortex",
+        "Brain",
+        "Adipose tissue"
+      ],
+      "answer": 0,
+      "explain": "Hepatic alanine aminotransferase transfers alanine's amino group to α-ketoglutarate, producing pyruvate for gluconeogenesis and glutamate for nitrogen disposal.",
+      "verified": false,
+      "open": {
+        "q": "In the glucose-alanine cycle, which tissue primarily converts alanine arriving from skeletal muscle into pyruvate for gluconeogenesis?",
+        "accept": [
+          "Liver"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-088",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Excretion of Nitrogen",
+      "q": "An animal that releases ammonia as its principal nitrogenous excretory product is described as:",
+      "options": [
+        "Ureotelic",
+        "Uricotelic",
+        "Ammonotelic",
+        "Aminotelic"
+      ],
+      "answer": 2,
+      "explain": "Ammonotelic animals excrete nitrogen mainly as ammonia. This is common in many aquatic animals, where abundant water permits dilution and elimination.",
+      "verified": false,
+      "open": {
+        "q": "An animal that releases ammonia as its principal nitrogenous excretory product is described as:",
+        "accept": [
+          "Ammonotelic"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-089",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Excretion of Nitrogen",
+      "q": "Which nitrogenous waste is the principal excretory product in ureotelic animals?",
+      "options": [
+        "Uric acid",
+        "Urea",
+        "Ammonia",
+        "Creatinine"
+      ],
+      "answer": 1,
+      "explain": "Ureotelic animals convert much of their nitrogenous waste to urea, which is less toxic than ammonia and requires less water for excretion.",
+      "verified": false,
+      "open": {
+        "q": "Which nitrogenous waste is the principal excretory product in ureotelic animals?",
+        "accept": [
+          "Urea"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-090",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Excretion of Nitrogen",
+      "q": "Birds and many reptiles are classically classified as:",
+      "options": [
+        "Ammonotelic",
+        "Ureotelic",
+        "Aminotelic",
+        "Uricotelic"
+      ],
+      "answer": 3,
+      "explain": "Uricotelic animals excrete nitrogen mainly as uric acid. This conserves water and is advantageous for animals developing within shelled eggs.",
+      "verified": false,
+      "open": {
+        "q": "Birds and many reptiles are classically classified as:",
+        "accept": [
+          "Uricotelic"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-091",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Excretion of Nitrogen",
+      "q": "Which feature best explains why uric acid excretion is advantageous for birds?",
+      "options": [
+        "It can be excreted as a relatively insoluble paste with little water",
+        "It is more toxic than ammonia",
+        "It requires continuous high-volume urine production",
+        "It is produced without using nitrogen from amino acids"
+      ],
+      "answer": 0,
+      "explain": "Uric acid is relatively insoluble and can be eliminated as a semisolid paste, conserving water. This is useful in birds and reptiles.",
+      "verified": false,
+      "open": {
+        "q": "Which feature best explains why uric acid excretion is advantageous for birds?",
+        "accept": [
+          "It can be excreted as a relatively insoluble paste with little water"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-092",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Urea Cycle",
+      "q": "In which organ does urea synthesis occur predominantly in humans?",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Skeletal muscle",
+        "Small intestine"
+      ],
+      "answer": 1,
+      "explain": "The urea cycle occurs almost exclusively in the liver, where hepatocytes convert toxic ammonia into urea for renal excretion.",
+      "verified": false,
+      "open": {
+        "q": "In which organ does urea synthesis occur predominantly in humans?",
+        "accept": [
+          "Liver"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-093",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Urea Cycle",
+      "q": "Which enzyme catalyses the formation of carbamoyl phosphate from ammonia and bicarbonate in the mitochondrial urea cycle?",
+      "options": [
+        "Carbamoyl phosphate synthetase II",
+        "Ornithine transcarbamylase",
+        "Carbamoyl phosphate synthetase I",
+        "Argininosuccinate synthetase"
+      ],
+      "answer": 2,
+      "explain": "Carbamoyl phosphate synthetase I (CPS I) uses free ammonia, bicarbonate and two ATP molecules in the mitochondrial matrix to form carbamoyl phosphate.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme catalyses the formation of carbamoyl phosphate from ammonia and bicarbonate in the mitochondrial urea cycle?",
+        "accept": [
+          "Carbamoyl phosphate synthetase I"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-094",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which molecule is an essential allosteric activator of carbamoyl phosphate synthetase I?",
+      "options": [
+        "N-acetylglutamate",
+        "Citrulline",
+        "Fumarate",
+        "Arginine"
+      ],
+      "answer": 0,
+      "explain": "N-acetylglutamate is an obligatory allosteric activator of CPS I. Its synthesis is stimulated by arginine, linking amino acid availability to urea-cycle activity.",
+      "verified": false,
+      "open": {
+        "q": "Which molecule is an essential allosteric activator of carbamoyl phosphate synthetase I?",
+        "accept": [
+          "N-acetylglutamate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-095",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which enzyme transfers the carbamoyl group from carbamoyl phosphate to ornithine?",
+      "options": [
+        "Arginase",
+        "Argininosuccinate lyase",
+        "Carbamoyl phosphate synthetase I",
+        "Ornithine transcarbamylase"
+      ],
+      "answer": 3,
+      "explain": "Ornithine transcarbamylase forms citrulline from ornithine and carbamoyl phosphate, releasing inorganic phosphate. The reaction occurs in mitochondria.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme transfers the carbamoyl group from carbamoyl phosphate to ornithine?",
+        "accept": [
+          "Ornithine transcarbamylase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-096",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "After its formation in the mitochondrial matrix, citrulline is transported to which compartment for the next urea-cycle reaction?",
+      "options": [
+        "Mitochondrial matrix",
+        "Cytosol",
+        "Peroxisome",
+        "Nucleus"
+      ],
+      "answer": 1,
+      "explain": "Citrulline leaves the mitochondrial matrix and enters the cytosol, where it combines with aspartate in the argininosuccinate synthetase reaction.",
+      "verified": false,
+      "open": {
+        "q": "After its formation in the mitochondrial matrix, citrulline is transported to which compartment for the next urea-cycle reaction?",
+        "accept": [
+          "Cytosol"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-097",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which amino acid supplies the second nitrogen atom incorporated into urea?",
+      "options": [
+        "Glutamine",
+        "Alanine",
+        "Aspartate",
+        "Glycine"
+      ],
+      "answer": 2,
+      "explain": "One nitrogen of urea comes from free ammonia, while the other is donated by aspartate during formation of argininosuccinate.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid supplies the second nitrogen atom incorporated into urea?",
+        "accept": [
+          "Aspartate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-098",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which enzyme catalyses the ATP-dependent condensation of citrulline with aspartate?",
+      "options": [
+        "Argininosuccinate synthetase",
+        "Argininosuccinate lyase",
+        "Arginase",
+        "Ornithine transcarbamylase"
+      ],
+      "answer": 0,
+      "explain": "Argininosuccinate synthetase combines citrulline and aspartate, using ATP to form argininosuccinate. ATP is converted to AMP and pyrophosphate.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme catalyses the ATP-dependent condensation of citrulline with aspartate?",
+        "accept": [
+          "Argininosuccinate synthetase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-099",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Argininosuccinate is cleaved to arginine and fumarate by which enzyme?",
+      "options": [
+        "Arginase",
+        "Argininosuccinate lyase",
+        "Argininosuccinate synthetase",
+        "Fumarase"
+      ],
+      "answer": 1,
+      "explain": "Argininosuccinate lyase produces arginine and fumarate. Fumarate links the urea cycle with the citric acid cycle.",
+      "verified": false,
+      "open": {
+        "q": "Argininosuccinate is cleaved to arginine and fumarate by which enzyme?",
+        "accept": [
+          "Argininosuccinate lyase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-100",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Urea Cycle",
+      "q": "Which enzyme catalyses the final hydrolytic step of the urea cycle?",
+      "options": [
+        "Ornithine transcarbamylase",
+        "CPS I",
+        "Argininosuccinate synthetase",
+        "Arginase"
+      ],
+      "answer": 3,
+      "explain": "Arginase hydrolyses arginine to form urea and ornithine. Ornithine returns to the mitochondrion to continue the cycle.",
+      "verified": false,
+      "open": {
+        "q": "Which enzyme catalyses the final hydrolytic step of the urea cycle?",
+        "accept": [
+          "Arginase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-101",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "How many high-energy phosphate bonds are consumed in the synthesis of one molecule of urea?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "One"
+      ],
+      "answer": 0,
+      "explain": "The cycle consumes three ATP molecules, but four high-energy phosphate bonds: two in the CPS I reaction and two when ATP is converted to AMP during argininosuccinate synthesis.",
+      "verified": false,
+      "open": {
+        "q": "How many high-energy phosphate bonds are consumed in the synthesis of one molecule of urea?",
+        "accept": [
+          "Three ATP molecules (four high-energy phosphate bonds)"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-102",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which two reactions of the urea cycle occur in the mitochondrial matrix?",
+      "options": [
+        "Citrulline formation and arginine hydrolysis",
+        "Argininosuccinate formation and cleavage",
+        "Carbamoyl phosphate formation and citrulline formation",
+        "Fumarate formation and urea release"
+      ],
+      "answer": 2,
+      "explain": "CPS I and ornithine transcarbamylase act in the mitochondrial matrix. The remaining urea-cycle reactions occur in the cytosol.",
+      "verified": false,
+      "open": {
+        "q": "Which two reactions of the urea cycle occur in the mitochondrial matrix?",
+        "accept": [
+          "Carbamoyl phosphate formation and citrulline formation"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-103",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "A neonate develops severe hyperammonaemia and increased urinary orotic acid. Which urea-cycle enzyme deficiency is most likely?",
+      "options": [
+        "Ornithine transcarbamylase",
+        "Carbamoyl phosphate synthetase I",
+        "Arginase",
+        "Argininosuccinate lyase"
+      ],
+      "answer": 0,
+      "explain": "OTC deficiency causes mitochondrial carbamoyl phosphate to accumulate and enter pyrimidine synthesis, increasing orotic acid. Low citrulline and hyperammonaemia are also typical.",
+      "verified": false,
+      "open": {
+        "q": "A neonate develops severe hyperammonaemia and increased urinary orotic acid. Which urea-cycle enzyme deficiency is most likely?",
+        "accept": [
+          "Ornithine transcarbamylase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-104",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which biochemical finding is most characteristic of carbamoyl phosphate synthetase I deficiency?",
+      "options": [
+        "High plasma citrulline with low ammonia",
+        "Increased urinary orotic acid with high citrulline",
+        "High argininosuccinate in plasma",
+        "Hyperammonaemia with low citrulline and no marked orotic aciduria"
+      ],
+      "answer": 3,
+      "explain": "CPS I deficiency reduces carbamoyl phosphate formation, causing low citrulline and hyperammonaemia. Unlike OTC deficiency, there is no excess mitochondrial carbamoyl phosphate to drive orotic acid production.",
+      "verified": false,
+      "open": {
+        "q": "Which biochemical finding is most characteristic of carbamoyl phosphate synthetase I deficiency?",
+        "accept": [
+          "Hyperammonaemia with low citrulline and no marked orotic aciduria"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-105",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "A patient has argininosuccinic aciduria. Which enzyme is deficient?",
+      "options": [
+        "Arginase",
+        "Argininosuccinate lyase",
+        "Argininosuccinate synthetase",
+        "Ornithine transcarbamylase"
+      ],
+      "answer": 1,
+      "explain": "Argininosuccinate lyase deficiency causes accumulation and urinary excretion of argininosuccinate, with hyperammonaemia and other clinical manifestations.",
+      "verified": false,
+      "open": {
+        "q": "A patient has argininosuccinic aciduria. Which enzyme is deficient?",
+        "accept": [
+          "Argininosuccinate lyase"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-106",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle",
+      "q": "Which intermediate is regenerated when arginase acts on arginine?",
+      "options": [
+        "Citrulline",
+        "Fumarate",
+        "Ornithine",
+        "Aspartate"
+      ],
+      "answer": 2,
+      "explain": "Arginase produces urea and ornithine. Ornithine is transported back into mitochondria and accepts another carbamoyl group.",
+      "verified": false,
+      "open": {
+        "q": "Which intermediate is regenerated when arginase acts on arginine?",
+        "accept": [
+          "Ornithine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-107",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle and Citric Acid Cycle Integration",
+      "q": "The fumarate formed in the urea cycle can be converted to malate and then to which citric acid cycle intermediate?",
+      "options": [
+        "Oxaloacetate",
+        "Citrate",
+        "Succinyl-CoA",
+        "α-Ketoglutarate"
+      ],
+      "answer": 0,
+      "explain": "Fumarate is hydrated to malate, which is oxidised to oxaloacetate. Oxaloacetate can be transaminated to aspartate, returning nitrogen to the urea cycle.",
+      "verified": false,
+      "open": {
+        "q": "The fumarate formed in the urea cycle can be converted to malate and then to which citric acid cycle intermediate?",
+        "accept": [
+          "Oxaloacetate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-108",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle and Citric Acid Cycle Integration",
+      "q": "Which metabolite links the cytosolic urea cycle to the citric acid cycle by providing a carbon skeleton for aspartate formation?",
+      "options": [
+        "Acetyl-CoA",
+        "Fumarate",
+        "Pyruvate",
+        "Lactate"
+      ],
+      "answer": 1,
+      "explain": "Fumarate from argininosuccinate cleavage enters the citric acid cycle and can be converted to oxaloacetate. Transamination of oxaloacetate produces aspartate.",
+      "verified": false,
+      "open": {
+        "q": "Which metabolite links the cytosolic urea cycle to the citric acid cycle by providing a carbon skeleton for aspartate formation?",
+        "accept": [
+          "Fumarate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-109",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Urea Cycle and Citric Acid Cycle Integration",
+      "q": "The aspartate-argininosuccinate shunt connects the urea cycle with the citric acid cycle. Which pair of intermediates participates directly in this link?",
+      "options": [
+        "Citrate and acetyl-CoA",
+        "Pyruvate and lactate",
+        "Fumarate and oxaloacetate",
+        "Succinyl-CoA and propionyl-CoA"
+      ],
+      "answer": 2,
+      "explain": "Fumarate generated in the urea cycle is converted through malate to oxaloacetate; oxaloacetate can be transaminated to aspartate, which re-enters the urea cycle.",
+      "verified": false,
+      "open": {
+        "q": "The aspartate-argininosuccinate shunt connects the urea cycle with the citric acid cycle. Which pair of intermediates participates directly in this link?",
+        "accept": [
+          "Fumarate and oxaloacetate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-110",
+      "type": "mcq",
+      "level": 1,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which pair of amino acids is exclusively ketogenic in humans?",
+      "options": [
+        "Leucine and lysine",
+        "Phenylalanine and tyrosine",
+        "Isoleucine and tryptophan",
+        "Alanine and glycine"
+      ],
+      "answer": 0,
+      "explain": "Leucine and lysine are exclusively ketogenic because their carbon skeletons yield acetyl-CoA or acetoacetate rather than net glucose precursors.",
+      "verified": false,
+      "open": {
+        "q": "Which pair of amino acids is exclusively ketogenic in humans?",
+        "accept": [
+          "Leucine and lysine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-111",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which amino acid is both glucogenic and ketogenic?",
+      "options": [
+        "Leucine",
+        "Lysine",
+        "Alanine",
+        "Isoleucine"
+      ],
+      "answer": 3,
+      "explain": "Isoleucine is both glucogenic and ketogenic: its carbon skeleton yields acetyl-CoA and propionyl-CoA, the latter being converted to succinyl-CoA.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid is both glucogenic and ketogenic?",
+        "accept": [
+          "Isoleucine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-112",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which group contains amino acids whose carbon skeletons can yield α-ketoglutarate?",
+      "options": [
+        "Alanine, serine and cysteine",
+        "Glutamate, glutamine, proline, arginine and histidine",
+        "Aspartate, asparagine and lysine",
+        "Leucine, lysine and phenylalanine"
+      ],
+      "answer": 1,
+      "explain": "Glutamate and amino acids converted to glutamate, including glutamine, proline, arginine and histidine, can enter central metabolism as α-ketoglutarate.",
+      "verified": false,
+      "open": {
+        "q": "Which group contains amino acids whose carbon skeletons can yield α-ketoglutarate?",
+        "accept": [
+          "Glutamate, glutamine, proline, arginine and histidine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-113",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which amino acid is converted directly to pyruvate by transamination?",
+      "options": [
+        "Aspartate",
+        "Glutamate",
+        "Alanine",
+        "Asparagine"
+      ],
+      "answer": 2,
+      "explain": "Alanine aminotransferase converts alanine to pyruvate while transferring its amino group to α-ketoglutarate to form glutamate.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid is converted directly to pyruvate by transamination?",
+        "accept": [
+          "Alanine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-114",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Asparagine enters central carbon metabolism after conversion to which amino acid?",
+      "options": [
+        "Aspartate",
+        "Glutamate",
+        "Alanine",
+        "Serine"
+      ],
+      "answer": 0,
+      "explain": "Asparaginase hydrolyses asparagine to aspartate and ammonia. Aspartate can then be transaminated to oxaloacetate.",
+      "verified": false,
+      "open": {
+        "q": "Asparagine enters central carbon metabolism after conversion to which amino acid?",
+        "accept": [
+          "Aspartate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-115",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which amino acid is degraded to oxaloacetate after deamination and transamination reactions?",
+      "options": [
+        "Leucine",
+        "Aspartate",
+        "Proline",
+        "Methionine"
+      ],
+      "answer": 1,
+      "explain": "Aspartate is transaminated to oxaloacetate, using α-ketoglutarate as the amino-group acceptor and forming glutamate.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid is degraded to oxaloacetate after deamination and transamination reactions?",
+        "accept": [
+          "Aspartate"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-116",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which amino acids are major sources of fumarate during carbon-skeleton degradation?",
+      "options": [
+        "Alanine and glycine",
+        "Glutamate and glutamine",
+        "Leucine and lysine",
+        "Phenylalanine and tyrosine"
+      ],
+      "answer": 3,
+      "explain": "Phenylalanine and tyrosine are degraded through pathways that yield fumarate and acetoacetate, making them both glucogenic and ketogenic.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acids are major sources of fumarate during carbon-skeleton degradation?",
+        "accept": [
+          "Phenylalanine and tyrosine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-117",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which group of amino acids can be degraded to succinyl-CoA through propionyl-CoA and methylmalonyl-CoA?",
+      "options": [
+        "Leucine, lysine and tryptophan",
+        "Alanine, serine and cysteine",
+        "Valine, isoleucine, methionine and threonine",
+        "Aspartate, asparagine and glutamate"
+      ],
+      "answer": 2,
+      "explain": "Valine, isoleucine, methionine and threonine yield propionyl-CoA. Propionyl-CoA is carboxylated to methylmalonyl-CoA and rearranged to succinyl-CoA.",
+      "verified": false,
+      "open": {
+        "q": "Which group of amino acids can be degraded to succinyl-CoA through propionyl-CoA and methylmalonyl-CoA?",
+        "accept": [
+          "Valine, isoleucine, methionine and threonine"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-118",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which vitamin-derived cofactor is required by methylmalonyl-CoA mutase?",
+      "options": [
+        "Cobalamin (vitamin B12)",
+        "Biotin (vitamin B7)",
+        "Pyridoxal phosphate (vitamin B6)",
+        "Thiamine pyrophosphate (vitamin B1)"
+      ],
+      "answer": 0,
+      "explain": "Methylmalonyl-CoA mutase requires adenosylcobalamin, a coenzyme form of vitamin B12, to convert methylmalonyl-CoA to succinyl-CoA.",
+      "verified": false,
+      "open": {
+        "q": "Which vitamin-derived cofactor is required by methylmalonyl-CoA mutase?",
+        "accept": [
+          "Cobalamin (vitamin B12)"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-119",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which cofactor is required by propionyl-CoA carboxylase?",
+      "options": [
+        "FAD",
+        "Biotin",
+        "NADPH",
+        "Tetrahydrofolate"
+      ],
+      "answer": 1,
+      "explain": "Propionyl-CoA carboxylase is a biotin-dependent enzyme that adds carbon dioxide to propionyl-CoA to form methylmalonyl-CoA.",
+      "verified": false,
+      "open": {
+        "q": "Which cofactor is required by propionyl-CoA carboxylase?",
+        "accept": [
+          "Biotin"
+        ]
+      }
+    },
+    {
+      "id": "bc-amino-acids-and-proteins-120",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Which amino acid is degraded through glutamate γ-semialdehyde and can enter the α-ketoglutarate pathway?",
+      "options": [
+        "Alanine",
+        "Aspartate",
+        "Proline",
+        "Lysine"
+      ],
+      "answer": 2,
+      "explain": "Proline is oxidised to pyrroline-5-carboxylate and then converted through glutamate γ-semialdehyde to glutamate, which can be oxidatively deaminated to α-ketoglutarate.",
+      "verified": false,
+      "open": {
+        "q": "Which amino acid is degraded through glutamate γ-semialdehyde and can enter the α-ketoglutarate pathway?",
+        "accept": [
+          "Proline"
+        ]
+      }
     }
   ]
 }
