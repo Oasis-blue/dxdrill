@@ -84,6 +84,202 @@
         "filtration",
         "secretion"
       ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Glomerular filtration",
+      "term": "Net filtration pressure",
+      "clues": [
+        "The algebraic balance of Starling forces across the glomerular filtration barrier",
+        "It is the pressure driving ultrafiltration into Bowman's space"
+      ],
+      "forbidden": [
+        "GFR",
+        "pressure",
+        "filtration"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Glomerular filtration",
+      "term": "Ultrafiltration coefficient",
+      "clues": [
+        "The product of glomerular hydraulic conductivity and effective filtration surface area",
+        "It is represented by Kf in the GFR equation"
+      ],
+      "forbidden": [
+        "Kf",
+        "GFR",
+        "permeability"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Renal haemodynamics",
+      "term": "Filtration fraction",
+      "clues": [
+        "The fraction of renal plasma flow filtered into Bowman's space",
+        "It is calculated by dividing GFR by renal plasma flow"
+      ],
+      "forbidden": [
+        "GFR",
+        "plasma",
+        "fraction"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "GFR measurement",
+      "term": "Inulin clearance",
+      "clues": [
+        "A reference measure of glomerular filtration using a freely filtered marker",
+        "The marker is neither reabsorbed nor secreted by renal tubules"
+      ],
+      "forbidden": [
+        "inulin",
+        "GFR",
+        "clearance"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Renal tubular transport",
+      "term": "Transport maximum",
+      "clues": [
+        "The maximal rate at which a carrier-mediated tubular transport system can move a solute",
+        "It occurs when the available transporters become saturated"
+      ],
+      "forbidden": [
+        "Tm",
+        "transport",
+        "carrier"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Proximal tubular transport",
+      "term": "Sodium-glucose cotransporter 2",
+      "clues": [
+        "An apical transporter responsible for most filtered glucose uptake in the early proximal tubule",
+        "It couples glucose entry to the sodium electrochemical gradient"
+      ],
+      "forbidden": [
+        "SGLT2",
+        "glucose",
+        "sodium"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Proximal tubular transport",
+      "term": "Aquaporin-1",
+      "clues": [
+        "A water channel expressed in proximal tubular membranes and the thin descending limb",
+        "It permits high water permeability independent of ADH"
+      ],
+      "forbidden": [
+        "AQP1",
+        "water",
+        "channel"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Proximal tubular transport",
+      "term": "Sodium-hydrogen exchanger",
+      "clues": [
+        "An apical antiporter that brings sodium into proximal tubular cells while secreting hydrogen",
+        "It contributes to bicarbonate reclamation"
+      ],
+      "forbidden": [
+        "NHE3",
+        "sodium",
+        "hydrogen"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Loop of Henle",
+      "term": "Thick ascending limb",
+      "clues": [
+        "A water-impermeable nephron segment that reabsorbs Na+, K+ and Cl−",
+        "It contains the NKCC2 cotransporter and contributes to medullary hypertonicity"
+      ],
+      "forbidden": [
+        "loop",
+        "ascending",
+        "NKCC2"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Distal nephron",
+      "term": "Sodium-chloride cotransporter",
+      "clues": [
+        "The thiazide-sensitive transporter in the early distal convoluted tubule",
+        "It mediates coupled sodium and chloride reabsorption"
+      ],
+      "forbidden": [
+        "NCC",
+        "sodium",
+        "chloride"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Distal nephron",
+      "term": "Epithelial sodium channel",
+      "clues": [
+        "An apical sodium channel in principal cells of the late distal nephron",
+        "Its activity is increased by aldosterone"
+      ],
+      "forbidden": [
+        "ENaC",
+        "sodium",
+        "aldosterone"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Distal nephron",
+      "term": "Aquaporin-2",
+      "clues": [
+        "An ADH-regulated water channel inserted into the apical membrane of collecting-duct principal cells",
+        "Its trafficking is mediated by V2 receptor and cAMP signalling"
+      ],
+      "forbidden": [
+        "AQP2",
+        "ADH",
+        "water"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Distal nephron",
+      "term": "Principal cell",
+      "clues": [
+        "A collecting-duct cell involved in sodium reabsorption and potassium secretion",
+        "It expresses ENaC and ROMK channels"
+      ],
+      "forbidden": [
+        "collecting duct",
+        "sodium",
+        "potassium"
+      ]
+    },
+    {
+      "topic": "phys-urine-formation",
+      "sub": "Distal nephron",
+      "term": "ROMK channel",
+      "clues": [
+        "An apical potassium channel that mediates potassium secretion by principal cells",
+        "Its activity is influenced by aldosterone and distal sodium delivery"
+      ],
+      "forbidden": [
+        "potassium",
+        "principal cell",
+        "channel"
+      ]
     }
   ]
 }
