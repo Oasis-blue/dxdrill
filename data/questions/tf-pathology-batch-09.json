@@ -1044,6 +1044,164 @@
         "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
       ],
       "referenceScope": "Sources support the genetic mechanisms; individual statements and local curriculum alignment require academic review."
+    },
+    {
+      "id": "tf-pamgrowth-001",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial growth and cell division",
+      "level": 2,
+      "q": "About bacterial growth and cell division:",
+      "items": [
+        {
+          "text": "Binary fission is the common reproductive mechanism in bacteria.",
+          "answer": true,
+          "explain": "Most bacteria reproduce asexually by binary fission, producing two daughter cells."
+        },
+        {
+          "text": "FtsZ polymerises into a ring at the bacterial division plane.",
+          "answer": true,
+          "explain": "FtsZ forms the Z-ring, which organises the divisome and septum formation."
+        },
+        {
+          "text": "An endospore is primarily a reproductive structure that increases bacterial cell number.",
+          "answer": false,
+          "explain": "An endospore is a resistant survival structure; one cell forms one spore, which germinates into one vegetative cell."
+        },
+        {
+          "text": "The C period is associated with bacterial chromosome replication.",
+          "answer": true,
+          "explain": "The C period represents DNA replication and active segregation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+        "https://openstax.org/books/microbiology/pages/9-6-oxygen-requirements-for-microbial-growth"
+      ],
+      "referenceScope": "External references support standard microbiology concepts; review against the supplied lecture and local curriculum before publication."
+    },
+    {
+      "id": "tf-pamgrowth-002",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Bacterial growth curve and measurement",
+      "level": 2,
+      "q": "About bacterial growth curves and measurement:",
+      "items": [
+        {
+          "text": "The lag phase is a period of adaptation in which population count remains approximately constant.",
+          "answer": true,
+          "explain": "Cells adapt to the new medium and prepare for multiplication."
+        },
+        {
+          "text": "The stationary phase occurs when cell death exceeds new cell formation.",
+          "answer": false,
+          "explain": "In stationary phase, growth and death rates are approximately equal; net decline characterises the death phase."
+        },
+        {
+          "text": "A plate count estimates viable, culturable organisms and is commonly expressed as CFU/mL.",
+          "answer": true,
+          "explain": "Colonies are counted after incubation to estimate organisms capable of forming colonies."
+        },
+        {
+          "text": "Optical density directly distinguishes viable bacteria from dead bacteria.",
+          "answer": false,
+          "explain": "Turbidity measures light scattering and does not directly establish viability."
+        },
+        {
+          "text": "Five generations from one starting cell produce 32 cells if none die.",
+          "answer": true,
+          "explain": "Binary fission doubles the population; 2^5 equals 32."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+        "https://openstax.org/books/microbiology/pages/9-6-oxygen-requirements-for-microbial-growth"
+      ],
+      "referenceScope": "External references support standard microbiology concepts; review against the supplied lecture and local curriculum before publication."
+    },
+    {
+      "id": "tf-pamgrowth-003",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Nutrition and environmental requirements",
+      "level": 2,
+      "q": "About bacterial nutritional and environmental requirements:",
+      "items": [
+        {
+          "text": "Autotrophs use carbon dioxide as their principal carbon source.",
+          "answer": true,
+          "explain": "Autotrophs obtain cellular carbon from carbon dioxide; heterotrophs use organic carbon."
+        },
+        {
+          "text": "Lithotrophs use organic compounds as their electron donors.",
+          "answer": false,
+          "explain": "Lithotrophs use reduced inorganic compounds; organotrophs use organic compounds."
+        },
+        {
+          "text": "Most human bacterial pathogens are mesophiles.",
+          "answer": true,
+          "explain": "Many pathogens grow best at moderate temperatures near human body temperature."
+        },
+        {
+          "text": "A hypertonic environment may cause bacterial plasmolysis.",
+          "answer": true,
+          "explain": "Water leaves the cell in a hypertonic environment, causing cytoplasmic shrinkage."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+        "https://openstax.org/books/microbiology/pages/9-6-oxygen-requirements-for-microbial-growth"
+      ],
+      "referenceScope": "External references support standard microbiology concepts; review against the supplied lecture and local curriculum before publication."
+    },
+    {
+      "id": "tf-pamgrowth-004",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "sub": "Oxygen relationships and microbial metabolism",
+      "level": 2,
+      "q": "About oxygen requirements and microbial metabolism:",
+      "items": [
+        {
+          "text": "Facultative anaerobes can grow in the presence or absence of oxygen.",
+          "answer": true,
+          "explain": "They can use aerobic respiration when oxygen is available and alternative pathways when absent."
+        },
+        {
+          "text": "Aerotolerant anaerobes use oxygen as their terminal electron acceptor.",
+          "answer": false,
+          "explain": "Aerotolerant anaerobes tolerate oxygen but do not use it for respiration."
+        },
+        {
+          "text": "Catalase breaks down hydrogen peroxide to water and oxygen.",
+          "answer": true,
+          "explain": "Catalase detoxifies hydrogen peroxide, releasing oxygen bubbles."
+        },
+        {
+          "text": "Catabolism involves synthesis of complex cellular molecules and requires energy.",
+          "answer": false,
+          "explain": "That describes anabolism; catabolism breaks down substrates and releases energy."
+        },
+        {
+          "text": "Quorum sensing can coordinate virulence-factor production as bacterial density rises.",
+          "answer": true,
+          "explain": "Autoinducers accumulate with cell density and trigger coordinated gene expression at a threshold."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+        "https://openstax.org/books/microbiology/pages/9-6-oxygen-requirements-for-microbial-growth"
+      ],
+      "referenceScope": "External references support standard microbiology concepts; review against the supplied lecture and local curriculum before publication."
     }
   ]
 }
