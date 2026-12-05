@@ -993,9 +993,9 @@
      "explain": "The oral mucosa has stratified squamous epithelium, although the degree of keratinization varies by region."
     },
     {
-     "text": "The mucosa of the hard palate is loosely attached to the underlying bone.",
-     "answer": false,
-     "explain": "The hard-palate mucosa is tightly bound to periosteum by dense fibrous submucosal tissue."
+     "text": "The mucosa of the hard palate is firmly attached to the underlying periosteum by dense fibrous tissue.",
+     "answer": true,
+     "explain": "The hard-palate lamina propria is tightly bound to periosteum by relatively dense fibrous submucosal tissue."
     },
     {
      "text": "The vermilion zone of the lip contains hair follicles and sweat glands.",
@@ -1027,9 +1027,9 @@
    "q": "Regarding the histological organisation of the gastrointestinal tract:",
    "items": [
     {
-     "text": "The mucosa consists of epithelium, lamina propria and muscularis mucosae.",
-     "answer": true,
-     "explain": "These three components form the mucosa, the innermost layer of the gut wall."
+     "text": "The mucosa consists of epithelium, lamina propria and submucosa.",
+     "answer": false,
+     "explain": "The mucosa consists of epithelium, lamina propria and muscularis mucosae. The submucosa is a separate layer external to it."
     },
     {
      "text": "Meissner's plexus lies between the circular and longitudinal layers of muscularis externa.",
@@ -1037,9 +1037,9 @@
      "explain": "Meissner's plexus is in the submucosa; Auerbach's plexus lies between the two muscle layers."
     },
     {
-     "text": "A serosa is covered externally by mesothelium.",
-     "answer": true,
-     "explain": "Serosa is visceral peritoneum and includes a mesothelial simple squamous lining."
+     "text": "A serosa is covered externally by stratified squamous epithelium.",
+     "answer": false,
+     "explain": "A serosa is covered by mesothelium, which is simple squamous epithelium, not stratified squamous epithelium."
     },
     {
      "text": "The upper third of the oesophageal muscularis externa is composed predominantly of smooth muscle.",
@@ -1066,9 +1066,9 @@
    "q": "With respect to the microscopic structure of the stomach:",
    "items": [
     {
-     "text": "The gastric surface epithelium is simple columnar and mucus-secreting.",
-     "answer": true,
-     "explain": "Surface mucous cells line the stomach and extend into gastric pits."
+     "text": "The gastric surface epithelium is stratified squamous and mucus-secreting.",
+     "answer": false,
+     "explain": "The gastric surface is lined by simple columnar mucus-secreting cells, not stratified squamous epithelium."
     },
     {
      "text": "Fundic gastric pits extend through most of the mucosal thickness.",
@@ -1076,14 +1076,14 @@
      "explain": "In the fundus and body, pits occupy approximately one quarter of the mucosa; the glands extend deeper."
     },
     {
-     "text": "Parietal cells secrete hydrochloric acid and intrinsic factor.",
-     "answer": true,
-     "explain": "Both products are secreted by oxyntic cells; intrinsic factor is necessary for vitamin B12 absorption."
+     "text": "Parietal cells secrete hydrochloric acid but do not produce intrinsic factor.",
+     "answer": false,
+     "explain": "Parietal cells secrete both hydrochloric acid and intrinsic factor, which is required for vitamin B12 absorption."
     },
     {
-     "text": "Chief cells are concentrated mainly in the basal portions of fundic glands.",
-     "answer": true,
-     "explain": "Chief cells are zymogenic cells at the gland base and release pepsinogen."
+     "text": "Chief cells are concentrated mainly in the upper portions of fundic glands.",
+     "answer": false,
+     "explain": "Chief cells predominate in the basal portions of fundic glands; parietal cells are more numerous in upper and middle regions."
     },
     {
      "text": "The stomach muscularis externa normally has only two smooth-muscle layers.",
@@ -1110,14 +1110,14 @@
      "explain": "Microvilli are apical projections visible as a brush or striated border by light microscopy."
     },
     {
-     "text": "Plicae circulares are formed by mucosa alone and contain no submucosa.",
+     "text": "Plicae circulares are transient folds formed by the muscularis externa.",
      "answer": false,
-     "explain": "They are permanent folds involving both mucosa and submucosa."
+     "explain": "Plicae circulares are permanent folds involving the mucosa and submucosa, not transient folds of muscularis externa."
     },
     {
-     "text": "Brunner's glands are located in the submucosa of the duodenum.",
-     "answer": true,
-     "explain": "These branched mucous glands are characteristic of the duodenum and absent from jejunum and ileum."
+     "text": "Brunner's glands are located in the muscularis externa of the duodenum.",
+     "answer": false,
+     "explain": "Brunner's glands are in the duodenal submucosa; their ducts pass through the muscularis mucosae to open into intestinal glands."
     },
     {
      "text": "Peyer's patches are characteristic aggregated lymphoid nodules of the ileum.",
@@ -1144,9 +1144,9 @@
    "q": "Concerning the histology of the appendix and anorectal region:",
    "items": [
     {
-     "text": "The appendix contains abundant lymphoid tissue in its mucosa and submucosa.",
-     "answer": true,
-     "explain": "Prominent lymphoid nodules are a distinctive feature and may contribute to the narrow irregular lumen."
+     "text": "The appendix contains numerous villi and prominent Brunner's glands in its submucosa.",
+     "answer": false,
+     "explain": "The appendix lacks villi and Brunner's glands. Its characteristic feature is abundant lymphoid tissue in mucosa and submucosa."
     },
     {
      "text": "The outer longitudinal muscle of the appendix is arranged into three taeniae coli.",
@@ -1154,19 +1154,19 @@
      "explain": "The appendix has a continuous outer longitudinal layer rather than the three taeniae of the colon."
     },
     {
-     "text": "The epithelium changes from simple columnar to stratified squamous at the anorectal junction.",
-     "answer": true,
-     "explain": "The rectal lining is simple columnar and changes abruptly to stratified squamous in the anal canal."
+     "text": "The epithelium changes from stratified squamous to simple columnar at the anorectal junction.",
+     "answer": false,
+     "explain": "The transition is from simple columnar epithelium in the rectum to stratified squamous epithelium in the anal canal."
     },
     {
-     "text": "The pectinate line is located at the level of the anal valves.",
-     "answer": true,
-     "explain": "Anal valves connect the lower ends of adjacent anal columns at the pectinate line."
+     "text": "The pectinate line is located at the level of the superior ends of the anal columns.",
+     "answer": false,
+     "explain": "The pectinate line is at the level of the anal valves, which connect the lower ends of adjacent anal columns."
     },
     {
      "text": "The internal anal sphincter is formed from skeletal muscle.",
      "answer": false,
-     "explain": "It is a thickening of circular smooth muscle; the external anal sphincter is skeletal muscle."
+     "explain": "The internal anal sphincter is a thickening of circular smooth muscle; the external anal sphincter is skeletal muscle."
     }
    ],
    "verified": false,
