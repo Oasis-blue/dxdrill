@@ -84,6 +84,86 @@
         "ileum",
         "recycling"
       ]
+    },
+    {
+      "topic": "pi-digestion-and-absorption",
+      "sub": "Carbohydrate absorption",
+      "term": "SGLT1",
+      "clues": [
+        "Apical sodium-dependent cotransporter in small-intestinal enterocytes",
+        "Transports glucose and galactose from the intestinal lumen",
+        "Uses the sodium electrochemical gradient"
+      ],
+      "forbidden": [
+        "glucose",
+        "galactose",
+        "sodium",
+        "transport"
+      ]
+    },
+    {
+      "topic": "pi-digestion-and-absorption",
+      "sub": "Carbohydrate absorption",
+      "term": "GLUT5",
+      "clues": [
+        "Facilitated-diffusion transporter on the apical membrane of enterocytes",
+        "Principal pathway for intestinal fructose entry",
+        "Does not require sodium cotransport"
+      ],
+      "forbidden": [
+        "fructose",
+        "glucose",
+        "transporter",
+        "facilitated"
+      ]
+    },
+    {
+      "topic": "pi-digestion-and-absorption",
+      "sub": "Protein digestion",
+      "term": "Enteropeptidase",
+      "clues": [
+        "Brush-border enzyme of the duodenum",
+        "Converts trypsinogen into active trypsin",
+        "Initiates activation of pancreatic protease zymogens"
+      ],
+      "forbidden": [
+        "enterokinase",
+        "trypsinogen",
+        "trypsin",
+        "duodenum"
+      ]
+    },
+    {
+      "topic": "pi-digestion-and-absorption",
+      "sub": "Vitamin absorption",
+      "term": "Intrinsic factor",
+      "clues": [
+        "Glycoprotein secreted by gastric parietal cells",
+        "Binds vitamin B12 in the gastrointestinal tract",
+        "Required for efficient uptake of vitamin B12 in the terminal ileum"
+      ],
+      "forbidden": [
+        "B12",
+        "parietal",
+        "gastric",
+        "ileum"
+      ]
+    },
+    {
+      "topic": "pi-digestion-and-absorption",
+      "sub": "Malabsorption",
+      "term": "Steatorrhoea",
+      "clues": [
+        "Excess fat in faeces",
+        "May produce bulky, greasy and difficult-to-flush stools",
+        "Occurs when lipid digestion or absorption is impaired"
+      ],
+      "forbidden": [
+        "fat",
+        "stool",
+        "greasy",
+        "malabsorption"
+      ]
     }
   ]
 }
