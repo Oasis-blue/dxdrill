@@ -1711,10 +1711,10 @@
       "sub": "Transamination",
       "q": "During transamination, the amino group of most amino acids is transferred to which molecule?",
       "options": [
-        "α-Ketoglutarate",
+        "α-KG",
         "Pyruvate",
         "Oxaloacetate",
-        "Fumarate"
+        "Acetoacetate"
       ],
       "answer": 0,
       "explain": "α-Ketoglutarate is the common amino-group acceptor in many transamination reactions, producing glutamate and the corresponding α-keto acid.",
@@ -1799,10 +1799,10 @@
       "sub": "Transamination",
       "q": "Which statement best describes the usual role of transamination in amino acid degradation?",
       "options": [
-        "It releases free ammonia directly from every amino acid",
-        "It transfers amino groups to form glutamate while generating carbon skeletons",
-        "It converts all amino acids directly to urea",
-        "It removes the carboxyl group as carbon dioxide"
+        "It releases nitrogen as free ammonium",
+        "It collects amino nitrogen on glutamate",
+        "It converts amino acids directly to urea",
+        "It removes carbon dioxide from amino acids"
       ],
       "answer": 1,
       "explain": "Transamination collects amino nitrogen on glutamate while leaving the corresponding α-keto acid carbon skeleton. Glutamate can subsequently release ammonium by oxidative deamination.",
@@ -1931,10 +1931,10 @@
       "sub": "Excretion of Nitrogen",
       "q": "An animal that releases ammonia as its principal nitrogenous excretory product is described as:",
       "options": [
-        "Ureotelic",
-        "Uricotelic",
-        "Ammonotelic",
-        "Aminotelic"
+        "Excretes nitrogen mainly as urea",
+        "Excretes nitrogen mainly as uric acid",
+        "Excretes nitrogen mainly as ammonia",
+        "Excretes nitrogen mainly as creatinine"
       ],
       "answer": 2,
       "explain": "Ammonotelic animals excrete nitrogen mainly as ammonia. This is common in many aquatic animals, where abundant water permits dilution and elimination.",
@@ -1997,10 +1997,10 @@
       "sub": "Excretion of Nitrogen",
       "q": "Which feature best explains why uric acid excretion is advantageous for birds?",
       "options": [
-        "It can be excreted as a relatively insoluble paste with little water",
-        "It is more toxic than ammonia",
+        "It is excreted with minimal water loss",
+        "It is substantially more toxic than ammonia",
         "It requires continuous high-volume urine production",
-        "It is produced without using nitrogen from amino acids"
+        "It is formed without nitrogen from amino acids"
       ],
       "answer": 0,
       "explain": "Uric acid is relatively insoluble and can be eliminated as a semisolid paste, conserving water. This is useful in birds and reptiles.",
@@ -2151,10 +2151,10 @@
       "sub": "Urea Cycle",
       "q": "Which enzyme catalyses the ATP-dependent condensation of citrulline with aspartate?",
       "options": [
-        "Argininosuccinate synthetase",
-        "Argininosuccinate lyase",
-        "Arginase",
-        "Ornithine transcarbamylase"
+        "Argininosuccinate synthetase (ASS1)",
+        "Argininosuccinate lyase (ASL)",
+        "Arginase (ARG1)",
+        "Ornithine transcarbamylase (OTC)"
       ],
       "answer": 0,
       "explain": "Argininosuccinate synthetase combines citrulline and aspartate, using ATP to form argininosuccinate. ATP is converted to AMP and pyrophosphate.",
@@ -2217,10 +2217,10 @@
       "sub": "Urea Cycle",
       "q": "How many high-energy phosphate bonds are consumed in the synthesis of one molecule of urea?",
       "options": [
-        "Three",
-        "Two",
-        "Four",
-        "One"
+        "Three ATP molecules",
+        "Two ATP molecules",
+        "Four ATP molecules",
+        "One ATP molecule"
       ],
       "answer": 0,
       "explain": "The cycle consumes three ATP molecules, but four high-energy phosphate bonds: two in the CPS I reaction and two when ATP is converted to AMP during argininosuccinate synthesis.",
@@ -2239,9 +2239,9 @@
       "sub": "Urea Cycle",
       "q": "Which two reactions of the urea cycle occur in the mitochondrial matrix?",
       "options": [
-        "Citrulline formation and arginine hydrolysis",
-        "Argininosuccinate formation and cleavage",
-        "Carbamoyl phosphate formation and citrulline formation",
+        "First two mitochondrial reactions",
+        "Two cytosolic synthesis reactions",
+        "Final two cytosolic reactions",
         "Fumarate formation and urea release"
       ],
       "answer": 2,
@@ -2283,10 +2283,10 @@
       "sub": "Urea Cycle",
       "q": "Which biochemical finding is most characteristic of carbamoyl phosphate synthetase I deficiency?",
       "options": [
-        "High plasma citrulline with low ammonia",
-        "Increased urinary orotic acid with high citrulline",
+        "High citrulline with low ammonia",
+        "High orotic acid and high citrulline",
         "High argininosuccinate in plasma",
-        "Hyperammonaemia with low citrulline and no marked orotic aciduria"
+        "Low citrulline with hyperammonaemia and little orotic acid"
       ],
       "answer": 3,
       "explain": "CPS I deficiency reduces carbamoyl phosphate formation, causing low citrulline and hyperammonaemia. Unlike OTC deficiency, there is no excess mitochondrial carbamoyl phosphate to drive orotic acid production.",
@@ -2459,10 +2459,10 @@
       "sub": "Carbon Skeleton Degradation",
       "q": "Which group contains amino acids whose carbon skeletons can yield α-ketoglutarate?",
       "options": [
-        "Alanine, serine and cysteine",
-        "Glutamate, glutamine, proline, arginine and histidine",
-        "Aspartate, asparagine and lysine",
-        "Leucine, lysine and phenylalanine"
+        "Glutamate-related amino acids",
+        "Aspartate-related amino acids",
+        "Branched-chain amino acids",
+        "Aromatic amino acids"
       ],
       "answer": 1,
       "explain": "Glutamate and amino acids converted to glutamate, including glutamine, proline, arginine and histidine, can enter central metabolism as α-ketoglutarate.",
