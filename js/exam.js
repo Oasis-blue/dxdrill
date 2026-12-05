@@ -449,7 +449,7 @@
   }
 
   DX.examTopics = function (topicIds, trackerId, token) {
-    if (!Array.isArray(topicIds) || !topicIds.length) return false;
+    if (!Array.isArray(topicIds) || !topicIds.length || (E.run && !E.run.done) || DX.store.get(KEY, null)) return false;
     var ids = topicIds.filter(function (id, i) { return id && DX.topicById[id] && topicIds.indexOf(id) === i; });
     if (!ids.length || ids.length !== topicIds.length) return false;
     var subjects = Array.from(new Set(ids.map(function (id) { return DX.topicById[id].subject; })));
