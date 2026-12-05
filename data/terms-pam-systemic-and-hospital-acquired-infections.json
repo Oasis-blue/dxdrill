@@ -84,6 +84,156 @@
         "infection",
         "hospital"
       ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Parasitology",
+      "term": "Protozoan",
+      "clues": [
+        "A unicellular eukaryotic organism",
+        "Medically important examples include Plasmodium, Entamoeba, Giardia and Trypanosoma",
+        "Diagnosis may depend on the parasite's life stage and specimen"
+      ],
+      "forbidden": [
+        "parasite",
+        "eukaryote",
+        "unicellular"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Parasitology",
+      "term": "Helminth",
+      "clues": [
+        "A multicellular parasitic worm",
+        "Major groups include nematodes, cestodes and trematodes",
+        "Egg, larval and adult stages may have different diagnostic significance"
+      ],
+      "forbidden": [
+        "worm",
+        "nematode",
+        "cestode"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Host–microbe relationships",
+      "term": "Colonisation",
+      "clues": [
+        "The presence and multiplication of microorganisms at a body site without necessarily causing disease",
+        "It does not by itself establish tissue invasion or symptoms",
+        "Colonising organisms may become opportunistic pathogens if host defences are disrupted"
+      ],
+      "forbidden": [
+        "infection",
+        "microbiota",
+        "disease"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Host–microbe relationships",
+      "term": "Colonisation resistance",
+      "clues": [
+        "The protective effect by which normal microbiota limit establishment of pathogens",
+        "It may involve competition for nutrients and attachment sites or inhibitory products",
+        "Antimicrobial therapy can disrupt this protective effect"
+      ],
+      "forbidden": [
+        "normal microbiota",
+        "pathogen",
+        "competition"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Pathogenesis",
+      "term": "Adherence",
+      "clues": [
+        "The attachment of a microorganism to host cells or tissues",
+        "It is often an early step in colonisation and infection",
+        "Adhesins, fimbriae and other surface structures may mediate it"
+      ],
+      "forbidden": [
+        "adhesion",
+        "pathogen",
+        "host"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Pathogenesis",
+      "term": "Immune evasion",
+      "clues": [
+        "Mechanisms by which a pathogen avoids or reduces host immune elimination",
+        "Examples include capsules, antigenic variation and intracellular survival",
+        "It can contribute to persistence and virulence"
+      ],
+      "forbidden": [
+        "capsule",
+        "phagocytosis",
+        "virulence"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Transmission",
+      "term": "Portal of exit",
+      "clues": [
+        "The route by which an infectious agent leaves its reservoir or infected host",
+        "Examples include respiratory secretions, faeces, blood and wound exudate",
+        "It is one link in the chain of infection"
+      ],
+      "forbidden": [
+        "transmission",
+        "respiratory",
+        "faeces"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Infection prevention and control",
+      "term": "Standard precautions",
+      "clues": [
+        "Infection-prevention measures applied to all patient care",
+        "They include hand hygiene, risk-based PPE, respiratory hygiene and safe injection practices",
+        "Environmental cleaning and equipment reprocessing are also included"
+      ],
+      "forbidden": [
+        "hand hygiene",
+        "PPE",
+        "infection control"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Laboratory quality",
+      "term": "Pre-analytical phase",
+      "clues": [
+        "The laboratory process before testing begins",
+        "It includes patient identification, specimen selection, collection, labelling, storage and transport",
+        "Errors at this stage can invalidate an otherwise accurate assay"
+      ],
+      "forbidden": [
+        "specimen",
+        "collection",
+        "transport"
+      ]
+    },
+    {
+      "topic": "pam-systemic-and-hospital-acquired-infections",
+      "sub": "Epidemiology",
+      "term": "One Health",
+      "clues": [
+        "An integrated approach recognising that human, animal and environmental health are interconnected",
+        "It supports collaborative surveillance and prevention of zoonotic and emerging infections",
+        "It is relevant to public health and antimicrobial resistance"
+      ],
+      "forbidden": [
+        "human",
+        "animal",
+        "environment"
+      ]
     }
   ]
 }
