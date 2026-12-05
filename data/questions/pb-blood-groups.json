@@ -686,6 +686,123 @@
           "It binds fetal D-positive erythrocytes in maternal circulation, limiting maternal sensitisation"
         ]
       }
+    },
+    {
+      "id": "pb-blood-groups-032",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ABO blood group physiology",
+      "q": "A person with blood group AB has which naturally occurring ABO antibodies in plasma?",
+      "options": [
+        "Anti-A only",
+        "Anti-B only",
+        "Neither anti-A nor anti-B",
+        "Both anti-A and anti-B"
+      ],
+      "answer": 2,
+      "explain": "Group AB red cells express both A and B antigens. Individuals with group AB normally lack anti-A and anti-B antibodies.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which ABO antibodies are normally present in group AB plasma?",
+        "accept": [
+          "Neither anti-A nor anti-B",
+          "No anti-A or anti-B"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-033",
+      "type": "mcq",
+      "level": 2,
+      "sub": "ABO blood group physiology",
+      "q": "A group O individual is being considered as a recipient of red-cell components. Which ABO red-cell group is compatible?",
+      "options": [
+        "Group O only",
+        "Groups A and O",
+        "Groups B and O",
+        "Groups A, B, AB and O"
+      ],
+      "answer": 0,
+      "explain": "Group O individuals have anti-A and anti-B antibodies in plasma. Under major ABO red-cell compatibility rules, they should receive group O red cells; RhD typing and compatibility testing remain necessary.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which ABO red-cell group is compatible with a group O recipient?",
+        "accept": [
+          "Group O only"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-034",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Rh blood group system",
+      "q": "An RhD-negative patient is exposed to RhD-positive red cells and becomes sensitised. Which antibody may develop?",
+      "options": [
+        "Anti-A",
+        "Anti-B",
+        "Anti-H",
+        "Anti-D"
+      ],
+      "answer": 3,
+      "explain": "Exposure to RhD-positive erythrocytes can sensitise an RhD-negative recipient, leading to anti-D antibody production. Subsequent exposure can cause haemolytic reactions.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which antibody may develop after an RhD-negative person is exposed to RhD-positive red cells?",
+        "accept": [
+          "Anti-D"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-035",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Transfusion compatibility",
+      "q": "Before issuing a red-cell unit, which combination best describes the essential compatibility process?",
+      "options": [
+        "Haemoglobin estimation alone",
+        "Platelet count and bleeding time only",
+        "Patient identification, ABO/RhD typing, antibody screen and crossmatch as indicated",
+        "Donor ABO group without recipient testing"
+      ],
+      "answer": 2,
+      "explain": "Safe red-cell transfusion requires correct patient and sample identification, ABO/RhD typing, antibody screening and appropriate crossmatching according to transfusion-service policy.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Name key pre-issue steps for red-cell transfusion compatibility.",
+        "accept": [
+          "Patient identification, ABO/RhD typing, antibody screen and crossmatch"
+        ]
+      }
+    },
+    {
+      "id": "pb-blood-groups-036",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Transfusion reactions",
+      "q": "A patient develops fever, chills, dyspnoea and hypotension during a red-cell transfusion. A transfusion reaction is suspected. What is the immediate action?",
+      "options": [
+        "Increase the infusion rate to complete the unit",
+        "Stop the transfusion and follow the local reaction protocol",
+        "Discard the blood bag without notifying the transfusion service",
+        "Continue transfusion while awaiting a haemoglobin result"
+      ],
+      "answer": 1,
+      "explain": "If a transfusion reaction is suspected, stop the transfusion promptly, maintain appropriate IV access and follow the local reaction protocol.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What is the immediate action when a transfusion reaction is suspected?",
+        "accept": [
+          "Stop the transfusion",
+          "Stop transfusion and follow protocol"
+        ]
+      }
     }
   ]
 }
