@@ -1,563 +1,1601 @@
 {
-  "topic": "se-genitourinary-system",
-  "questions": [
-    {
-      "id": "segu-2026-001",
-      "type": "mcq",
-      "level": 1,
-      "sub": "Renal development",
-      "q": "The definitive kidney develops from which embryonic renal system?",
-      "options": [
-        "Metanephros",
-        "Pronephros",
-        "Mesonephros",
-        "Paramesonephric duct"
-      ],
-      "answer": 0,
-      "explain": "The metanephros forms the permanent kidney; pronephros and mesonephros are earlier transient systems.",
-      "verified": false,
-      "open": {
-        "q": "Which embryonic renal system forms the permanent kidney?",
-        "accept": [
-          "metanephric kidney",
-          "permanent renal system"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-002",
-      "type": "mcq",
-      "level": 1,
-      "sub": "Renal development",
-      "q": "The ureteric bud gives rise to which structure?",
-      "options": [
-        "Glomerular podocytes",
-        "Collecting ducts and ureter",
-        "Proximal convoluted tubules",
-        "Loop of Henle only"
-      ],
-      "answer": 1,
-      "explain": "The ureteric bud forms the ureter, renal pelvis, major and minor calyces, and collecting ducts.",
-      "verified": false,
-      "open": {
-        "q": "Which urinary structures derive from the ureteric bud?",
-        "accept": [
-          "ureteric diverticulum",
-          "collecting-system primordium"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-003",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Renal development",
-      "q": "The metanephric mesenchyme gives rise primarily to:",
-      "options": [
-        "Ureter and collecting ducts",
-        "Bladder trigone only",
-        "Nephrons",
-        "Urachus"
-      ],
-      "answer": 2,
-      "explain": "Metanephric mesenchyme forms nephron epithelia, including Bowman's capsule and the proximal and distal tubular segments.",
-      "verified": false,
-      "open": {
-        "q": "Which embryonic tissue forms the nephron?",
-        "accept": [
-          "metanephric blastema",
-          "metanephric mesenchyme"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-004",
-      "type": "mcq",
-      "level": 1,
-      "sub": "Kidney ascent",
-      "q": "A horseshoe kidney is commonly arrested in its ascent by the:",
-      "options": [
-        "Superior mesenteric artery",
-        "Coeliac trunk",
-        "Common iliac artery",
-        "Inferior mesenteric artery"
-      ],
-      "answer": 3,
-      "explain": "Fusion of the lower poles commonly prevents normal ascent when the horseshoe kidney encounters the inferior mesenteric artery.",
-      "verified": false,
-      "open": {
-        "q": "Which artery commonly limits ascent of a horseshoe kidney?",
-        "accept": [
-          "IMA",
-          "inferior mesenteric artery"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-005",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bladder development",
-      "q": "Most of the urinary bladder epithelium develops from the:",
-      "options": [
-        "Vesical part of the urogenital sinus",
-        "Metanephric mesenchyme",
-        "Mesonephric tubules",
-        "Paramesonephric duct"
-      ],
-      "answer": 0,
-      "explain": "The vesical part of the urogenital sinus forms most of the bladder; the trigone has a different developmental contribution.",
-      "verified": false,
-      "open": {
-        "q": "Which embryonic structure forms most of the urinary bladder?",
-        "accept": [
-          "vesical urogenital sinus",
-          "vesical portion of the urogenital sinus"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-006",
-      "type": "mcq",
-      "level": 1,
-      "sub": "Urachus",
-      "q": "The urachus is the fibrous remnant of the:",
-      "options": [
-        "Vitelline duct",
-        "Allantois",
-        "Mesonephric duct",
-        "Ureteric bud"
-      ],
-      "answer": 1,
-      "explain": "The allantois connects the developing bladder region to the umbilicus; its remnant becomes the median umbilical ligament.",
-      "verified": false,
-      "open": {
-        "q": "Which embryonic structure becomes the urachus?",
-        "accept": [
-          "allantoic remnant",
-          "median umbilical ligament precursor"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-007",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Reproductive ducts",
-      "q": "The paramesonephric ducts contribute to which structures in the female?",
-      "options": [
-        "Ovaries and lower vagina",
-        "Urinary bladder and urethra",
-        "Uterine tubes, uterus and upper vagina",
-        "Labia majora and clitoris"
-      ],
-      "answer": 2,
-      "explain": "The paramesonephric ducts form the uterine tubes, uterus, cervix and upper portion of the vagina.",
-      "verified": false,
-      "open": {
-        "q": "Which female reproductive structures derive from the paramesonephric ducts?",
-        "accept": [
-          "Müllerian duct derivatives",
-          "paramesonephric duct derivatives"
-        ]
-      }
-    },
-    {
-      "id": "segu-2026-008",
-      "type": "mcq",
-      "level": 3,
-      "sub": "Clinical embryology",
-      "q": "A male infant has persistence of a Müllerian structure despite otherwise typical male external genitalia. Which embryonic signal may be deficient?",
-      "options": [
-        "Testosterone action at the androgen receptor",
-        "Dihydrotestosterone synthesis",
-        "Insulin-like growth factor signalling",
-        "Anti-Müllerian hormone action"
-      ],
-      "answer": 3,
-      "explain": "Anti-Müllerian hormone from Sertoli cells causes regression of the paramesonephric ducts; deficient hormone or receptor action can result in persistence.",
-      "verified": false,
-      "open": {
-        "q": "Which signal normally causes regression of the paramesonephric ducts in a male embryo?",
-        "accept": [
-          "AMH",
-          "Müllerian-inhibiting substance"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-009",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Intermediate mesoderm",
-      "q": "The kidneys and most of the genital system develop primarily from:",
-      "options": [
-        "Intermediate mesoderm",
-        "Surface ectoderm",
-        "Endoderm",
-        "Neural crest"
-      ],
-      "answer": 0,
-      "explain": "Intermediate mesoderm forms the nephrogenic cord and gonadal ridge, contributing to the urinary and reproductive systems.",
-      "verified": false,
-      "open": {
-        "q": "The kidneys and most of the genital system develop primarily from:",
-        "accept": [
-          "intermediate mesoderm"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-010",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Pronephros",
-      "q": "The pronephros in humans is:",
-      "options": [
-        "The definitive adult kidney",
-        "A transient, non-functional embryonic structure",
-        "The adult renal medulla",
-        "The permanent ureter"
-      ],
-      "answer": 1,
-      "explain": "The pronephros appears early in the cervical region but regresses rapidly and does not function as the definitive kidney.",
-      "verified": false,
-      "open": {
-        "q": "The pronephros in humans is:",
-        "accept": [
-          "a transient, non-functional embryonic structure"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-011",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Mesonephros",
-      "q": "The mesonephros functions temporarily during embryogenesis and contributes to parts of the:",
-      "options": [
-        "Female external genitalia",
-        "Urinary bladder trigone only",
-        "Male genital duct system",
-        "Adrenal cortex"
-      ],
-      "answer": 2,
-      "explain": "The mesonephric (Wolffian) duct and tubules contribute to male reproductive ducts under androgen influence.",
-      "verified": false,
-      "open": {
-        "q": "The mesonephros functions temporarily during embryogenesis and contributes to parts of the:",
-        "accept": [
-          "male genital duct system"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-012",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Metanephros",
-      "q": "The definitive kidney develops from interaction between the:",
-      "options": [
-        "Pronephric duct and neural tube",
-        "Allantois and cloaca only",
-        "Paramesonephric duct and surface ectoderm",
-        "Ureteric bud and metanephric mesenchyme"
-      ],
-      "answer": 3,
-      "explain": "The metanephros forms through reciprocal induction between the ureteric bud, which forms the collecting system, and metanephric mesenchyme, which forms nephrons.",
-      "verified": false,
-      "open": {
-        "q": "The definitive kidney develops from interaction between the:",
-        "accept": [
-          "ureteric bud and metanephric mesenchyme"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-013",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Ureteric bud",
-      "q": "The ureteric bud gives rise to the:",
-      "options": [
-        "Ureter, renal pelvis, calyces and collecting ducts",
-        "Glomeruli and proximal tubules",
-        "Adrenal medulla",
-        "Urinary bladder trigone only"
-      ],
-      "answer": 0,
-      "explain": "The ureteric bud branches to form the ureter, renal pelvis, major and minor calyces and collecting ducts.",
-      "verified": false,
-      "open": {
-        "q": "The ureteric bud gives rise to the:",
-        "accept": [
-          "ureter, renal pelvis, calyces and collecting ducts"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-014",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Metanephric mesenchyme",
-      "q": "The metanephric mesenchyme forms:",
-      "options": [
-        "Collecting ducts only",
-        "Nephrons from Bowman's capsule through distal tubule",
-        "Ureter and renal pelvis",
-        "Bladder epithelium"
-      ],
-      "answer": 1,
-      "explain": "Metanephric mesenchyme epithelialises to form nephron components, including Bowman's capsule and proximal and distal tubules.",
-      "verified": false,
-      "open": {
-        "q": "The metanephric mesenchyme forms:",
-        "accept": [
-          "nephrons from bowman's capsule through distal tubule"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-015",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Kidney ascent",
-      "q": "The kidneys appear to ascend from the pelvis to the lumbar region mainly because of:",
-      "options": [
-        "Active migration through the diaphragm",
-        "Movement of the liver",
-        "Differential growth of the embryo",
-        "Rotation of the gut"
-      ],
-      "answer": 2,
-      "explain": "The kidneys develop in the pelvis and reach a higher lumbar position largely through differential growth of the caudal embryo, with changes in vascular supply.",
-      "verified": false,
-      "open": {
-        "q": "The kidneys appear to ascend from the pelvis to the lumbar region mainly because of:",
-        "accept": [
-          "differential growth of the embryo"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-016",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Renal rotation",
-      "q": "During ascent, the renal hila normally rotate to face:",
-      "options": [
-        "Anteriorly",
-        "Posteriorly",
-        "Laterally",
-        "Medially"
-      ],
-      "answer": 3,
-      "explain": "The kidneys rotate so their hila, initially directed anteriorly, face medially by the end of ascent.",
-      "verified": false,
-      "open": {
-        "q": "During ascent, the renal hila normally rotate to face:",
-        "accept": [
-          "medially"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-017",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Horseshoe kidney",
-      "q": "A horseshoe kidney is usually arrested in ascent because the fused lower poles are caught beneath the:",
-      "options": [
-        "Inferior mesenteric artery",
-        "Coeliac trunk",
-        "Superior mesenteric artery",
-        "Renal artery"
-      ],
-      "answer": 0,
-      "explain": "The fused lower poles of a horseshoe kidney are commonly trapped beneath the inferior mesenteric artery, limiting normal ascent.",
-      "verified": false,
-      "open": {
-        "q": "A horseshoe kidney is usually arrested in ascent because the fused lower poles are caught beneath the:",
-        "accept": [
-          "inferior mesenteric artery"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-018",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Ectopic kidney",
-      "q": "A pelvic kidney results from:",
-      "options": [
-        "Excessive ascent into the thorax",
-        "Failure of normal ascent",
-        "Failure of ureteric bud formation",
-        "Persistence of the pronephros"
-      ],
-      "answer": 1,
-      "explain": "A pelvic kidney remains low because it fails to ascend to its usual lumbar position.",
-      "verified": false,
-      "open": {
-        "q": "A pelvic kidney results from:",
-        "accept": [
-          "failure of normal ascent"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-019",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Bladder",
-      "q": "Most of the urinary bladder epithelium develops from the:",
-      "options": [
-        "Ectoderm of the cloacal membrane",
-        "Neural crest",
-        "Endoderm of the vesical part of the urogenital sinus",
-        "Intermediate mesoderm"
-      ],
-      "answer": 2,
-      "explain": "The bladder epithelium is derived mainly from endoderm of the vesical part of the urogenital sinus, with a special contribution to the trigone from incorporated mesonephric ducts.",
-      "verified": false,
-      "open": {
-        "q": "Most of the urinary bladder epithelium develops from the:",
-        "accept": [
-          "endoderm of the vesical part of the urogenital sinus"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-020",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Urachus",
-      "q": "The urachus is the remnant of the:",
-      "options": [
-        "Vitelline duct",
-        "Mesonephric duct",
-        "Paramesonephric duct",
-        "Allantois"
-      ],
-      "answer": 3,
-      "explain": "The urachus connects the fetal bladder apex to the umbilicus and normally becomes the median umbilical ligament.",
-      "verified": false,
-      "open": {
-        "q": "The urachus is the remnant of the:",
-        "accept": [
-          "allantois"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-021",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Patent urachus",
-      "q": "A patent urachus may present after birth with:",
-      "options": [
-        "Urine discharge from the umbilicus",
-        "Faecal discharge from the umbilicus",
-        "Bile-stained vomiting",
-        "Blood in the external auditory canal"
-      ],
-      "answer": 0,
-      "explain": "Failure of urachal obliteration leaves a communication between the bladder and umbilicus, causing urine leakage at the umbilicus.",
-      "verified": false,
-      "open": {
-        "q": "A patent urachus may present after birth with:",
-        "accept": [
-          "urine discharge from the umbilicus"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-022",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Gonadal ridge",
-      "q": "The indifferent gonad develops from the:",
-      "options": [
-        "Neural tube",
-        "Genital ridge derived from intermediate mesoderm and overlying coelomic epithelium",
-        "Allantois",
-        "Paraxial mesoderm only"
-      ],
-      "answer": 1,
-      "explain": "The genital ridge forms on the medial side of the mesonephros from mesenchyme and coelomic epithelium and receives primordial germ cells.",
-      "verified": false,
-      "open": {
-        "q": "The indifferent gonad develops from the:",
-        "accept": [
-          "genital ridge derived from intermediate mesoderm and overlying coelomic epithelium"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-023",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Primordial germ cells",
-      "q": "Primordial germ cells migrate to the developing gonad from the:",
-      "options": [
-        "Neural tube",
-        "Amniotic ectoderm",
-        "Yolk-sac wall near the allantois",
-        "Liver sinusoids"
-      ],
-      "answer": 2,
-      "explain": "Primordial germ cells originate near the yolk sac and migrate through the hindgut mesentery to the genital ridges.",
-      "verified": false,
-      "open": {
-        "q": "Primordial germ cells migrate to the developing gonad from the:",
-        "accept": [
-          "yolk-sac wall near the allantois"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-024",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Müllerian ducts",
-      "q": "The paramesonephric (Müllerian) ducts form the:",
-      "options": [
-        "Epididymis and vas deferens",
-        "Seminal vesicles",
-        "Prostate gland",
-        "Uterine tubes, uterus and upper vagina"
-      ],
-      "answer": 3,
-      "explain": "The paramesonephric ducts form the uterine tubes and fuse caudally to form the uterus, cervix and upper part of the vagina.",
-      "verified": false,
-      "open": {
-        "q": "The paramesonephric (Müllerian) ducts form the:",
-        "accept": [
-          "uterine tubes, uterus and upper vagina"
-        ]
-      }
-    },
-    {
-      "id": "se-genitourinary-system-025",
-      "type": "mcq",
-      "level": 2,
-      "sub": "Wolffian ducts",
-      "q": "The mesonephric (Wolffian) ducts persist in males under the influence of:",
-      "options": [
-        "Testosterone",
-        "Oestrogen",
-        "Progesterone",
-        "Prolactin"
-      ],
-      "answer": 0,
-      "explain": "Testosterone from fetal Leydig cells maintains mesonephric ducts, which form the epididymis, vas deferens, seminal vesicles and ejaculatory ducts.",
-      "verified": false,
-      "open": {
-        "q": "The mesonephric (Wolffian) ducts persist in males under the influence of:",
-        "accept": [
-          "testosterone"
-        ]
-      }
-    }
-  ]
+ "topic": "se-genitourinary-system",
+ "questions": [
+  {
+   "id": "segu-2026-001",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Renal development",
+   "q": "The definitive kidney develops from which embryonic renal system?",
+   "options": [
+    "Metanephros",
+    "Pronephros",
+    "Mesonephros",
+    "Paramesonephric duct"
+   ],
+   "answer": 0,
+   "explain": "The metanephros forms the permanent kidney; pronephros and mesonephros are earlier transient systems.",
+   "verified": false,
+   "open": {
+    "q": "Which embryonic renal system forms the permanent kidney?",
+    "accept": [
+     "metanephric kidney",
+     "permanent renal system"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-002",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Renal development",
+   "q": "The ureteric bud gives rise to which structure?",
+   "options": [
+    "Glomerular podocytes",
+    "Collecting ducts and ureter",
+    "Proximal convoluted tubules",
+    "Loop of Henle only"
+   ],
+   "answer": 1,
+   "explain": "The ureteric bud forms the ureter, renal pelvis, major and minor calyces, and collecting ducts.",
+   "verified": false,
+   "open": {
+    "q": "Which urinary structures derive from the ureteric bud?",
+    "accept": [
+     "ureteric diverticulum",
+     "collecting-system primordium"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-003",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Renal development",
+   "q": "The metanephric mesenchyme gives rise primarily to:",
+   "options": [
+    "Ureter and collecting ducts",
+    "Bladder trigone only",
+    "Nephrons",
+    "Urachus"
+   ],
+   "answer": 2,
+   "explain": "Metanephric mesenchyme forms nephron epithelia, including Bowman's capsule and the proximal and distal tubular segments.",
+   "verified": false,
+   "open": {
+    "q": "Which embryonic tissue forms the nephron?",
+    "accept": [
+     "metanephric blastema",
+     "metanephric mesenchyme"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-004",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Kidney ascent",
+   "q": "A horseshoe kidney is commonly arrested in its ascent by the:",
+   "options": [
+    "Superior mesenteric artery",
+    "Coeliac trunk",
+    "Common iliac artery",
+    "Inferior mesenteric artery"
+   ],
+   "answer": 3,
+   "explain": "Fusion of the lower poles commonly prevents normal ascent when the horseshoe kidney encounters the inferior mesenteric artery.",
+   "verified": false,
+   "open": {
+    "q": "Which artery commonly limits ascent of a horseshoe kidney?",
+    "accept": [
+     "IMA",
+     "inferior mesenteric artery"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-005",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bladder development",
+   "q": "Most of the urinary bladder epithelium develops from the:",
+   "options": [
+    "Vesical part of the urogenital sinus",
+    "Metanephric mesenchyme",
+    "Mesonephric tubules",
+    "Paramesonephric duct"
+   ],
+   "answer": 0,
+   "explain": "The vesical part of the urogenital sinus forms most of the bladder; the trigone has a different developmental contribution.",
+   "verified": false,
+   "open": {
+    "q": "Which embryonic structure forms most of the urinary bladder?",
+    "accept": [
+     "vesical urogenital sinus",
+     "vesical portion of the urogenital sinus"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-006",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Urachus",
+   "q": "The urachus is the fibrous remnant of the:",
+   "options": [
+    "Vitelline duct",
+    "Allantois",
+    "Mesonephric duct",
+    "Ureteric bud"
+   ],
+   "answer": 1,
+   "explain": "The allantois connects the developing bladder region to the umbilicus; its remnant becomes the median umbilical ligament.",
+   "verified": false,
+   "open": {
+    "q": "Which embryonic structure becomes the urachus?",
+    "accept": [
+     "allantoic remnant",
+     "median umbilical ligament precursor"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-007",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Reproductive ducts",
+   "q": "The paramesonephric ducts contribute to which structures in the female?",
+   "options": [
+    "Ovaries and lower vagina",
+    "Urinary bladder and urethra",
+    "Uterine tubes, uterus and upper vagina",
+    "Labia majora and clitoris"
+   ],
+   "answer": 2,
+   "explain": "The paramesonephric ducts form the uterine tubes, uterus, cervix and upper portion of the vagina.",
+   "verified": false,
+   "open": {
+    "q": "Which female reproductive structures derive from the paramesonephric ducts?",
+    "accept": [
+     "Müllerian duct derivatives",
+     "paramesonephric duct derivatives"
+    ]
+   }
+  },
+  {
+   "id": "segu-2026-008",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Clinical embryology",
+   "q": "A male infant has persistence of a Müllerian structure despite otherwise typical male external genitalia. Which embryonic signal may be deficient?",
+   "options": [
+    "Testosterone action at the androgen receptor",
+    "Dihydrotestosterone synthesis",
+    "Insulin-like growth factor signalling",
+    "Anti-Müllerian hormone action"
+   ],
+   "answer": 3,
+   "explain": "Anti-Müllerian hormone from Sertoli cells causes regression of the paramesonephric ducts; deficient hormone or receptor action can result in persistence.",
+   "verified": false,
+   "open": {
+    "q": "Which signal normally causes regression of the paramesonephric ducts in a male embryo?",
+    "accept": [
+     "AMH",
+     "Müllerian-inhibiting substance"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-009",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Intermediate mesoderm",
+   "q": "The kidneys and most of the genital system develop primarily from:",
+   "options": [
+    "Intermediate mesoderm",
+    "Surface ectoderm",
+    "Endoderm",
+    "Neural crest"
+   ],
+   "answer": 0,
+   "explain": "Intermediate mesoderm forms the nephrogenic cord and gonadal ridge, contributing to the urinary and reproductive systems.",
+   "verified": false,
+   "open": {
+    "q": "The kidneys and most of the genital system develop primarily from:",
+    "accept": [
+     "intermediate mesoderm"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-010",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pronephros",
+   "q": "The pronephros in humans is:",
+   "options": [
+    "The definitive adult kidney",
+    "A transient, non-functional embryonic structure",
+    "The adult renal medulla",
+    "The permanent ureter"
+   ],
+   "answer": 1,
+   "explain": "The pronephros appears early in the cervical region but regresses rapidly and does not function as the definitive kidney.",
+   "verified": false,
+   "open": {
+    "q": "The pronephros in humans is:",
+    "accept": [
+     "a transient, non-functional embryonic structure"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-011",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Mesonephros",
+   "q": "The mesonephros functions temporarily during embryogenesis and contributes to parts of the:",
+   "options": [
+    "Female external genitalia",
+    "Urinary bladder trigone only",
+    "Male genital duct system",
+    "Adrenal cortex"
+   ],
+   "answer": 2,
+   "explain": "The mesonephric (Wolffian) duct and tubules contribute to male reproductive ducts under androgen influence.",
+   "verified": false,
+   "open": {
+    "q": "The mesonephros functions temporarily during embryogenesis and contributes to parts of the:",
+    "accept": [
+     "male genital duct system"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-012",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Metanephros",
+   "q": "The definitive kidney develops from interaction between the:",
+   "options": [
+    "Pronephric duct and neural tube",
+    "Allantois and cloaca only",
+    "Paramesonephric duct and surface ectoderm",
+    "Ureteric bud and metanephric mesenchyme"
+   ],
+   "answer": 3,
+   "explain": "The metanephros forms through reciprocal induction between the ureteric bud, which forms the collecting system, and metanephric mesenchyme, which forms nephrons.",
+   "verified": false,
+   "open": {
+    "q": "The definitive kidney develops from interaction between the:",
+    "accept": [
+     "ureteric bud and metanephric mesenchyme"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-013",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Ureteric bud",
+   "q": "The ureteric bud gives rise to the:",
+   "options": [
+    "Ureter, renal pelvis, calyces and collecting ducts",
+    "Glomeruli and proximal tubules",
+    "Adrenal medulla",
+    "Urinary bladder trigone only"
+   ],
+   "answer": 0,
+   "explain": "The ureteric bud branches to form the ureter, renal pelvis, major and minor calyces and collecting ducts.",
+   "verified": false,
+   "open": {
+    "q": "The ureteric bud gives rise to the:",
+    "accept": [
+     "ureter, renal pelvis, calyces and collecting ducts"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-014",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Metanephric mesenchyme",
+   "q": "The metanephric mesenchyme forms:",
+   "options": [
+    "Collecting ducts only",
+    "Nephrons from Bowman's capsule through distal tubule",
+    "Ureter and renal pelvis",
+    "Bladder epithelium"
+   ],
+   "answer": 1,
+   "explain": "Metanephric mesenchyme epithelialises to form nephron components, including Bowman's capsule and proximal and distal tubules.",
+   "verified": false,
+   "open": {
+    "q": "The metanephric mesenchyme forms:",
+    "accept": [
+     "nephrons from bowman's capsule through distal tubule"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-015",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Kidney ascent",
+   "q": "The kidneys appear to ascend from the pelvis to the lumbar region mainly because of:",
+   "options": [
+    "Active migration through the diaphragm",
+    "Movement of the liver",
+    "Differential growth of the embryo",
+    "Rotation of the gut"
+   ],
+   "answer": 2,
+   "explain": "The kidneys develop in the pelvis and reach a higher lumbar position largely through differential growth of the caudal embryo, with changes in vascular supply.",
+   "verified": false,
+   "open": {
+    "q": "The kidneys appear to ascend from the pelvis to the lumbar region mainly because of:",
+    "accept": [
+     "differential growth of the embryo"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-016",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Renal rotation",
+   "q": "During ascent, the renal hila normally rotate to face:",
+   "options": [
+    "Anteriorly",
+    "Posteriorly",
+    "Laterally",
+    "Medially"
+   ],
+   "answer": 3,
+   "explain": "The kidneys rotate so their hila, initially directed anteriorly, face medially by the end of ascent.",
+   "verified": false,
+   "open": {
+    "q": "During ascent, the renal hila normally rotate to face:",
+    "accept": [
+     "medially"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-017",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Horseshoe kidney",
+   "q": "A horseshoe kidney is usually arrested in ascent because the fused lower poles are caught beneath the:",
+   "options": [
+    "Inferior mesenteric artery",
+    "Coeliac trunk",
+    "Superior mesenteric artery",
+    "Renal artery"
+   ],
+   "answer": 0,
+   "explain": "The fused lower poles of a horseshoe kidney are commonly trapped beneath the inferior mesenteric artery, limiting normal ascent.",
+   "verified": false,
+   "open": {
+    "q": "A horseshoe kidney is usually arrested in ascent because the fused lower poles are caught beneath the:",
+    "accept": [
+     "inferior mesenteric artery"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-018",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Ectopic kidney",
+   "q": "A pelvic kidney results from:",
+   "options": [
+    "Excessive ascent into the thorax",
+    "Failure of normal ascent",
+    "Failure of ureteric bud formation",
+    "Persistence of the pronephros"
+   ],
+   "answer": 1,
+   "explain": "A pelvic kidney remains low because it fails to ascend to its usual lumbar position.",
+   "verified": false,
+   "open": {
+    "q": "A pelvic kidney results from:",
+    "accept": [
+     "failure of normal ascent"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-019",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bladder",
+   "q": "Most of the urinary bladder epithelium develops from the:",
+   "options": [
+    "Ectoderm of the cloacal membrane",
+    "Neural crest",
+    "Endoderm of the vesical part of the urogenital sinus",
+    "Intermediate mesoderm"
+   ],
+   "answer": 2,
+   "explain": "The bladder epithelium is derived mainly from endoderm of the vesical part of the urogenital sinus, with a special contribution to the trigone from incorporated mesonephric ducts.",
+   "verified": false,
+   "open": {
+    "q": "Most of the urinary bladder epithelium develops from the:",
+    "accept": [
+     "endoderm of the vesical part of the urogenital sinus"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-020",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Urachus",
+   "q": "The urachus is the remnant of the:",
+   "options": [
+    "Vitelline duct",
+    "Mesonephric duct",
+    "Paramesonephric duct",
+    "Allantois"
+   ],
+   "answer": 3,
+   "explain": "The urachus connects the fetal bladder apex to the umbilicus and normally becomes the median umbilical ligament.",
+   "verified": false,
+   "open": {
+    "q": "The urachus is the remnant of the:",
+    "accept": [
+     "allantois"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-021",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Patent urachus",
+   "q": "A patent urachus may present after birth with:",
+   "options": [
+    "Urine discharge from the umbilicus",
+    "Faecal discharge from the umbilicus",
+    "Bile-stained vomiting",
+    "Blood in the external auditory canal"
+   ],
+   "answer": 0,
+   "explain": "Failure of urachal obliteration leaves a communication between the bladder and umbilicus, causing urine leakage at the umbilicus.",
+   "verified": false,
+   "open": {
+    "q": "A patent urachus may present after birth with:",
+    "accept": [
+     "urine discharge from the umbilicus"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-022",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Gonadal ridge",
+   "q": "The indifferent gonad develops from the:",
+   "options": [
+    "Neural tube",
+    "Genital ridge derived from intermediate mesoderm and overlying coelomic epithelium",
+    "Allantois",
+    "Paraxial mesoderm only"
+   ],
+   "answer": 1,
+   "explain": "The genital ridge forms on the medial side of the mesonephros from mesenchyme and coelomic epithelium and receives primordial germ cells.",
+   "verified": false,
+   "open": {
+    "q": "The indifferent gonad develops from the:",
+    "accept": [
+     "genital ridge derived from intermediate mesoderm and overlying coelomic epithelium"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-023",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Primordial germ cells",
+   "q": "Primordial germ cells migrate to the developing gonad from the:",
+   "options": [
+    "Neural tube",
+    "Amniotic ectoderm",
+    "Yolk-sac wall near the allantois",
+    "Liver sinusoids"
+   ],
+   "answer": 2,
+   "explain": "Primordial germ cells originate near the yolk sac and migrate through the hindgut mesentery to the genital ridges.",
+   "verified": false,
+   "open": {
+    "q": "Primordial germ cells migrate to the developing gonad from the:",
+    "accept": [
+     "yolk-sac wall near the allantois"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-024",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Müllerian ducts",
+   "q": "The paramesonephric (Müllerian) ducts form the:",
+   "options": [
+    "Epididymis and vas deferens",
+    "Seminal vesicles",
+    "Prostate gland",
+    "Uterine tubes, uterus and upper vagina"
+   ],
+   "answer": 3,
+   "explain": "The paramesonephric ducts form the uterine tubes and fuse caudally to form the uterus, cervix and upper part of the vagina.",
+   "verified": false,
+   "open": {
+    "q": "The paramesonephric (Müllerian) ducts form the:",
+    "accept": [
+     "uterine tubes, uterus and upper vagina"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-025",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Wolffian ducts",
+   "q": "The mesonephric (Wolffian) ducts persist in males under the influence of:",
+   "options": [
+    "Testosterone",
+    "Oestrogen",
+    "Progesterone",
+    "Prolactin"
+   ],
+   "answer": 0,
+   "explain": "Testosterone from fetal Leydig cells maintains mesonephric ducts, which form the epididymis, vas deferens, seminal vesicles and ejaculatory ducts.",
+   "verified": false,
+   "open": {
+    "q": "The mesonephric (Wolffian) ducts persist in males under the influence of:",
+    "accept": [
+     "testosterone"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-026",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Renal development",
+   "q": "Which sequence correctly lists the three successive embryonic kidney systems from cranial to caudal?",
+   "options": [
+    "Pronephros, mesonephros, metanephros",
+    "Mesonephros, pronephros, metanephros",
+    "Metanephros, mesonephros, pronephros",
+    "Pronephros, metanephros, mesonephros"
+   ],
+   "answer": 0,
+   "explain": "The nephrogenic cord gives rise to three overlapping renal systems in a cranial-to-caudal sequence: pronephros, mesonephros and metanephros. The metanephros forms the permanent kidneys.",
+   "verified": false,
+   "open": {
+    "q": "Name the three successive embryonic kidney systems in cranial-to-caudal order.",
+    "accept": [
+     "pronephros, mesonephros, metanephros"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-027",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pronephros",
+   "q": "The pronephric system in the human embryo is best described as:",
+   "options": [
+    "The permanent source of the collecting ducts",
+    "A rudimentary, nonfunctional system that regresses",
+    "A functional fetal kidney that persists until birth",
+    "The origin of the renal corpuscles of the adult kidney"
+   ],
+   "answer": 1,
+   "explain": "The pronephros appears in the cervical region early in the fourth week as rudimentary nephrotomes. It is nonfunctional and regresses by the end of the fourth week.",
+   "verified": false,
+   "open": {
+    "q": "Is the human pronephros functional?",
+    "accept": [
+     "no",
+     "nonfunctional"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-028",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Pronephros",
+   "q": "What happens to the pronephric duct after the pronephric tubules regress?",
+   "options": [
+    "It forms the ureteric bud directly from the cloaca",
+    "It becomes the definitive ureter",
+    "It is annexed by the mesonephros and becomes the mesonephric duct",
+    "It degenerates completely with the pronephric tubules"
+   ],
+   "answer": 2,
+   "explain": "Although the pronephric tubules regress, the pronephric duct persists and is taken over by the mesonephros, becoming the mesonephric (Wolffian) duct.",
+   "verified": false,
+   "open": {
+    "q": "What does the persistent pronephric duct become?",
+    "accept": [
+     "mesonephric duct",
+     "wolffian duct"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-029",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Mesonephros",
+   "q": "The mesonephric tubules initially develop into S-shaped structures whose medial ends are associated with:",
+   "options": [
+    "Collecting ducts and minor calyces",
+    "The renal pelvis and ureter",
+    "The urinary bladder trigone",
+    "Glomerular capillary tufts and Bowman’s capsules"
+   ],
+   "answer": 3,
+   "explain": "Mesonephric tubules form S-shaped loops. Their medial extremities acquire glomerular capillary tufts and form Bowman’s capsules, together constituting renal corpuscles.",
+   "verified": false,
+   "open": {
+    "q": "What two structures together form a mesonephric renal corpuscle?",
+    "accept": [
+     "glomerulus and bowman's capsule",
+     "glomerulus and Bowman’s capsule"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-030",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Mesonephros",
+   "q": "Which adult male structure is derived from persistent caudal mesonephric tubules?",
+   "options": [
+    "Ductus deferens",
+    "Efferent ductules of the testis",
+    "Seminal gland",
+    "Ejaculatory duct"
+   ],
+   "answer": 1,
+   "explain": "A few caudal mesonephric tubules persist in males and form the efferent ductules (vasa efferentia) of the testes and the paradidymis. The ductus deferens, seminal gland and ejaculatory duct arise from the mesonephric duct.",
+   "verified": false,
+   "open": {
+    "q": "Which testicular ducts develop from persistent mesonephric tubules?",
+    "accept": [
+     "efferent ductules",
+     "vasa efferentia"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-031",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Mesonephros",
+   "q": "In the female, remnants of the mesonephric tubules may persist as the:",
+   "options": [
+    "Uterine tubes and uterus",
+    "Round ligament and ovarian ligament",
+    "Epoophoron and paroophoron",
+    "Greater vestibular glands"
+   ],
+   "answer": 2,
+   "explain": "The lecture identifies the epoophoron and paroophoron as female remnants of mesonephric tubules. These should be distinguished from derivatives of the paramesonephric ducts.",
+   "verified": false,
+   "open": {
+    "q": "Name the two female remnants of mesonephric tubules.",
+    "accept": [
+     "epoophoron and paroophoron"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-032",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Metanephros",
+   "q": "The metanephros begins to develop during which week of intrauterine life?",
+   "options": [
+    "Fourth week",
+    "Seventh week",
+    "Twelfth week",
+    "Fifth week"
+   ],
+   "answer": 3,
+   "explain": "The metanephros, which forms the permanent kidney, begins to develop in the fifth week from sacral-region intermediate mesoderm.",
+   "verified": false,
+   "open": {
+    "q": "During which week does development of the metanephros begin?",
+    "accept": [
+     "fifth week",
+     "week 5"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-033",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Metanephros",
+   "q": "The permanent kidney develops from the interaction of which two embryonic components?",
+   "options": [
+    "Ureteric bud and metanephrogenic blastema",
+    "Mesonephric duct and pronephric tubules",
+    "Urogenital sinus and cloacal membrane",
+    "Genital ridge and paramesonephric duct"
+   ],
+   "answer": 0,
+   "explain": "The ureteric bud forms the collecting system, while the metanephrogenic blastema forms the excretory system. Their reciprocal induction is required for permanent kidney development.",
+   "verified": false,
+   "open": {
+    "q": "Which two primordia interact to form the permanent kidney?",
+    "accept": [
+     "ureteric bud and metanephrogenic blastema",
+     "ureteric bud and metanephric blastema"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-034",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Ureteric bud",
+   "q": "The ureteric bud arises as an outgrowth of the:",
+   "options": [
+    "Pronephric tubule in the cervical region",
+    "Metanephric blastema near the sacrum",
+    "Mesonephric duct near its entry into the cloaca",
+    "Urogenital sinus at the bladder apex"
+   ],
+   "answer": 2,
+   "explain": "The ureteric bud is a diverticulum from the mesonephric duct close to its entrance into the cloaca. It grows cranially and penetrates the metanephric tissue.",
+   "verified": false,
+   "open": {
+    "q": "From which duct does the ureteric bud arise?",
+    "accept": [
+     "mesonephric duct",
+     "wolffian duct"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-035",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Ureteric bud",
+   "q": "Which sequence correctly lists structures derived from the ureteric bud?",
+   "options": [
+    "Bowman’s capsule, glomerulus, proximal tubule and loop of Henle",
+    "Renal corpuscle, distal tubule, urethra and bladder trigone",
+    "Ureter, glomerulus, renal corpuscle and collecting tubule",
+    "Ureter, renal pelvis, major and minor calyces, collecting ducts"
+   ],
+   "answer": 3,
+   "explain": "The ureteric bud forms the collecting system: its stalk becomes the ureter, its expanded proximal part forms the renal pelvis, and its branches form calyces and collecting ducts/tubules.",
+   "verified": false,
+   "open": {
+    "q": "Which part of the developing kidney forms the collecting system?",
+    "accept": [
+     "ureteric bud"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-036",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Ureteric bud",
+   "q": "The first four generations of ureteric-bud branches enlarge and coalesce to form the:",
+   "options": [
+    "Major calyces",
+    "Minor calyces",
+    "Renal pyramids",
+    "Bowman’s capsules"
+   ],
+   "answer": 0,
+   "explain": "According to the developmental sequence presented, the first four generations enlarge and become confluent to form major calyces. The next four generations contribute to the minor calyces.",
+   "verified": false,
+   "open": {
+    "q": "Which calyces are formed by enlargement and coalescence of the first four ureteric-bud generations?",
+    "accept": [
+     "major calyces"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-037",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Ureteric bud",
+   "q": "The collecting ducts that converge on a minor calyx contribute to the formation of the:",
+   "options": [
+    "Renal corpuscles",
+    "Renal pyramids",
+    "Renal capsule",
+    "Renal columns only"
+   ],
+   "answer": 1,
+   "explain": "Later generations of collecting tubules elongate and converge on a minor calyx. Their arrangement forms the pyramidal pattern of the renal medulla.",
+   "verified": false,
+   "open": {
+    "q": "What renal structures are formed by collecting ducts converging on a minor calyx?",
+    "accept": [
+     "renal pyramids"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-038",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Metanephric blastema",
+   "q": "When metanephric mesenchymal cells surround the end of a collecting tubule, they form a:",
+   "options": [
+    "Pronephric nephrotome",
+    "Mesonephric vesicle",
+    "Ureteric stalk",
+    "Metanephric cap"
+   ],
+   "answer": 3,
+   "explain": "The metanephric blastema condenses around the ends of collecting tubules to form metanephric caps. The collecting-tubule epithelium then induces these cells to form renal vesicles.",
+   "verified": false,
+   "open": {
+    "q": "What is the condensed cap of metanephric mesenchyme around a collecting-tubule end called?",
+    "accept": [
+     "metanephric cap"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-039",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Nephron development",
+   "q": "The first epithelial structure formed from an induced metanephric cap is the:",
+   "options": [
+    "Renal vesicle",
+    "Glomerulus",
+    "Bowman’s capsule",
+    "Collecting duct"
+   ],
+   "answer": 0,
+   "explain": "Inductive signals from the collecting-tubule epithelium cause cells in the metanephric cap to form renal vesicles. These elongate and develop into S-shaped primitive renal tubules.",
+   "verified": false,
+   "open": {
+    "q": "Which early epithelial structure develops from the induced metanephric cap?",
+    "accept": [
+     "renal vesicle",
+     "metanephric vesicle"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-040",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Nephron development",
+   "q": "Which sequence correctly describes early nephron morphogenesis?",
+   "options": [
+    "Renal vesicle, ureteric bud, mesonephric duct, mature nephron",
+    "Metanephric cap, renal vesicle, S-shaped tubule, mature nephron",
+    "S-shaped tubule, metanephric cap, renal pelvis, nephron",
+    "Collecting duct, glomerulus, pronephros, renal vesicle"
+   ],
+   "answer": 1,
+   "explain": "Metanephric mesenchyme condenses as a cap, forms a renal vesicle under induction, and elongates into an S-shaped tubule. Further differentiation produces the nephron segments and renal corpuscle.",
+   "verified": false,
+   "open": {
+    "q": "What structure follows the renal vesicle during early nephron development?",
+    "accept": [
+     "s-shaped tubule",
+     "s-shaped renal tubule"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-041",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Nephron development",
+   "q": "The glomerular capillaries become enclosed by the developing:",
+   "options": [
+    "Proximal convoluted tubule",
+    "Loop of Henle",
+    "Bowman’s capsule",
+    "Collecting duct"
+   ],
+   "answer": 2,
+   "explain": "The proximal end of the developing metanephric tubule forms Bowman’s capsule, which is invaginated by capillaries that differentiate into the glomerulus.",
+   "verified": false,
+   "open": {
+    "q": "Which nephron structure encloses the glomerular capillaries?",
+    "accept": [
+     "bowman's capsule",
+     "Bowman’s capsule"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-042",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Nephron development",
+   "q": "Which structure is derived from the metanephric blastema rather than the ureteric bud?",
+   "options": [
+    "Loop of Henle",
+    "Collecting duct",
+    "Minor calyx",
+    "Renal pelvis"
+   ],
+   "answer": 0,
+   "explain": "The metanephric blastema forms the excretory part of the kidney, including the nephron: Bowman’s capsule, proximal and distal convoluted tubules, and loop of Henle. The ureteric bud forms the collecting system.",
+   "verified": false,
+   "open": {
+    "q": "Which nephron segment develops from the metanephric blastema?",
+    "accept": [
+     "loop of henle",
+     "loop of Henle"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-043",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Nephron development",
+   "q": "A developing distal convoluted tubule must establish a connection with which structure to create a continuous urinary passage?",
+   "options": [
+    "Mesonephric duct",
+    "Arched collecting tubule",
+    "Ureteric stalk",
+    "Primitive urogenital sinus"
+   ],
+   "answer": 1,
+   "explain": "The distal end of the nephron tubule establishes an open connection with an arched collecting tubule. This creates continuity between the nephron and the collecting system.",
+   "verified": false,
+   "open": {
+    "q": "Which collecting structure joins the distal end of a developing nephron?",
+    "accept": [
+     "arched collecting tubule",
+     "collecting tubule"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-044",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Nephron development",
+   "q": "Which process converts metanephric mesenchymal cells into the epithelial lining of much of the nephron?",
+   "options": [
+    "Epithelial-to-mesenchymal transition",
+    "Neural crest migration",
+    "Mesenchymal-to-epithelial transition",
+    "Apoptotic cavitation"
+   ],
+   "answer": 2,
+   "explain": "Cells of the metanephric cap undergo mesenchymal-to-epithelial transition as they form renal vesicles and nephron tubules.",
+   "verified": false,
+   "open": {
+    "q": "What cellular transition produces nephron epithelium from metanephric mesenchyme?",
+    "accept": [
+     "mesenchymal-to-epithelial transition",
+     "MET"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-045",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Molecular regulation of kidney development",
+   "q": "Which transcription factor makes metanephric mesenchyme competent to respond to induction by the ureteric bud?",
+   "options": [
+    "PAX2",
+    "RET",
+    "MET",
+    "WT1"
+   ],
+   "answer": 3,
+   "explain": "WT1 is expressed in the metanephric mesenchyme and makes it competent to respond to ureteric-bud induction. It also regulates production of GDNF and HGF by the mesenchyme.",
+   "verified": false,
+   "open": {
+    "q": "Which transcription factor confers inductive competence on metanephric mesenchyme?",
+    "accept": [
+     "WT1",
+     "wilms tumor 1",
+     "wilms' tumor 1"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-046",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Molecular regulation of kidney development",
+   "q": "Glial cell line-derived neurotrophic factor (GDNF) produced by metanephric mesenchyme stimulates ureteric-bud growth through which receptor?",
+   "options": [
+    "MET",
+    "RET",
+    "PAX2",
+    "WT1"
+   ],
+   "answer": 1,
+   "explain": "GDNF signals through the RET receptor tyrosine kinase expressed by ureteric-bud epithelium. HGF acts through MET.",
+   "verified": false,
+   "open": {
+    "q": "Which receptor mediates GDNF signalling in the ureteric bud?",
+    "accept": [
+     "RET"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-047",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Molecular regulation of kidney development",
+   "q": "Which signalling molecule promotes condensation of metanephric mesenchyme before tubule formation?",
+   "options": [
+    "WNT4",
+    "GDNF",
+    "PAX2",
+    "HGF"
+   ],
+   "answer": 2,
+   "explain": "The lecture describes WNT9B and WNT6 signalling from the ureteric bud as upregulating PAX2 and NT4 in the metanephric mesenchyme. PAX2 promotes mesenchymal condensation, while WNT4 promotes epithelialisation.",
+   "verified": false,
+   "open": {
+    "q": "Which transcription factor promotes condensation of metanephric mesenchyme?",
+    "accept": [
+     "PAX2"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-048",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Molecular regulation of kidney development",
+   "q": "Which signalling molecule is specifically associated with epithelialisation of condensed metanephric mesenchyme and renal-tubule formation?",
+   "options": [
+    "GDNF",
+    "RET",
+    "HGF",
+    "WNT4"
+   ],
+   "answer": 3,
+   "explain": "WNT4 causes condensed metanephric mesenchyme to epithelialise and form tubules. WNT9B and WNT6 act upstream in the signalling sequence described.",
+   "verified": false,
+   "open": {
+    "q": "Which WNT signal promotes epithelialisation of condensed metanephric mesenchyme?",
+    "accept": [
+     "WNT4"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-049",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Kidney function",
+   "q": "At approximately what stage does the metanephric kidney begin to function and produce urine?",
+   "options": [
+    "Around the 12th week",
+    "At the end of the fourth week",
+    "At the beginning of the fifth week",
+    "Only after birth"
+   ],
+   "answer": 0,
+   "explain": "The permanent kidney begins functioning close to the twelfth week. Fetal urine contributes to amniotic fluid, while the placenta performs the principal waste-excretory role for the fetus.",
+   "verified": false,
+   "open": {
+    "q": "Around which week does the definitive kidney begin to function?",
+    "accept": [
+     "12th week",
+     "week 12",
+     "twelfth week"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-050",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Kidney function",
+   "q": "Which statement best describes the role of the fetal kidneys in waste elimination?",
+   "options": [
+    "They perform all fetal waste excretion independently of the placenta",
+    "They produce urine, but the placenta serves as the principal route for fetal waste excretion",
+    "They remain nonfunctional until after delivery",
+    "They remove waste only through the amniotic fluid after it is swallowed"
+   ],
+   "answer": 1,
+   "explain": "Fetal kidneys produce urine that enters the amniotic fluid. However, the lecture emphasises that the placenta serves the fetal waste-excretory function; renal functional maturation and filtration increase after birth.",
+   "verified": false,
+   "open": {
+    "q": "Which organ performs the principal waste-excretory function for the fetus?",
+    "accept": [
+     "placenta"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-051",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Nephron development",
+   "q": "When is nephron formation normally completed?",
+   "options": [
+    "By the end of the fourth week",
+    "At the end of the twelfth week",
+    "By birth",
+    "During the first year after birth"
+   ],
+   "answer": 2,
+   "explain": "Nephrons continue to form during fetal life and formation is normally complete at birth. The lecture notes an exception in premature infants; new nephrons are not normally formed after birth.",
+   "verified": false,
+   "open": {
+    "q": "When is nephron formation normally complete?",
+    "accept": [
+     "birth",
+     "by birth"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-052",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Kidney ascent",
+   "q": "The apparent ascent of the permanent kidneys from the pelvis to the abdomen is mainly due to:",
+   "options": [
+    "Active migration of the kidneys through the diaphragm",
+    "Shortening of the ureters",
+    "Growth of the suprarenal glands pulling the kidneys cranially",
+    "Differential growth of the posterior abdominal wall"
+   ],
+   "answer": 3,
+   "explain": "The kidneys initially lie near each other in the pelvis. Differential growth of the posterior abdominal wall causes the caudal embryo to grow away from them, making their position progressively more cranial.",
+   "verified": false,
+   "open": {
+    "q": "What growth process accounts primarily for the apparent ascent of the kidneys?",
+    "accept": [
+     "differential growth of the posterior abdominal wall",
+     "differential growth"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-053",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Kidney ascent",
+   "q": "During normal ascent, the renal hilum changes orientation from facing anteriorly to facing:",
+   "options": [
+    "Anteromedially",
+    "Directly posteriorly",
+    "Laterally",
+    "Inferiorly"
+   ],
+   "answer": 0,
+   "explain": "The fetal kidneys initially have anteriorly directed hila. During ascent they rotate so that the hila become anteromedially oriented.",
+   "verified": false,
+   "open": {
+    "q": "In which direction do the renal hila normally face after ascent and rotation?",
+    "accept": [
+     "anteromedially",
+     "anteromedial"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-054",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Renal blood supply",
+   "q": "The definitive renal arteries usually arise from the abdominal aorta after the kidneys have:",
+   "options": [
+    "Started forming in the cervical region",
+    "Ascended to their higher abdominal positions",
+    "Fused at their inferior poles",
+    "Entered the lesser pelvis"
+   ],
+   "answer": 1,
+   "explain": "During ascent, the kidneys receive successive arterial branches from progressively higher levels. The most cranial branches from the abdominal aorta persist as the definitive renal arteries; lower vessels usually regress.",
+   "verified": false,
+   "open": {
+    "q": "From which major vessel do the definitive renal arteries usually arise?",
+    "accept": [
+     "abdominal aorta"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-055",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bladder development",
+   "q": "The vesical part of the urogenital sinus forms:",
+   "options": [
+    "The entire female urethra",
+    "The penile urethra",
+    "Most of the urinary bladder",
+    "The rectum"
+   ],
+   "answer": 2,
+   "explain": "The vesical part is the large upper part of the urogenital sinus and forms most of the urinary bladder. It is initially continuous with the allantois at the apex.",
+   "verified": false,
+   "open": {
+    "q": "Which part of the urogenital sinus forms most of the urinary bladder?",
+    "accept": [
+     "vesical part",
+     "vesical portion"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-056",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Bladder development",
+   "q": "The connective tissue and smooth muscle coats of the urinary bladder are derived from:",
+   "options": [
+    "Endoderm of the urogenital sinus",
+    "Surface ectoderm",
+    "Intermediate mesoderm of the nephrogenic cord",
+    "Splanchnic mesenchyme"
+   ],
+   "answer": 3,
+   "explain": "The bladder epithelium is predominantly derived from urogenital-sinus endoderm, whereas its connective tissue and muscular layers develop from surrounding intraembryonic splanchnic mesenchyme.",
+   "verified": false,
+   "open": {
+    "q": "What is the embryonic origin of the smooth muscle of the urinary bladder?",
+    "accept": [
+     "splanchnic mesenchyme",
+     "splanchnic mesoderm"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-057",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Bladder development",
+   "q": "The trigone of the urinary bladder is associated embryologically with incorporation of the:",
+   "options": [
+    "Distal parts of the mesonephric ducts",
+    "Ureteric buds into the metanephric blastema",
+    "Allantois into the bladder apex",
+    "Pronephric ducts into the cloaca"
+   ],
+   "answer": 0,
+   "explain": "As the bladder enlarges, the distal mesonephric ducts are incorporated into its dorsal wall and contribute to the connective tissue of the trigone. The ureters later acquire separate openings.",
+   "verified": false,
+   "open": {
+    "q": "Which embryonic ducts are incorporated into the dorsal wall of the developing bladder to contribute to the trigone?",
+    "accept": [
+     "mesonephric ducts",
+     "wolffian ducts"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-058",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Urogenital sinus",
+   "q": "The urorectal septum divides the cloaca into the:",
+   "options": [
+    "Ventral rectum and dorsal urinary bladder",
+    "Ventral urogenital sinus and dorsal anorectal canal",
+    "Right and left urogenital sinuses",
+    "Primitive urethra and metanephric ducts"
+   ],
+   "answer": 1,
+   "explain": "During weeks four to seven, the urorectal septum partitions the cloaca into a ventral urogenital sinus and a dorsal anorectal region. Its tip contributes to the perineal body.",
+   "verified": false,
+   "open": {
+    "q": "Which two compartments are formed when the urorectal septum divides the cloaca?",
+    "accept": [
+     "urogenital sinus and anorectal canal",
+     "ventral urogenital sinus and dorsal anorectal canal"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-059",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Urachus",
+   "q": "The fibrous remnant extending from the apex of the urinary bladder to the umbilicus is the:",
+   "options": [
+    "Medial umbilical ligament",
+    "Lateral umbilical ligament",
+    "Median umbilical ligament",
+    "Round ligament of the liver"
+   ],
+   "answer": 2,
+   "explain": "The allantois becomes obliterated and forms the urachus, which is represented in the adult by the median umbilical ligament extending from the bladder apex to the umbilicus.",
+   "verified": false,
+   "open": {
+    "q": "What adult ligament represents the obliterated urachus?",
+    "accept": [
+     "median umbilical ligament"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-060",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Urethral development",
+   "q": "The epithelium of the entire female urethra is derived from the:",
+   "options": [
+    "Surface ectoderm of the genital tubercle",
+    "Intermediate mesoderm of the nephrogenic cord",
+    "Mesonephric duct",
+    "Endoderm of the pelvic part of the urogenital sinus"
+   ],
+   "answer": 3,
+   "explain": "The pelvic part of the urogenital sinus forms the epithelium of the entire female urethra. In males, it contributes to the prostatic and membranous urethra.",
+   "verified": false,
+   "open": {
+    "q": "What is the embryonic origin of the epithelial lining of the female urethra?",
+    "accept": [
+     "endoderm of the pelvic part of the urogenital sinus",
+     "urogenital sinus endoderm"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-061",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Urethral development",
+   "q": "The epithelium of the terminal part of the male urethra within the glans penis is derived from:",
+   "options": [
+    "Surface ectoderm",
+    "Endoderm of the pelvic urogenital sinus",
+    "Mesonephric duct epithelium",
+    "Metanephric mesenchyme"
+   ],
+   "answer": 0,
+   "explain": "Most of the male urethral epithelium is derived from endoderm of the urogenital sinus, but the terminal part within the glans is derived from surface ectoderm, which grows inward and canalises.",
+   "verified": false,
+   "open": {
+    "q": "Which germ layer forms the terminal urethral epithelium within the glans penis?",
+    "accept": [
+     "surface ectoderm",
+     "ectoderm"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-062",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Urethral development",
+   "q": "The connective tissue and smooth muscle of the urethra in both sexes develop from:",
+   "options": [
+    "Urogenital-sinus endoderm",
+    "Splanchnic mesenchyme",
+    "Surface ectoderm",
+    "Neural crest cells"
+   ],
+   "answer": 1,
+   "explain": "The urethral epithelium is endodermal in most regions, but its connective tissue and smooth muscle develop from surrounding splanchnic mesenchyme in both sexes.",
+   "verified": false,
+   "open": {
+    "q": "What embryonic tissue forms the connective tissue and smooth muscle of the urethra?",
+    "accept": [
+     "splanchnic mesenchyme",
+     "splanchnic mesoderm"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-063",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Congenital anomalies",
+   "q": "Bilateral renal agenesis causes severe oligohydramnios primarily because:",
+   "options": [
+    "The placenta stops producing amniotic fluid",
+    "The fetal lungs produce excess fluid",
+    "Fetal urine is absent or markedly reduced",
+    "The ureters empty directly into the amniotic cavity"
+   ],
+   "answer": 2,
+   "explain": "The fetal kidneys normally contribute urine to the amniotic fluid. Bilateral renal agenesis markedly reduces this contribution, causing oligohydramnios; associated pulmonary hypoplasia makes the condition incompatible with postnatal life.",
+   "verified": false,
+   "open": {
+    "q": "Why does bilateral renal agenesis cause oligohydramnios?",
+    "accept": [
+     "absence of fetal urine",
+     "markedly reduced fetal urine production"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-064",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Congenital anomalies",
+   "q": "A newborn has a kidney located in the pelvis with vessels arising from nearby iliac arteries. Which developmental event most likely failed?",
+   "options": [
+    "Formation of the metanephric blastema",
+    "Fusion of the ureteric bud with the mesonephric duct",
+    "Division of the cloaca",
+    "Ascent of the kidney"
+   ],
+   "answer": 3,
+   "explain": "An ectopic pelvic kidney results from failure of normal ascent. Its blood supply commonly comes from vessels near its abnormal position, including iliac arteries or the abdominal aorta.",
+   "verified": false,
+   "open": {
+    "q": "What developmental event is responsible for a pelvic ectopic kidney?",
+    "accept": [
+     "failure of ascent",
+     "failure of kidney ascent"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-065",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Congenital anomalies",
+   "q": "A horseshoe kidney is usually prevented from ascending normally by the:",
+   "options": [
+    "Inferior mesenteric artery",
+    "Superior mesenteric artery",
+    "Common iliac artery",
+    "Median sacral artery"
+   ],
+   "answer": 0,
+   "explain": "Fusion of the inferior poles produces a U-shaped kidney. Its ascent is commonly arrested when the isthmus encounters the root of the inferior mesenteric artery.",
+   "verified": false,
+   "open": {
+    "q": "Which artery commonly arrests the ascent of a horseshoe kidney?",
+    "accept": [
+     "inferior mesenteric artery"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-066",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Congenital anomalies",
+   "q": "A duplicated renal pelvis and bifid ureter are most commonly caused by:",
+   "options": [
+    "Abnormal division of the ureteric bud",
+    "Failure of the metanephric blastema to form",
+    "Persistence of the pronephric tubules",
+    "Failure of the urorectal septum to develop"
+   ],
+   "explain": "Abnormal division of the ureteric bud can produce duplication of the renal pelvis and ureter. Incomplete division may produce a bifid ureter; complete division can produce separate ureters.",
+   "verified": false,
+   "open": {
+    "q": "What developmental abnormality commonly causes duplication of the renal pelvis and ureter?",
+    "accept": [
+     "abnormal division of the ureteric bud",
+     "premature division of the ureteric bud"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-067",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Congenital anomalies",
+   "q": "A female infant has continuous urinary dribbling despite normal voluntary micturition. Imaging shows a ureter opening into the vestibule. Which anomaly is present?",
+   "options": [
+    "Ectopic ureter",
+    "Patent urachus",
+    "Urachal sinus",
+    "Renal agenesis"
+   ],
+   "explain": "An ectopic ureter may bypass the bladder and open into the urethra, vagina or vestibule in females. Urine passing through it does not enter the bladder, producing continuous dribbling.",
+   "verified": false,
+   "open": {
+    "q": "What congenital anomaly may cause continuous urinary leakage from an ectopic ureter opening into the vestibule?",
+    "accept": [
+     "ectopic ureter"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-068",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Congenital anomalies",
+   "q": "A newborn passes urine through the umbilicus. Which persistent embryonic structure is the likely cause?",
+   "options": [
+    "Patent urachus",
+    "Urachal cyst",
+    "Urachal sinus opening only into the bladder",
+    "Ectopic ureter"
+   ],
+   "explain": "A patent urachus results when the entire urachal lumen remains open, maintaining a communication between the bladder and umbilicus. Urine can therefore escape through the umbilical opening.",
+   "verified": false,
+   "open": {
+    "q": "What is the name of the anomaly in which the entire urachus remains patent?",
+    "accept": [
+     "patent urachus",
+     "urachal fistula"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-069",
+   "type": "mcq",
+   "level": 3,
+   "sub": "Congenital anomalies",
+   "q": "A boy has a urethral opening on the ventral surface of the penis because the urethral folds failed to fuse completely. What is the diagnosis?",
+   "options": [
+    "Hypospadias",
+    "Epispadias",
+    "Bladder exstrophy",
+    "Urachal fistula"
+   ],
+   "explain": "Hypospadias is an abnormal ventral opening of the urethral meatus and results from incomplete fusion of the urethral folds. Epispadias describes a dorsal meatus.",
+   "verified": false,
+   "open": {
+    "q": "Which congenital anomaly results from incomplete fusion of the urethral folds and produces a ventral urethral opening?",
+    "accept": [
+     "hypospadias"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-070",
+   "type": "mcq",
+   "level": 1,
+   "sub": "Congenital anomalies",
+   "q": "A congenital urethral opening is located on the dorsal surface of the penis. Which anomaly does this describe?",
+   "options": [
+    "Epispadias",
+    "Hypospadias",
+    "Urethral duplication",
+    "Patent urachus"
+   ],
+   "explain": "Epispadias is characterised by a urethral meatus on the dorsal surface of the penis. It is distinct from hypospadias, in which the opening is ventral.",
+   "verified": false,
+   "open": {
+    "q": "What is the term for a urethral meatus located on the dorsal surface of the penis?",
+    "accept": [
+     "epispadias"
+    ]
+   }
+  },
+  {
+   "id": "se-genitourinary-system-071",
+   "type": "mcq",
+   "level": 2,
+   "sub": "Congenital anomalies",
+   "q": "A newborn has an exposed bladder mucosa through a defect in the lower anterior abdominal wall. The underlying developmental problem is most closely associated with:",
+   "options": [
+    "Failure of mesoderm to migrate into the inferior anterior abdominal wall",
+    "Failure of the ureteric bud to branch",
+    "Persistence of the mesonephric tubules",
+    "Failure of the septum primum to form"
+   ],
+   "explain": "Bladder exstrophy is associated with deficient mesodermal migration into the lower anterior abdominal wall, resulting in deficient musculature and connective tissue over the bladder and exposure of its mucosa.",
+   "verified": false,
+   "open": {
+    "q": "What embryological migration failure is associated with bladder exstrophy?",
+    "accept": [
+     "failure of mesoderm to migrate into the inferior anterior abdominal wall",
+     "defective mesodermal migration"
+    ]
+   }
+  }
+ ]
 }
