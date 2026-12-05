@@ -122,7 +122,8 @@
   }
   function start() {
     var cfg = E.config, pool = selectedPool(cfg);
-    if (!pool.length || (cfg.customCount && (!Number.isInteger(Number(cfg.count)) || Number(cfg.count) < 1 || Number(cfg.count) > pool.length))) return;
+    var requested = cfg.count === "all" ? pool.length : Number(cfg.count);
+    if (!pool.length || !Number.isInteger(requested) || requested < 1 || requested > pool.length || (cfg.customCount && !Number.isInteger(Number(cfg.count)))) return;
     var qs = makePaper(pool, cfg.count, cfg.distribution, cfg.questionType);
     if (!qs.length) return;
     var duration = qs.reduce(function (sum, q) { return sum + (isTF(q) ? q.items.length : 1) * cfg.seconds * 1000; }, 0);
@@ -223,13 +224,13 @@
   }
   function configView() {
     var cfg = E.config, subjects = DX.curriculum.subjects, pool = selectedPool(cfg), max = pool.length;
-    var countOptions = [5, 10, 20, 30, 40, 60].filter(function (n) { return n <= max; }).map(function (n) {
-      return '<option value="' + n + '"' + (String(cfg.count) === String(n) ? ' selected' : '') + '>' + n + ' questions / stems</option>';
+    var countOptions = [5, 10, 20, 30, 40, 60].map(function (n) {
+      return '<option value="' + n + '"' + (String(cfg.count) === String(n) ? ' selected' : '') + '>' + n + (n > max ? ' requested · waiting for questions' : ' questions / stems') + '</option>';
     }).join("");
-    if (max > 0 && cfg.count !== "all" && Number(cfg.count) > max) countOptions = '<option value="' + Number(cfg.count) + '" selected>' + Number(cfg.count) + ' requested · uses all ' + max + ' available</option>' + countOptions;
     countOptions += '<option value="all"' + (cfg.count === "all" ? ' selected' : '') + '>All available · ' + max + '</option>';
     countOptions += '<option value="custom"' + (cfg.customCount ? ' selected' : '') + '>Custom number…</option>';
-    var customValid = !cfg.customCount || (Number.isInteger(Number(cfg.count)) && Number(cfg.count) >= 1 && Number(cfg.count) <= max);
+    var customValid = !cfg.customCount || (/^\d+$/.test(String(cfg.count)) && Number.isInteger(Number(cfg.count)) && Number(cfg.count) >= 1);
+    var requestedCount = cfg.count === "all" ? max : Number(cfg.count), enoughQuestions = requestedCount > 0 && requestedCount <= max;
     var subjectHtml = subjects.map(function (s) {
       var n = cfg.questionType === "tf" ? s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0) : (DX.subjectCount(s.id) || 0);
       if (cfg.questionType === "mixed") n += s.areas.reduce(function (sum, a) { return sum + a.topics.reduce(function (v, t) { return v + (t.tfCount || 0); }, 0); }, 0);
@@ -262,14 +263,14 @@
       '<p class="hint">' + (cfg.topics.length ? cfg.topics.length + ' selected topics. Only questions from these topics will be used.' : 'No topic filter applied: all available topics within your selected subjects are included.') + '</p></div>' +
       '<div class="exam-config-row"><label>Paper length<select id="exam-count">' + countOptions + '</select></label>' +
       '<label>Time per question<select id="exam-seconds">' + [60,75,90,120].map(function (n) { return '<option value="' + n + '"' + (cfg.seconds === n ? ' selected' : '') + '>' + n + ' seconds</option>'; }).join("") + '</select></label></div>' +
-      (cfg.customCount ? '<div class="exam-config-group"><label for="exam-custom-count">Custom paper length</label><input id="exam-custom-count" type="number" min="1" max="' + max + '" step="1" inputmode="numeric" value="' + esc(String(cfg.count)) + '"><p class="hint">Enter a whole number from 1 to ' + max + ' eligible questions.</p></div>' : '') +
+      (cfg.customCount ? '<div class="exam-config-group"><label for="exam-custom-count">Custom paper length</label><input id="exam-custom-count" type="number" min="1" step="1" inputmode="numeric" value="' + esc(String(cfg.count)) + '"><p class="hint">Enter your desired paper length. Starting unlocks when enough eligible questions have loaded (' + max + ' available now).</p></div>' : '') +
       '<div class="exam-config-group"><h3>Question distribution</h3><div class="exam-distribution">' +
       '<button type="button" data-exam="distribution" data-value="balanced" class="' + (cfg.distribution === "balanced" ? 'active' : '') + '"><b>Balanced by topic</b><small>Spread questions as evenly as possible across selected topics.</small></button>' +
       '<button type="button" data-exam="distribution" data-value="random" class="' + (cfg.distribution === "random" ? 'active' : '') + '"><b>Fully random</b><small>Randomly sample from all eligible questions.</small></button></div></div>' +
       '<div class="exam-config-summary"><div><b>' + max + '</b><span>eligible questions</span></div><div><b>' + (cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) + '</b><span>in this paper</span></div><div><b>' + Math.ceil((cfg.count === "all" ? max : Math.min(Number(cfg.count), max)) * cfg.seconds / 60) + ' min</b><span>time allowed</span></div></div>' +
       (cfg.customCount && !customValid ? '<p class="note">Choose a whole number between 1 and ' + max + ' to continue.</p>' : '') +
-      '<button type="button" class="btn primary exam-begin" data-exam="start"' + (!max || !customValid ? ' disabled' : '') + '>Begin examination</button>' +
-      (!max ? '<p class="note">No eligible questions match this selection yet. Choose another subject or clear the topic filters.</p>' : '') + '</section>';
+      '<button type="button" class="btn primary exam-begin" data-exam="start"' + (!enoughQuestions || !customValid ? ' disabled' : '') + '>' + (requestedCount > max && customValid ? 'Waiting for ' + requestedCount + ' questions · ' + max + ' available' : 'Begin examination') + '</button>' +
+      (!max ? '<p class="note">No eligible questions have arrived for this selection yet. You can configure your paper while the question bank continues loading.</p>' : requestedCount > max ? '<p class="note">Your selected paper length will become available as matching questions finish loading.</p>' : '') + '</section>';
   }
   function startView() {
     var saved = DX.store.get(KEY, null), hist = history();
@@ -404,9 +405,9 @@
     } else if (e.target.id === 'exam-custom-count') {
       E.config.count = e.target.value;
       saveConfig();
-      var max = selectedPool(E.config).length, n = Number(E.config.count), valid = /^\d+$/.test(String(E.config.count)) && Number.isInteger(n) && n >= 1 && n <= max;
+      var max = selectedPool(E.config).length, n = Number(E.config.count), valid = /^\d+$/.test(String(E.config.count)) && Number.isInteger(n) && n >= 1;
       var begin = app && app.querySelector('[data-exam="start"]');
-      if (begin) begin.disabled = !valid || !max;
+      if (begin) { begin.disabled = !valid || n > max; begin.textContent = !valid ? "Enter a whole number" : n > max ? "Waiting for " + n + " questions · " + max + " available" : "Begin examination"; }
       var summary = app && app.querySelector('.exam-config-summary');
       if (summary) { var cells = summary.querySelectorAll('div b'); if (cells[1]) cells[1].textContent = valid ? n : '—'; if (cells[2]) cells[2].textContent = valid ? Math.ceil(n * E.config.seconds / 60) + ' min' : '—'; }
     } else if (e.target.id === 'exam-seconds') {
@@ -456,7 +457,7 @@
     if (!ids.length || ids.length !== topicIds.length) return false;
     var subjects = Array.from(new Set(ids.map(function (id) { return DX.topicById[id].subject; })));
     E.config = { subjects: subjects, topics: ids, count: 20, customCount: false, seconds: 90, distribution: "balanced", preset: "custom", questionType: "mixed" };
-    var available = selectedPool(E.config); if (!available.length) return false; E.config.count = Math.min(20, available.length); E.config.label = scopeLabel(E.config);
+    var available = selectedPool(E.config); E.config.count = 20; E.config.label = scopeLabel(E.config);
     E.trackerContext = trackerId ? { trackerId: String(trackerId), launchToken: String(token || ""), title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
     E.run = null; E.historyMode = false; DX.store.set(TRACKER_KEY, E.trackerContext); saveConfig(); return true;
   };
