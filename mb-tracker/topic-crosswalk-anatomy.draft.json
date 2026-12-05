@@ -22,19 +22,16 @@
     "tracker_topics": 54,
     "high_yield": 29,
     "mapping_status": {
-      "direct_match": 1,
-      "multi_topic": 18,
-      "partial_coverage": 5,
-      "broad_topic_match": 30
+      "direct_match": 2,
+      "multi_topic": 7,
+      "partial_coverage": 6,
+      "broad_topic_match": 39
     },
-    "topics_with_all_target_question_banks": 53,
-    "topics_with_partial_target_bank_coverage": 1,
+    "topics_with_all_target_question_banks": 54,
+    "topics_with_partial_target_bank_coverage": 0,
     "topics_without_target_question_banks": 0,
-    "unique_dxdrill_ids": 36,
-    "target_ids_without_mcq_bank": [
-      "sh-female-genital-system",
-      "sh-male-genital-system"
-    ]
+    "unique_dxdrill_ids": 32,
+    "target_ids_without_mcq_bank": []
   },
   "topics": [
     {
@@ -687,25 +684,17 @@
       "topic": "Pleura, lungs & bronchial tree",
       "high_yield": true,
       "study_day": 14,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-thorax",
           "name": "Thorax",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "sh-respiratory-system",
-          "name": "Respiratory system",
-          "area": "Systemic histology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Gross pleura/lungs/bronchial tree map to thorax; systemic respiratory histology is a separate curriculum topic, not included unless intended.",
+      "mapping_note": "Gross pleura, lungs and bronchial tree map to the regional thorax topic; lung histology is outside this tracker topic's stated scope.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -716,25 +705,17 @@
       "topic": "Mediastinum, pericardium & heart",
       "high_yield": true,
       "study_day": 15,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-thorax",
           "name": "Thorax",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-cardiovascular-system",
-          "name": "Cardiovascular system",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Mediastinum and pericardium map to thorax; heart development/cardiovascular embryology is separate.",
+      "mapping_note": "Mediastinum, pericardium and gross heart anatomy are within the regional thorax topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -745,25 +726,17 @@
       "topic": "Coronary circulation & myocardial infarction",
       "high_yield": true,
       "study_day": 15,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
       "dxdrill_topics": [
         {
           "id": "gr-thorax",
           "name": "Thorax",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-cardiovascular-system",
-          "name": "Cardiovascular system",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Coronary circulation is within thoracic gross anatomy and cardiovascular embryology/system scope; myocardial infarction is a clinical pathology crossover.",
+      "mapping_note": "Coronary anatomy maps to regional thorax; myocardial infarction is a clinical crossover and should not be treated as fully covered by gross anatomy alone.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -869,25 +842,17 @@
       "topic": "Stomach, duodenum, intestines & appendix",
       "high_yield": true,
       "study_day": 18,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-abdomen-pelvis-and-perineum",
           "name": "Abdomen, pelvis and perineum",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-digestive-system",
-          "name": "Digestive system",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Gross GI anatomy maps to regional abdomen/pelvis/perineum; digestive embryology is a separate topic.",
+      "mapping_note": "Gross GI anatomy is within the regional abdomen, pelvis and perineum topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -898,25 +863,17 @@
       "topic": "Liver, biliary tree, pancreas & spleen",
       "high_yield": false,
       "study_day": 18,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-abdomen-pelvis-and-perineum",
           "name": "Abdomen, pelvis and perineum",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-digestive-system",
-          "name": "Digestive system",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Gross hepatobiliary and upper abdominal anatomy maps to regional abdomen/pelvis/perineum; digestive embryology is separate.",
+      "mapping_note": "Gross hepatobiliary, pancreatic and splenic anatomy is within the regional abdomen, pelvis and perineum topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -927,25 +884,17 @@
       "topic": "Kidneys, aorta, IVC & posterior wall",
       "high_yield": false,
       "study_day": 19,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-abdomen-pelvis-and-perineum",
           "name": "Abdomen, pelvis and perineum",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-genitourinary-system",
-          "name": "Genitourinary system",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Kidneys and posterior abdominal wall map to regional gross anatomy; urinary development maps to genitourinary embryology.",
+      "mapping_note": "Kidneys, major abdominal vessels and posterior abdominal wall are within the regional abdomen, pelvis and perineum topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -1043,25 +992,17 @@
       "topic": "Urethra injury, prostate & bladder",
       "high_yield": true,
       "study_day": 21,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-abdomen-pelvis-and-perineum",
           "name": "Abdomen, pelvis and perineum",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "sh-urinary-system",
-          "name": "Urinary system",
-          "area": "Systemic histology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Gross urethra, prostate and bladder anatomy map to pelvis; urinary histology is additional only if intended.",
+      "mapping_note": "Gross urethral, prostatic and bladder anatomy is within the regional abdomen, pelvis and perineum topic; the injury component is a clinical crossover.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -1072,39 +1013,17 @@
       "topic": "Rectum, anal canal, uterus & ovaries",
       "high_yield": false,
       "study_day": 22,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-abdomen-pelvis-and-perineum",
           "name": "Abdomen, pelvis and perineum",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "sh-digestive-system",
-          "name": "Digestive system",
-          "area": "Systemic histology",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "sh-female-genital-system",
-          "name": "Female genital system",
-          "area": "Systemic histology",
-          "question_bank": false,
-          "term_bank": true
-        },
-        {
-          "id": "sh-male-genital-system",
-          "name": "Male genital system",
-          "area": "Systemic histology",
-          "question_bank": false,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Combines anorectal, uterine/ovarian and male/female reproductive histology. Two mapped histology curriculum topics currently lack standalone MCQ banks.",
+      "mapping_note": "These pelvic and perineal structures are within the regional abdomen, pelvis and perineum topic.",
       "question_bank_coverage": "partial_target_bank_coverage"
     },
     {
@@ -1159,25 +1078,17 @@
       "topic": "Pharyngeal apparatus",
       "high_yield": false,
       "study_day": 23,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "direct_match",
+      "mapping_type": "direct",
       "dxdrill_topics": [
         {
           "id": "se-pharyngeal-apparatus",
           "name": "Pharyngeal apparatus (face, tongue, palate, thyroid)",
           "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "gr-head-face-and-neck",
-          "name": "Head, face and neck",
-          "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Pharyngeal apparatus is systemic embryology; related adult structures map to head/face/neck.",
+      "mapping_note": "The tracker topic corresponds directly to the systemic embryology topic for the pharyngeal apparatus.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -1188,25 +1099,17 @@
       "topic": "Tongue, thyroid, salivary glands, pharynx & larynx",
       "high_yield": false,
       "study_day": 23,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-head-face-and-neck",
           "name": "Head, face and neck",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "se-pharyngeal-apparatus",
-          "name": "Pharyngeal apparatus (face, tongue, palate, thyroid)",
-          "area": "Systemic embryology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Adult tongue, thyroid, salivary glands, pharynx and larynx map to head/neck gross anatomy; developmental aspects map to pharyngeal apparatus.",
+      "mapping_note": "These adult structures are within the head, face and neck gross anatomy topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
@@ -1217,25 +1120,17 @@
       "topic": "Carotid system, orbit, eye & ear",
       "high_yield": false,
       "study_day": 24,
-      "mapping_status": "multi_topic",
-      "mapping_type": "multi",
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
       "dxdrill_topics": [
         {
           "id": "gr-head-face-and-neck",
           "name": "Head, face and neck",
           "area": "Regional / gross anatomy",
-          "question_bank": true,
-          "term_bank": true
-        },
-        {
-          "id": "sh-special-senses",
-          "name": "Special senses",
-          "area": "Systemic histology",
-          "question_bank": true,
-          "term_bank": true
+          "question_bank": true
         }
       ],
-      "mapping_note": "Orbit, eye and ear are head/neck gross anatomy plus special-senses histology; carotid system is head/neck gross anatomy.",
+      "mapping_note": "Carotid vessels and the orbit, eye and ear are within the head, face and neck gross anatomy topic.",
       "question_bank_coverage": "all_targets_have_question_banks"
     },
     {
