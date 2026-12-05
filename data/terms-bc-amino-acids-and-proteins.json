@@ -164,6 +164,246 @@
         "protein",
         "polypeptide"
       ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Transamination",
+      "term": "Pyridoxal phosphate",
+      "clues": [
+        "It is the active coenzyme form of vitamin B6.",
+        "It temporarily accepts and transfers amino groups during aminotransferase reactions.",
+        "Its enzyme-bound form is converted between aldehyde and aminated forms."
+      ],
+      "forbidden": [
+        "PLP",
+        "vitamin B6",
+        "aminotransferase"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "term": "Glutamate dehydrogenase",
+      "clues": [
+        "It catalyses the reversible oxidative deamination of glutamate.",
+        "Its reaction produces α-ketoglutarate and ammonium.",
+        "It can use NAD+ or NADP+ as an electron acceptor."
+      ],
+      "forbidden": [
+        "glutamate",
+        "ammonium",
+        "α-ketoglutarate"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "term": "Glutaminase",
+      "clues": [
+        "It hydrolyses glutamine to glutamate and ammonium.",
+        "It is important in hepatic nitrogen disposal and renal ammoniagenesis.",
+        "Its reaction releases the amide nitrogen of a common circulating nitrogen carrier."
+      ],
+      "forbidden": [
+        "glutamine",
+        "ammonia",
+        "glutamate"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "term": "Glutamine synthetase",
+      "clues": [
+        "It incorporates ammonium into glutamate using ATP.",
+        "It produces a major non-toxic transport form of ammonia.",
+        "Its activity is important in tissues that need to detoxify free ammonia."
+      ],
+      "forbidden": [
+        "glutamine",
+        "glutamate",
+        "ammonia"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "Carbamoyl phosphate synthetase I",
+      "clues": [
+        "It is located in the mitochondrial matrix of hepatocytes.",
+        "It uses free ammonia and bicarbonate to form an activated carbamoyl donor.",
+        "It requires N-acetylglutamate for allosteric activation."
+      ],
+      "forbidden": [
+        "CPS I",
+        "ammonia",
+        "urea cycle"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "Ornithine transcarbamylase",
+      "clues": [
+        "It transfers a carbamoyl group to ornithine to form citrulline.",
+        "It acts in the mitochondrial matrix.",
+        "Its deficiency is associated with hyperammonaemia and increased urinary orotic acid."
+      ],
+      "forbidden": [
+        "OTC",
+        "ornithine",
+        "citrulline"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "Argininosuccinate synthetase",
+      "clues": [
+        "It combines citrulline with aspartate in the cytosol.",
+        "Its reaction consumes ATP to AMP and pyrophosphate.",
+        "It produces the intermediate that is subsequently cleaved to arginine and fumarate."
+      ],
+      "forbidden": [
+        "citrulline",
+        "aspartate",
+        "argininosuccinate"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "Argininosuccinate lyase",
+      "clues": [
+        "It cleaves argininosuccinate into arginine and fumarate.",
+        "Its deficiency causes argininosuccinic aciduria.",
+        "It forms a link between nitrogen disposal and the citric acid cycle."
+      ],
+      "forbidden": [
+        "argininosuccinate",
+        "fumarate",
+        "arginine"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "Arginase",
+      "clues": [
+        "It hydrolyses arginine to form urea and ornithine.",
+        "It catalyses the final reaction of the urea cycle.",
+        "The ornithine product is transported back into mitochondria for another cycle."
+      ],
+      "forbidden": [
+        "arginine",
+        "urea",
+        "ornithine"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Urea Cycle",
+      "term": "N-acetylglutamate",
+      "clues": [
+        "It is an obligatory allosteric activator of mitochondrial carbamoyl phosphate synthetase I.",
+        "Its synthesis is stimulated by arginine.",
+        "It helps coordinate urea-cycle activity with amino acid catabolism."
+      ],
+      "forbidden": [
+        "CPS I",
+        "arginine",
+        "activator"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Excretion of Nitrogen",
+      "term": "Ammonotelism",
+      "clues": [
+        "It describes the excretion of nitrogen mainly as ammonia.",
+        "It is common among many aquatic animals.",
+        "It requires access to abundant water for dilution and elimination of the waste product."
+      ],
+      "forbidden": [
+        "ammonia",
+        "aquatic",
+        "nitrogen"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Excretion of Nitrogen",
+      "term": "Ureotelism",
+      "clues": [
+        "It describes the excretion of nitrogen mainly as urea.",
+        "It is characteristic of humans and many other terrestrial vertebrates.",
+        "It involves conversion of ammonia into a less toxic waste product in the liver."
+      ],
+      "forbidden": [
+        "urea",
+        "ammonia",
+        "terrestrial"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Excretion of Nitrogen",
+      "term": "Uricotelism",
+      "clues": [
+        "It describes the excretion of nitrogen mainly as uric acid.",
+        "It is characteristic of birds and many reptiles.",
+        "It permits nitrogen elimination with relatively little water loss."
+      ],
+      "forbidden": [
+        "uric acid",
+        "birds",
+        "reptiles"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Carbon Skeleton Degradation",
+      "term": "Methylmalonyl-CoA mutase",
+      "clues": [
+        "It rearranges methylmalonyl-CoA to succinyl-CoA.",
+        "It requires adenosylcobalamin, a coenzyme form of vitamin B12.",
+        "Its reaction is important in the catabolism of propionyl-CoA-producing amino acids."
+      ],
+      "forbidden": [
+        "methylmalonyl",
+        "succinyl",
+        "B12"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Carbon Skeleton Degradation",
+      "term": "Propionyl-CoA carboxylase",
+      "clues": [
+        "It converts propionyl-CoA to methylmalonyl-CoA.",
+        "It requires biotin and ATP.",
+        "Its substrate is generated during the degradation of several amino acids with odd-numbered carbon skeletons."
+      ],
+      "forbidden": [
+        "propionyl",
+        "biotin",
+        "methylmalonyl"
+      ]
+    },
+    {
+      "topic": "bc-amino-acids-and-proteins",
+      "sub": "Oxidative Deamination and Nitrogen Transport",
+      "term": "Glucose-alanine cycle",
+      "clues": [
+        "It transfers amino nitrogen from skeletal muscle to the liver in the form of alanine.",
+        "The liver converts the carbon skeleton to pyruvate for gluconeogenesis.",
+        "It links muscle amino acid catabolism with hepatic glucose production."
+      ],
+      "forbidden": [
+        "alanine",
+        "muscle",
+        "liver"
+      ]
     }
   ]
 }
