@@ -284,6 +284,36 @@
         "It describes the capacity to cause disease and is influenced by viral and host factors."
       ],
       "forbidden": []
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Virology",
+      "term": "Enveloped virus",
+      "clues": [
+        "A virus surrounded by a lipid membrane derived largely from host-cell membranes",
+        "The envelope contains viral proteins involved in attachment and entry",
+        "Enveloped viruses may be susceptible to detergents and lipid-disrupting agents"
+      ],
+      "forbidden": [
+        "lipid",
+        "capsid",
+        "virus"
+      ]
+    },
+    {
+      "topic": "pam-viruses",
+      "sub": "Viral diagnosis",
+      "term": "Nucleic-acid amplification test",
+      "clues": [
+        "A diagnostic method that detects and amplifies specific pathogen genetic sequences",
+        "PCR is a commonly used example",
+        "It can support rapid diagnosis when an appropriate specimen is collected"
+      ],
+      "forbidden": [
+        "PCR",
+        "NAAT",
+        "genome"
+      ]
     }
   ]
 }
