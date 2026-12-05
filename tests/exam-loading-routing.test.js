@@ -6,11 +6,12 @@ const path = require("node:path");
 const app = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
 const sw = fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8");
 
-test("exam opens as soon as the first usable MCQ or T/F bank arrives", () => {
-  assert.match(app, /h === "exam" && DX\.loadingQuestions && \(trackerExamLaunch \|\| !\(DX\.questions\.length \|\| DX\.tfStems\.length\)\)/);
-  assert.match(app, /trackerExamLaunch = h === "exam" && .*tracker=/);
-  assert.match(app, /else if \(h === "exam" && DX\.exam\)/);
-  assert.match(app, /current === DX\.exam && DX\.exam\.refreshProgress/);
+test("practice and exam setup open as soon as usable questions arrive", () => {
+  assert.ok(app.includes('h === "practice" && !DX.questions.length'));
+  assert.ok(app.includes('h === "exam" && DX.loadingQuestions && !(DX.questions.length || DX.tfStems.length)'));
+  assert.ok(app.includes('DX.onQuestionsReady = function ()'));
+  assert.ok(app.includes('else if (h === "exam" && DX.exam)'));
+  assert.ok(app.includes('current === DX.exam && DX.exam.refreshProgress'));
 });
 
 test("exam is routed when content completes even if its module was never rendered", () => {
