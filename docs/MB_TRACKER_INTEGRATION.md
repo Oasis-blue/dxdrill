@@ -28,6 +28,14 @@ A previously reported inventory was Anatomy 49, Physiology 33, Biochemistry 35, 
 5. Design any progress import/export or account sync as an explicit, reversible operation. Never overwrite existing local or account progress without a preview and user confirmation.
 6. Test the crosswalk for complete coverage, ambiguous matches, and duplicate mappings before enabling any sync.
 
+## Anatomy crosswalk — draft
+
+A first-pass Anatomy crosswalk is stored at `mb-tracker/topic-crosswalk-anatomy.draft.json`. It preserves all 54 Anatomy tracker entries and maps them to 36 unique stable Anatomy curriculum IDs. The mapping distinguishes direct, broad, multi-topic and partial-coverage relationships; it is a review artifact, not an approved sync map.
+
+The draft's manifest check finds 53 tracker topics whose mapped curriculum targets all have an MCQ bank and one topic with partial target-bank coverage. The partial case is `Rectum, anal canal, uterus & ovaries`: the mapped female and male genital histology curriculum topics do not currently have standalone MCQ banks. This is only a bank-presence check, not a question-quality or subtopic-coverage audit. The crosswalk must be reviewed against question content before progress sync is enabled.
+
+A regression test validates tracker-to-crosswalk row preservation, stable curriculum IDs, manifest bank flags and the no-sync safety rule.
+
 ## Current release
 
 - DxDrill shell version: 16.04
