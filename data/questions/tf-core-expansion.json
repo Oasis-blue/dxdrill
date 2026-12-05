@@ -31485,6 +31485,146 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-phys-renal-acidbase-003",
+      "type": "tf",
+      "topic": "phys-renal-acidbase",
+      "level": 2,
+      "sub": "Renal bicarbonate reclamation and buffering",
+      "q": "About renal handling of bicarbonate and tubular buffering:",
+      "items": [
+        {
+          "text": "Most filtered bicarbonate is reabsorbed in the proximal tubule.",
+          "answer": true,
+          "explain": "Approximately 80–90% of filtered bicarbonate is reclaimed in the proximal tubule, with the remainder handled downstream."
+        },
+        {
+          "text": "Hydrogen ions secreted into the proximal tubular lumen are normally excreted unchanged in urine.",
+          "answer": false,
+          "explain": "Much of the secreted H+ combines with filtered bicarbonate and is recycled; net acid excretion occurs when H+ leaves buffered by phosphate or ammonia."
+        },
+        {
+          "text": "Luminal carbonic anhydrase facilitates conversion of carbonic acid to carbon dioxide and water.",
+          "answer": true,
+          "explain": "This reaction permits CO2 and water to enter tubular cells, where bicarbonate is regenerated."
+        },
+        {
+          "text": "The bicarbonate formed inside tubular cells can be transported back into the blood.",
+          "answer": true,
+          "explain": "Basolateral bicarbonate transport returns the reclaimed buffer to the interstitial fluid and circulation."
+        },
+        {
+          "text": "The proximal tubular Na+/H+ exchanger uses direct ATP hydrolysis at its apical transport site.",
+          "answer": false,
+          "explain": "It is secondary active transport: the sodium gradient maintained by basolateral Na+/K+-ATPase drives sodium entry and hydrogen secretion."
+        }
+      ]
+    },
+    {
+      "id": "tf-phys-renal-acidbase-004",
+      "type": "tf",
+      "topic": "phys-renal-acidbase",
+      "level": 2,
+      "sub": "Titratable acid and phosphate buffering",
+      "q": "About phosphate buffering and titratable acid excretion:",
+      "items": [
+        {
+          "text": "Phosphate becomes relatively concentrated in late tubular fluid as water is reabsorbed.",
+          "answer": true,
+          "explain": "Concentration of phosphate in later nephron segments increases its availability to buffer secreted hydrogen ions."
+        },
+        {
+          "text": "Hydrogen phosphate accepts a proton to form dihydrogen phosphate.",
+          "answer": true,
+          "explain": "HPO4²− combines with H+ to form H2PO4−, which is excreted as titratable acid."
+        },
+        {
+          "text": "The principal site of phosphate buffering is the glomerular capillary.",
+          "answer": false,
+          "explain": "The important reaction occurs in tubular fluid, particularly in the late distal tubule and collecting duct."
+        },
+        {
+          "text": "For each hydrogen ion excreted as titratable acid, new bicarbonate is returned to the blood.",
+          "answer": true,
+          "explain": "Intracellular generation of bicarbonate accompanies secretion of H+; excretion of that H+ as H2PO4− makes the bicarbonate gain net."
+        },
+        {
+          "text": "The phosphate buffer is the most abundant extracellular buffer in plasma.",
+          "answer": false,
+          "explain": "Bicarbonate is the major extracellular buffer; phosphate concentration in ECF is comparatively low."
+        }
+      ]
+    },
+    {
+      "id": "tf-phys-renal-acidbase-005",
+      "type": "tf",
+      "topic": "phys-renal-acidbase",
+      "level": 2,
+      "sub": "Renal ammonia buffer",
+      "q": "About renal ammoniagenesis and ammonium excretion:",
+      "items": [
+        {
+          "text": "Glutamine metabolism in proximal tubular cells is an important source of renal ammonia.",
+          "answer": true,
+          "explain": "Glutamine is metabolised to generate ammonia/ammonium and new bicarbonate, especially in the proximal tubule."
+        },
+        {
+          "text": "Glutaminase participates in the conversion of glutamine to glutamate.",
+          "answer": true,
+          "explain": "Glutaminase removes the amide nitrogen from glutamine, releasing ammonia."
+        },
+        {
+          "text": "Ammonia accepts a hydrogen ion in tubular fluid to form ammonium.",
+          "answer": true,
+          "explain": "NH3 + H+ forms NH4+, allowing hydrogen ions to be carried out in urine."
+        },
+        {
+          "text": "Ammonium crosses tubular epithelial cell membranes as freely as uncharged ammonia.",
+          "answer": false,
+          "explain": "NH4+ is relatively poorly permeant across the tubular cell membrane, promoting trapping in the lumen."
+        },
+        {
+          "text": "Ammonium excretion is associated with addition of new bicarbonate to the blood.",
+          "answer": true,
+          "explain": "For each NH4+ excreted, a corresponding new bicarbonate is returned to the circulation in the simplified renal accounting."
+        }
+      ]
+    },
+    {
+      "id": "tf-phys-renal-acidbase-006",
+      "type": "tf",
+      "topic": "phys-renal-acidbase",
+      "level": 2,
+      "sub": "Acid-base defence and renal adaptation",
+      "q": "About physiological regulation of acid-base balance:",
+      "items": [
+        {
+          "text": "Chemical buffers act more rapidly than respiratory compensation.",
+          "answer": true,
+          "explain": "Chemical buffering begins within seconds, while ventilation changes alter CO2 over minutes."
+        },
+        {
+          "text": "The kidneys generally require hours to days to exert their full acid-base response.",
+          "answer": true,
+          "explain": "Renal changes in bicarbonate handling and net acid excretion are slower but powerful."
+        },
+        {
+          "text": "The lungs eliminate most fixed acids produced by protein catabolism.",
+          "answer": false,
+          "explain": "The lungs eliminate volatile acid as CO2; fixed acids such as sulphuric and phosphoric acids require renal excretion."
+        },
+        {
+          "text": "During chronic respiratory acidosis, renal bicarbonate retention and new bicarbonate generation help compensate.",
+          "answer": true,
+          "explain": "Increased H+ excretion, particularly as ammonium, raises plasma bicarbonate and partially offsets the elevated PCO2."
+        },
+        {
+          "text": "During sustained respiratory alkalosis, the kidneys increase bicarbonate excretion.",
+          "answer": true,
+          "explain": "Renal bicarbonate loss lowers plasma bicarbonate and partially compensates for the primary respiratory alkalosis."
+        }
+      ]
     }
   ]
 }
