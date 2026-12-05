@@ -66,7 +66,7 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 ## Current release
 
-- DxDrill shell version: 16.08
+- DxDrill shell version: 16.09
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
 - Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
 - Mastery progress sync: not implemented
@@ -84,3 +84,13 @@ The GitHub Actions run after the question-bank and test-fixture repairs executed
 - Question-bank files and terminology files now load in separate queues. Practice readiness is no longer held hostage by completion of the optional terminology bank.
 - Normal connections use up to eight concurrent question-file requests; connections identified as 3G use two, and 2G/data-saver connections use one. Terminology downloads use a separate queue capped at four.
 - These changes improve repeat visits and remove avoidable waiting, but first-time downloads still depend on network quality and the device/browser. A real-device timing check is still required.
+
+## Tracker learning-cycle implementation
+
+- The tracker "Study / review" action launches DxDrill Practice in Study mode.
+- The tracker "Test yourself" action now launches the dedicated Examination Hall route, not Practice's exam-like mode.
+- Tracker-launched timed papers are scoped to the mapped DxDrill topic IDs, default to a balanced 20-item paper (or all available items when fewer than 20 exist), use the timed engine's mixed MCQ/True-False setting, and start with the existing 90-second-per-item allowance. The learner sees the normal examination setup/instructions before starting.
+- Tracker-launched timed exams wait for the full question bank to finish loading before the scoped paper is configured, avoiding an incomplete paper from a partially loaded bank.
+- Study and timed-exam completion write aggregate-only attempt records to same-origin local storage under `mb-tracker-results-v1`. The record includes tracker topic ID, attempt type, totals, accuracy, mapped DxDrill topic breakdown and question-format counts; it does not export selected answers or answer keys.
+- The tracker displays the most recent five returned attempts for the selected topic. Results are evidence only: they do not change the tracker's three-level manual mastery value or its backup format.
+- Results are local to the same browser profile and origin. Cross-device/account sync is not part of this implementation.
