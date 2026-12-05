@@ -28,6 +28,8 @@ test("standalone tracker retains its topic data, storage isolation and valid inl
   assert.ok(html.includes("Restore from code"));
   assert.ok(html.includes('href="../index.html"'), "expected a return link to DxDrill");
   assert.ok(html.includes('id="toTop"'), "expected a back-to-top control");
+  assert.ok(!html.includes('href="#top"'), "back-to-top must not be placed in the page header");
+  assert.match(html, /toTop\.hidden=window\.scrollY<320/, "back-to-top should only appear after scrolling");
   assert.ok(html.includes('toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"})'), "expected the back-to-top control to scroll smoothly");
 
   const match = html.match(/const D=(\[[\s\S]*?\]),S=/);
