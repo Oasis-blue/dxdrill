@@ -2063,7 +2063,7 @@
       "sub": "Urea Cycle",
       "q": "Which molecule is an essential allosteric activator of carbamoyl phosphate synthetase I?",
       "options": [
-        "N-acetylglutamate",
+        "NAG",
         "Citrulline",
         "Fumarate",
         "Arginine"
@@ -2151,10 +2151,10 @@
       "sub": "Urea Cycle",
       "q": "Which enzyme catalyses the ATP-dependent condensation of citrulline with aspartate?",
       "options": [
-        "Argininosuccinate synthetase (ASS1)",
-        "Argininosuccinate lyase (ASL)",
-        "Arginase (ARG1)",
-        "Ornithine transcarbamylase (OTC)"
+        "ASS1",
+        "ASL",
+        "ARG1",
+        "OTC"
       ],
       "answer": 0,
       "explain": "Argininosuccinate synthetase combines citrulline and aspartate, using ATP to form argininosuccinate. ATP is converted to AMP and pyrophosphate.",
@@ -2217,10 +2217,10 @@
       "sub": "Urea Cycle",
       "q": "How many high-energy phosphate bonds are consumed in the synthesis of one molecule of urea?",
       "options": [
-        "Three ATP molecules",
-        "Two ATP molecules",
-        "Four ATP molecules",
-        "One ATP molecule"
+        "3 ATP",
+        "2 ATP",
+        "4 ATP",
+        "1 ATP"
       ],
       "answer": 0,
       "explain": "The cycle consumes three ATP molecules, but four high-energy phosphate bonds: two in the CPS I reaction and two when ATP is converted to AMP during argininosuccinate synthesis.",
@@ -2283,10 +2283,10 @@
       "sub": "Urea Cycle",
       "q": "Which biochemical finding is most characteristic of carbamoyl phosphate synthetase I deficiency?",
       "options": [
-        "High citrulline with low ammonia",
-        "High orotic acid and high citrulline",
-        "High argininosuccinate in plasma",
-        "Low citrulline with hyperammonaemia and little orotic acid"
+        "High citrulline; low ammonia",
+        "High orotic acid; high citrulline",
+        "High argininosuccinate; low urea",
+        "Low citrulline; high ammonia"
       ],
       "answer": 3,
       "explain": "CPS I deficiency reduces carbamoyl phosphate formation, causing low citrulline and hyperammonaemia. Unlike OTC deficiency, there is no excess mitochondrial carbamoyl phosphate to drive orotic acid production.",
@@ -2437,10 +2437,10 @@
       "sub": "Carbon Skeleton Degradation",
       "q": "Which amino acid is both glucogenic and ketogenic?",
       "options": [
-        "Leucine",
-        "Lysine",
-        "Alanine",
-        "Isoleucine"
+        "Leu",
+        "Lys",
+        "Ala",
+        "Ile"
       ],
       "answer": 3,
       "explain": "Isoleucine is both glucogenic and ketogenic: its carbon skeleton yields acetyl-CoA and propionyl-CoA, the latter being converted to succinyl-CoA.",
@@ -2547,10 +2547,10 @@
       "sub": "Carbon Skeleton Degradation",
       "q": "Which amino acids are major sources of fumarate during carbon-skeleton degradation?",
       "options": [
-        "Alanine and glycine",
-        "Glutamate and glutamine",
-        "Leucine and lysine",
-        "Phenylalanine and tyrosine"
+        "Alanine + glycine",
+        "Glutamate + glutamine",
+        "Leucine + lysine",
+        "Phe + Tyr"
       ],
       "answer": 3,
       "explain": "Phenylalanine and tyrosine are degraded through pathways that yield fumarate and acetoacetate, making them both glucogenic and ketogenic.",
@@ -2569,10 +2569,10 @@
       "sub": "Carbon Skeleton Degradation",
       "q": "Which group of amino acids can be degraded to succinyl-CoA through propionyl-CoA and methylmalonyl-CoA?",
       "options": [
-        "Leucine, lysine and tryptophan",
-        "Alanine, serine and cysteine",
-        "Valine, isoleucine, methionine and threonine",
-        "Aspartate, asparagine and glutamate"
+        "Leu, Lys and Trp",
+        "Ala, Ser and Cys",
+        "Val, Ile, Met and Thr",
+        "Asp, Asn and Glu"
       ],
       "answer": 2,
       "explain": "Valine, isoleucine, methionine and threonine yield propionyl-CoA. Propionyl-CoA is carboxylated to methylmalonyl-CoA and rearranged to succinyl-CoA.",
