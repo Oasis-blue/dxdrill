@@ -21,5 +21,5 @@ test("mobile fixed navigation follows both axes of the visible visual viewport",
 });
 
 test("visual viewport positioning invalidates the previous service-worker cache", () => {
-  assert.match(sw, /dxdrill-v16\.06/);
+  assert.match(sw, /var VERSION = "dxdrill-v16\.11"/);
 });
