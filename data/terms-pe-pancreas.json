@@ -84,6 +84,54 @@
         "insulin",
         "peptide"
       ]
+    },
+    {
+      "topic": "pe-pancreas",
+      "sub": "Pancreatic endocrine function",
+      "term": "Pancreatic delta cell",
+      "clues": [
+        "Endocrine cell of the pancreatic islets",
+        "Secretes somatostatin",
+        "Its hormone inhibits release of insulin and glucagon"
+      ],
+      "forbidden": [
+        "somatostatin",
+        "islet",
+        "pancreas",
+        "delta"
+      ]
+    },
+    {
+      "topic": "pe-pancreas",
+      "sub": "Glucose homeostasis",
+      "term": "Glycogenesis",
+      "clues": [
+        "Metabolic process that stores glucose as glycogen",
+        "Stimulated by insulin in liver and skeletal muscle",
+        "Opposes glycogen breakdown"
+      ],
+      "forbidden": [
+        "glycogen",
+        "glucose",
+        "insulin",
+        "liver"
+      ]
+    },
+    {
+      "topic": "pe-pancreas",
+      "sub": "Glucose homeostasis",
+      "term": "Gluconeogenesis",
+      "clues": [
+        "Formation of glucose from non-carbohydrate precursors",
+        "Occurs predominantly in the liver during fasting",
+        "Stimulated by glucagon and supported by cortisol"
+      ],
+      "forbidden": [
+        "glucose",
+        "liver",
+        "fasting",
+        "glucagon"
+      ]
     }
   ]
 }
