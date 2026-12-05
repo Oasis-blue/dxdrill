@@ -1,6 +1,6 @@
 /* DxDrill service worker: lets the site open and run with no connection.
    Bump VERSION whenever you change files in js/, css/ or index.html so phones pick up the new code. */
-var VERSION = "dxdrill-v16.06";
+var VERSION = "dxdrill-v16.07";
 var IMG = "dxdrill-img";   /* pictures live in their own cache that is kept when VERSION changes, so a bad connection after an update does not lose them */
 var SHELL = [
   "./", "index.html", "help.html", "checker.html", "tf-checker.html", "mb-tracker/mb-tracker.html", "mb-tracker/topic-practice-map.js", "manifest.webmanifest", "css/style.css",
@@ -55,6 +55,21 @@ self.addEventListener("activate", function (e) {
     return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== IMG; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
+/* Versioned question, curriculum and term JSON is immutable within an app-shell
+   version. Serve cached copies immediately; fetch and cache on first use. A version bump
+   invalidates these files cleanly when a release changes the content. */
+function dataCacheFirst(req) {
+  return caches.open(VERSION).then(function (cache) {
+    return cache.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.ok) cache.put(req, res.clone()).catch(function () {});
+        return res;
+      });
+    });
+  });
+}
 
 function networkFirst(req) {
   return caches.open(VERSION).then(function (cache) {
@@ -164,6 +179,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin === self.location.origin && url.pathname.indexOf("/data/img/") > -1) { e.respondWith(pictureCache(req)); return; }
+  if (url.origin === self.location.origin && /\/data\/(questions\/.*\.json|[^/]+\.json)$/.test(url.pathname)) { e.respondWith(dataCacheFirst(req)); return; }
   if (url.origin === self.location.origin) { e.respondWith(networkFirst(req)); return; }
   if (CDN.test(req.url)) { e.respondWith(staleWhileRevalidate(req)); return; }
   /* anything else (Supabase accounts and leaderboards) goes straight to the network */
