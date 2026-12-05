@@ -965,3 +965,16 @@ Processed **28. FUHSO PELVIC WALLS, FASCIA AND PERITONEUM.ppt** (89 slides). Map
 - MCQs have four distinct options, open-answer companions and explanations. Correct-option positions are well distributed across A–D (**8, 9, 8 and 8**). T/F items have statement-specific explanations. New material remains unverified pending academic review.
 
 **Source boundary:** Questions follow the terminology and level of the 89-slide presentation. The source's anatomical illustrations were used to contextualise spatial relationships, especially the levator ani and pelvic diaphragm (slides 25–44), pelvic fascial spaces and hypogastric sheath (slides 45–60), and peritoneal reflections (slides 61–73). No new question has been marked academically verified.
+
+
+## Introduction to Renal Physiology — Physiology — 5 December 2026
+
+Processed **1. INTRODUCTION TO RENAL PHYSIOLOGY(1).pptx** (30 slides). Mapped the body-fluid compartment, indicator-dilution, osmotic-shift and oedema material to existing Physiology topics `pb-fluid-compartments` and `pn-fluid-and-electrolyte-balance`; no new topic IDs were created. The slide diagrams on pages 7 and 18–23 were considered alongside the text, including the 70 kg body-water compartment diagram, the three forms of dehydration and the three forms of overhydration.
+
+- Added **12 MCQs** to `pb-fluid-compartments` (IDs `pb-fluid-compartments-061`–`072`); topic total: **72 MCQs**.
+- Added **8 MCQs** to `pn-fluid-and-electrolyte-balance` (IDs `fl-038`–`fl-045`); topic total: **45 MCQs**.
+- Added **8 terminology prompts** to `terms-pb-fluid-compartments.json` and **2** to `terms-pn-fluid-and-electrolyte-balance.json`; terminology totals: **26** and **5** respectively.
+- Added **5 T/F sets** to `tf-core-expansion.json`, each containing four or five independently explained statements (**23 statements** total). Truth distributions vary (4/5, 3/4, 3/5, 4/5 and 3/4 true statements).
+- MCQs include open-answer companions, four distinct options and explanations. Correct-option positions are balanced across A–D in each MCQ batch. All new items remain `verified: false` / `draft-unverified` pending academic review.
+
+**Source boundary:** Questions cover body-water distribution, indicator selection and calculations, tonicity and fluid shifts, the stated dehydration/overhydration patterns, capillary hydrostatic and oncotic forces, and the listed causes of oedema. The deck is an introduction to renal physiology and does not substantively teach nephron filtration or tubular urine formation; those topics were not added from this source. Structural checks passed for MCQ shape, option uniqueness, answer bounds, open-answer companions and T/F statement explanations. Full application regression tests and independent academic verification were not run.
