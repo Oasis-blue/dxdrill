@@ -16,7 +16,7 @@ test("MB tracker is reachable from desktop and mobile navigation and cached offl
   assert.ok(index.includes(href), "expected a tracker link in the app shell");
   assert.ok(index.includes("MB Exam Tracker"), "expected a descriptive mobile-menu entry");
   assert.ok(sw.includes('"mb-tracker/mb-tracker.html"'), "expected tracker in the service-worker shell");
-  assert.match(sw, /dxdrill-v16\.04/);
+  assert.match(sw, /dxdrill-v16\.05/);
 });
 
 test("standalone tracker retains its topic data, storage isolation and valid inline JavaScript", () => {
@@ -26,6 +26,9 @@ test("standalone tracker retains its topic data, storage isolation and valid inl
   assert.ok(html.includes('"mb-exam"'));
   assert.ok(html.includes("Get my code"));
   assert.ok(html.includes("Restore from code"));
+  assert.ok(html.includes('href="../index.html"'), "expected a return link to DxDrill");
+  assert.ok(html.includes('id="toTop"'), "expected a back-to-top control");
+  assert.ok(html.includes('toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"})'), "expected the back-to-top control to scroll smoothly");
 
   const match = html.match(/const D=(\[[\s\S]*?\]),S=/);
   assert.ok(match, "expected the tracker topic array");
