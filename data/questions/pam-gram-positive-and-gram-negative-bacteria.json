@@ -724,12 +724,12 @@
       "sub": "Bacterial genome organisation and gene expression",
       "q": "A bacterial isolate acquires a plasmid carrying a beta-lactamase gene. Which property of the plasmid most directly permits the resistance determinant to persist as an extrachromosomal element?",
       "options": [
-        "Independent replication from the bacterial chromosome",
         "Translation by the 50S ribosomal subunit",
         "Integration into the host-cell nucleus",
+        "Independent replication from the bacterial chromosome",
         "Formation of a peptidoglycan envelope"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "A plasmid contains an origin of replication and replication functions that allow it to be maintained separately from the bacterial chromosome. Its resistance gene must also be expressed to produce the resistant phenotype.",
       "verified": false,
       "open": {
@@ -747,12 +747,12 @@
       "sub": "Mobile genetic elements",
       "q": "A small DNA element contains a transposase gene flanked by terminal inverted repeats but carries no additional resistance or virulence genes. Which mobile element is being described?",
       "options": [
-        "Insertion sequence",
         "Conjugative plasmid",
+        "Insertion sequence",
         "Integron",
         "Pathogenicity island"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "An insertion sequence is the simplest transposable element. It typically contains the transposase gene required for movement and terminal inverted repeats, but does not carry accessory cargo genes. Its insertion can disrupt a gene or alter expression of neighbouring genes.",
       "verified": false,
       "open": {
@@ -770,12 +770,12 @@
       "sub": "Mobile genetic elements",
       "q": "A resistance determinant is found between two insertion sequences that move together as a single unit. What is this arrangement called?",
       "options": [
-        "Composite transposon",
         "Integron gene cassette",
         "Conjugative pilus",
-        "Prophage"
+        "Prophage",
+        "Composite transposon"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A composite transposon contains accessory DNA, such as an antimicrobial-resistance gene, flanked by two insertion sequences. The flanking elements can facilitate movement of the entire unit between DNA locations.",
       "verified": false,
       "open": {
@@ -792,12 +792,12 @@
       "sub": "Mobile genetic elements",
       "q": "A bacterial resistance gene cassette is captured and arranged for expression by a DNA platform containing an integrase gene, an attachment site and a promoter. Which structure is responsible?",
       "options": [
-        "Integron",
         "Insertion sequence",
+        "Integron",
         "Bacterial chromosome origin",
         "Temperate phage capsid"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "An integron is a gene-capture and expression system. Its integrase mediates insertion of gene cassettes at an attachment site, while a promoter can drive their expression. Integrons are not independently self-transmissible but may be carried by plasmids or transposons.",
       "verified": false,
       "open": {
@@ -837,12 +837,12 @@
       "sub": "Mobile genetic elements",
       "q": "A strain of Escherichia coli contains a large chromosomal DNA region with atypical GC content, flanked by direct repeats and encoding adhesins and a secretion system. This region is most consistent with a:",
       "options": [
-        "Pathogenicity island",
         "Ribosomal operon",
         "Constitutive promoter",
-        "Small insertion sequence"
+        "Small insertion sequence",
+        "Pathogenicity island"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Pathogenicity islands are genomic islands that contain virulence-associated genes, such as adhesins, toxins or secretion systems. Their atypical sequence composition and flanking repeats can indicate acquisition by horizontal gene transfer.",
       "verified": false,
       "open": {
@@ -859,12 +859,12 @@
       "sub": "Horizontal gene transfer",
       "q": "Which process involves the uptake of free extracellular bacterial DNA by a competent recipient cell?",
       "options": [
-        "Transformation",
         "Transduction",
         "Conjugation",
+        "Transformation",
         "Binary fission"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Transformation is the uptake of naked extracellular DNA by a competent bacterium. The imported DNA may recombine with the chromosome or, under suitable conditions, be maintained as a plasmid.",
       "verified": false,
       "open": {
@@ -903,12 +903,12 @@
       "sub": "Horizontal gene transfer",
       "q": "During a bacteriophage lytic cycle, a phage particle accidentally packages a fragment of the host bacterium's chromosome. Transfer of this fragment to another bacterium is termed:",
       "options": [
-        "Generalised transduction",
         "Specialised transduction",
         "Transformation",
+        "Generalised transduction",
         "Conjugation"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Generalised transduction occurs when a phage mistakenly packages random fragments of bacterial DNA during the lytic cycle. The DNA can then be delivered to another bacterial cell and may recombine with its chromosome.",
       "verified": false,
       "open": {
@@ -926,12 +926,12 @@
       "sub": "Horizontal gene transfer",
       "q": "A temperate bacteriophage integrates at a specific chromosomal site. Following an erroneous excision event, adjacent bacterial genes are packaged and transferred to a new host. Which mechanism has occurred?",
       "options": [
-        "Specialised transduction",
         "Generalised transduction",
         "Natural transformation",
-        "Plasmid conjugation"
+        "Plasmid conjugation",
+        "Specialised transduction"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "Specialised transduction follows aberrant excision of a temperate phage from its specific integration site. Bacterial genes adjacent to that site may be carried with phage DNA, so transfer is limited to particular chromosomal regions.",
       "verified": false,
       "open": {
@@ -949,12 +949,12 @@
       "sub": "Horizontal gene transfer",
       "q": "A donor bacterium transfers a resistance plasmid to a recipient through a mating bridge. Which event initiates transfer of the plasmid DNA?",
       "options": [
-        "Nicking of one DNA strand at the origin of transfer (oriT)",
         "Packaging of the entire plasmid inside a bacteriophage capsid",
+        "Nicking of one DNA strand at the origin of transfer (oriT)",
         "Uptake of free DNA through a competence system",
         "Excision of a chromosomal pathogenicity island"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "During conjugation, transfer proteins recognise the origin of transfer (oriT) and introduce a nick in one plasmid strand. A single strand is transferred to the recipient while complementary DNA synthesis occurs in both cells.",
       "verified": false,
       "open": {
@@ -972,12 +972,12 @@
       "sub": "Horizontal gene transfer",
       "q": "A bacterial donor has an F factor integrated into its chromosome and transfers chromosomal genes to a recipient during mating. How is this donor classified?",
       "options": [
-        "Hfr cell",
         "F− cell",
         "Competent cell",
+        "Hfr cell",
         "Lysogenic recipient"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "An Hfr (high-frequency recombination) cell contains an F factor integrated into its chromosome. Conjugation can therefore initiate transfer of chromosomal genes, although the recipient may not receive the entire F factor.",
       "verified": false,
       "open": {
@@ -1017,12 +1017,12 @@
       "sub": "Bacterial gene expression",
       "q": "A regulatory protein binds to a short DNA sequence that controls whether RNA polymerase can transcribe a group of bacterial genes. This regulatory sequence is the:",
       "options": [
-        "Operator",
         "Ribosome-binding site",
         "Origin of replication",
-        "Anticodon"
+        "Anticodon",
+        "Operator"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "An operator is a regulatory DNA site to which a repressor or other regulatory protein binds. Its interaction with regulatory proteins can increase or reduce transcription of genes controlled by an operon.",
       "verified": false,
       "open": {
@@ -1039,12 +1039,12 @@
       "sub": "Bacterial gene expression",
       "q": "Several functionally related bacterial genes are transcribed together as one mRNA under shared regulatory control. This arrangement is called a(n):",
       "options": [
-        "Operon",
         "Plasmid",
+        "Operon",
         "Insertion sequence",
         "Exon"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "An operon is a group of functionally related genes controlled by common regulatory elements and transcribed as a unit. This arrangement permits coordinated expression of proteins involved in a shared pathway or response.",
       "verified": false,
       "open": {
@@ -1061,12 +1061,12 @@
       "sub": "Mutation and DNA repair",
       "q": "A single nucleotide substitution changes a codon so that it specifies a different amino acid. Which mutation has occurred?",
       "options": [
-        "Missense mutation",
         "Nonsense mutation",
         "Silent mutation",
-        "Frameshift mutation"
+        "Frameshift mutation",
+        "Missense mutation"
       ],
-      "answer": 0,
+      "answer": 3,
       "explain": "A missense mutation changes a codon so that a different amino acid is incorporated into the protein. Its functional effect depends on the position and biochemical properties of the substituted amino acid.",
       "verified": false,
       "open": {
@@ -1105,12 +1105,12 @@
       "sub": "Mutation and DNA repair",
       "q": "Ultraviolet radiation produces covalent links between adjacent pyrimidine bases in bacterial DNA. Which lesion is classically associated with this exposure?",
       "options": [
-        "Thymine dimer",
         "Abasic site caused by spontaneous depurination",
         "Double-strand break caused by ionising radiation",
+        "Thymine dimer",
         "DNA-protein cross-link caused by aldehydes"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "UV radiation can induce pyrimidine dimers, particularly thymine dimers, which distort the DNA helix and interfere with replication and transcription. Bacteria use DNA-repair pathways to limit the resulting damage.",
       "verified": false,
       "open": {
@@ -1128,12 +1128,12 @@
       "sub": "Mutation and DNA repair",
       "q": "A bacterium exposed to extensive DNA damage induces a coordinated emergency response that increases expression of DNA repair and damage-tolerance genes. Which regulatory system mediates this response?",
       "options": [
-        "SOS response regulated by RecA and LexA",
         "Lac operon regulated by lactose alone",
+        "SOS response regulated by RecA and LexA",
         "Conjugation system regulated by oriT",
         "Ribosomal assembly response regulated by 23S rRNA"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "The bacterial SOS response is induced by extensive DNA damage. Activated RecA promotes cleavage of the LexA repressor, allowing expression of genes involved in DNA repair and damage tolerance; some induced pathways are error-prone and can increase mutagenesis.",
       "verified": false,
       "open": {
