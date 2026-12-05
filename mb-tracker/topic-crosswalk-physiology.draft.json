@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "status": "physiology_draft_for_review",
+  "generated_from": {
+    "tracker_path": "mb-tracker/mb-tracker.html",
+    "tracker_blob_sha": "ae9795daa07ce2e0ab45e5733504de414f28a6d9",
+    "curriculum_path": "data/curriculum.json",
+    "curriculum_blob_sha": "db618fc4c71ee4d76abd1c6962d060c1a1226fe4",
+    "manifest_path": "data/manifest.json",
+    "manifest_blob_sha": "73340e3a3f91316db01fa2df752e354655cf560f"
+  },
+  "rules": [
+    "Tracker labels, grouping, high-yield flags and study-day positions are preserved verbatim.",
+    "Mappings use stable DxDrill curriculum IDs; cross-subject mappings are explicitly identified where the tracker subject and DxDrill curriculum classification differ.",
+    "Broad mappings point to a parent/regional topic and do not prove each tracker subtopic is adequately represented in its question bank.",
+    "Multiple targets preserve the full scope of combined tracker topics; do not collapse them to one ID.",
+    "Partial mappings identify content outside the explicit scope of the mapped curriculum topic.",
+    "Question-bank flags indicate manifest presence only, not a question-level quality or coverage audit.",
+    "This draft does not synchronize mastery or question-attempt data."
+  ],
+  "summary": {
+    "tracker_topics": 33,
+    "high_yield": 17,
+    "mapping_status": {
+      "multi_topic": 18,
+      "partial_coverage": 2,
+      "cross_subject_mapping": 2,
+      "direct_or_broad_match": 11
+    },
+    "unique_dxdrill_ids": 48,
+    "topics_with_all_target_question_banks": 33,
+    "topics_with_partial_target_bank_coverage": 0,
+    "topics_without_target_question_banks": 0,
+    "target_ids_without_mcq_bank": []
+  },
+  "topics": [
+    {
+      "tracker_topic_id": "physiology-001",
+      "tracker_index": 55,
+      "subject": "physiology",
+      "group": "Cell, nerve, muscle & ANS",
+      "topic": "Membrane transport & resting potential",
+      "high_yield": true,
+      "study_day": 1,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pg-cell-physiology-and-membrane-transport",
+          "name": "Cell physiology and membrane transport",
+          "area": "General physiology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pl-excitable-tissues-and-action-potentials",
+          "name": "Excitable tissues and action potentials",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Membrane transport and resting potential span cell physiology and excitable-tissue electrical properties.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-002",
+      "tracker_index": 56,
+      "subject": "physiology",
+      "group": "Cell, nerve, muscle & ANS",
+      "topic": "Action potential & muscle contraction",
+      "high_yield": true,
+      "study_day": 1,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pl-excitable-tissues-and-action-potentials",
+          "name": "Excitable tissues and action potentials",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "phys-muscle",
+          "name": "Muscle physiology",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Action potentials and muscle contraction span excitable tissues and muscle physiology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-003",
+      "tracker_index": 57,
+      "subject": "physiology",
+      "group": "Cell, nerve, muscle & ANS",
+      "topic": "Autonomic nervous system",
+      "high_yield": true,
+      "study_day": 2,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "pl-synapses-and-neurotransmitters",
+          "name": "Synapses and neurotransmitters",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Synaptic transmission is related to autonomic physiology, but the curriculum has no dedicated autonomic nervous system topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-004",
+      "tracker_index": 58,
+      "subject": "physiology",
+      "group": "Cell, nerve, muscle & ANS",
+      "topic": "Smooth muscle & EMG basics",
+      "high_yield": false,
+      "study_day": 3,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "phys-muscle",
+          "name": "Muscle physiology",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Muscle physiology is represented; EMG basics are not explicit in the curriculum topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-005",
+      "tracker_index": 59,
+      "subject": "physiology",
+      "group": "Cell, nerve, muscle & ANS",
+      "topic": "Genetics, biotechnology & the human genome",
+      "high_yield": false,
+      "study_day": 4,
+      "mapping_status": "cross_subject_mapping",
+      "mapping_type": "cross_subject",
+      "dxdrill_topics": [
+        {
+          "id": "gen-nucleus-dna-and-chromosomes",
+          "name": "Nucleus, DNA and chromosomes",
+          "area": "Genetics",
+          "subject": "anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-cell-division",
+          "name": "Cell division (mitosis and meiosis)",
+          "area": "Genetics",
+          "subject": "anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-inheritance-and-mendel-s-laws",
+          "name": "Inheritance and Mendel's laws",
+          "area": "Genetics",
+          "subject": "anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "The tracker places genetics/biotechnology in Physiology, while DxDrill houses these foundational genetics IDs under Anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-006",
+      "tracker_index": 60,
+      "subject": "physiology",
+      "group": "Blood & immunity",
+      "topic": "Body fluids, RBCs & haemoglobin",
+      "high_yield": false,
+      "study_day": 5,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pb-fluid-compartments",
+          "name": "Fluid compartments",
+          "area": "Blood and body fluids",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pb-red-blood-cells",
+          "name": "Red blood cells",
+          "area": "Blood and body fluids",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Body fluid compartments and red-cell physiology are separate curriculum topics; haemoglobin is covered with red-cell physiology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-007",
+      "tracker_index": 61,
+      "subject": "physiology",
+      "group": "Blood & immunity",
+      "topic": "WBCs & immunity",
+      "high_yield": false,
+      "study_day": 6,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pb-white-blood-cells-and-immunity",
+          "name": "White blood cells and immunity",
+          "area": "Blood and body fluids",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to white blood cells and immunity.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-008",
+      "tracker_index": 62,
+      "subject": "physiology",
+      "group": "Blood & immunity",
+      "topic": "Haemostasis, blood groups & transfusion",
+      "high_yield": true,
+      "study_day": 7,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pb-platelets-and-haemostasis",
+          "name": "Platelets and haemostasis",
+          "area": "Blood and body fluids",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pb-blood-groups",
+          "name": "Blood groups",
+          "area": "Blood and body fluids",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Haemostasis and blood groups are separate physiology curriculum topics; transfusion is a related applied area.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-009",
+      "tracker_index": 63,
+      "subject": "physiology",
+      "group": "Cardiovascular",
+      "topic": "Cardiac electrophysiology & ECG",
+      "high_yield": true,
+      "study_day": 8,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pc-ecg",
+          "name": "ECG",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pc-cardiac-muscle-and-the-cardiac-cycle",
+          "name": "Cardiac muscle and the cardiac cycle",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "ECG and cardiac electrophysiology are represented by ECG and cardiac muscle/cycle topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-010",
+      "tracker_index": 64,
+      "subject": "physiology",
+      "group": "Cardiovascular",
+      "topic": "Cardiac cycle & heart sounds",
+      "high_yield": false,
+      "study_day": 8,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pc-cardiac-muscle-and-the-cardiac-cycle",
+          "name": "Cardiac muscle and the cardiac cycle",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to cardiac cycle and heart sounds.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-011",
+      "tracker_index": 65,
+      "subject": "physiology",
+      "group": "Cardiovascular",
+      "topic": "Cardiac output, Frank-Starling & BP regulation",
+      "high_yield": true,
+      "study_day": 9,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pc-cardiac-output",
+          "name": "Cardiac output",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pc-arterial-pressure-and-peripheral-resistance",
+          "name": "Arterial pressure and peripheral resistance",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pc-control-of-cardiovascular-function",
+          "name": "Control of cardiovascular function",
+          "area": "Cardiovascular system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Cardiac output, Frank-Starling mechanisms and blood-pressure regulation span three cardiovascular topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-012",
+      "tracker_index": 66,
+      "subject": "physiology",
+      "group": "Renal & temperature",
+      "topic": "GFR & tubular function",
+      "high_yield": true,
+      "study_day": 10,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "phys-renal-structure",
+          "name": "Kidney, nephron, juxtaglomerular apparatus and renal circulation",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "phys-urine-formation",
+          "name": "Urine formation",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "GFR and tubular function involve renal structure/circulation and urine formation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-013",
+      "tracker_index": 67,
+      "subject": "physiology",
+      "group": "Renal & temperature",
+      "topic": "Urine concentration & acid-base",
+      "high_yield": true,
+      "study_day": 11,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "phys-urine-concentration",
+          "name": "Concentration of urine",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "phys-renal-acidbase",
+          "name": "Acidification of urine and acid-base balance",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Urine concentration and renal acid-base handling are distinct renal topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-014",
+      "tracker_index": 68,
+      "subject": "physiology",
+      "group": "Renal & temperature",
+      "topic": "Renal function tests, micturition, renal failure, dialysis & diuretics",
+      "high_yield": true,
+      "study_day": 12,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "phys-renal-tests-failure",
+          "name": "Renal function tests and renal failure",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "phys-micturition",
+          "name": "Micturition",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "phys-dialysis-diuretics",
+          "name": "Dialysis, artificial kidney and diuretics",
+          "area": "Renal system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "This tracker topic explicitly combines renal tests/failure, micturition and dialysis/diuretics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-015",
+      "tracker_index": 69,
+      "subject": "physiology",
+      "group": "Renal & temperature",
+      "topic": "Temperature regulation",
+      "high_yield": false,
+      "study_day": 12,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "phys-temperature",
+          "name": "Body temperature",
+          "area": "Skin and body temperature",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to body temperature.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-016",
+      "tracker_index": 70,
+      "subject": "physiology",
+      "group": "Respiratory",
+      "topic": "Lung mechanics, surfactant & volumes",
+      "high_yield": true,
+      "study_day": 13,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pr-mechanics-of-breathing",
+          "name": "Mechanics of breathing",
+          "area": "Respiratory system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pr-pulmonary-function-tests",
+          "name": "Pulmonary function tests",
+          "area": "Respiratory system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Lung mechanics and lung volumes map to mechanics and pulmonary function testing; surfactant is part of respiratory mechanics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-017",
+      "tracker_index": 71,
+      "subject": "physiology",
+      "group": "Respiratory",
+      "topic": "Gas transport & O2 dissociation curve",
+      "high_yield": true,
+      "study_day": 14,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pr-transport-of-respiratory-gases",
+          "name": "Transport of respiratory gases",
+          "area": "Respiratory system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to transport of respiratory gases and oxygen dissociation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-018",
+      "tracker_index": 72,
+      "subject": "physiology",
+      "group": "Respiratory",
+      "topic": "Control of respiration",
+      "high_yield": false,
+      "study_day": 15,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pr-control-of-respiration",
+          "name": "Control of respiration",
+          "area": "Respiratory system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to control of respiration.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-019",
+      "tracker_index": 73,
+      "subject": "physiology",
+      "group": "Endocrine & reproductive",
+      "topic": "Hormone mechanisms & pituitary",
+      "high_yield": false,
+      "study_day": 16,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pe-hypothalamus-and-pituitary",
+          "name": "Hypothalamus and pituitary",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pe-other-hormones",
+          "name": "Other hormones",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Pituitary hormone physiology and hormone mechanisms span hypothalamic/pituitary and other hormone topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-020",
+      "tracker_index": 74,
+      "subject": "physiology",
+      "group": "Endocrine & reproductive",
+      "topic": "Thyroid, adrenal & calcium homeostasis",
+      "high_yield": true,
+      "study_day": 17,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pe-adrenal-glands",
+          "name": "Adrenal glands",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pe-other-hormones",
+          "name": "Other hormones",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Adrenal and thyroid hormone physiology and calcium homeostasis span endocrine topics; thyroid is not a separate curriculum ID.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-021",
+      "tracker_index": 75,
+      "subject": "physiology",
+      "group": "Endocrine & reproductive",
+      "topic": "Pancreas & diabetes",
+      "high_yield": true,
+      "study_day": 18,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pe-pancreas",
+          "name": "Pancreas",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to pancreatic endocrine function; diabetes is a clinical application.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-022",
+      "tracker_index": 76,
+      "subject": "physiology",
+      "group": "Endocrine & reproductive",
+      "topic": "Menstrual cycle, pregnancy & lactation",
+      "high_yield": false,
+      "study_day": 19,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pp-female-reproductive-system-and-ovarian-cycle",
+          "name": "Female reproductive system and ovarian cycle",
+          "area": "Reproduction",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pp-pregnancy-and-parturition",
+          "name": "Pregnancy and parturition",
+          "area": "Reproduction",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Menstrual/ovarian cycle and pregnancy/lactation span female reproductive physiology and pregnancy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-023",
+      "tracker_index": 77,
+      "subject": "physiology",
+      "group": "GI & metabolism",
+      "topic": "GI secretions & motility",
+      "high_yield": false,
+      "study_day": 19,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pi-motor-functions-of-the-gi-tract",
+          "name": "Motor functions of the GI tract",
+          "area": "Gastrointestinal tract and nutrition",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pi-digestion-and-absorption",
+          "name": "Digestion and absorption",
+          "area": "Gastrointestinal tract and nutrition",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "GI motility and secretory/digestive functions span motor functions and digestion/absorption.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-024",
+      "tracker_index": 78,
+      "subject": "physiology",
+      "group": "GI & metabolism",
+      "topic": "Liver, bile, bilirubin & BMR",
+      "high_yield": false,
+      "study_day": 20,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pi-accessory-organs",
+          "name": "Accessory organs (salivary glands, pancreas, liver, gall bladder)",
+          "area": "Gastrointestinal tract and nutrition",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pi-diets-bmr-and-malnutrition",
+          "name": "Diets, BMR and malnutrition",
+          "area": "Gastrointestinal tract and nutrition",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Liver/bile physiology maps to accessory organs; BMR maps to diets/BMR/nutrition. Bilirubin physiology is related to liver function.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-025",
+      "tracker_index": 79,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Synaptic transmission, sensory systems & pain",
+      "high_yield": true,
+      "study_day": 21,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pl-synapses-and-neurotransmitters",
+          "name": "Synapses and neurotransmitters",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pl-special-senses",
+          "name": "Special senses",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pl-receptors-and-reflexes",
+          "name": "Receptors and reflexes",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Synapses, sensory systems and pain span neurotransmission, receptors/reflexes and special senses.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-026",
+      "tracker_index": 80,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Motor systems, reflexes, basal ganglia & cerebellum",
+      "high_yield": true,
+      "study_day": 22,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pl-spinal-cord-brain-stem-cerebellum-and-basal-gang",
+          "name": "Spinal cord, brain stem, cerebellum and basal ganglia",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pl-control-of-posture-and-movement",
+          "name": "Control of posture and movement",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pl-receptors-and-reflexes",
+          "name": "Receptors and reflexes",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Motor pathways, basal ganglia, cerebellum and reflexes span central pathways, movement control and reflex physiology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-027",
+      "tracker_index": 81,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Vision & eye optics",
+      "high_yield": true,
+      "study_day": 23,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pl-special-senses",
+          "name": "Special senses",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Vision and eye optics fall within special senses.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-028",
+      "tracker_index": 82,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Hearing & vestibular system",
+      "high_yield": false,
+      "study_day": 24,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pl-special-senses",
+          "name": "Special senses",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Hearing and vestibular physiology fall within special senses.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-029",
+      "tracker_index": 83,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Taste & smell",
+      "high_yield": false,
+      "study_day": 24,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pl-special-senses",
+          "name": "Special senses",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Taste and smell fall within special senses.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-030",
+      "tracker_index": 84,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "EEG, sleep, memory & language",
+      "high_yield": false,
+      "study_day": 25,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pl-cerebrum-eeg-sleep-and-higher-functions",
+          "name": "Cerebrum, EEG, sleep and higher functions",
+          "area": "Neuro-locomotor system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to cerebrum, EEG, sleep and higher functions.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-031",
+      "tracker_index": 85,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Exercise, altitude & diving physiology",
+      "high_yield": false,
+      "study_day": 26,
+      "mapping_status": "direct_or_broad_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "pr-hypoxia-and-special-environments",
+          "name": "Hypoxia and special environments",
+          "area": "Respiratory system",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Direct match to hypoxia and special environments, including altitude and diving.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-032",
+      "tracker_index": 86,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "CPR, BLS & ACLS",
+      "high_yield": true,
+      "study_day": 27,
+      "mapping_status": "cross_subject_mapping",
+      "mapping_type": "cross_subject",
+      "dxdrill_topics": [
+        {
+          "id": "mi-medical-emergencies-and-resuscitation",
+          "name": "Medical emergencies and resuscitation",
+          "area": "Introduction to clinical methods (M0) and clinical skills",
+          "subject": "medicine",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Resuscitation is catalogued under Internal Medicine clinical methods rather than the Physiology curriculum.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "physiology-033",
+      "tracker_index": 87,
+      "subject": "physiology",
+      "group": "300L: neuro, senses & special",
+      "topic": "Advanced reproductive physiology",
+      "high_yield": false,
+      "study_day": 28,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "pp-male-reproductive-system",
+          "name": "Male reproductive system",
+          "area": "Reproduction",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pp-female-reproductive-system-and-ovarian-cycle",
+          "name": "Female reproductive system and ovarian cycle",
+          "area": "Reproduction",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pp-pregnancy-and-parturition",
+          "name": "Pregnancy and parturition",
+          "area": "Reproduction",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "pe-gonadal-hormones",
+          "name": "Gonadal hormones",
+          "area": "Endocrinology",
+          "subject": "physiology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Advanced reproductive physiology spans male/female reproductive systems, pregnancy and gonadal hormones.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    }
+  ]
+}
