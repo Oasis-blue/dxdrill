@@ -926,3 +926,16 @@ Processed the 77-page **HISTOLOGY OF GIT I AND II** presentation. Content was ma
 - All new MCQs have four distinct options and explanations. T/F statements have independent explanations and varied truth-value distributions. All new records remain unverified pending academic review.
 
 **Source boundary:** Content was limited to the material in the 77-page presentation. Existing pancreas, liver and gallbladder questions were retained; this expansion concentrated on the additional oral and alimentary-tract histology described in this source. No additional histological facts were silently imported.
+
+
+## Anterior abdominal wall and peritoneum — Anatomy — 5 December 2026
+
+Processed **15. PROF. AKINLOLU - ANTERIOR ABDOMINAL WALL AND PERITONEUM(1).pdf** (37 pages). Content was mapped to the existing Anatomy > Regional / gross anatomy topic `gr-abdomen-pelvis-and-perineum`; no new topic ID or duplicate bank was created. Both parsed text and the labelled anatomical plates were considered, including abdominal surface planes and regions (pages 3–4), inguinal canal and hernia anatomy (pages 5, 8–11), abdominal-wall layers and rectus sheath (pages 7–13), abdominal-wall neurovascular supply (pages 13–15), peritoneal relationships and pain (pages 16–17), peritoneal folds and omenta (pages 18–20), and the omental bursa and epiploic foramen (pages 19–21 and 36).
+
+- Added **31 MCQs** (IDs `APP-329`–`APP-359`) to `data/questions/gr-abdomen-pelvis-and-perineum.json`; topic bank total: **356 MCQs**.
+- Added **16 terminology prompts** to `data/terms-gr-abdomen-pelvis-and-perineum.json`; terminology topic total: **59 terms**.
+- Added **5 T/F sets** to the existing `data/questions/tf-core-expansion.json`, each containing five independently explained statements (**25 statements**). Truth distributions vary across the sets (4/1, 0/5, 2/3, 3/2 and 4/1).
+- MCQ coverage includes abdominal reference planes and surface landmarks, linea semilunaris, flat abdominal muscles, conjoint tendon, rectus sheath and arcuate line, epigastric vessels, thoracoabdominal nerves, fascial spread of urine, inguinal rings and hernia relationships, peritoneal layers and pain, mesenteries and omenta, the epiploic foramen, retroperitoneal relationships, and dependent peritoneal recesses.
+- MCQs have four distinct options, open-answer companions and explanations. Correct-answer positions are balanced across A–D (8, 8, 8 and 7). T/F items have statement-specific explanations. New material remains unverified pending academic review.
+
+**Source boundary:** Questions focus on material covered in the 37-page document and its anatomical illustrations. Standard anatomical relationships were used where needed to phrase clinically accurate examination items; the source's simplified or imprecise descriptions were not copied as authoritative facts. No claim of academic verification is made.
