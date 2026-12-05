@@ -17,5 +17,5 @@ test("exam is routed when content completes even if its module was never rendere
 });
 
 test("exam loading fix invalidates the previous service-worker shell", () => {
-  assert.match(sw, /dxdrill-v16\.01/);
+  assert.match(sw, /dxdrill-v16\.02/);
 });
