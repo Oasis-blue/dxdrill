@@ -1365,12 +1365,12 @@
       "sub": "Indicator-dilution technique",
       "q": "A tracer is being selected to measure the volume of a body-fluid compartment. Which property would make the tracer unsuitable?",
       "options": [
+        "It is rapidly metabolised during the equilibration period",
         "It mixes uniformly throughout the target compartment",
         "It is non-toxic at the administered dose",
-        "It is rapidly metabolised during the equilibration period",
         "Its concentration can be measured accurately"
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": "The indicator must remain chemically stable during measurement. Rapid metabolism changes the measurable amount of tracer and produces an inaccurate volume estimate.",
       "verified": false,
       "open": {
@@ -1432,11 +1432,11 @@
       "q": "A subject has an ECF volume of 8 L and a plasma volume of 3 L. Which value represents the interstitial fluid volume?",
       "options": [
         "3 L",
-        "5 L",
         "8 L",
-        "11 L"
+        "11 L",
+        "5 L"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Interstitial fluid is the non-plasma portion of the extracellular compartment: ISF = ECF − plasma volume = 8 − 3 = 5 L.",
       "verified": false,
       "open": {
@@ -1476,11 +1476,11 @@
       "q": "A person loses more water than sodium during prolonged sweating and does not replace the loss. Which change in red blood cells is most likely?",
       "options": [
         "They swell because water enters from the plasma",
-        "They remain unchanged because ECF volume alone has fallen",
         "They shrink as water moves from the cells into the hyperosmotic ECF",
+        "They remain unchanged because ECF volume alone has fallen",
         "They lyse because intracellular osmolality falls below zero"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Sweat is hypotonic relative to plasma. Losing proportionally more water raises ECF osmolality, so water leaves red blood cells and other cells, reducing their volume.",
       "verified": false,
       "open": {
@@ -1498,11 +1498,11 @@
       "q": "A patient with untreated adrenal insufficiency loses more sodium chloride than water. Which immediate osmotic response occurs?",
       "options": [
         "ECF osmolality rises and water leaves cells",
-        "ECF osmolality falls and water moves into cells",
         "ECF osmolality remains constant and cells shrink",
+        "ECF osmolality falls and water moves into cells",
         "ICF osmolality rises and water moves into the ECF"
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": "Renal sodium loss lowers ECF solute concentration. Water moves into cells until osmotic equilibrium is approached; ECF volume falls while ICF volume increases.",
       "verified": false,
       "open": {
@@ -1521,10 +1521,10 @@
       "options": [
         "ICF volume increases while its osmolality falls",
         "ICF volume decreases while its osmolality rises",
-        "ICF volume and osmolality remain approximately unchanged",
-        "ICF volume doubles because sodium enters cells"
+        "ICF volume doubles because sodium enters cells",
+        "ICF volume and osmolality remain approximately unchanged"
       ],
-      "answer": 2,
+      "answer": 3,
       "explain": "Isotonic saline expands ECF without creating a sustained osmotic gradient across cell membranes. Water therefore does not shift appreciably into or out of cells.",
       "verified": false,
       "open": {
@@ -1563,12 +1563,12 @@
       "sub": "Capillary fluid exchange and oedema",
       "q": "At the arterial end of a capillary, hydrostatic pressure is 35 mmHg and plasma oncotic pressure is 25 mmHg. Considering only these two forces, what is the net pressure?",
       "options": [
-        "10 mmHg favouring filtration",
         "10 mmHg favouring reabsorption",
+        "10 mmHg favouring filtration",
         "25 mmHg favouring filtration",
         "60 mmHg favouring reabsorption"
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Hydrostatic pressure pushes fluid outward and plasma oncotic pressure draws it inward. The net pressure is 35 − 25 = 10 mmHg outward, favouring filtration.",
       "verified": false,
       "open": {
@@ -1608,11 +1608,11 @@
       "q": "A patient with advanced liver disease develops bilateral pitting oedema. Which change most directly favours movement of fluid into the interstitial space?",
       "options": [
         "Increased plasma albumin concentration",
-        "Reduced plasma colloid osmotic pressure",
         "Reduced capillary hydrostatic pressure",
-        "Increased lymphatic drainage"
+        "Increased lymphatic drainage",
+        "Reduced plasma colloid osmotic pressure"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Reduced hepatic albumin synthesis lowers plasma colloid oncotic pressure. The inward force retaining fluid within capillaries is weakened, favouring filtration and interstitial fluid accumulation.",
       "verified": false,
       "open": {
