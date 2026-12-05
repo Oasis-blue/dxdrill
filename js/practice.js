@@ -660,6 +660,9 @@
     var focused = find && document.activeElement === find;
     var start = focused && typeof find.selectionStart === "number" ? find.selectionStart : null;
     var end = focused && typeof find.selectionEnd === "number" ? find.selectionEnd : null;
+    var countInput = document.getElementById("pk-count"), countFocused = countInput && document.activeElement === countInput;
+    var countStart = countFocused && typeof countInput.selectionStart === "number" ? countInput.selectionStart : null;
+    var countEnd = countFocused && typeof countInput.selectionEnd === "number" ? countInput.selectionEnd : null;
     var open = [];
     if (P.view === "pick" && root) {
       Array.prototype.forEach.call(root.querySelectorAll("details.subj"), function (sub) {
@@ -688,6 +691,10 @@
         input.focus();
         if (start !== null && end !== null && input.setSelectionRange) input.setSelectionRange(start, end);
       }
+    }
+    if (countFocused) {
+      var nextCount = document.getElementById("pk-count");
+      if (nextCount) { nextCount.focus(); if (countStart !== null && countEnd !== null && nextCount.setSelectionRange) nextCount.setSelectionRange(countStart, countEnd); }
     }
     window.scrollTo(0, y);
   }
