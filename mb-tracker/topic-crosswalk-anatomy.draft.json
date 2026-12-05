@@ -1,0 +1,1432 @@
+{
+  "schema_version": 1,
+  "status": "anatomy_draft_for_review",
+  "generated_from": {
+    "tracker_path": "mb-tracker/mb-tracker.html",
+    "tracker_blob_sha": "ae9795daa07ce2e0ab45e5733504de414f28a6d9",
+    "curriculum_path": "data/curriculum.json",
+    "curriculum_blob_sha": "db618fc4c71ee4d76abd1c6962d060c1a1226fe4",
+    "manifest_path": "data/manifest.json",
+    "manifest_blob_sha": "73340e3a3f91316db01fa2df752e354655cf560f"
+  },
+  "rules": [
+    "Tracker topic labels, grouping, high-yield flags and study-day positions are preserved.",
+    "Mappings point only to stable Anatomy curriculum topic IDs.",
+    "Broad mappings indicate a tracker topic is contained within a broader DxDrill curriculum topic; they do not claim exact subtopic question coverage.",
+    "Multi-topic mappings preserve cross-area scope; do not collapse to a single topic.",
+    "Partial coverage notes identify concepts not explicitly represented by the target curriculum labels.",
+    "Question-bank presence is based on data/manifest.json, not a full quality audit of the questions.",
+    "No mastery progress is synchronized by this draft."
+  ],
+  "summary": {
+    "tracker_topics": 54,
+    "high_yield": 29,
+    "mapping_status": {
+      "direct_match": 1,
+      "multi_topic": 18,
+      "partial_coverage": 5,
+      "broad_topic_match": 30
+    },
+    "topics_with_all_target_question_banks": 53,
+    "topics_with_partial_target_bank_coverage": 1,
+    "topics_without_target_question_banks": 0,
+    "unique_dxdrill_ids": 36,
+    "target_ids_without_mcq_bank": [
+      "sh-female-genital-system",
+      "sh-male-genital-system"
+    ]
+  },
+  "topics": [
+    {
+      "tracker_topic_id": "anatomy-001",
+      "tracker_index": 1,
+      "subject": "anatomy",
+      "group": "General anatomy & histology",
+      "topic": "Anatomical terms, planes & movements",
+      "high_yield": false,
+      "study_day": 1,
+      "mapping_status": "direct_match",
+      "mapping_type": "direct",
+      "dxdrill_topics": [
+        {
+          "id": "ga-anatomical-position-and-terminology",
+          "name": "Anatomical position and terminology",
+          "area": "General anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "The tracker scope is substantially contained in the general anatomy terminology topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-002",
+      "tracker_index": 2,
+      "subject": "anatomy",
+      "group": "General anatomy & histology",
+      "topic": "Skin, muscle, cartilage, bone & joints",
+      "high_yield": false,
+      "study_day": 1,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "ga-skin-and-fascia",
+          "name": "Skin and fascia",
+          "area": "General anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ga-muscles",
+          "name": "Muscles",
+          "area": "General anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "ga-bones-and-joints",
+          "name": "Bones and joints",
+          "area": "General anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gh-connective-tissue",
+          "name": "Connective tissue (cartilage, bone, blood)",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gh-muscle-tissue",
+          "name": "Muscle tissue",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Combines gross anatomy and histology content; several curriculum topics are required.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-003",
+      "tracker_index": 3,
+      "subject": "anatomy",
+      "group": "General anatomy & histology",
+      "topic": "Nerves, vessels & lymphatics",
+      "high_yield": false,
+      "study_day": 2,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "ga-nerves-and-blood-vessels",
+          "name": "Nerves and blood vessels",
+          "area": "General anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Covers nerves and blood vessels; lymphatics are not explicit in this curriculum topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-004",
+      "tracker_index": 4,
+      "subject": "anatomy",
+      "group": "General anatomy & histology",
+      "topic": "Histology: techniques & epithelia",
+      "high_yield": false,
+      "study_day": 2,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "gh-epithelium",
+          "name": "Epithelium",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Epithelia are covered; histological techniques are not represented by a dedicated curriculum topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-005",
+      "tracker_index": 5,
+      "subject": "anatomy",
+      "group": "General anatomy & histology",
+      "topic": "Histology: connective, muscle, bone, nervous tissue",
+      "high_yield": false,
+      "study_day": 3,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gh-connective-tissue",
+          "name": "Connective tissue (cartilage, bone, blood)",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gh-muscle-tissue",
+          "name": "Muscle tissue",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gh-nervous-tissue",
+          "name": "Nervous tissue",
+          "area": "General histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Maps the named tissue classes; bone is included under connective tissue.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-006",
+      "tracker_index": 6,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Osteology of the upper limb",
+      "high_yield": false,
+      "study_day": 3,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Regional upper-limb topic; osteology is a subtopic within it.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-007",
+      "tracker_index": 7,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Pectoral & scapular region, rotator cuff",
+      "high_yield": true,
+      "study_day": 4,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Regional upper-limb topic contains pectoral/scapular region and rotator cuff material.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-008",
+      "tracker_index": 8,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Breast, axilla & lymph drainage",
+      "high_yield": true,
+      "study_day": 4,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Breast, axilla and lymph drainage are not separately represented; axillary content is within the regional upper-limb bank, breast coverage needs checking.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-009",
+      "tracker_index": 9,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Brachial plexus & its injuries",
+      "high_yield": true,
+      "study_day": 5,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Brachial plexus and its injuries fall within the upper-limb regional bank; a dedicated visual bank also exists.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-010",
+      "tracker_index": 10,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Arm, elbow, forearm & cubital fossa",
+      "high_yield": true,
+      "study_day": 5,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Arm, elbow, forearm and cubital fossa are subregions within the upper-limb bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-011",
+      "tracker_index": 11,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Hand, carpal tunnel & palmar spaces",
+      "high_yield": true,
+      "study_day": 6,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Hand, carpal tunnel and palmar spaces are subregions within the upper-limb bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-012",
+      "tracker_index": 12,
+      "subject": "anatomy",
+      "group": "Upper limb",
+      "topic": "Nerve injuries & clinical anatomy (claw hand, Colles)",
+      "high_yield": true,
+      "study_day": 6,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-upper-limb",
+          "name": "Upper limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Clinical nerve injuries are included in the regional upper-limb scope; specific coverage should be checked at question level.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-013",
+      "tracker_index": 13,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Osteology of the lower limb",
+      "high_yield": false,
+      "study_day": 7,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Lower-limb osteology is within the lower-limb regional bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-014",
+      "tracker_index": 14,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Hip joint & neck of femur fractures",
+      "high_yield": true,
+      "study_day": 7,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Hip joint and femoral neck are within the lower-limb regional bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-015",
+      "tracker_index": 15,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Gluteal region & safe injection site",
+      "high_yield": true,
+      "study_day": 8,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gluteal region is within the lower-limb regional bank; safe injection site coverage needs question-level confirmation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-016",
+      "tracker_index": 16,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Femoral triangle, sheath & hernia",
+      "high_yield": true,
+      "study_day": 9,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Femoral triangle and sheath are within the lower-limb regional bank; hernia may be cross-system.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-017",
+      "tracker_index": 17,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Knee joint ligaments & menisci",
+      "high_yield": true,
+      "study_day": 9,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Knee joint, ligaments and menisci are within the lower-limb regional bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-018",
+      "tracker_index": 18,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Thigh compartments & popliteal fossa",
+      "high_yield": false,
+      "study_day": 10,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Thigh compartments and popliteal fossa are within the lower-limb regional bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-019",
+      "tracker_index": 19,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Leg, ankle, foot & arches",
+      "high_yield": false,
+      "study_day": 10,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Leg, ankle, foot and arches are within the lower-limb regional bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-020",
+      "tracker_index": 20,
+      "subject": "anatomy",
+      "group": "Lower limb",
+      "topic": "Sciatic nerve & foot drop",
+      "high_yield": true,
+      "study_day": 11,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-lower-limb",
+          "name": "Lower limb",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Sciatic nerve and foot drop are within the lower-limb regional bank; specific clinical coverage needs question-level confirmation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-021",
+      "tracker_index": 21,
+      "subject": "anatomy",
+      "group": "Embryology",
+      "topic": "Gametogenesis, ovulation & fertilisation",
+      "high_yield": false,
+      "study_day": 11,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "emb-gametes-fertilization",
+          "name": "Gametogenesis and fertilization",
+          "area": "General embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gametogenesis and fertilisation are covered; ovulation is not explicit in the anatomy curriculum label.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-022",
+      "tracker_index": 22,
+      "subject": "anatomy",
+      "group": "Embryology",
+      "topic": "Weeks 1–3: implantation, gastrulation, neurulation",
+      "high_yield": true,
+      "study_day": 12,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "emb-pre-embryonic",
+          "name": "Pre-embryonic period (weeks 1-3)",
+          "area": "General embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Maps to pre-embryonic period (weeks 1–3); implantation is within scope, gastrulation and neurulation need question-level confirmation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-023",
+      "tracker_index": 23,
+      "subject": "anatomy",
+      "group": "Embryology",
+      "topic": "Weeks 4–8: folding & germ layer derivatives",
+      "high_yield": false,
+      "study_day": 12,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "emb-embryonic",
+          "name": "Embryonic period (weeks 4-8)",
+          "area": "General embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Weeks 4–8 correspond to the embryonic period; folding and germ-layer derivatives need question-level confirmation.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-024",
+      "tracker_index": 24,
+      "subject": "anatomy",
+      "group": "Embryology",
+      "topic": "Limbs, placenta & twinning",
+      "high_yield": true,
+      "study_day": 13,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "se-musculoskeletal-system-and-ossification",
+          "name": "Musculoskeletal system and ossification",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "emb-factors-twinning",
+          "name": "Factors affecting embryogenesis, twinning and teratogenesis",
+          "area": "General embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Limb development maps to musculoskeletal embryology; placenta and twinning map to embryogenesis/twinning. Placental detail may need additional coverage.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-025",
+      "tracker_index": 25,
+      "subject": "anatomy",
+      "group": "Embryology",
+      "topic": "Elementary genetics & non-disjunction",
+      "high_yield": false,
+      "study_day": 13,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gen-cell-division",
+          "name": "Cell division (mitosis and meiosis)",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-inheritance-and-mendel-s-laws",
+          "name": "Inheritance and Mendel's laws",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-common-genetic-disorders",
+          "name": "Common genetic disorders",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-nucleus-dna-and-chromosomes",
+          "name": "Nucleus, DNA and chromosomes",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Non-disjunction and chromosomal abnormalities span cell division, inheritance, chromosomes and genetic disorders.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-026",
+      "tracker_index": 26,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Thoracic cage & intercostal spaces",
+      "high_yield": true,
+      "study_day": 14,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-thorax",
+          "name": "Thorax",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Thoracic cage and intercostal spaces are within the regional thorax bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-027",
+      "tracker_index": 27,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Pleura, lungs & bronchial tree",
+      "high_yield": true,
+      "study_day": 14,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-thorax",
+          "name": "Thorax",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-respiratory-system",
+          "name": "Respiratory system",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gross pleura/lungs/bronchial tree map to thorax; systemic respiratory histology is a separate curriculum topic, not included unless intended.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-028",
+      "tracker_index": 28,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Mediastinum, pericardium & heart",
+      "high_yield": true,
+      "study_day": 15,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-thorax",
+          "name": "Thorax",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-cardiovascular-system",
+          "name": "Cardiovascular system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Mediastinum and pericardium map to thorax; heart development/cardiovascular embryology is separate.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-029",
+      "tracker_index": 29,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Coronary circulation & myocardial infarction",
+      "high_yield": true,
+      "study_day": 15,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-thorax",
+          "name": "Thorax",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-cardiovascular-system",
+          "name": "Cardiovascular system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Coronary circulation is within thoracic gross anatomy and cardiovascular embryology/system scope; myocardial infarction is a clinical pathology crossover.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-030",
+      "tracker_index": 30,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Azygos system, thoracic duct & diaphragm",
+      "high_yield": false,
+      "study_day": 16,
+      "mapping_status": "partial_coverage",
+      "mapping_type": "partial",
+      "dxdrill_topics": [
+        {
+          "id": "gr-thorax",
+          "name": "Thorax",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Azygos system, thoracic duct and diaphragm are regional thorax content; verify dedicated question-level coverage.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-031",
+      "tracker_index": 31,
+      "subject": "anatomy",
+      "group": "Thorax",
+      "topic": "Heart & respiratory embryology",
+      "high_yield": true,
+      "study_day": 16,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "se-cardiovascular-system",
+          "name": "Cardiovascular system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-respiratory-system",
+          "name": "Respiratory system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Heart and respiratory embryology map to the corresponding systemic embryology topics.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-032",
+      "tracker_index": 32,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "Abdominal wall, inguinal canal & hernias",
+      "high_yield": true,
+      "study_day": 17,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Abdominal wall and inguinal canal are within the regional abdomen/pelvis/perineum bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-033",
+      "tracker_index": 33,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "Peritoneum, lesser sac & portocaval anastomoses",
+      "high_yield": true,
+      "study_day": 17,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Peritoneum, lesser sac and portocaval anastomoses are within the regional abdomen/pelvis/perineum bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-034",
+      "tracker_index": 34,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "Stomach, duodenum, intestines & appendix",
+      "high_yield": true,
+      "study_day": 18,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-digestive-system",
+          "name": "Digestive system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gross GI anatomy maps to regional abdomen/pelvis/perineum; digestive embryology is a separate topic.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-035",
+      "tracker_index": 35,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "Liver, biliary tree, pancreas & spleen",
+      "high_yield": false,
+      "study_day": 18,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-digestive-system",
+          "name": "Digestive system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gross hepatobiliary and upper abdominal anatomy maps to regional abdomen/pelvis/perineum; digestive embryology is separate.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-036",
+      "tracker_index": 36,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "Kidneys, aorta, IVC & posterior wall",
+      "high_yield": false,
+      "study_day": 19,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-genitourinary-system",
+          "name": "Genitourinary system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Kidneys and posterior abdominal wall map to regional gross anatomy; urinary development maps to genitourinary embryology.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-037",
+      "tracker_index": 37,
+      "subject": "anatomy",
+      "group": "Abdomen",
+      "topic": "GI & urinary embryology and histology",
+      "high_yield": false,
+      "study_day": 19,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "sh-digestive-system",
+          "name": "Digestive system",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-urinary-system",
+          "name": "Urinary system",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-digestive-system",
+          "name": "Digestive system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-genitourinary-system",
+          "name": "Genitourinary system",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Combined histology and embryology across GI and urinary systems.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-038",
+      "tracker_index": 38,
+      "subject": "anatomy",
+      "group": "Pelvis & perineum",
+      "topic": "Pelvic bones & male/female differences",
+      "high_yield": false,
+      "study_day": 20,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Pelvic bones and sexual dimorphism are within regional pelvis anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-039",
+      "tracker_index": 39,
+      "subject": "anatomy",
+      "group": "Pelvis & perineum",
+      "topic": "Pelvic floor & perineum",
+      "high_yield": true,
+      "study_day": 21,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Pelvic floor and perineum are within regional pelvis/perineum anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-040",
+      "tracker_index": 40,
+      "subject": "anatomy",
+      "group": "Pelvis & perineum",
+      "topic": "Urethra injury, prostate & bladder",
+      "high_yield": true,
+      "study_day": 21,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-urinary-system",
+          "name": "Urinary system",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Gross urethra, prostate and bladder anatomy map to pelvis; urinary histology is additional only if intended.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-041",
+      "tracker_index": 41,
+      "subject": "anatomy",
+      "group": "Pelvis & perineum",
+      "topic": "Rectum, anal canal, uterus & ovaries",
+      "high_yield": false,
+      "study_day": 22,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-digestive-system",
+          "name": "Digestive system",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-female-genital-system",
+          "name": "Female genital system",
+          "area": "Systemic histology",
+          "question_bank": false,
+          "term_bank": true
+        },
+        {
+          "id": "sh-male-genital-system",
+          "name": "Male genital system",
+          "area": "Systemic histology",
+          "question_bank": false,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Combines anorectal, uterine/ovarian and male/female reproductive histology. Two mapped histology curriculum topics currently lack standalone MCQ banks.",
+      "question_bank_coverage": "partial_target_bank_coverage"
+    },
+    {
+      "tracker_topic_id": "anatomy-042",
+      "tracker_index": 42,
+      "subject": "anatomy",
+      "group": "Pelvis & perineum",
+      "topic": "Pelvic vessels, nerves & pudendal block",
+      "high_yield": false,
+      "study_day": 22,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-abdomen-pelvis-and-perineum",
+          "name": "Abdomen, pelvis and perineum",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Pelvic vessels, nerves and pudendal block are within regional pelvis/perineum anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-043",
+      "tracker_index": 43,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Scalp, skull foramina, neck triangles & fascia",
+      "high_yield": true,
+      "study_day": 23,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-head-face-and-neck",
+          "name": "Head, face and neck",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Scalp, skull, foramina and neck triangles map to head/face/neck gross anatomy; verify named structures in question bank.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-044",
+      "tracker_index": 44,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Pharyngeal apparatus",
+      "high_yield": false,
+      "study_day": 23,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "se-pharyngeal-apparatus",
+          "name": "Pharyngeal apparatus (face, tongue, palate, thyroid)",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gr-head-face-and-neck",
+          "name": "Head, face and neck",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Pharyngeal apparatus is systemic embryology; related adult structures map to head/face/neck.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-045",
+      "tracker_index": 45,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Tongue, thyroid, salivary glands, pharynx & larynx",
+      "high_yield": false,
+      "study_day": 23,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-head-face-and-neck",
+          "name": "Head, face and neck",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "se-pharyngeal-apparatus",
+          "name": "Pharyngeal apparatus (face, tongue, palate, thyroid)",
+          "area": "Systemic embryology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Adult tongue, thyroid, salivary glands, pharynx and larynx map to head/neck gross anatomy; developmental aspects map to pharyngeal apparatus.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-046",
+      "tracker_index": 46,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Carotid system, orbit, eye & ear",
+      "high_yield": false,
+      "study_day": 24,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gr-head-face-and-neck",
+          "name": "Head, face and neck",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "sh-special-senses",
+          "name": "Special senses",
+          "area": "Systemic histology",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Orbit, eye and ear are head/neck gross anatomy plus special-senses histology; carotid system is head/neck gross anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-047",
+      "tracker_index": 47,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Nose, paranasal sinuses & TMJ",
+      "high_yield": false,
+      "study_day": 25,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-head-face-and-neck",
+          "name": "Head, face and neck",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Nose, paranasal sinuses and TMJ are within head/face/neck gross anatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-048",
+      "tracker_index": 48,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Back, meninges, CSF & lumbar puncture",
+      "high_yield": true,
+      "study_day": 25,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Back, meninges and CSF map to neuroanatomy; lumbar puncture is a clinical procedure crossover.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-049",
+      "tracker_index": 49,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Spinal cord & tracts",
+      "high_yield": true,
+      "study_day": 26,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Spinal cord and tracts are within neuroanatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-050",
+      "tracker_index": 50,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Brainstem & cranial nerve nuclei",
+      "high_yield": true,
+      "study_day": 26,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Brainstem and cranial nerve nuclei are within neuroanatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-051",
+      "tracker_index": 51,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Cerebellum",
+      "high_yield": false,
+      "study_day": 27,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Cerebellum is within neuroanatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-052",
+      "tracker_index": 52,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Cerebrum, thalamus, basal ganglia & limbic system",
+      "high_yield": false,
+      "study_day": 27,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Cerebrum, thalamus, basal ganglia and limbic system are within neuroanatomy.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-053",
+      "tracker_index": 53,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Circle of Willis & stroke syndromes",
+      "high_yield": true,
+      "study_day": 28,
+      "mapping_status": "broad_topic_match",
+      "mapping_type": "broad",
+      "dxdrill_topics": [
+        {
+          "id": "gr-neuroanatomy",
+          "name": "Neuroanatomy",
+          "area": "Regional / gross anatomy",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Circle of Willis maps to neuroanatomy; stroke syndromes are a clinical crossover.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    },
+    {
+      "tracker_topic_id": "anatomy-054",
+      "tracker_index": 54,
+      "subject": "anatomy",
+      "group": "Head, neck & neuroanatomy (300L)",
+      "topic": "Medical genetics & chromosomal aberrations",
+      "high_yield": true,
+      "study_day": 28,
+      "mapping_status": "multi_topic",
+      "mapping_type": "multi",
+      "dxdrill_topics": [
+        {
+          "id": "gen-nucleus-dna-and-chromosomes",
+          "name": "Nucleus, DNA and chromosomes",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-common-genetic-disorders",
+          "name": "Common genetic disorders",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        },
+        {
+          "id": "gen-basic-genetic-counselling",
+          "name": "Basic genetic counselling",
+          "area": "Genetics",
+          "question_bank": true,
+          "term_bank": true
+        }
+      ],
+      "mapping_note": "Medical genetics and chromosomal aberrations span chromosomes, genetic disorders and counselling.",
+      "question_bank_coverage": "all_targets_have_question_banks"
+    }
+  ]
+}
