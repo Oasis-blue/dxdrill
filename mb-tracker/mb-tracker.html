@@ -44,6 +44,7 @@ details{margin-top:24px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 .sheet[hidden],.toast[hidden]{display:none}
 .sheet-in{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .sheet-in p{margin:0 0 4px;font-weight:600}.sheet-in .q{font-weight:400;color:var(--mute);font-size:14px;margin-bottom:10px}
+.evidence{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.evidence h3{font-size:16px;margin:0 0 6px}.evidence-row{border:1px solid var(--line);border-radius:9px;padding:9px;margin:8px 0;background:var(--card)}.evidence-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.evidence-head small,.evidence-row small{color:var(--mute);font-size:12px}.evidence-score{font-weight:700;margin:5px 0}.evidence-row .q{margin:3px 0;font-size:13px}
 .practice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.practice-actions .q{flex:1 0 100%;margin:0 0 4px}.practice-actions button{min-height:42px}
 .opt{display:block;width:100%;text-align:left;font:inherit;padding:12px;margin:0 0 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .opt.cur{border-color:var(--acc);background:var(--accbg)}
@@ -73,7 +74,7 @@ details{margin-top:24px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 <p id="msg"></p></details>
 <p class="credit">Built by Mantra 🧘🏾</p>
 </main>
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sheet-in"><p id="sh-t"></p><p class="q">How well do you know it?</p><div id="sh-o"></div><div id="sh-practice" class="practice-actions"></div><button class="mini" id="sh-x">Cancel</button></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sheet-in"><p id="sh-t"></p><p class="q">How well do you know it?</p><div id="sh-o"></div><div id="sh-practice" class="practice-actions"></div><section class="evidence" id="sh-evidence" aria-live="polite"></section><button class="mini" id="sh-x">Cancel</button></div></div>
 <div id="toast" class="toast" hidden></div>
 <button id="toTop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
 <noscript><p style="padding:16px">This tracker needs JavaScript turned on.</p></noscript>
@@ -122,14 +123,37 @@ function render(){
   });
   document.getElementById("list").innerHTML=cnt?h:'<p class="empty">Nothing here. Try another filter.</p>';
 }
+let activeTrackerTopic = "";
+function renderEvidence(topicId){
+  const box=document.getElementById("sh-evidence");if(!box)return;
+  let rows=[];try{rows=JSON.parse(localStorage.getItem("mb-tracker-results-v1")||"[]");if(!Array.isArray(rows))rows=[]}catch(e){rows=[]}
+  rows=rows.filter(x=>x&&x.trackerId===topicId).sort((a,b)=>(b.finishedAt||b.createdAt||0)-(a.finishedAt||a.createdAt||0)).slice(0,5);
+  box.innerHTML="";
+  const h=document.createElement("h3");h.textContent="DxDrill learning evidence";box.appendChild(h);
+  const note=document.createElement("p");note.className="q";note.textContent="Practice and examination results inform preparedness, but never change your manually selected mastery level.";box.appendChild(note);
+  if(!rows.length){const empty=document.createElement("p");empty.className="q";empty.textContent="No returned attempts yet. Complete Study or a timed examination in DxDrill to see evidence here.";box.appendChild(empty);return}
+  rows.forEach(x=>{
+    const card=document.createElement("article");card.className="evidence-row";
+    const head=document.createElement("div");head.className="evidence-head";
+    const mode=document.createElement("b");mode.textContent=x.mode==="timed_exam"?"Timed mixed examination":"Study practice";
+    const date=document.createElement("small");date.textContent=new Date(x.finishedAt||x.createdAt).toLocaleString();
+    head.append(mode,date);card.appendChild(head);
+    const score=document.createElement("p");score.className="evidence-score";score.textContent=(Number(x.correct)||0)+" / "+(Number(x.total)||0)+" correct · "+(Number(x.accuracy)||0)+"% accuracy";card.appendChild(score);
+    const detail=document.createElement("p");detail.className="q";detail.textContent=(Number(x.answered)||0)+" answered"+(x.autoSubmitted?" · automatically submitted":"")+(x.mode==="timed_exam"?" · "+((x.questionFormats&&x.questionFormats.mcq)||0)+" MCQs, "+((x.questionFormats&&x.questionFormats.trueFalseStems)||0)+" T/F stems":"");card.appendChild(detail);
+    if(x.byTopic){const groups=Object.keys(x.byTopic);if(groups.length){const sub=document.createElement("small");sub.textContent="Mapped DxDrill topic performance: "+groups.map(id=>{const g=x.byTopic[id]||{};return id+" "+(g.correct||0)+"/"+(g.total||0)}).join(" · ");card.appendChild(sub)}}
+    box.appendChild(card);
+  });
+}
 function openSheet(i){
+  const subject=["anatomy","physiology","biochemistry"][D[i].s];
+  const ordinal=D.slice(0,i+1).filter(x=>x.s===D[i].s).length;
+  activeTrackerTopic=subject+"-"+String(ordinal).padStart(3,"0");
+  renderEvidence(activeTrackerTopic);
   document.getElementById("sh-t").textContent=D[i].t;
   const o=document.getElementById("sh-o");o.innerHTML="";
   OPT.forEach((t,k)=>{const b=document.createElement("button");b.className="opt"+(get(i)==k?" cur":"");b.textContent=t;b.onclick=()=>setLevel(i,k);o.appendChild(b)});
   const practice=document.getElementById("sh-practice");practice.innerHTML="";
-  const subject=["anatomy","physiology","biochemistry"][D[i].s];
-  const ordinal=D.slice(0,i+1).filter(x=>x.s===D[i].s).length;
-  const topicId=subject+"-"+String(ordinal).padStart(3,"0");
+  const topicId=activeTrackerTopic;
   const mapping=window.MB_TRACKER_TOPIC_MAP&&window.MB_TRACKER_TOPIC_MAP.topics[topicId];
   if(mapping&&mapping.targets&&mapping.targets.length){
     const note=document.createElement("p");note.className="q";
@@ -137,7 +161,7 @@ function openSheet(i){
     practice.appendChild(note);
     [["study","Study / review"],["exam","Test yourself"]].forEach(([mode,label])=>{
       const b=document.createElement("button");b.className=mode==="study"?"go":"mini";b.type="button";b.textContent=label;
-      b.onclick=()=>{const url="../#practice?tracker="+encodeURIComponent(topicId)+"&topics="+encodeURIComponent(mapping.targets.join(","))+"&mode="+mode+"&t="+Date.now();const w=window.open(url,"dxdrill");if(w)w.focus();else window.location.href=url;};
+      b.onclick=()=>{const route=mode==="exam"?"exam":"practice";const url="../#"+route+"?tracker="+encodeURIComponent(topicId)+"&topics="+encodeURIComponent(mapping.targets.join(","))+"&mode="+mode+"&t="+Date.now();const w=window.open(url,"dxdrill");if(w)w.focus();else window.location.href=url;};
       practice.appendChild(b);
     });
   }else{
@@ -164,6 +188,7 @@ const code=document.getElementById("code"),msg=document.getElementById("msg");
 document.getElementById("bk").onclick=()=>{const c=btoa(JSON.stringify(st));code.value=c;try{navigator.clipboard.writeText(c).then(()=>{msg.textContent="Copied. Paste it into Notes or a chat with yourself."},()=>{msg.textContent="Select the code above and copy it."})}catch(e){msg.textContent="Select the code above and copy it."}};
 document.getElementById("rs").onclick=()=>{try{const o=JSON.parse(atob(code.value.trim()));if(!o||typeof o!=="object")throw 0;st=o;save();render();msg.textContent="Progress restored."}catch(e){msg.textContent="That code didn’t work. Paste the whole code and try again."}};
 const toTop=document.getElementById("toTop");
+window.addEventListener("storage",e=>{if(e.key==="mb-tracker-results-v1"&&activeTrackerTopic&&!document.getElementById("sheet").hidden)renderEvidence(activeTrackerTopic)});
 window.addEventListener("scroll",()=>{toTop.hidden=window.scrollY<320},{passive:true});
 toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 render();
