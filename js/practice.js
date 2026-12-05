@@ -704,7 +704,7 @@
      makes route redraws idempotent without preventing a later deliberate relaunch. */
   var lastTrackerLaunch = "";
   DX.practiceTopics = function (topicIds, mode, token) {
-    if (!Array.isArray(topicIds) || !topicIds.length || (P.run && !P.run.done)) return false;
+    if (!Array.isArray(topicIds) || !topicIds.length || (P.run && !P.run.done) || DX.store.get(KEY, null)) return false;
     token = String(token || "");
     if (token && token === lastTrackerLaunch) return true;
     var ids = unique(topicIds.filter(function (id) { return !!(id && DX.topicById[id]); }));
@@ -724,5 +724,5 @@
     return true;
   };
 
-  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(P.run && !P.run.done)) { P.trackerContext = null; DX.store.set(TRACKER_KEY, null); } }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
+  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(P.run && !P.run.done) && !DX.store.get(KEY, null)) { P.trackerContext = null; DX.store.set(TRACKER_KEY, null); } }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
