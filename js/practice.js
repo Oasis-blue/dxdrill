@@ -433,7 +433,7 @@
     try {
       if (P.view === "run" && P.run && !P.run.done && P.scope) {
         DX.store.set(KEY, { t: Date.now(), scope: P.scope, subs: P.subs, mode: P.mode, count: P.count, i: P.run.i,
-          items: P.run.items.map(function (x) { return { id: x.q.id, order: x.order, pick: x.pick }; }) });
+          items: P.run.items.map(function (x) { return { id: x.q.id, order: x.order, pick: x.pick }; }), trackerContext: P.trackerContext, startedAt: P.run.startedAt });
       } else if (!P.resumeAvailable) DX.store.set(KEY, null);
     } catch (e) { }
   }
@@ -459,7 +459,7 @@
       var index = Number(s.i);
       if (!isFinite(index) || index < 0 || Math.floor(index) !== index || index >= items.length) index = 0;
       P.scope = s.scope; P.subs = Array.isArray(s.subs) ? s.subs : []; P.mode = s.mode === "exam" ? "exam" : "study"; P.count = s.count || "all";
-      P.run = { items: items, i: index, done: false }; P.view = "run"; P.resumed = true; return true;
+      P.trackerContext = s.trackerContext || null; P.run = { items: items, i: index, done: false, startedAt: Number(s.startedAt) || Number(s.t) || Date.now() }; P.view = "run"; P.resumed = true; return true;
     } catch (e) { DX.store.set(KEY, null); P.resumeAvailable = false; return false; }
   }
   function render(el) {
@@ -722,5 +722,5 @@
     return true;
   };
 
-  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { P.trackerContext = null; }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
+  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(P.run && !P.run.done)) P.trackerContext = null; }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
