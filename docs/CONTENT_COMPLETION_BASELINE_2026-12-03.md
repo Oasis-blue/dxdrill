@@ -978,3 +978,18 @@ Processed **1. INTRODUCTION TO RENAL PHYSIOLOGY(1).pptx** (30 slides). Mapped th
 - MCQs include open-answer companions, four distinct options and explanations. Correct-option positions are balanced across A–D in each MCQ batch. All new items remain `verified: false` / `draft-unverified` pending academic review.
 
 **Source boundary:** Questions cover body-water distribution, indicator selection and calculations, tonicity and fluid shifts, the stated dehydration/overhydration patterns, capillary hydrostatic and oncotic forces, and the listed causes of oedema. The deck is an introduction to renal physiology and does not substantively teach nephron filtration or tubular urine formation; those topics were not added from this source. Structural checks passed for MCQ shape, option uniqueness, answer bounds, open-answer companions and T/F statement explanations. Full application regression tests and independent academic verification were not run.
+
+
+## Diuresis, Diuretics and Micturition — Physiology — 5 December 2026
+
+Processed **DIURESIS, DIURETICS AND MICTURTION.pptx** (36 slides; title spelling retained as supplied). Mapped content to the existing Physiology topic IDs `phys-dialysis-diuretics` and `phys-micturition`; no new topic IDs were created.
+
+- Added **12 MCQs** to `phys-dialysis-diuretics` (IDs `phys-dialysis-diuretics-188`–`199`); topic total: **58 MCQs**.
+- Added **12 MCQs** to `phys-micturition` (IDs `ren-163`–`174`); topic total: **44 MCQs**.
+- Added **11 terminology prompts** to `terms-phys-dialysis-diuretics.json` (term total: **23**) and **12** to `terms-phys-micturition.json` (term total: **17**).
+- Added **5 T/F sets**, each with five individually explained statements (**25 statements** total). Truth distributions vary across sets (4/5, 3/5, 4/5, 4/5 and 5/5 true).
+- MCQs have four distinct options, explanations and open-answer companions. All new items remain unverified pending academic review.
+
+**Coverage:** Types of diuresis (water, osmotic and pressure); mechanisms and examples of osmotic, loop, thiazide, potassium-sparing, aldosterone-antagonist, carbonic-anhydrase-inhibitor and ADH-related agents; general uses and adverse effects; bladder structure, trigone and rugae; male and female urethra; internal and external sphincters; pelvic, hypogastric and pudendal nerve functions; the micturition reflex and higher-centre control; and atonic, automatic and uninhibited neurogenic bladder and enuresis.
+
+**Source boundary:** The assignment slide (page 26) only directs students to read about the cystometrogram; it does not teach the tracing, phases or interpretation. No cystometrogram questions were invented. The deck's diuretic classification and drug examples were followed as presented rather than silently replacing them with a different pharmacological classification. Structural checks passed for MCQ option count/uniqueness, answer bounds, explanations and open-answer companions, and for T/F statement explanations. Full application regression tests and independent academic verification were not run.
