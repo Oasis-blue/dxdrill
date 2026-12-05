@@ -705,9 +705,7 @@
     if (!Array.isArray(topicIds) || !topicIds.length) return false;
     token = String(token || "");
     if (token && token === lastTrackerLaunch) return true;
-    var ids = unique(topicIds.filter(function (id) {
-      return !!(id && DX.topicById[id] && scopeQs({ kind: "custom", topicIds: [id] }).length);
-    }));
+    var ids = unique(topicIds.filter(function (id) { return !!(id && DX.topicById[id]); }));
     if (!ids.length || ids.length !== unique(topicIds).length) return false;
     P.scope = { kind: "custom", topicIds: ids };
     var pool = scopeQs(P.scope);
