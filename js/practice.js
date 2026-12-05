@@ -269,9 +269,10 @@
     var pool = scopeQs(P.scope);
     var subs = unique(pool.map(subOf));
     var sel = filtered().length;
-    var customValid = !P.customCount || (/^\d+$/.test(String(P.count)) && Number.isInteger(Number(P.count)) && Number(P.count) >= 1 && Number(P.count) <= sel);
-    var counts = [["all", "All " + sel]];
-    [15, 30, 50].forEach(function (n) { if (sel > n) counts.push([String(n), String(n)]); });
+    var customValid = !P.customCount || (/^\d+$/.test(String(P.count)) && Number.isInteger(Number(P.count)) && Number(P.count) >= 1);
+    var counts = [["all", "All available"]];
+    [5, 10, 15, 20, 30, 50].forEach(function (n) { counts.push([String(n), String(n)]); });
+    var requested = P.count === "all" ? sel : Number(P.count), enough = requested > 0 && requested <= sel;
     var h = '<div class="wrap stack"><button class="backtop" data-act="topics" type="button">\u2190 Choose another topic</button><header><p class="eyebrow">Practice setup</p><h1>' + esc(scopeName(P.scope)) + '</h1>' +
       '<p class="lede">' + pool.length + ' questions available.' + (DX.loadingQuestions ? ' More questions are still loading; this list will update as they arrive.' : '') + '</p></header>';
     if (subs.length > 1) {
@@ -286,8 +287,8 @@
       '<button data-act="mode" data-v="exam" aria-pressed="' + (P.mode === "exam") + '"><b>Exam</b><span>No feedback until you finish</span></button></div></section>' +
       '<section class="section"><p class="label">How many</p><div class="chips">' + counts.map(function (c) {
         return '<button class="chip toggle" data-act="count" data-v="' + c[0] + '" aria-pressed="' + (!P.customCount && P.count === c[0]) + '">' + c[1] + '</button>';
-      }).join("") + '</div><div class="field"><label class="label" for="pk-count">Or enter an exact number</label><input id="pk-count" type="number" min="1" max="' + sel + '" step="1" inputmode="numeric" placeholder="Up to ' + sel + '" value="' + (P.customCount ? esc(P.count) : '') + '"><p class="hint">Choose any whole number from 1 to ' + sel + ' available questions.</p></div></section>' +
-      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (!sel || !customValid ? " disabled" : "") + '>Start · ' + (P.count === "all" ? sel : Math.min(sel, parseInt(P.count, 10) || 0)) + ' questions</button>' +
+      }).join("") + '</div><div class="field"><label class="label" for="pk-count">Or enter an exact number</label><input id="pk-count" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 20" value="' + (P.customCount ? esc(P.count) : '') + '"><p class="hint">Enter your desired number. Starting unlocks when enough questions have loaded (' + sel + ' available so far).</p></div></section>' +
+      '<section class="row stickystart"><button class="btn primary" data-act="start"' + (!enough || !customValid ? " disabled" : "") + '>Start · ' + (P.count === "all" ? sel : requested) + ' questions</button>' +
       '<button class="btn ghost" data-act="topics">Back</button></section></div>';
     return h;
   }
@@ -595,7 +596,7 @@
         var v = b.getAttribute("data-v"), i = P.subs.indexOf(v);
         if (i > -1) P.subs.splice(i, 1); else P.subs.push(v);
       } else P.subs = a === "suball" ? unique(scopeQs(P.scope).map(subOf)) : [];
-      P.secOpen = true; var y0 = window.scrollY; render(); window.scrollTo(0, y0);
+      P.trackerAutoSubs = false; P.secOpen = true; var y0 = window.scrollY; render(); window.scrollTo(0, y0);
     } else if (a === "mode") { P.mode = b.getAttribute("data-v"); render(); }
     else if (a === "count") { P.count = b.getAttribute("data-v"); P.customCount = false; render(); }
     else if (a === "start") {
@@ -628,9 +629,9 @@
     if (!e.target) return;
     if (e.target.id === "pk-count") {
       P.customCount = true; P.count = e.target.value;
-      var amount = Number(P.count), available = filtered().length, valid = /^\d+$/.test(P.count) && Number.isInteger(amount) && amount >= 1 && amount <= available;
+      var amount = Number(P.count), available = filtered().length, valid = /^\d+$/.test(P.count) && Number.isInteger(amount) && amount >= 1;
       var startButton = app && app.querySelector('[data-act="start"]');
-      if (startButton) { startButton.disabled = !valid; startButton.textContent = valid ? "Start · " + amount + " questions" : "Enter 1–" + available + " questions"; }
+      if (startButton) { startButton.disabled = !valid || amount > available; startButton.textContent = !valid ? "Enter a whole number" : amount > available ? "Waiting for " + amount + " questions · " + available + " available" : "Start · " + amount + " questions"; }
       return;
     }
     if (e.target.id !== "pk-find") return;
@@ -706,16 +707,16 @@
   DX.practiceTopics = function (topicIds, mode, token) {
     if (!Array.isArray(topicIds) || !topicIds.length || (P.run && !P.run.done) || DX.store.get(KEY, null)) return false;
     token = String(token || "");
-    if (token && token === lastTrackerLaunch) return true;
+    if (token && token === lastTrackerLaunch) { if (P.trackerAutoSubs) P.subs = unique(P.subs.concat(scopeQs(P.scope).map(subOf))); return true; }
     var ids = unique(topicIds.filter(function (id) { return !!(id && DX.topicById[id]); }));
     if (!ids.length || ids.length !== unique(topicIds).length) return false;
     P.scope = { kind: "custom", topicIds: ids };
     P.trackerContext = token && token.indexOf(":") > -1 ? { trackerId: token.split(":")[0], launchToken: token, title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
     DX.store.set(TRACKER_KEY, P.trackerContext);
     var pool = scopeQs(P.scope);
-    if (!pool.length) return false;
     P.subs = unique(pool.map(subOf));
-    P.count = pool.length > 30 ? "30" : "all";
+    P.trackerAutoSubs = true;
+    P.count = pool.length > 30 ? "30" : pool.length ? "all" : "10";
     P.customCount = false;
     P.mode = mode === "exam" ? "exam" : "study";
     P.view = "setup"; P.run = null; P.secOpen = false;
