@@ -1,0 +1,189 @@
+{
+  "questions": [
+    {
+      "id": "tf-amino-acid-degradation-01-01",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Transamination and Oxidative Deamination",
+      "q": "Concerning transamination and oxidative deamination:",
+      "items": [
+        {
+          "text": "Most aminotransferases require pyridoxal phosphate.",
+          "answer": true,
+          "explain": "PLP, derived from vitamin B6, acts as the coenzyme for aminotransferases."
+        },
+        {
+          "text": "α-Ketoglutarate commonly accepts amino groups during transamination.",
+          "answer": true,
+          "explain": "Aminotransferases frequently transfer amino groups to α-ketoglutarate, producing glutamate."
+        },
+        {
+          "text": "Transamination normally releases free ammonia directly.",
+          "answer": false,
+          "explain": "Transamination transfers amino groups between carbon skeletons; free ammonium is released by deamination reactions."
+        },
+        {
+          "text": "Glutamate dehydrogenase can use NAD+ or NADP+.",
+          "answer": true,
+          "explain": "The enzyme catalyses reversible oxidative deamination and can use either pyridine nucleotide."
+        },
+        {
+          "text": "Alanine aminotransferase converts alanine to oxaloacetate.",
+          "answer": false,
+          "explain": "Alanine aminotransferase converts alanine to pyruvate while producing glutamate from α-ketoglutarate."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-amino-acid-degradation-01-02",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Nitrogen Transport and Excretion",
+      "q": "Regarding nitrogen transport and animal nitrogen excretion:",
+      "items": [
+        {
+          "text": "Glutamine is an important non-toxic carrier of ammonia in blood.",
+          "answer": true,
+          "explain": "Glutamine synthetase incorporates ammonium into glutamate to form glutamine for transport."
+        },
+        {
+          "text": "The glucose-alanine cycle transfers amino nitrogen from skeletal muscle to the liver.",
+          "answer": true,
+          "explain": "Alanine carries nitrogen to the liver, where its carbon skeleton can support gluconeogenesis."
+        },
+        {
+          "text": "Uricotelic animals excrete nitrogen mainly as urea.",
+          "answer": false,
+          "explain": "Uricotelic animals excrete nitrogen mainly as uric acid."
+        },
+        {
+          "text": "Many aquatic vertebrates are ammonotelic.",
+          "answer": true,
+          "explain": "Ammonia can be diluted and eliminated in the aquatic environment."
+        },
+        {
+          "text": "Humans are classified as ammonotelic animals.",
+          "answer": false,
+          "explain": "Humans are ureotelic and excrete most nitrogenous waste as urea."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-amino-acid-degradation-01-03",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Urea Cycle Reactions",
+      "q": "Concerning the reactions and compartmentation of the urea cycle:",
+      "items": [
+        {
+          "text": "Carbamoyl phosphate synthetase I is located in the mitochondrial matrix.",
+          "answer": true,
+          "explain": "CPS I catalyses the first committed reaction of the urea cycle in mitochondria."
+        },
+        {
+          "text": "Citrulline is formed in the cytosol by arginase.",
+          "answer": false,
+          "explain": "Citrulline is formed in mitochondria by ornithine transcarbamylase."
+        },
+        {
+          "text": "Aspartate provides one of the nitrogen atoms of urea.",
+          "answer": true,
+          "explain": "Aspartate combines with citrulline during argininosuccinate formation and contributes the second nitrogen."
+        },
+        {
+          "text": "Argininosuccinate lyase produces arginine and fumarate.",
+          "answer": true,
+          "explain": "The enzyme cleaves argininosuccinate to arginine and fumarate."
+        },
+        {
+          "text": "Arginase regenerates ornithine and releases urea.",
+          "answer": true,
+          "explain": "Arginase hydrolyses arginine to ornithine and urea."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-amino-acid-degradation-01-04",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Urea Cycle and Citric Acid Cycle Integration",
+      "q": "Regarding the relationship between the urea cycle and citric acid cycle:",
+      "items": [
+        {
+          "text": "Fumarate is produced during cleavage of argininosuccinate.",
+          "answer": true,
+          "explain": "Argininosuccinate lyase forms both arginine and fumarate."
+        },
+        {
+          "text": "Fumarate can be converted to malate and then oxaloacetate.",
+          "answer": true,
+          "explain": "Fumarase and malate dehydrogenase connect fumarate with oxaloacetate."
+        },
+        {
+          "text": "Oxaloacetate can be transaminated to form aspartate.",
+          "answer": true,
+          "explain": "Aspartate aminotransferase transfers an amino group to oxaloacetate."
+        },
+        {
+          "text": "Aspartate re-enters the urea cycle during argininosuccinate synthesis.",
+          "answer": true,
+          "explain": "Aspartate supplies the second nitrogen of urea by condensing with citrulline."
+        },
+        {
+          "text": "The urea cycle and citric acid cycle are completely independent pathways.",
+          "answer": false,
+          "explain": "The aspartate-argininosuccinate shunt provides a metabolic link between the two cycles."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-amino-acid-degradation-01-05",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Carbon Skeleton Degradation",
+      "q": "Concerning the metabolic fate of amino acid carbon skeletons:",
+      "items": [
+        {
+          "text": "Leucine and lysine are exclusively ketogenic.",
+          "answer": true,
+          "explain": "Their degradation yields ketone-body precursors rather than net glucose precursors."
+        },
+        {
+          "text": "Alanine can be converted to pyruvate by transamination.",
+          "answer": true,
+          "explain": "Alanine aminotransferase converts alanine and α-ketoglutarate to pyruvate and glutamate."
+        },
+        {
+          "text": "Aspartate can be converted to oxaloacetate.",
+          "answer": true,
+          "explain": "Aspartate aminotransferase produces oxaloacetate and glutamate."
+        },
+        {
+          "text": "Propionyl-CoA is converted to succinyl-CoA through a biotin- and vitamin B12-dependent sequence.",
+          "answer": true,
+          "explain": "Propionyl-CoA carboxylase requires biotin, while methylmalonyl-CoA mutase requires adenosylcobalamin."
+        },
+        {
+          "text": "Phenylalanine degradation produces only acetyl-CoA.",
+          "answer": false,
+          "explain": "Phenylalanine is both glucogenic and ketogenic, yielding fumarate and acetoacetate."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    }
+  ]
+}
