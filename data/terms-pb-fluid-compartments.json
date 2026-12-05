@@ -160,6 +160,134 @@
         "Water",
         "Water"
       ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Measurement of Body Fluid Compartments",
+      "term": "Indicator-dilution technique",
+      "clues": [
+        "Method for estimating the volume of a fluid compartment",
+        "A known amount of marker is introduced and allowed to mix throughout the compartment",
+        "Volume is calculated from the amount introduced divided by the final concentration"
+      ],
+      "forbidden": [
+        "V = A/C",
+        "dye",
+        "compartment",
+        "volume"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Measurement of Body Fluid Compartments",
+      "term": "Deuterium oxide",
+      "clues": [
+        "Stable isotope-labelled form of water used as a body-fluid marker",
+        "Distributes throughout total body water",
+        "Can be used to estimate total body water by indicator dilution"
+      ],
+      "forbidden": [
+        "heavy water",
+        "2H2O",
+        "tritiated water",
+        "TBW"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Measurement of Body Fluid Compartments",
+      "term": "Inulin",
+      "clues": [
+        "Marker that distributes in extracellular fluid but does not freely cross cell membranes",
+        "Used in indicator-dilution estimation of ECF volume",
+        "Does not normally enter the intracellular compartment"
+      ],
+      "forbidden": [
+        "GFR",
+        "plasma volume",
+        "ECF",
+        "marker"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Osmolality and Tonicity",
+      "term": "Osmolarity",
+      "clues": [
+        "Concentration expressed as the number of solute particles per litre of solution",
+        "Distinguished from osmolality, which is expressed per kilogram of water",
+        "Used to describe the concentration of a solution"
+      ],
+      "forbidden": [
+        "osmolality",
+        "tonicity",
+        "litre",
+        "solute"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Water Balance",
+      "term": "Hyperosmotic volume contraction",
+      "clues": [
+        "Fluid disturbance caused by loss of more water than solute",
+        "Extracellular osmolality rises while extracellular volume falls",
+        "Water shifts from intracellular to extracellular fluid"
+      ],
+      "forbidden": [
+        "hyperosmotic dehydration",
+        "sweating",
+        "water",
+        "ECF"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Water Balance",
+      "term": "Hypo-osmotic volume expansion",
+      "clues": [
+        "Fluid disturbance caused by retention or intake of more water than solute",
+        "Extracellular osmolality falls while extracellular volume increases",
+        "Water shifts into cells, expanding intracellular fluid"
+      ],
+      "forbidden": [
+        "hypo-osmotic overhydration",
+        "SIADH",
+        "water",
+        "ICF"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Capillary Starling Forces and Edema",
+      "term": "Capillary hydrostatic pressure",
+      "clues": [
+        "Pressure exerted by blood within capillaries",
+        "Favours filtration of fluid from the vascular space into the interstitium",
+        "Can rise with venous congestion and contribute to oedema"
+      ],
+      "forbidden": [
+        "oncotic pressure",
+        "blood pressure",
+        "filtration",
+        "oedema"
+      ]
+    },
+    {
+      "topic": "pb-fluid-compartments",
+      "sub": "Capillary Starling Forces and Edema",
+      "term": "Lymphoedema",
+      "clues": [
+        "Interstitial fluid accumulation caused by impaired lymphatic drainage",
+        "May follow obstruction of lymphatic vessels",
+        "Can occur in lymphatic filariasis"
+      ],
+      "forbidden": [
+        "oedema",
+        "elephantiasis",
+        "lymph",
+        "filariasis"
+      ]
     }
   ]
 }
