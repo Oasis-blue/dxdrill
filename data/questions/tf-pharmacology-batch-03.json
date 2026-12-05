@@ -597,6 +597,154 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pmdosage-001",
+      "type": "tf",
+      "topic": "pm-scope-sources-and-routes-of-administration",
+      "level": 2,
+      "sub": "Dosage forms",
+      "q": "Concerning pharmaceutical dosage forms:",
+      "items": [
+        {
+          "text": "A suspension contains finely divided insoluble drug particles dispersed in a liquid vehicle.",
+          "answer": true,
+          "explain": "The drug is not completely dissolved; particles are distributed through the vehicle."
+        },
+        {
+          "text": "A solution contains drug that is completely dissolved in its liquid vehicle.",
+          "answer": true,
+          "explain": "A solution is a homogeneous liquid preparation at the molecular or ionic level."
+        },
+        {
+          "text": "An emulsion consists of one immiscible liquid dispersed in another.",
+          "answer": true,
+          "explain": "Emulsions contain dispersed liquid droplets in a second liquid phase."
+        },
+        {
+          "text": "A pessary is intended for insertion into the rectum.",
+          "answer": false,
+          "explain": "A pessary is inserted into the vagina; a suppository is commonly inserted rectally."
+        },
+        {
+          "text": "Enteric-coated tablets are designed to release their contents primarily in the stomach.",
+          "answer": false,
+          "explain": "They resist disintegration in the stomach and release drug mainly in the intestine."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pmdosage-002",
+      "type": "tf",
+      "topic": "pm-scope-sources-and-routes-of-administration",
+      "level": 2,
+      "sub": "Routes of administration",
+      "q": "Concerning routes of drug administration:",
+      "items": [
+        {
+          "text": "Sublingual administration places a drug beneath the tongue.",
+          "answer": true,
+          "explain": "The drug is absorbed through the oral mucosa beneath the tongue."
+        },
+        {
+          "text": "Buccal administration places a drug between the cheek and gum.",
+          "answer": true,
+          "explain": "Buccal delivery uses the mucosa lining the cheek."
+        },
+        {
+          "text": "Intravenous administration provides 100% bioavailability for an IV bolus.",
+          "answer": true,
+          "explain": "The dose enters systemic circulation directly."
+        },
+        {
+          "text": "Intramuscular absorption is always reliable during severe shock.",
+          "answer": false,
+          "explain": "Poor muscle perfusion in shock can reduce and destabilize IM absorption."
+        },
+        {
+          "text": "Intraosseous access delivers drugs into the medullary cavity of a bone.",
+          "answer": true,
+          "explain": "The marrow cavity provides access to the vascular circulation."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pmdosage-003",
+      "type": "tf",
+      "topic": "pm-scope-sources-and-routes-of-administration",
+      "level": 2,
+      "sub": "Bioavailability and route selection",
+      "q": "Concerning bioavailability and route selection:",
+      "items": [
+        {
+          "text": "Oral bioavailability may be reduced by incomplete absorption and first-pass metabolism.",
+          "answer": true,
+          "explain": "A fraction of the dose may fail to cross the gut wall or may be metabolized before reaching systemic circulation."
+        },
+        {
+          "text": "A drug with an oral bioavailability of 40% has approximately 40% of its unchanged dose reaching systemic circulation.",
+          "answer": true,
+          "explain": "Bioavailability describes the fraction of unchanged administered drug reaching systemic circulation."
+        },
+        {
+          "text": "Sublingual administration can avoid significant hepatic first-pass metabolism.",
+          "answer": true,
+          "explain": "Absorption through oral mucosa allows the drug to enter systemic circulation without initial portal delivery."
+        },
+        {
+          "text": "Topical administration is primarily intended to deliver every drug into systemic circulation.",
+          "answer": false,
+          "explain": "Topical administration is generally used for local effects at the skin or mucosal surface."
+        },
+        {
+          "text": "The patient's ability to swallow is relevant when selecting the oral route.",
+          "answer": true,
+          "explain": "Consciousness, vomiting and dysphagia are important patient factors in route selection."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pmdosage-004",
+      "type": "tf",
+      "topic": "pm-scope-sources-and-routes-of-administration",
+      "level": 2,
+      "sub": "Drug delivery systems",
+      "q": "Concerning drug delivery systems:",
+      "items": [
+        {
+          "text": "Depot formulations can reduce the frequency of drug administration.",
+          "answer": true,
+          "explain": "Gradual release from a drug reservoir can prolong therapeutic action."
+        },
+        {
+          "text": "A transdermal patch delivers drug across the skin into systemic circulation.",
+          "answer": true,
+          "explain": "Transdermal delivery is systemic, unlike topical application intended mainly for local effect."
+        },
+        {
+          "text": "Liposomes are vesicles composed of lipid bilayers that can encapsulate drugs.",
+          "answer": true,
+          "explain": "Their structure can modify drug distribution, pharmacokinetics and toxicity."
+        },
+        {
+          "text": "Implantable delivery systems never require a procedure for removal.",
+          "answer": false,
+          "explain": "Some implants require appropriate procedures for insertion and removal."
+        },
+        {
+          "text": "Drug-eluting stents release medication locally at the site of vascular intervention.",
+          "answer": true,
+          "explain": "Local drug release is used to reduce restenosis after stent placement."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
