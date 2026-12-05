@@ -279,14 +279,18 @@
       app.innerHTML = '<div class="wrap stack"><h1>Coming soon</h1><p class="lede">This is not open yet. Check back soon.</p><a class="btn primary" href="#home" style="text-decoration:none">Back home</a></div>';
       navVisibility(); return;
     }
-    if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && !(DX.questions.length || DX.tfStems.length))) {
+    var trackerExamLaunch = h === "exam" && (location.hash || "").indexOf("tracker=") > -1;
+    if ((h === "practice" && !DX.questionsReady) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && (trackerExamLaunch || !(DX.questions.length || DX.tfStems.length)))) {
       current = null;
       app.innerHTML = '<div class="wrap stack"><h1>Getting your study session ready</h1>' + DX.loadingHtml("Loading the question bank", "The homepage is ready. Question files are still downloading; practice will open as soon as usable questions are available.", 4) + '</div>';
       return;
     }
     navVisibility();
     current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
-    if (h === "practice" || h === "exam") applyTrackerPracticeLink();
+    if (h === "practice" || h === "exam") {
+      var linked = applyTrackerPracticeLink();
+      if (!linked) { if (h === "practice" && DX.practice.clearTrackerContext) DX.practice.clearTrackerContext(); if (h === "exam" && DX.exam.clearTrackerContext) DX.exam.clearTrackerContext(); }
+    }
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
