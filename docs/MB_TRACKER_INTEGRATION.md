@@ -30,9 +30,9 @@ A previously reported inventory was Anatomy 49, Physiology 33, Biochemistry 35, 
 
 ## Anatomy crosswalk — draft
 
-A first-pass Anatomy crosswalk is stored at `mb-tracker/topic-crosswalk-anatomy.draft.json`. It preserves all 54 Anatomy tracker entries and maps them to 36 unique stable Anatomy curriculum IDs. The mapping distinguishes direct, broad, multi-topic and partial-coverage relationships; it is a review artifact, not an approved sync map.
+A first-pass Anatomy crosswalk is stored at `mb-tracker/topic-crosswalk-anatomy.draft.json`. It preserves all 54 Anatomy tracker entries and maps them to 32 unique stable Anatomy curriculum IDs. The mapping distinguishes direct, broad, multi-topic and partial-coverage relationships; it is a review artifact, not an approved sync map.
 
-The draft's manifest check finds that all mapped curriculum targets have a corresponding MCQ bank. This is only a bank-presence check, not a question-quality or subtopic-coverage audit. Several tracker topics still have scope caveats (for example lymphatics, histological techniques, placental detail and the clinical component of myocardial infarction); these must be checked against actual question content before progress sync is enabled.
+The draft's manifest check finds that all 54 tracker topics map to curriculum targets with corresponding MCQ banks. This is only a bank-presence check, not a question-quality or subtopic-coverage audit. Several tracker topics still have scope caveats (for example lymphatics, histological techniques, placental detail and the clinical component of myocardial infarction); these must be checked against actual question content before progress sync is enabled.
 
 A regression test validates tracker-to-crosswalk row preservation, stable curriculum IDs, manifest bank flags and the no-sync safety rule.
 
