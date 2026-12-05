@@ -35,7 +35,7 @@ Three first-pass crosswalk files now preserve all 117 tracker entries:
 | Subject | Tracker topics | High-yield | Unique DxDrill curriculum IDs referenced | Tracker topics whose mapped targets have MCQ banks |
 |---|---:|---:|---:|---:|
 | Anatomy | 54 | 29 | 32 | 54/54 |
-| Physiology | 33 | 17 | 48 | 33/33 |
+| Physiology | 33 | 17 | 50 | 33/33 |
 | Biochemistry | 30 | 18 | 15 | 30/30 |
 
 Files:
@@ -45,12 +45,28 @@ Files:
 
 These are draft mappings, not approved sync rules. They distinguish direct, broad, multi-topic, partial-coverage and cross-subject relationships. Cross-subject mappings are explicit where the tracker classifies a topic differently from DxDrill's curriculum (for example, genetics/biotechnology in the Physiology tracker section and cell organelles in the Biochemistry section).
 
-Manifest checks show that every mapped target currently has an MCQ bank. This only confirms bank-file presence; it does not prove that every subtopic in a tracker entry is adequately represented or that question quality is sufficient. Scope caveats include autonomic physiology, EMG, diabetes, eicosanoids/NSAIDs, drug–nutrient interactions, tropical/forensic biochemistry, lymphatics, histological techniques, placental detail and several clinical crossovers. These require question-level review.
+Manifest checks show that every mapped target has an MCQ bank. Question-level coverage audits have now inspected the actual bank records and subtopic labels for all three tracker subjects. Read the subject reports for the evidence, thin areas and scope caveats:
+- `docs/MB_TRACKER_ANATOMY_TOPIC_LEVEL_COVERAGE_AUDIT_2026-12-05.md`
+- `docs/MB_TRACKER_PHYSIOLOGY_QUESTION_COVERAGE_AUDIT_2026-12-05.md`
+- `docs/MB_TRACKER_BIOCHEMISTRY_QUESTION_COVERAGE_AUDIT_2026-12-05.md`
 
-The regression test checks all 117 rows against the original tracker, validates every target ID against the curriculum, checks MCQ/terminology bank flags against the manifest, and ensures the files remain explicitly draft-only. No mastery progress is synchronized.
+The audits identify CPR/BLS/ACLS as a thin Physiology practice area; ANS and thyroid coverage as areas needing closer review; and Biochemistry gaps around female athlete triad, nutritional assessment/breastfeeding, drug–nutrient interactions, named molecular disorders and HIV/tropical/forensic biochemistry. These are content-work priorities, not reasons to hide the existing mapped banks.
+
+## Tracker-to-practice launch
+
+Each tracker topic now has two explicit actions in its topic sheet:
+- **Study / review** opens DxDrill Study mode with immediate explanations.
+- **Test yourself** opens DxDrill Exam mode with feedback withheld until submission.
+
+The tracker passes all mapped curriculum topic IDs, including multi-bank and cross-subject mappings. DxDrill opens the normal practice setup, shows the available pool and sections, and lets the learner change the question count. Larger combined pools start with 30 questions selected rather than silently starting a very long all-questions session. The mapping is stored in `mb-tracker/topic-practice-map.js` and cached by the service worker.
+
+This is a launch connection, not a mastery sync. DxDrill records attempts in its existing learning history; the MB Tracker keeps its own local `mb-tracker-v1` mastery levels and `mb-exam` date. A score never changes a tracker level automatically.
+
+The regression tests validate all 117 tracker entries, mapping targets against the curriculum and question manifest, Study/Exam mode routing, the cached mapping file, and continued separation of tracker mastery from practice attempts.
 
 ## Current release
 
-- DxDrill shell version: 16.04
+- DxDrill shell version: 16.06
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
-- Progress sync: not implemented
+- Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
+- Mastery progress sync: not implemented
