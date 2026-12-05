@@ -1,7 +1,7 @@
 /* Timed examination engine: configurable subject, topic, paper length and distribution. */
 (function () {
   var DX = window.DX, esc = DX.esc, app = null;
-  var KEY = "dx.exam.active", HISTORY = "dx.exam.history", CONFIG = "dx.exam.config";
+  var KEY = "dx.exam.active", HISTORY = "dx.exam.history", CONFIG = "dx.exam.config", TRACKER_KEY = "dx.exam.trackerContext";
   var PRESETS = {
     basic: { label: "Basic sciences", subjects: ["anatomy", "physiology", "biochemistry"] },
     preclinical: { label: "Preclinical", subjects: ["anatomy", "physiology", "biochemistry", "behavioural", "pharmacology", "pathology"] },
@@ -23,7 +23,7 @@
     d.preset = c.preset || "custom";
     return d;
   }
-  var E = { run: null, timer: null, lastSecond: -1, config: null, openSubjects: [], historyMode: false };
+  var E = { run: null, timer: null, lastSecond: -1, config: null, openSubjects: [], historyMode: false, trackerContext: DX.store.get(TRACKER_KEY, null) };
   function fmt(seconds) {
     seconds = Math.max(0, Math.floor(seconds));
     var h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
@@ -75,7 +75,7 @@
     if (!cfg.distribution) cfg.distribution = "balanced";
     E.run = { items: items, index: Math.max(0, Math.min(items.length - 1, Number(saved.index) || 0)),
       startedAt: Number(saved.startedAt) || Date.now(), deadline: Number(saved.deadline) || Date.now(), config: cfg, done: false, resumed: true };
-    E.trackerContext = saved.trackerContext || null;
+    E.trackerContext = saved.trackerContext || DX.store.get(TRACKER_KEY, null);
     return true;
   }
   function selectedPool(cfg) {
@@ -190,6 +190,7 @@
         else { g.total++; if (x.pick !== null) { g.answered++; if (x.pick === x.q.answer) g.correct++; } }
       });
       DX.trackerBridge.record(E.trackerContext, { source: "dxdrill", mode: "timed_exam", title: E.trackerContext.title || r.config.label, startedAt: r.startedAt, finishedAt: r.finishedAt, total: s.total, answered: s.answered, correct: s.right, accuracy: s.percent, netMarks: s.net, autoSubmitted: !!auto, byTopic: trackerTopics, questionFormats: { mcq: s.mcq, trueFalseStems: r.items.filter(function (x) { return isTF(x.q); }).length, trueFalseStatements: s.tfStatements } });
+      E.trackerContext = null; DX.store.set(TRACKER_KEY, null);
     }
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
       correct: s.right, percent: s.percent, net: s.net, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
@@ -457,7 +458,7 @@
     E.config = { subjects: subjects, topics: ids, count: 20, customCount: false, seconds: 90, distribution: "balanced", preset: "custom", questionType: "mixed" };
     var available = selectedPool(E.config); if (!available.length) return false; E.config.count = Math.min(20, available.length); E.config.label = scopeLabel(E.config);
     E.trackerContext = trackerId ? { trackerId: String(trackerId), launchToken: String(token || ""), title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
-    E.run = null; E.historyMode = false; saveConfig(); return true;
+    E.run = null; E.historyMode = false; DX.store.set(TRACKER_KEY, E.trackerContext); saveConfig(); return true;
   };
-  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(E.run && !E.run.done) && !DX.store.get(KEY, null)) E.trackerContext = null; } };
+  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(E.run && !E.run.done) && !DX.store.get(KEY, null)) { E.trackerContext = null; DX.store.set(TRACKER_KEY, null); } } };
 })();
