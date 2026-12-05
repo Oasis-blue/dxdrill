@@ -6,6 +6,12 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
+test("background question-bank completion re-enters tracker routes from the loading placeholder", () => {
+  const app = read("js/app.js");
+  assert.match(app, /var h = \(location\.hash \|\| "#home"\)\.slice\(1\)\.split\(\/\[\?\\\\\/\]\/\)\[0\]/);
+  assert.match(app, /h === "practice" && DX\.practice[\s\S]*?current === DX\.practice[\s\S]*?else route\(\)/);
+  assert.match(app, /h === "exam" && DX\.exam[\s\S]*?current === DX\.exam[\s\S]*?else route\(\)/);
+});
 test("tracker Study and Test yourself use separate DxDrill engines", () => {
   const app = read("js/app.js"), practice = read("js/practice.js"), exam = read("js/exam.js");
   assert.match(app, /routeName === "exam" \|\| params\.mode === "exam"/);
