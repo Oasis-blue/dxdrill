@@ -458,5 +458,5 @@
     E.trackerContext = trackerId ? { trackerId: String(trackerId), launchToken: String(token || ""), title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
     E.run = null; E.historyMode = false; saveConfig(); return true;
   };
-  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress };
+  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress, clearTrackerContext: function () { E.trackerContext = null; } };
 })();
