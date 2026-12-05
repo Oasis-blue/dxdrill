@@ -4,6 +4,10 @@ Practice questions and live quiz rounds for medical students. Topics follow the 
 
 It is a plain website: HTML, CSS, JavaScript and JSON files. There is nothing to install and no build step.
 
+## MB Exam Tracker
+
+The standalone MB Exam Tracker is available at [`mb-tracker/mb-tracker.html`](mb-tracker/mb-tracker.html). It tracks Anatomy, Physiology and Biochemistry revision with a four-level mastery scale and a date-based study plan. Its progress is currently stored locally in the browser under its own storage keys; it is not yet connected to DxDrill accounts or learning analytics. Keep this file self-contained until the topic crosswalk and progress-transfer behaviour have been implemented and tested.
+
 ## Put it online for free (GitHub Pages)
 
 1. On GitHub, create a new repository (for example `dxdrill`). Make it Public.
