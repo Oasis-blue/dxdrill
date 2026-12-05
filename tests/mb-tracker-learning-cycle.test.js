@@ -23,13 +23,16 @@ test("tracker Study and Test yourself use separate DxDrill engines", () => {
   assert.match(exam, /DX\.examTopics = function/);
 });
 
-test("tracker timed exam scopes mapped topics and waits for a complete bank", () => {
-  const app = read("js/app.js"), exam = read("js/exam.js");
-  assert.match(app, /trackerExamLaunch = h === "exam"/);
-  assert.match(app, /trackerExamLaunch \|\| !\(DX\.questions\.length \|\| DX\.tfStems\.length\)/);
-  assert.match(exam, /topics: ids, count: 20/);
-  assert.match(exam, /questionType: "mixed"/);
-  assert.match(exam, /Math\.min\(20, available\.length\)/);
+test("tracker launches support setup while mapped question files are still loading", () => {
+  const app = read("js/app.js"), practice = read("js/practice.js"), exam = read("js/exam.js");
+  assert.ok(app.includes('h === "practice" && !DX.questions.length'));
+  assert.ok(app.includes('DX.onQuestionsReady = function ()'));
+  assert.ok(practice.includes('P.trackerAutoSubs = true'));
+  assert.ok(practice.includes('Waiting for " + amount + " questions'));
+  assert.ok(practice.includes('placeholder="e.g. 20"'));
+  assert.ok(exam.includes('topics: ids, count: 20'));
+  assert.ok(exam.includes("Waiting for "));
+  assert.ok(exam.includes('requested > pool.length'));
 });
 
 test("study and timed exam return aggregate-only performance to the tracker", () => {
