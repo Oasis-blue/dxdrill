@@ -890,6 +890,160 @@
         "https://www.gov.uk/government/publications/medical-certificate-of-cause-of-death-mccd-guidance-for-medical-practitioners/guidance-for-medical-practitioners-completing-medical-certificates-of-cause-of-death"
       ],
       "referenceScope": "Topic-level sources support the concepts; individual statements and local curriculum alignment still require academic review."
+    },
+    {
+      "id": "tf-pamgen-001",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 2,
+      "sub": "Bacterial genome organisation and mobile genetic elements",
+      "q": "About bacterial genetic elements:",
+      "items": [
+        {
+          "text": "A plasmid can replicate independently of the main bacterial chromosome.",
+          "answer": true,
+          "explain": "Plasmids are extrachromosomal replicons with their own replication origins and can be maintained separately from the chromosome."
+        },
+        {
+          "text": "Every transposon is capable of independent replication as a separate replicon.",
+          "answer": false,
+          "explain": "Transposons move between DNA locations but depend on a replicon, such as a chromosome or plasmid, for replication."
+        },
+        {
+          "text": "An insertion sequence typically encodes transposase and has terminal inverted repeats.",
+          "answer": true,
+          "explain": "These features enable the simplest transposable elements to move within DNA; insertion sequences generally lack additional cargo genes."
+        },
+        {
+          "text": "An integron is necessarily self-transmissible between bacterial cells.",
+          "answer": false,
+          "explain": "Integrons capture and express gene cassettes but are not independently mobile; they may be mobilised when located on plasmids or transposons."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/10-6-horizontal-gene-transfer",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3952651/"
+      ],
+      "referenceScope": "Sources support the genetic mechanisms; individual statements and local curriculum alignment require academic review."
+    },
+    {
+      "id": "tf-pamgen-002",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 2,
+      "sub": "Horizontal gene transfer",
+      "q": "About horizontal gene transfer in bacteria:",
+      "items": [
+        {
+          "text": "Transformation involves uptake of extracellular DNA by a competent bacterial cell.",
+          "answer": true,
+          "explain": "Competent bacteria can take up naked DNA from their surroundings, after which the DNA may recombine with the chromosome."
+        },
+        {
+          "text": "Generalised transduction involves transfer of bacterial DNA within a bacteriophage particle.",
+          "answer": true,
+          "explain": "A phage may accidentally package bacterial DNA during the lytic cycle and deliver it to another bacterial cell."
+        },
+        {
+          "text": "Specialised transduction can transfer any bacterial gene with equal probability.",
+          "answer": false,
+          "explain": "Specialised transduction transfers genes near the prophage integration site after aberrant excision; random chromosomal fragments are characteristic of generalised transduction."
+        },
+        {
+          "text": "Conjugation requires direct cell contact and transfer machinery.",
+          "answer": true,
+          "explain": "Conjugation uses a mating apparatus to transfer DNA, commonly a plasmid, from donor to recipient cells."
+        },
+        {
+          "text": "Extracellular DNase classically prevents plasmid transfer by conjugation.",
+          "answer": false,
+          "explain": "Conjugative DNA is transferred through a cell-contact-dependent apparatus; DNase sensitivity is characteristic of transformation involving naked extracellular DNA."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/10-6-horizontal-gene-transfer",
+        "https://www.ncbi.nlm.nih.gov/books/NBK7908/"
+      ],
+      "referenceScope": "Sources support the genetic mechanisms; individual statements and local curriculum alignment require academic review."
+    },
+    {
+      "id": "tf-pamgen-003",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 2,
+      "sub": "Bacterial gene expression and mutation",
+      "q": "About bacterial gene expression and mutation:",
+      "items": [
+        {
+          "text": "A promoter is the DNA region at which RNA polymerase initiates transcription.",
+          "answer": true,
+          "explain": "RNA polymerase recognises promoter sequences to begin RNA synthesis."
+        },
+        {
+          "text": "An operator is a regulatory DNA site that can bind a repressor.",
+          "answer": true,
+          "explain": "Repressor binding at an operator can prevent or reduce transcription of genes controlled by an operon."
+        },
+        {
+          "text": "All mutations produce a detectable change in the phenotype of the bacterium.",
+          "answer": false,
+          "explain": "Mutations may be neutral, silent or have effects that depend on environmental conditions; not every sequence change produces an observable phenotype."
+        },
+        {
+          "text": "A frameshift can result from insertion of a single nucleotide into a coding sequence.",
+          "answer": true,
+          "explain": "A one-nucleotide insertion shifts the reading frame and changes the downstream codons."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/10-1-overview-of-gene-expression",
+        "https://openstax.org/books/microbiology/pages/10-5-mutations"
+      ],
+      "referenceScope": "Sources support the genetic mechanisms; individual statements and local curriculum alignment require academic review."
+    },
+    {
+      "id": "tf-pamgen-004",
+      "type": "tf",
+      "topic": "pam-gram-positive-and-gram-negative-bacteria",
+      "level": 3,
+      "sub": "DNA damage, repair and antimicrobial resistance",
+      "q": "About bacterial DNA damage and antimicrobial resistance:",
+      "items": [
+        {
+          "text": "Ultraviolet radiation can produce pyrimidine dimers in bacterial DNA.",
+          "answer": true,
+          "explain": "UV exposure can create covalent links between adjacent pyrimidines, distorting DNA and interfering with replication."
+        },
+        {
+          "text": "RecA promotes the bacterial SOS response by facilitating inactivation of the LexA repressor.",
+          "answer": true,
+          "explain": "DNA damage activates RecA, which promotes LexA autocleavage and derepression of SOS genes."
+        },
+        {
+          "text": "Antimicrobial exposure creates only the specific resistance mutations needed by the bacterium.",
+          "answer": false,
+          "explain": "Mutations arise without being directed by the organism's immediate need. Antimicrobial exposure selects for variants that already have or acquire a survival advantage."
+        },
+        {
+          "text": "Resistance genes may be carried on plasmids, transposons or other mobile genetic platforms.",
+          "answer": true,
+          "explain": "Mobile elements can move resistance determinants between DNA molecules and bacterial populations, contributing to dissemination of antimicrobial resistance."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "https://openstax.org/books/microbiology/pages/10-5-mutations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK7617/",
+        "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+      ],
+      "referenceScope": "Sources support the genetic mechanisms; individual statements and local curriculum alignment require academic review."
     }
   ]
 }
