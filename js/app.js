@@ -412,7 +412,7 @@
   };
   DX.onQuestionsProgress = function () {
     var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
-    if (h === "practice" && applyTrackerPracticeLink()) {
+    if (h === "practice" && DX.practice && DX.practice.needsDataRefresh && DX.practice.needsDataRefresh() && applyTrackerPracticeLink()) {
       if (current === DX.practice && DX.practice) DX.practice.render(app);
       return;
     }
