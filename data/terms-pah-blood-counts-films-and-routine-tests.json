@@ -240,6 +240,171 @@
         "allergy",
         "granulocyte"
       ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Automated haematology principles",
+      "term": "Electrical impedance",
+      "clues": [
+        "An electronic method used by many blood-cell analyzers",
+        "Cells passing through an aperture alter electrical resistance",
+        "Pulse number estimates count while pulse amplitude relates to cell volume"
+      ],
+      "forbidden": [
+        "Coulter principle",
+        "pulse height",
+        "aperture"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Automated haematology principles",
+      "term": "Optical scatter",
+      "clues": [
+        "A light-based method used to characterize cells in automated analyzers",
+        "Scatter patterns provide information about cell size and internal complexity",
+        "May be combined with fluorescence in flow-cytometric systems"
+      ],
+      "forbidden": [
+        "flow cytometry",
+        "light scatter",
+        "granularity"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Automated haematology principles",
+      "term": "Photometry",
+      "clues": [
+        "A method that quantifies haemoglobin by measuring light absorbance",
+        "Used after red-cell lysis in many automated blood counters",
+        "The signal is related to the concentration of the measured analyte"
+      ],
+      "forbidden": [
+        "spectrophotometry",
+        "absorbance",
+        "haemoglobin"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Quality control and analyzer workflow",
+      "term": "Internal quality control",
+      "clues": [
+        "Routine monitoring of analytical performance using control material",
+        "Results are assessed against laboratory acceptance limits",
+        "Out-of-control findings require investigation before patient reporting"
+      ],
+      "forbidden": [
+        "QC",
+        "control material",
+        "acceptance limits"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Quality control and analyzer workflow",
+      "term": "Delta check",
+      "clues": [
+        "A comparison of a current laboratory result with a previous result from the same patient",
+        "Can identify unexpected changes requiring investigation",
+        "May help detect specimen identification or analytical problems"
+      ],
+      "forbidden": [
+        "previous result",
+        "patient comparison",
+        "unexpected change"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Analyzer flags and result verification",
+      "term": "Analyzer flag",
+      "clues": [
+        "An instrument-generated alert indicating a pattern or possible interference",
+        "May prompt repeat analysis or peripheral blood-film review",
+        "It is not a definitive clinical diagnosis"
+      ],
+      "forbidden": [
+        "flag",
+        "alert",
+        "instrument warning"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Reference intervals",
+      "term": "Reference interval",
+      "clues": [
+        "A range describing a specified proportion, commonly the central 95%, of results in a defined reference population",
+        "Depends on population characteristics and analytical method",
+        "It is distinct from a diagnostic decision limit"
+      ],
+      "forbidden": [
+        "central 95%",
+        "reference range",
+        "diagnostic threshold"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Red-cell indices and reference values",
+      "term": "Mean Corpuscular Haemoglobin",
+      "clues": [
+        "An erythrocyte index expressing the average mass of haemoglobin per red cell",
+        "Usually reported in picograms",
+        "It differs from the concentration of haemoglobin within packed red cells"
+      ],
+      "forbidden": [
+        "MCH",
+        "picograms",
+        "haemoglobin per cell"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Red-cell indices and reference values",
+      "term": "Mean Corpuscular Haemoglobin Concentration",
+      "clues": [
+        "An index expressing haemoglobin concentration within a given volume of packed red cells",
+        "Calculated using haemoglobin and haematocrit",
+        "Usually reported in grams per decilitre"
+      ],
+      "forbidden": [
+        "MCHC",
+        "haemoglobin concentration",
+        "packed red cells"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Platelets and reticulocytes",
+      "term": "Reticulocyte count",
+      "clues": [
+        "An assessment of immature circulating erythrocytes",
+        "Provides information about marrow red-cell response",
+        "May rise after blood loss or haemolysis"
+      ],
+      "forbidden": [
+        "reticulocyte percentage",
+        "marrow response",
+        "immature erythrocytes"
+      ]
+    },
+    {
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "sub": "Analyzer flags and result verification",
+      "term": "Peripheral blood film review",
+      "clues": [
+        "Microscopic examination of stained blood cells",
+        "Allows direct assessment of cell morphology and abnormal populations",
+        "Useful for investigating analyzer flags or discordant results"
+      ],
+      "forbidden": [
+        "blood smear",
+        "microscopy",
+        "morphology"
+      ]
     }
   ]
 }
