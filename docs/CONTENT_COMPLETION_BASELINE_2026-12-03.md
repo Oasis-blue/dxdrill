@@ -952,3 +952,16 @@ Processed **9. PROF. AKINLOLU - SVC, AORTA, PULM. TRUNK, ITA & AZYGOS VEINS.pdf*
 - MCQs have four distinct options, open-answer companions and explanations. Correct-option positions are evenly distributed across A–D (**9 each**). T/F items have individual explanations. New material remains unverified pending academic review.
 
 **Source boundary:** The expansion follows the scope and terminology of the 20-page handout and its illustrations. Where the handout gives approximate levels or variable vascular origins, questions use appropriately qualified wording. New questions are not marked academically verified.
+
+
+## Pelvic walls, fascia and peritoneum — Anatomy — 5 December 2026
+
+Processed **28. FUHSO PELVIC WALLS, FASCIA AND PERITONEUM.ppt** (89 slides). Mapped to the existing Anatomy topic `gr-abdomen-pelvis-and-perineum`; no new topic ID or duplicate bank was created. Parsed slide text was reviewed together with the rendered anatomical illustrations and tables. Visual material considered included pelvic inlet/outlet and sex differences (slides 3–11), pelvic wall and pelvic diaphragm orientation (slides 14–20), obturator internus and piriformis (slides 21–24), levator ani components and midline openings (slides 25–44), pelvic fascia layers and fascial condensations (slides 45–60), peritoneal reflections and sex-specific pelvic pouches (slides 61–73), pelvic types and obstetric conjugates (slides 74–83), and pelvic floor injury and pouch of Douglas clinical illustrations (slides 84–88).
+
+- Added **33 MCQs** (IDs `APP-390`–`APP-422`) to `data/questions/gr-abdomen-pelvis-and-perineum.json`; abdominal/pelvic Anatomy bank total: **419 MCQs**.
+- Added **19 new terminology prompts** to `data/terms-gr-abdomen-pelvis-and-perineum.json`; terminology topic total: **103 terms**. Existing matching terms were retained rather than duplicated.
+- Added **5 T/F sets** to `data/questions/tf-core-expansion.json`, each with five independently explained statements (**25 statements**). Truth distributions are **5, 0, 1, 2 and 4 true statements**.
+- MCQ coverage includes pelvic inlet and outlet boundaries, greater and lesser pelvis, sex-related pelvic differences, obturator canal, obturator internus and piriformis; levator ani subdivisions, pelvic diaphragm, puborectalis and continence, perineal body; parietal and visceral pelvic fascia, tendinous arches, endopelvic fascia, hypogastric sheath, its laminae and pelvic potential spaces; vesicouterine, rectouterine and rectovesical pouches, broad ligament, paracolpium and Denonvilliers fascia; rectal peritoneal coverage; obstetric conjugate, diagonal conjugate, interspinous distance, pelvic floor injury and culdocentesis.
+- MCQs have four distinct options, open-answer companions and explanations. Correct-option positions are well distributed across A–D (**8, 9, 8 and 8**). T/F items have statement-specific explanations. New material remains unverified pending academic review.
+
+**Source boundary:** Questions follow the terminology and level of the 89-slide presentation. The source's anatomical illustrations were used to contextualise spatial relationships, especially the levator ani and pelvic diaphragm (slides 25–44), pelvic fascial spaces and hypogastric sheath (slides 45–60), and peritoneal reflections (slides 61–73). No new question has been marked academically verified.
