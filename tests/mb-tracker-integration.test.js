@@ -16,7 +16,7 @@ test("MB tracker is reachable from desktop and mobile navigation and cached offl
   assert.ok(index.includes(href), "expected a tracker link in the app shell");
   assert.ok(index.includes("MB Exam Tracker"), "expected a descriptive mobile-menu entry");
   assert.ok(sw.includes('"mb-tracker/mb-tracker.html"'), "expected tracker in the service-worker shell");
-  assert.match(sw, /dxdrill-v16\.06/);
+  assert.match(sw, /var VERSION = "dxdrill-v16\.11"/);
 });
 
 test("standalone tracker retains its topic data, storage isolation and valid inline JavaScript", () => {
