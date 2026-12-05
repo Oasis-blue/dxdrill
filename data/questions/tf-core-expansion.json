@@ -26905,9 +26905,9 @@
           "explain": "The carboxyl group is the polar head, while the hydrocarbon tail is non-polar."
         },
         {
-          "text": "Saturated fatty acids contain one or more carbon-carbon double bonds.",
-          "answer": false,
-          "explain": "Saturated fatty acids have no carbon-carbon double bonds."
+          "text": "Saturated fatty acids have no carbon-carbon double bonds in their hydrocarbon chain.",
+          "answer": true,
+          "explain": "A saturated fatty acid has no carbon-carbon double bonds; unsaturated fatty acids contain one or more."
         },
         {
           "text": "In delta nomenclature, carbon numbering begins at the carboxyl carbon.",
@@ -26942,9 +26942,9 @@
           "explain": "Colipase facilitates pancreatic lipase activity at the lipid-water interface."
         },
         {
-          "text": "Long-chain fatty acids are re-esterified in enterocytes and packaged into chylomicrons.",
-          "answer": true,
-          "explain": "Chylomicrons are exported from enterocytes into intestinal lymphatics."
+          "text": "Long-chain fatty acids enter portal blood directly without re-esterification or chylomicron assembly.",
+          "answer": false,
+          "explain": "Long-chain fatty acids are re-esterified in enterocytes and packaged into chylomicrons, which enter intestinal lymphatics."
         },
         {
           "text": "Short-chain fatty acids must be re-esterified and incorporated into chylomicrons before entering portal blood.",
@@ -26979,9 +26979,9 @@
           "explain": "Thiolysis releases one acetyl-CoA and leaves an acyl-CoA two carbons shorter."
         },
         {
-          "text": "Malonyl-CoA activates CPT-I during the fed state.",
-          "answer": false,
-          "explain": "Malonyl-CoA inhibits CPT-I and limits mitochondrial fatty acid entry when synthesis is active."
+          "text": "Malonyl-CoA inhibits CPT-I and limits mitochondrial fatty acid entry when fatty acid synthesis is active.",
+          "answer": true,
+          "explain": "Malonyl-CoA inhibits CPT-I, coordinating active fatty acid synthesis with reduced mitochondrial fatty acid oxidation."
         }
       ],
       "verified": false,
@@ -27006,14 +27006,14 @@
           "explain": "Citrate carries acetyl units across the inner mitochondrial membrane."
         },
         {
-          "text": "Acetyl-CoA carboxylase requires biotin and ATP to form malonyl-CoA.",
-          "answer": true,
-          "explain": "ACC catalyses the ATP-dependent carboxylation of acetyl-CoA using bicarbonate."
+          "text": "Acetyl-CoA carboxylase uses FAD as its vitamin-derived cofactor during malonyl-CoA formation.",
+          "answer": false,
+          "explain": "Acetyl-CoA carboxylase is biotin-dependent; biotin carries activated carbon dioxide during carboxylation."
         },
         {
           "text": "NADH is the principal reducing cofactor used by fatty acid synthase.",
           "answer": false,
-          "explain": "NADPH supplies reducing equivalents for fatty acid synthesis."
+          "explain": "NADPH supplies reducing equivalents for the reduction steps of fatty acid synthesis."
         }
       ],
       "verified": false,
