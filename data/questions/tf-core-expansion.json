@@ -27178,6 +27178,166 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-aa-biosyn-001",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 1,
+      "sub": "Amino Acid Precursors",
+      "q": "Concerning the metabolic precursors of amino acids:",
+      "items": [
+        {
+          "text": "3-Phosphoglycerate is a glycolytic intermediate used in serine synthesis.",
+          "answer": true,
+          "explain": "Serine is formed from 3-phosphoglycerate through oxidation, transamination and dephosphorylation."
+        },
+        {
+          "text": "Oxaloacetate can be converted to aspartate by transamination.",
+          "answer": true,
+          "explain": "Aspartate aminotransferase transfers an amino group from glutamate to oxaloacetate."
+        },
+        {
+          "text": "α-Ketoglutarate is a precursor of glutamate.",
+          "answer": true,
+          "explain": "Glutamate is formed from α-ketoglutarate by transamination or reductive amination."
+        },
+        {
+          "text": "Ribose 5-phosphate is a citric acid cycle intermediate.",
+          "answer": false,
+          "explain": "Ribose 5-phosphate is produced in the pentose phosphate pathway."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-aa-biosyn-002",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 1,
+      "sub": "Transamination and Nitrogen Transfer",
+      "q": "Regarding transamination reactions:",
+      "items": [
+        {
+          "text": "Most aminotransferases require pyridoxal phosphate.",
+          "answer": true,
+          "explain": "PLP, derived from vitamin B6, is the coenzyme for aminotransferases."
+        },
+        {
+          "text": "Glutamate commonly serves as an amino-group donor in transamination reactions.",
+          "answer": true,
+          "explain": "Glutamate transfers its amino group to α-keto acids and becomes α-ketoglutarate."
+        },
+        {
+          "text": "Transamination involves the irreversible release of free ammonia in every reaction.",
+          "answer": false,
+          "explain": "Transamination transfers an amino group between carbon skeletons; it does not directly release free ammonia."
+        },
+        {
+          "text": "Alanine aminotransferase catalyses the reversible conversion of pyruvate and glutamate to alanine and α-ketoglutarate.",
+          "answer": true,
+          "explain": "ALT catalyses this PLP-dependent reversible reaction."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-aa-biosyn-003",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 1,
+      "sub": "Biosynthesis of Non-Essential Amino Acids",
+      "q": "Concerning the synthesis of non-essential amino acids in humans:",
+      "items": [
+        {
+          "text": "Glutamine synthetase uses ATP to form glutamine from glutamate and ammonia.",
+          "answer": true,
+          "explain": "Glutamine synthetase incorporates ammonia into glutamate in an ATP-dependent reaction."
+        },
+        {
+          "text": "Asparagine synthetase uses glutamine as an amide-nitrogen donor.",
+          "answer": true,
+          "explain": "Human asparagine synthetase transfers the amide nitrogen of glutamine to aspartate."
+        },
+        {
+          "text": "Serine is derived from 3-phosphoglycerate.",
+          "answer": true,
+          "explain": "The glycolytic intermediate 3-phosphoglycerate supplies the carbon skeleton for serine."
+        },
+        {
+          "text": "Humans synthesise cysteine without requiring a sulfur-containing dietary amino acid.",
+          "answer": false,
+          "explain": "Cysteine synthesis depends on methionine-derived homocysteine as the sulfur donor."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-aa-biosyn-004",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 2,
+      "sub": "Aromatic Amino Acids and Clinical Correlations",
+      "q": "Regarding aromatic amino acid synthesis:",
+      "items": [
+        {
+          "text": "Humans possess the shikimate pathway for de novo synthesis of phenylalanine.",
+          "answer": false,
+          "explain": "Humans lack the shikimate pathway and require dietary phenylalanine."
+        },
+        {
+          "text": "Tyrosine can be synthesised from phenylalanine by phenylalanine hydroxylase.",
+          "answer": true,
+          "explain": "Phenylalanine hydroxylase uses tetrahydrobiopterin to hydroxylate phenylalanine."
+        },
+        {
+          "text": "Phenylalanine hydroxylase deficiency can make tyrosine conditionally essential.",
+          "answer": true,
+          "explain": "Impaired conversion of phenylalanine to tyrosine increases the dietary requirement for tyrosine."
+        },
+        {
+          "text": "Chorismate is a branch-point intermediate in aromatic amino acid synthesis in many microorganisms.",
+          "answer": true,
+          "explain": "Chorismate gives rise to phenylalanine, tyrosine and tryptophan in organisms possessing the shikimate pathway."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-aa-biosyn-005",
+      "type": "tf",
+      "topic": "bc-amino-acids-and-proteins",
+      "level": 1,
+      "sub": "Serine, Glycine and Cysteine Metabolism",
+      "q": "Regarding serine, glycine and cysteine synthesis:",
+      "items": [
+        {
+          "text": "Serine hydroxymethyltransferase transfers a one-carbon unit from serine to tetrahydrofolate.",
+          "answer": true,
+          "explain": "This reaction forms glycine and 5,10-methylene-THF."
+        },
+        {
+          "text": "The serine hydroxymethyltransferase reaction requires pyridoxal phosphate.",
+          "answer": true,
+          "explain": "PLP is required for this interconversion of serine and glycine."
+        },
+        {
+          "text": "Methionine-derived homocysteine contributes sulfur to cysteine synthesis.",
+          "answer": true,
+          "explain": "Homocysteine condenses with serine to form cystathionine in the transsulfuration pathway."
+        },
+        {
+          "text": "Cysteine is always an essential amino acid in healthy adults with adequate methionine intake.",
+          "answer": false,
+          "explain": "Cysteine is normally synthesised from methionine-derived homocysteine and is conditionally essential."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
