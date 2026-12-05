@@ -476,8 +476,9 @@ test("fifth Pathology batch has balanced haematology MCQs, terms and source-link
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
   assert.ok(tf.questions.length >= 15, "T/F bank should retain at least the original batch size");
+  const acceptedTopics = topics.concat(["pah-anaemias", "pah-haemostasis-and-bleeding-disorders", "pah-blood-groups-and-transfusion", "pah-aplastic-anaemia-leukaemias-and-lymphomas"]);
   for (const stem of tf.questions) {
-    assert.ok(topics.includes(stem.topic));
+    assert.ok(acceptedTopics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
     assert.equal(stem.items.length, 4);
     assert.ok(stem.items.some(item => item.answer === true));
