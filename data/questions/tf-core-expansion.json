@@ -30780,7 +30780,7 @@
       "referenceScope": "Based on the uploaded FUHSO digestive physiology presentation; supplementary textbook reference used for standard physiological framing. Pending academic review."
     },
     {
-      "id": "tf-pp-puberty-001",
+      "id": "tf-human-reproduction-puberty-001",
       "type": "tf",
       "topic": "pp-puberty",
       "level": 2,
@@ -30808,16 +30808,16 @@
           "explain": "Breast budding (thelarche) is generally the first visible sign; menarche occurs later."
         },
         {
-          "text": "The pubertal growth spurt involves growth hormone and IGF-1.",
-          "answer": true,
-          "explain": "GH and IGF-1 promote linear growth during puberty, alongside sex-steroid effects on the growth plate."
+          "text": "The pubertal growth spurt occurs independently of growth hormone and IGF-1.",
+          "answer": false,
+          "explain": "Growth hormone and IGF-1 contribute substantially to the pubertal growth spurt; sex steroids also influence growth-plate activity and maturation."
         }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
     },
     {
-      "id": "tf-pp-male-reproduction-001",
+      "id": "tf-human-reproduction-male-001",
       "type": "tf",
       "topic": "pp-male-reproductive-system",
       "level": 2,
@@ -30845,16 +30845,16 @@
           "explain": "Golgi-derived vesicles form the acrosomal cap, which contains enzymes involved in fertilisation."
         },
         {
-          "text": "Most sperm mitochondria are located in the principal piece of the tail.",
-          "answer": false,
-          "explain": "Mitochondria are concentrated in the midpiece around the axoneme."
+          "text": "Most sperm mitochondria are arranged in the midpiece around the axoneme.",
+          "answer": true,
+          "explain": "The mitochondrial sheath surrounds the axoneme in the midpiece and supplies ATP for flagellar movement."
         }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
     },
     {
-      "id": "tf-pp-female-reproduction-001",
+      "id": "tf-human-reproduction-female-001",
       "type": "tf",
       "topic": "pp-female-reproductive-system-and-ovarian-cycle",
       "level": 2,
@@ -30872,26 +30872,26 @@
           "explain": "The secondary oocyte is arrested at metaphase II and completes meiosis II after sperm entry."
         },
         {
-          "text": "The theca interna is vascular and contributes androgen precursors to oestrogen synthesis.",
-          "answer": true,
-          "explain": "LH stimulates theca interna cells to produce androgens, which granulosa cells aromatise under FSH stimulation."
+          "text": "The theca interna is avascular and directly secretes progesterone as its principal product during follicular growth.",
+          "answer": false,
+          "explain": "The theca interna is vascular and produces androgen precursors under LH stimulation. Granulosa cells aromatise these androgens to oestrogens; progesterone secretion becomes prominent after luteinisation."
         },
         {
-          "text": "The antrum is a fluid-filled cavity within a developing ovarian follicle.",
-          "answer": true,
-          "explain": "The antrum develops as follicular fluid accumulates during antral follicle development."
+          "text": "The antrum is a solid mass of granulosa cells surrounding the oocyte.",
+          "answer": false,
+          "explain": "The antrum is a fluid-filled cavity within an antral follicle. Granulosa cells surrounding the oocyte form the cumulus oophorus and corona radiata."
         },
         {
-          "text": "The LH surge is the principal hormonal trigger for ovulation.",
-          "answer": true,
-          "explain": "Sustained high oestradiol produces positive feedback and a mid-cycle LH surge that initiates ovulation."
+          "text": "The LH surge is caused by a sustained fall in oestradiol concentration.",
+          "answer": false,
+          "explain": "The LH surge follows sustained high oestradiol, which switches feedback to positive at the hypothalamus and pituitary."
         }
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
     },
     {
-      "id": "tf-emb-sex-differentiation-001",
+      "id": "tf-human-reproduction-sex-differentiation-001",
       "type": "tf",
       "topic": "emb-gametes-fertilization",
       "level": 2,
@@ -30928,7 +30928,7 @@
       "reviewStatus": "draft-unverified"
     },
     {
-      "id": "tf-gr-reproductive-anatomy-001",
+      "id": "tf-human-reproduction-gross-anatomy-001",
       "type": "tf",
       "topic": "gr-abdomen-pelvis-and-perineum",
       "level": 2,
