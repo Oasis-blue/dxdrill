@@ -1377,6 +1377,176 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pahblood-006",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Automated analyzer principles",
+      "q": "Concerning the principles and outputs of automated haematology analyzers:",
+      "items": [
+        {
+          "text": "In electrical impedance counting, pulse number is used to estimate the number of cells.",
+          "answer": true,
+          "explain": "Each cell passing through the aperture generates a pulse; the number of pulses estimates cell count."
+        },
+        {
+          "text": "The amplitude of an impedance pulse is related to cell volume.",
+          "answer": true,
+          "explain": "Larger cells generally produce larger impedance pulses."
+        },
+        {
+          "text": "Photometry is commonly used to quantify haemoglobin.",
+          "answer": true,
+          "explain": "Haemoglobin concentration is estimated from the measured absorbance of light."
+        },
+        {
+          "text": "Optical scatter can provide information about cellular size and internal complexity.",
+          "answer": true,
+          "explain": "Light-scatter patterns help classify leukocyte populations on suitable analyzers."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pahblood-007",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Analyzer workflow and quality control",
+      "q": "Concerning laboratory workflow and quality assurance:",
+      "items": [
+        {
+          "text": "Patient and specimen identification are part of the pre-analytical phase.",
+          "answer": true,
+          "explain": "Identification and collection occur before the analytical measurement."
+        },
+        {
+          "text": "Internal quality control assesses whether an analytical method is performing acceptably.",
+          "answer": true,
+          "explain": "QC material is used to monitor analytical performance against defined limits."
+        },
+        {
+          "text": "Patient results should routinely be released when internal QC is outside the laboratory’s acceptance limits.",
+          "answer": false,
+          "explain": "An out-of-control QC result requires investigation and corrective action before patient results are released."
+        },
+        {
+          "text": "Delta checks compare current results with previous results from the same patient.",
+          "answer": true,
+          "explain": "They help identify unexpected changes that may reflect specimen, analytical or clinical issues."
+        },
+        {
+          "text": "Calibration and maintenance are unnecessary once an analyzer has passed initial installation checks.",
+          "answer": false,
+          "explain": "Ongoing calibration, maintenance, validation and staff competency support reliable performance."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pahblood-008",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Reference intervals and red-cell indices",
+      "q": "Concerning reference intervals and red-cell indices:",
+      "items": [
+        {
+          "text": "A central 95% reference interval commonly contains approximately 95% of results from its defined reference population.",
+          "answer": true,
+          "explain": "By definition, approximately 5% of the reference population lies outside a central 95% interval."
+        },
+        {
+          "text": "A reference interval is interchangeable with a diagnostic decision limit.",
+          "answer": false,
+          "explain": "Reference intervals describe a reference population; decision limits are set for particular clinical decisions."
+        },
+        {
+          "text": "Pregnancy and age can influence the appropriate haematological reference interval.",
+          "answer": true,
+          "explain": "Reference intervals depend on patient characteristics as well as method and population."
+        },
+        {
+          "text": "An MCV below the usual adult interval describes microcytosis.",
+          "answer": true,
+          "explain": "A low MCV indicates a reduced average red-cell volume."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pahblood-009",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "Analyzer flags and blood-film review",
+      "q": "Concerning analyzer flags and the limitations of automated cell counting:",
+      "items": [
+        {
+          "text": "An analyzer flag is a prompt to review a result rather than a diagnosis in itself.",
+          "answer": true,
+          "explain": "Flags identify patterns or possible interferences that need interpretation."
+        },
+        {
+          "text": "Abnormal cells and cellular fragments can interfere with automated classification.",
+          "answer": true,
+          "explain": "Unusual populations and fragments may overlap with analyzer classification gates."
+        },
+        {
+          "text": "A normal analyzer flag status excludes all clinically important morphological abnormalities.",
+          "answer": false,
+          "explain": "Automated systems have limitations; a film may still be indicated by the clinical picture or other findings."
+        },
+        {
+          "text": "Peripheral blood-film examination remains useful when automated results are abnormal or discordant.",
+          "answer": true,
+          "explain": "Microscopy permits direct assessment of morphology and can help resolve problematic results."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-pahblood-010",
+      "type": "tf",
+      "topic": "pah-blood-counts-films-and-routine-tests",
+      "level": 2,
+      "sub": "White cells, platelets and reticulocytes",
+      "q": "Concerning interpretation of selected full blood count parameters:",
+      "items": [
+        {
+          "text": "The adult total white-cell reference interval shown in the teaching material is 4.0–11.0 × 10⁹/L.",
+          "answer": true,
+          "explain": "This is the illustrative adult interval presented; local verified intervals should guide reporting."
+        },
+        {
+          "text": "Neutrophilia may occur with infection, inflammation or physiological stress.",
+          "answer": true,
+          "explain": "Neutrophilia is not specific to bacterial infection and requires clinical interpretation."
+        },
+        {
+          "text": "Platelet clumping in a specimen can produce a spuriously low automated platelet count.",
+          "answer": true,
+          "explain": "Aggregated platelets may not be counted individually by the analyzer."
+        },
+        {
+          "text": "A raised reticulocyte count may reflect marrow response after blood loss or haemolysis.",
+          "answer": true,
+          "explain": "Reticulocytes reflect recent marrow red-cell output."
+        },
+        {
+          "text": "A low reticulocyte response in an anaemic patient may suggest reduced red-cell production.",
+          "answer": true,
+          "explain": "An inappropriately low response suggests underproduction, although context and other investigations are needed."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
