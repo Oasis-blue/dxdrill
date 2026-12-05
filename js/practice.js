@@ -381,7 +381,7 @@
     items.forEach(function (x) { var id = x.q.topic || "unknown", g = byTopic[id] || (byTopic[id] = { total: 0, answered: 0, correct: 0 }); g.total++; if (x.pick !== null && x.pick !== undefined) { g.answered++; if (x.pick === x.q.answer) g.correct++; } });
     var res = attempted.map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
     if (res.length) { DX.record(res); if (DX.cloud) DX.cloud.submit(res); }
-    if (P.trackerContext && DX.trackerBridge) DX.trackerBridge.record(P.trackerContext, { source: "dxdrill", mode: P.mode, title: P.trackerContext.title || "Tracker topic", startedAt: P.run.startedAt || 0, finishedAt: Date.now(), total: items.length, answered: attempted.length, correct: correct, accuracy: items.length ? Math.round(correct / items.length * 100) : 0, byTopic: byTopic, questionFormats: { mcq: items.length, trueFalseStems: 0 } });
+    if (P.trackerContext && DX.trackerBridge) { DX.trackerBridge.record(P.trackerContext, { source: "dxdrill", mode: P.mode, title: P.trackerContext.title || "Tracker topic", startedAt: P.run.startedAt || 0, finishedAt: Date.now(), total: items.length, answered: attempted.length, correct: correct, accuracy: items.length ? Math.round(correct / items.length * 100) : 0, byTopic: byTopic, questionFormats: { mcq: items.length, trueFalseStems: 0 } }); P.trackerContext = null; DX.store.set(TRACKER_KEY, null); }
   }
   /* After a run, offer true/false stems on the same topics, if there are any. */
   function tfOffer(items) {
@@ -428,7 +428,8 @@
   }
 
   /* Keep a practice run in progress on this device, so a phone call, a sleeping phone or a reloaded tab does not lose it. */
-  var KEY = "dx.practice.run", restored = false;
+  var KEY = "dx.practice.run", TRACKER_KEY = "dx.practice.trackerContext", restored = false;
+  P.trackerContext = DX.store.get(TRACKER_KEY, null);
   function saveRun() {
     try {
       if (P.view === "run" && P.run && !P.run.done && P.scope) {
@@ -459,7 +460,7 @@
       var index = Number(s.i);
       if (!isFinite(index) || index < 0 || Math.floor(index) !== index || index >= items.length) index = 0;
       P.scope = s.scope; P.subs = Array.isArray(s.subs) ? s.subs : []; P.mode = s.mode === "exam" ? "exam" : "study"; P.count = s.count || "all";
-      P.trackerContext = s.trackerContext || null; P.run = { items: items, i: index, done: false, startedAt: Number(s.startedAt) || Number(s.t) || Date.now() }; P.view = "run"; P.resumed = true; return true;
+      P.trackerContext = s.trackerContext || DX.store.get(TRACKER_KEY, null); P.run = { items: items, i: index, done: false, startedAt: Number(s.startedAt) || Number(s.t) || Date.now() }; P.view = "run"; P.resumed = true; return true;
     } catch (e) { DX.store.set(KEY, null); P.resumeAvailable = false; return false; }
   }
   function render(el) {
@@ -710,6 +711,7 @@
     if (!ids.length || ids.length !== unique(topicIds).length) return false;
     P.scope = { kind: "custom", topicIds: ids };
     P.trackerContext = token && token.indexOf(":") > -1 ? { trackerId: token.split(":")[0], launchToken: token, title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
+    DX.store.set(TRACKER_KEY, P.trackerContext);
     var pool = scopeQs(P.scope);
     if (!pool.length) return false;
     P.subs = unique(pool.map(subOf));
@@ -722,5 +724,5 @@
     return true;
   };
 
-  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(P.run && !P.run.done)) P.trackerContext = null; }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
+  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(P.run && !P.run.done)) { P.trackerContext = null; DX.store.set(TRACKER_KEY, null); } }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
