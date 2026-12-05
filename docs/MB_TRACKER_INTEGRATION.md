@@ -66,7 +66,7 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 ## Current release
 
-- DxDrill shell version: 16.09
+- DxDrill shell version: 16.10
 - Standalone tracker file: `mb-tracker/mb-tracker.html`
 - Topic mapping: `mb-tracker/topic-practice-map.js` (draft mapping)
 - Mastery automation: intentionally not implemented; returned attempt evidence is displayed separately from manual mastery
@@ -94,3 +94,4 @@ The GitHub Actions run after the question-bank and test-fixture repairs executed
 - Study and timed-exam completion write aggregate-only attempt records to same-origin local storage under `mb-tracker-results-v1`. The record includes tracker topic ID, attempt type, totals, accuracy, mapped DxDrill topic breakdown and question-format counts; it does not export selected answers or answer keys.
 - The tracker displays the most recent five returned attempts for the selected topic. Results are evidence only: they do not change the tracker's three-level manual mastery value or its backup format.
 - Results are local to the same browser profile and origin. Cross-device/account sync is not part of this implementation.
+- Practice and exam launches do not discard an already active session; the existing session is preserved and can be resumed or completed first.
