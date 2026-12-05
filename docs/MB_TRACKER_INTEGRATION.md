@@ -74,5 +74,5 @@ The regression tests validate all 117 tracker entries, mapping targets against t
 
 ## Validation snapshot
 
-The GitHub Actions run for the completed tracker-launch changes executed 116 Node tests: **94 passed and 22 failed**. All MB Tracker-specific tests passed, including the 117-topic crosswalk validation, standalone tracker integrity, offline navigation/cache coverage, all 117 mapped practice targets, and Study/Exam deep-link routing. The remaining failures are existing question-bank/data-quality assertions across unrelated Biochemistry, Histology, Physiology terminology, Pharmacology, Pathology and selected MCQ-quality checks; they are not tracker-launch test failures. The full repository suite is therefore not green and should not be represented as such.
+The GitHub Actions run after the question-bank and test-fixture repairs executed all 116 Node tests: **116 passed and 0 failed**. The run completed successfully on 5 December 2026 (run ID 47539825824). This includes the MB Tracker crosswalk, standalone tracker, offline navigation/cache, all 117 mapped practice targets, Study/Exam deep-link routing, question-bank integrity, content-batch checks and selected MCQ-quality checks.
 
