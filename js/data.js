@@ -233,6 +233,15 @@ window.DX = window.DX || {};
     });
   };
 
+  /* Same-origin, local-only bridge from DxDrill attempts back to MB Exam Tracker. */
+  DX.trackerBridge = { key: "mb-tracker-results-v1", record: function (context, result) {
+    if (!context || !context.trackerId || !result) return false;
+    try { var key = "mb-tracker-results-v1", rows = JSON.parse(window.localStorage.getItem(key) || "[]"); if (!Array.isArray(rows)) rows = [];
+      var row = Object.assign({ id: "dx-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), trackerId: String(context.trackerId), createdAt: Date.now(), schemaVersion: 1 }, result);
+      if (rows.some(function (x) { return x.id === row.id; })) return true; rows.unshift(row); window.localStorage.setItem(key, JSON.stringify(rows.slice(0, 200))); return true;
+    } catch (e) { console.warn("Could not return this result to MB Exam Tracker", e); return false; }
+  }};
+
   DX.areaCount = function (areaId) {
     return DX.areaById[areaId].topics.reduce(function (n, t) { return n + t.count; }, 0);
   };
