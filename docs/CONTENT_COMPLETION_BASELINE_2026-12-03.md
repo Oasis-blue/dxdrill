@@ -886,3 +886,17 @@ Processed **1. BCHM 204.pptx** (73 slides), using extracted slide text and rende
 **Visual source details used:** the α-helix and β-sheet diagrams on slide 29 informed secondary-structure questions; the pancreatic zymogen activation diagram and protease-specificity table on slide 43 informed enzyme activation and cleavage-specificity coverage; and the urea-cycle pathway diagram on slide 66 informed the compartmental sequence, intermediates and enzyme steps. The N-acetylglutamate regulation diagram on slide 67 informed CPS-I regulation questions.
 
 **Academic caveats:** The slide's blanket statement that all amino acids are exclusively L-configured is not used as an absolute because glycine is achiral. The slide's list of ten essential amino acids is retained only as legacy course context; current classification distinguishes nine generally essential amino acids in healthy adults from conditionally essential amino acids such as arginine during growth or illness. The simplified claim that D-amino acids are transported by passive diffusion was not turned into an assessment item. All new content requires academic review; structural checks passed, but full application regression tests were not run.
+
+
+
+## Embryology of the cardiovascular system — Anatomy — 5 December 2026
+
+Processed **5. EMBRYOLOGY OF THE CVS.pdf** (74 pages). Content was mapped to the existing Anatomy > Systemic embryology topic `se-cardiovascular-system`; no new topic ID or manifest registration was required. The source covers early angiogenesis and haematopoiesis, cardiogenic-field establishment, embryonic folding and heart-tube formation, cardiac looping, atrial and ventricular septation, atrioventricular and semilunar valve formation, molecular regulation, and selected congenital cardiovascular anomalies. Relevant diagrams were considered alongside extracted text, including blood-island formation and vascular plexus development (pages 4–6), cardiogenic-field positioning and heart-tube fusion (pages 14–26), primitive heart-tube dilatations and looping (pages 27–30), atrial and ventricular septation (pages 36–49), and congenital defects (pages 56–73).
+
+- Added **25 MCQs** (IDs `se-cardiovascular-system-031`–`se-cardiovascular-system-055`); topic total: **55 MCQs**.
+- Added **12 terminology prompts** to `terms-se-cardiovascular-system.json`; topic total: **22 terms**.
+- Added **5 T/F stems** to `tf-core-expansion.json`, each containing **4–5 independently explained statements** (22 statements total). Truth-value distributions vary, including an all-true set, an all-false set and mixed sets.
+- MCQs retain four options, valid answer indices, explanations and open-answer companions. Correct-option positions were varied across A–D; distractors were written to test nearby embryological concepts rather than implausible alternatives.
+- All new MCQs and T/F stems remain `verified: false` / `draft-unverified` pending academic review. Structural validation passed for unique IDs, four distinct options, answer-index bounds, explanations, open-answer companions, term uniqueness and T/F set shape.
+
+**Source boundary:** The document lists fetal circulation in its scope but does not provide substantive fetal-circulation teaching content in its 74 pages. No fetal-circulation question set was generated from this source. Questions were limited to topics supported by the document; detailed conducting-system development was not expanded because the source only names it in the scope.
