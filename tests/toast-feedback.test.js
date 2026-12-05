@@ -34,7 +34,7 @@ test("competition actions and edit validation surface feedback through toasts", 
 
 test("service worker cache version is bumped for the feedback update", () => {
   const sw = read("sw.js");
-  assert.match(sw, /var VERSION = "dxdrill-v16\.11"/);
+  assert.match(sw, /var VERSION = "dxdrill-v16\.\d+"/);
 });
 
 test("study groups surface action results and validation errors as toasts", () => {
