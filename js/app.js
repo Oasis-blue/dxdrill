@@ -259,6 +259,7 @@
   }
   /* Preserve the current attempt attribution if a second tracker launch arrives during an active session. */
   /* Tracker return records are read by the standalone tracker from same-origin storage. */
+  /* Resumed tracker-launched sessions retain their origin topic for the completion handoff. */
   function route() {
     closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
