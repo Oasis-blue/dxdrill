@@ -248,7 +248,7 @@
     queryText.split("&").forEach(function (part) {
       if (!part) return;
       var pair = part.split("=");
-      try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\\+/g, " ")); } catch (e) { }
+      try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\+/g, " ")); } catch (e) { }
     });
     if (!params.tracker || !params.topics) return false;
     return DX.practiceTopics(params.topics.split(",").filter(Boolean), params.mode, params.tracker + ":" + (params.t || ""));
