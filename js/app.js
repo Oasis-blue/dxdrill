@@ -285,7 +285,7 @@
       app.innerHTML = '<div class="wrap stack"><h1>Coming soon</h1><p class="lede">This is not open yet. Check back soon.</p><a class="btn primary" href="#home" style="text-decoration:none">Back home</a></div>';
       navVisibility(); return;
     }
-    var trackerExamLaunch = h === "exam" && (location.hash || "").indexOf("tracker=") > -1;
+    /* Practice and exam setup can render against partial banks; only the actual start action waits for enough eligible questions. */
     if ((h === "practice" && !DX.questions.length) || (h !== "practice" && h !== "truefalse" && h !== "exam" && DX.loadingQuestions && DATA_PAGES[h]) || (h === "exam" && DX.loadingQuestions && !(DX.questions.length || DX.tfStems.length))) {
       current = null;
       app.innerHTML = '<div class="wrap stack"><h1>Getting your study session ready</h1>' + DX.loadingHtml("Loading the question bank", "The homepage is ready. Question files are still downloading; practice will open as soon as usable questions are available.", 4) + '</div>';
