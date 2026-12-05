@@ -1,89 +1,313 @@
 {
-  "terms": [
-    {
-      "topic": "se-genitourinary-system",
-      "sub": "Permanent kidney development",
-      "term": "Ureteric bud",
-      "clues": [
-        "An outgrowth from the mesonephric duct near its entry into the cloaca",
-        "It branches repeatedly within the metanephric tissue",
-        "It forms the ureter, renal pelvis, calyces and collecting ducts"
-      ],
-      "forbidden": [
-        "ureter",
-        "collecting",
-        "kidney",
-        "bud",
-        "metanephric"
-      ]
-    },
-    {
-      "topic": "se-genitourinary-system",
-      "sub": "Permanent kidney development",
-      "term": "Metanephric mesenchyme",
-      "clues": [
-        "A cap of intermediate-mesoderm-derived tissue around the branching collecting system",
-        "It undergoes epithelial transformation to form nephron components",
-        "It gives rise to renal corpuscles and the tubular parts of the nephron"
-      ],
-      "forbidden": [
-        "nephron",
-        "kidney",
-        "mesenchyme",
-        "glomerulus",
-        "tubule"
-      ]
-    },
-    {
-      "topic": "se-genitourinary-system",
-      "sub": "Renal ascent anomalies",
-      "term": "Horseshoe kidney",
-      "clues": [
-        "A congenital fusion anomaly usually involving the lower poles",
-        "Its ascent is commonly arrested beneath a major midline arterial branch",
-        "It may be associated with malrotation and abnormal ureteric course"
-      ],
-      "forbidden": [
-        "kidney",
-        "fusion",
-        "inferior",
-        "mesenteric",
-        "artery"
-      ]
-    },
-    {
-      "topic": "se-genitourinary-system",
-      "sub": "Bladder development",
-      "term": "Urachus",
-      "clues": [
-        "A fibrous remnant of an embryonic channel between the bladder apex and umbilicus",
-        "It normally becomes a midline ligament after birth",
-        "Persistence may produce a patent tract, cyst or sinus"
-      ],
-      "forbidden": [
-        "allantois",
-        "bladder",
-        "umbilicus",
-        "median",
-        "ligament"
-      ]
-    },
-    {
-      "topic": "se-genitourinary-system",
-      "sub": "Reproductive duct development",
-      "term": "Paramesonephric duct",
-      "clues": [
-        "A paired embryonic duct that develops lateral to the mesonephric duct",
-        "In females it forms the uterine tubes, uterus and cervix",
-        "Its regression in males depends on a Sertoli-cell hormone"
-      ],
-      "forbidden": [
-        "Müllerian",
-        "uterus",
-        "female",
-        "anti-Müllerian",
-        "duct"
-      ]
-    }
-  ]
+ "terms": [
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Permanent kidney development",
+   "term": "Ureteric bud",
+   "clues": [
+    "An outgrowth from the mesonephric duct near its entry into the cloaca",
+    "It branches repeatedly within the metanephric tissue",
+    "It forms the ureter, renal pelvis, calyces and collecting ducts"
+   ],
+   "forbidden": [
+    "ureter",
+    "collecting",
+    "kidney",
+    "bud",
+    "metanephric"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Permanent kidney development",
+   "term": "Metanephric mesenchyme",
+   "clues": [
+    "A cap of intermediate-mesoderm-derived tissue around the branching collecting system",
+    "It undergoes epithelial transformation to form nephron components",
+    "It gives rise to renal corpuscles and the tubular parts of the nephron"
+   ],
+   "forbidden": [
+    "nephron",
+    "kidney",
+    "mesenchyme",
+    "glomerulus",
+    "tubule"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Renal ascent anomalies",
+   "term": "Horseshoe kidney",
+   "clues": [
+    "A congenital fusion anomaly usually involving the lower poles",
+    "Its ascent is commonly arrested beneath a major midline arterial branch",
+    "It may be associated with malrotation and abnormal ureteric course"
+   ],
+   "forbidden": [
+    "kidney",
+    "fusion",
+    "inferior",
+    "mesenteric",
+    "artery"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Bladder development",
+   "term": "Urachus",
+   "clues": [
+    "A fibrous remnant of an embryonic channel between the bladder apex and umbilicus",
+    "It normally becomes a midline ligament after birth",
+    "Persistence may produce a patent tract, cyst or sinus"
+   ],
+   "forbidden": [
+    "allantois",
+    "bladder",
+    "umbilicus",
+    "median",
+    "ligament"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Reproductive duct development",
+   "term": "Paramesonephric duct",
+   "clues": [
+    "A paired embryonic duct that develops lateral to the mesonephric duct",
+    "In females it forms the uterine tubes, uterus and cervix",
+    "Its regression in males depends on a Sertoli-cell hormone"
+   ],
+   "forbidden": [
+    "Müllerian",
+    "uterus",
+    "female",
+    "anti-Müllerian",
+    "duct"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Renal development",
+   "term": "Pronephros",
+   "clues": [
+    "The earliest of the three successive embryonic renal systems",
+    "It appears in the cervical region during the fourth week",
+    "It is rudimentary and nonfunctional and regresses by the end of the fourth week"
+   ],
+   "forbidden": [
+    "kidney",
+    "cervical",
+    "fourth week",
+    "renal system"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Renal development",
+   "term": "Mesonephros",
+   "clues": [
+    "The temporary intermediate renal system in human development",
+    "It appears caudal to the pronephros late in the fourth week",
+    "Its tubules form renal corpuscles and some caudal tubules persist in the reproductive tract"
+   ],
+   "forbidden": [
+    "kidney",
+    "temporary",
+    "tubule",
+    "mesonephric"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Renal development",
+   "term": "Metanephros",
+   "clues": [
+    "The third embryonic renal system",
+    "It begins developing in the fifth week from sacral-region intermediate mesoderm",
+    "It forms the permanent kidneys"
+   ],
+   "forbidden": [
+    "kidney",
+    "permanent",
+    "fifth week",
+    "renal"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Permanent kidney development",
+   "term": "Metanephrogenic blastema",
+   "clues": [
+    "A caudal nephrogenic-cord mesenchymal mass that interacts with the ureteric bud",
+    "It forms the excretory component of the permanent kidney",
+    "Its induced cells form renal vesicles and nephron tubules"
+   ],
+   "forbidden": [
+    "metanephric",
+    "mesenchyme",
+    "nephron",
+    "kidney"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Permanent kidney development",
+   "term": "Metanephric cap",
+   "clues": [
+    "A condensation of metanephric mesenchymal cells around the end of a collecting tubule",
+    "It receives inductive signals from the collecting-tubule epithelium",
+    "It gives rise to renal vesicles"
+   ],
+   "forbidden": [
+    "metanephric",
+    "collecting tubule",
+    "mesenchyme",
+    "cap"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Permanent kidney development",
+   "term": "Renal vesicle",
+   "clues": [
+    "An early epithelial structure formed from induced metanephric mesenchyme",
+    "It is initially pear-shaped",
+    "It elongates to form an S-shaped primitive renal tubule"
+   ],
+   "forbidden": [
+    "renal",
+    "vesicle",
+    "metanephric",
+    "epithelium"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Nephron development",
+   "term": "Mesenchymal-to-epithelial transition",
+   "clues": [
+    "A cellular transformation during nephron formation",
+    "It converts condensed metanephric mesenchyme into epithelial structures",
+    "It is involved in formation of renal vesicles and nephron tubules"
+   ],
+   "forbidden": [
+    "mesenchymal",
+    "epithelial",
+    "transition",
+    "nephron"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Molecular regulation of kidney development",
+   "term": "WT1",
+   "clues": [
+    "A transcription factor expressed in metanephric mesenchyme",
+    "It makes the mesenchyme competent to respond to ureteric-bud induction",
+    "It regulates production of GDNF and HGF"
+   ],
+   "forbidden": [
+    "gene",
+    "kidney",
+    "mesenchyme",
+    "transcription factor"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Molecular regulation of kidney development",
+   "term": "GDNF",
+   "clues": [
+    "A growth factor produced by metanephric mesenchyme",
+    "It stimulates growth and branching of the ureteric bud",
+    "It signals through the RET receptor tyrosine kinase"
+   ],
+   "forbidden": [
+    "growth factor",
+    "RET",
+    "ureteric bud",
+    "mesenchyme"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Molecular regulation of kidney development",
+   "term": "WNT4",
+   "clues": [
+    "A signalling molecule involved in nephron formation",
+    "It acts on condensed metanephric mesenchyme",
+    "It promotes epithelialisation and renal-tubule formation"
+   ],
+   "forbidden": [
+    "WNT",
+    "mesenchyme",
+    "tubule",
+    "nephron"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Kidney ascent",
+   "term": "Renal ascent",
+   "clues": [
+    "The apparent cranial repositioning of the developing kidneys from the pelvis into the abdomen",
+    "It occurs largely because of differential growth of the posterior abdominal wall",
+    "It is accompanied by renal rotation and changing arterial supply"
+   ],
+   "forbidden": [
+    "kidney",
+    "pelvis",
+    "abdomen",
+    "growth"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Congenital anomalies",
+   "term": "Patent urachus",
+   "clues": [
+    "A congenital persistence of the entire lumen of the urachus",
+    "It maintains a communication between the urinary bladder and umbilicus",
+    "It may cause urine to escape from the umbilical opening"
+   ],
+   "forbidden": [
+    "urachus",
+    "bladder",
+    "umbilicus",
+    "urine"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Congenital anomalies",
+   "term": "Ectopic ureter",
+   "clues": [
+    "A ureter that opens at a site other than its normal separate entry into the urinary bladder",
+    "In females it may open into the urethra, vagina or vestibule",
+    "It may cause continuous urinary dribbling because urine bypasses the bladder"
+   ],
+   "forbidden": [
+    "ureter",
+    "bladder",
+    "female",
+    "urine"
+   ]
+  },
+  {
+   "topic": "se-genitourinary-system",
+   "sub": "Congenital anomalies",
+   "term": "Bladder exstrophy",
+   "clues": [
+    "A congenital defect involving the lower anterior abdominal wall and anterior wall of the urinary bladder",
+    "The bladder mucosa is exposed through the abdominal wall defect",
+    "It is associated with deficient mesodermal migration and absent or deficient abdominal-wall musculature"
+   ],
+   "forbidden": [
+    "bladder",
+    "abdominal wall",
+    "mesoderm",
+    "mucosa"
+   ]
+  }
+ ]
 }
