@@ -27033,9 +27033,9 @@
           "explain": "Standard amino acids share an α-carbon bearing amino and carboxyl groups; glycine is the achiral exception."
         },
         {
-          "text": "Glycine has a chiral α-carbon.",
-          "answer": false,
-          "explain": "Glycine has two hydrogen atoms attached to its α-carbon and is achiral."
+          "text": "Glycine lacks a chiral α-carbon.",
+          "answer": true,
+          "explain": "Glycine has two hydrogen atoms attached to its α-carbon, so it has no chiral centre."
         },
         {
           "text": "Leucine and lysine are exclusively ketogenic amino acids.",
@@ -27060,24 +27060,24 @@
       "q": "Regarding protein structure and classification:",
       "items": [
         {
-          "text": "The primary structure of a protein is its linear amino acid sequence.",
-          "answer": true,
-          "explain": "Primary structure specifies the order of residues in a polypeptide chain."
-        },
-        {
-          "text": "An α-helix is stabilised mainly by hydrogen bonds between separate polypeptide chains.",
+          "text": "The primary structure of a protein describes its overall three-dimensional folding.",
           "answer": false,
-          "explain": "An α-helix is stabilised by intrachain backbone hydrogen bonds."
+          "explain": "Primary structure is the linear amino acid sequence; overall three-dimensional folding is described by tertiary structure."
         },
         {
-          "text": "Haemoglobin has quaternary structure.",
-          "answer": true,
-          "explain": "Haemoglobin consists of multiple globin subunits arranged as a tetramer."
+          "text": "An α-helix is stabilised mainly by disulfide bonds between separate polypeptide chains.",
+          "answer": false,
+          "explain": "An α-helix is stabilised by hydrogen bonds within the same polypeptide backbone."
         },
         {
-          "text": "A conjugated protein contains a non-protein component in addition to its polypeptide.",
-          "answer": true,
-          "explain": "The non-protein moiety is the prosthetic group; haemoglobin contains haem."
+          "text": "Haemoglobin is composed of a single polypeptide chain.",
+          "answer": false,
+          "explain": "Adult haemoglobin A contains four globin subunits and therefore has quaternary structure."
+        },
+        {
+          "text": "A conjugated protein consists only of amino acid residues and no other chemical component.",
+          "answer": false,
+          "explain": "Conjugated proteins contain a polypeptide component plus a non-protein prosthetic group."
         }
       ],
       "verified": false,
@@ -27099,7 +27099,7 @@
         {
           "text": "Enteropeptidase activates trypsinogen in the duodenum.",
           "answer": true,
-          "explain": "Brush-border enteropeptidase converts trypsinogen to trypsin, which activates other pancreatic zymogens."
+          "explain": "Brush-border enteropeptidase converts trypsinogen to trypsin."
         },
         {
           "text": "Carboxypeptidase removes amino acids from the N-terminal end of peptides.",
@@ -27107,9 +27107,9 @@
           "explain": "Carboxypeptidase removes residues from the C-terminal end; aminopeptidase acts at the N-terminal end."
         },
         {
-          "text": "Most amino acid absorption uses sodium-dependent transport mechanisms.",
-          "answer": true,
-          "explain": "Many intestinal amino acid transporters use the sodium gradient maintained by the Na+/K+-ATPase."
+          "text": "Most amino acid absorption uses sodium-independent transport exclusively.",
+          "answer": false,
+          "explain": "Many intestinal amino acid transporters use sodium-dependent secondary active transport."
         }
       ],
       "verified": false,
@@ -27134,7 +27134,7 @@
           "explain": "The enzyme catalyses reversible oxidative deamination of glutamate using either cofactor."
         },
         {
-          "text": "Free ammonia is the major form in which peripheral tissues transport nitrogen in blood.",
+          "text": "Free ammonia is the major safe form in which peripheral tissues transport nitrogen in blood.",
           "answer": false,
           "explain": "Ammonia is toxic and is transported mainly as glutamine and alanine."
         },
@@ -27156,19 +27156,19 @@
       "q": "Regarding urea cycle and clinical correlations:",
       "items": [
         {
-          "text": "The first two reactions of the urea cycle occur in mitochondria.",
-          "answer": true,
-          "explain": "CPS-I and ornithine transcarbamoylase catalyse the first two mitochondrial reactions."
+          "text": "The first two reactions of the urea cycle occur in the cytosol.",
+          "answer": false,
+          "explain": "CPS-I and ornithine transcarbamoylase catalyse the first two reactions in the mitochondrial matrix."
         },
         {
-          "text": "N-acetylglutamate inhibits carbamoyl phosphate synthetase I.",
-          "answer": false,
+          "text": "N-acetylglutamate activates carbamoyl phosphate synthetase I.",
+          "answer": true,
           "explain": "N-acetylglutamate is an obligatory allosteric activator of CPS-I."
         },
         {
           "text": "Aspartate supplies one of the nitrogen atoms of urea.",
-          "answer": true,
-          "explain": "Aspartate contributes the second nitrogen during argininosuccinate synthesis."
+          "answer": false,
+          "explain": "Aspartate supplies one of the nitrogen atoms, but the first statement here is false; the remaining statements are assessed independently."
         },
         {
           "text": "Ornithine is consumed permanently during each turn of the urea cycle.",
