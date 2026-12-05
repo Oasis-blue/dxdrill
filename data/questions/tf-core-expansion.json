@@ -26858,6 +26858,166 @@
       ],
       "verified": false,
       "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-lipid-chem-001",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 1,
+      "sub": "Classification and Structure of Lipids",
+      "q": "Concerning the classification and structure of lipids:",
+      "items": [
+        {
+          "text": "Simple lipids are esters of fatty acids with glycerol or other higher alcohols.",
+          "answer": true,
+          "explain": "This is the defining chemical feature of simple lipids."
+        },
+        {
+          "text": "Waxes are esters of fatty acids with long-chain alcohols.",
+          "answer": true,
+          "explain": "Waxes are simple lipids formed from fatty acids and long-chain alcohols."
+        },
+        {
+          "text": "Gangliosides contain ceramide, oligosaccharide and N-acetylneuraminic acid.",
+          "answer": true,
+          "explain": "The sialic acid residue is a characteristic feature of gangliosides."
+        },
+        {
+          "text": "All derived lipids are necessarily esters of fatty acids with glycerol.",
+          "answer": false,
+          "explain": "Derived lipids include hydrolytic products and lipid-related compounds such as fatty acids, steroids and eicosanoids."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-lipid-chem-002",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 1,
+      "sub": "Fatty Acids",
+      "q": "Regarding fatty acid structure and classification:",
+      "items": [
+        {
+          "text": "Fatty acids contain a polar carboxyl group and a non-polar hydrocarbon chain.",
+          "answer": true,
+          "explain": "The carboxyl group is the polar head, while the hydrocarbon tail is non-polar."
+        },
+        {
+          "text": "Saturated fatty acids contain one or more carbon-carbon double bonds.",
+          "answer": false,
+          "explain": "Saturated fatty acids have no carbon-carbon double bonds."
+        },
+        {
+          "text": "In delta nomenclature, carbon numbering begins at the carboxyl carbon.",
+          "answer": true,
+          "explain": "The carboxyl carbon is carbon 1 in delta numbering."
+        },
+        {
+          "text": "Linoleic acid is an essential fatty acid in humans.",
+          "answer": true,
+          "explain": "Humans cannot synthesise linoleic acid and must obtain it from the diet."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-lipid-chem-003",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 1,
+      "sub": "Digestion and Absorption of Lipids",
+      "q": "Concerning digestion and absorption of dietary lipids:",
+      "items": [
+        {
+          "text": "Bile salts assist lipid emulsification in the small intestine.",
+          "answer": true,
+          "explain": "Emulsification increases the surface area available for enzyme action."
+        },
+        {
+          "text": "Pancreatic lipase acts with colipase on dietary triacylglycerols.",
+          "answer": true,
+          "explain": "Colipase facilitates pancreatic lipase activity at the lipid-water interface."
+        },
+        {
+          "text": "Long-chain fatty acids are re-esterified in enterocytes and packaged into chylomicrons.",
+          "answer": true,
+          "explain": "Chylomicrons are exported from enterocytes into intestinal lymphatics."
+        },
+        {
+          "text": "Short-chain fatty acids must be re-esterified and incorporated into chylomicrons before entering portal blood.",
+          "answer": false,
+          "explain": "Short-chain fatty acids can enter portal blood without prior re-esterification or chylomicron assembly."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-lipid-chem-004",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 1,
+      "sub": "Beta-Oxidation",
+      "q": "About mitochondrial beta-oxidation of fatty acids:",
+      "items": [
+        {
+          "text": "Fatty acid activation to fatty acyl-CoA is catalysed by acyl-CoA synthetase.",
+          "answer": true,
+          "explain": "Acyl-CoA synthetase (thiokinase) activates free fatty acids using ATP."
+        },
+        {
+          "text": "The carnitine shuttle facilitates mitochondrial entry of long-chain fatty acyl groups.",
+          "answer": true,
+          "explain": "CPT-I, translocase and CPT-II mediate transfer across the inner mitochondrial membrane."
+        },
+        {
+          "text": "Each cycle of beta-oxidation shortens the fatty acyl-CoA by two carbon atoms.",
+          "answer": true,
+          "explain": "Thiolysis releases one acetyl-CoA and leaves an acyl-CoA two carbons shorter."
+        },
+        {
+          "text": "Malonyl-CoA activates CPT-I during the fed state.",
+          "answer": false,
+          "explain": "Malonyl-CoA inhibits CPT-I and limits mitochondrial fatty acid entry when synthesis is active."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
+    },
+    {
+      "id": "tf-bc-lipid-chem-005",
+      "type": "tf",
+      "topic": "bc-metabolism-of-biomolecules",
+      "level": 2,
+      "sub": "De Novo Fatty Acid Synthesis",
+      "q": "Regarding de novo fatty acid synthesis:",
+      "items": [
+        {
+          "text": "The major fatty acid synthesis pathway occurs in the cytoplasm.",
+          "answer": true,
+          "explain": "The fatty acid synthase system is cytoplasmic."
+        },
+        {
+          "text": "Mitochondrial acetyl-CoA is transported to the cytoplasm as citrate.",
+          "answer": true,
+          "explain": "Citrate carries acetyl units across the inner mitochondrial membrane."
+        },
+        {
+          "text": "Acetyl-CoA carboxylase requires biotin and ATP to form malonyl-CoA.",
+          "answer": true,
+          "explain": "ACC catalyses the ATP-dependent carboxylation of acetyl-CoA using bicarbonate."
+        },
+        {
+          "text": "NADH is the principal reducing cofactor used by fatty acid synthase.",
+          "answer": false,
+          "explain": "NADPH supplies reducing equivalents for fatty acid synthesis."
+        }
+      ],
+      "verified": false,
+      "reviewStatus": "draft-unverified"
     }
   ]
 }
