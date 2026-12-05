@@ -698,5 +698,29 @@
     return true;
   };
 
+  /* Launch a tracker topic across one or more mapped curriculum banks. The token
+     makes route redraws idempotent without preventing a later deliberate relaunch. */
+  var lastTrackerLaunch = "";
+  DX.practiceTopics = function (topicIds, mode, token) {
+    if (!Array.isArray(topicIds) || !topicIds.length) return false;
+    token = String(token || "");
+    if (token && token === lastTrackerLaunch) return true;
+    var ids = unique(topicIds.filter(function (id) {
+      return !!(id && DX.topicById[id] && scopeQs({ kind: "custom", topicIds: [id] }).length);
+    }));
+    if (!ids.length || ids.length !== unique(topicIds).length) return false;
+    P.scope = { kind: "custom", topicIds: ids };
+    var pool = scopeQs(P.scope);
+    if (!pool.length) return false;
+    P.subs = unique(pool.map(subOf));
+    P.count = pool.length > 30 ? "30" : "all";
+    P.customCount = false;
+    P.mode = mode === "exam" ? "exam" : "study";
+    P.view = "setup"; P.run = null; P.secOpen = false;
+    P.resumeAvailable = false; restored = true;
+    lastTrackerLaunch = token;
+    return true;
+  };
+
   DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
