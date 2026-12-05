@@ -243,19 +243,19 @@
   }
 
   function applyTrackerPracticeLink() {
-    if ((location.hash || "").slice(1).split(/[?\\/]/)[0] !== "practice" || !DX.practiceTopics) return false;
+    var routeName = (location.hash || "").slice(1).split(/[?\\/]/)[0];
+    if ((routeName !== "practice" && routeName !== "exam") || !DX.practiceTopics || !DX.examTopics) return false;
     var queryText = (location.hash || "").split("?")[1] || "", params = {};
     queryText.split("&").forEach(function (part) {
       if (!part) return;
       var pair = part.split("=");
-      try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\+/g, " ")); } catch (e) { }
+      try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\\+/g, " ")); } catch (e) { }
     });
     if (!params.tracker || !params.topics) return false;
-    var launched = DX.practiceTopics(params.topics.split(",").filter(Boolean), params.mode, params.tracker + ":" + (params.t || ""));
-    if (launched && window.history && window.history.replaceState) window.history.replaceState(null, "", "#practice");
-    return launched;
+    var ids = params.topics.split(",").filter(Boolean), token = params.tracker + ":" + (params.t || "");
+    if (routeName === "exam" || params.mode === "exam") return DX.examTopics(ids, params.tracker, token);
+    return DX.practiceTopics(ids, "study", token);
   }
-
   function route() {
     closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
@@ -286,7 +286,7 @@
     }
     navVisibility();
     current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
-    if (h === "practice") applyTrackerPracticeLink();
+    if (h === "practice" || h === "exam") applyTrackerPracticeLink();
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
