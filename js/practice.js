@@ -3,7 +3,7 @@
   var DX = window.DX, esc = DX.esc, app;
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
   var LEVELS = { 1: "Core", 2: "Applied", 3: "Challenge" };
-  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", customCount: false, run: null, showAll: false, report: null, resumeAvailable: false };
+  var P = { view: "pick", scope: null, subs: [], mode: "study", count: "all", customCount: false, run: null, showAll: false, report: null, resumeAvailable: false, trackerContext: null };
 
   function scopeQs(sc) {
     var qs = DX.questions, st = DX.stats();
@@ -376,11 +376,12 @@
   }
   function finish() {
     P.run.done = true;
-    var res = P.run.items.filter(function (x) { return x.pick !== null && x.pick !== undefined; }).map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
-    if (res.length) {
-      DX.record(res);
-      if (DX.cloud) DX.cloud.submit(res);
-    }
+    var items = P.run.items, attempted = items.filter(function (x) { return x.pick !== null && x.pick !== undefined; });
+    var correct = attempted.filter(function (x) { return x.pick === x.q.answer; }).length, byTopic = {};
+    items.forEach(function (x) { var id = x.q.topic || "unknown", g = byTopic[id] || (byTopic[id] = { total: 0, answered: 0, correct: 0 }); g.total++; if (x.pick !== null && x.pick !== undefined) { g.answered++; if (x.pick === x.q.answer) g.correct++; } });
+    var res = attempted.map(function (x) { return { id: x.q.id, ok: x.pick === x.q.answer }; });
+    if (res.length) { DX.record(res); if (DX.cloud) DX.cloud.submit(res); }
+    if (P.trackerContext && DX.trackerBridge) DX.trackerBridge.record(P.trackerContext, { source: "dxdrill", mode: P.mode, title: P.trackerContext.title || "Tracker topic", startedAt: P.run.startedAt || 0, finishedAt: Date.now(), total: items.length, answered: attempted.length, correct: correct, accuracy: attempted.length ? Math.round(correct / attempted.length * 100) : 0, byTopic: byTopic, questionFormats: { mcq: items.length, trueFalseStems: 0 } });
   }
   /* After a run, offer true/false stems on the same topics, if there are any. */
   function tfOffer(items) {
@@ -708,6 +709,7 @@
     var ids = unique(topicIds.filter(function (id) { return !!(id && DX.topicById[id]); }));
     if (!ids.length || ids.length !== unique(topicIds).length) return false;
     P.scope = { kind: "custom", topicIds: ids };
+    P.trackerContext = token && token.indexOf(":") > -1 ? { trackerId: token.split(":")[0], launchToken: token, title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
     var pool = scopeQs(P.scope);
     if (!pool.length) return false;
     P.subs = unique(pool.map(subOf));
