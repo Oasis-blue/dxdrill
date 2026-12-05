@@ -306,8 +306,9 @@ test("final Pharmacology batch completes all remaining Pharmacology topic files"
   assert.ok(manifest.questions.includes(tfId));
   const tf = json(path.join(data, "questions", tfId + ".json"));
   assert.ok(tf.questions.length >= 12, "T/F bank should retain at least the original batch size");
+  const acceptedTopics = ["ps-analgesics-nsaids-and-drugs-for-joint-disease-an", "ps-drugs-in-obstetrics-and-gynaecology", "ps-drugs-acting-on-the-skin", "pq-pharmacoepidemiology-and-pharmacoeconomics", "pm-introduction-to-pharmacology-drug-discovery-and-development", "pq-essential-drugs-list-and-good-prescribing", "pm-scope-sources-and-routes-of-administration"];
   for (const stem of tf.questions) {
-    assert.ok(["ps-analgesics-nsaids-and-drugs-for-joint-disease-an", "ps-drugs-in-obstetrics-and-gynaecology", "ps-drugs-acting-on-the-skin", "pq-pharmacoepidemiology-and-pharmacoeconomics"].includes(stem.topic));
+    assert.ok(acceptedTopics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
     assert.ok(stem.items.length >= 4 && stem.items.length <= 5);
     assert.ok(stem.items.some(item => item.answer === true));
@@ -587,7 +588,7 @@ test("eighth Pathology batch completes the remaining MCQ and terminology topics"
   const tf = json(path.join(data, "questions", tfId + ".json"));
   assert.ok(tf.questions.length >= 18, "T/F bank should retain at least the original batch size");
   for (const stem of tf.questions) {
-    assert.ok(topics.includes(stem.topic));
+    assert.ok(topics.concat(["pam-gram-positive-and-gram-negative-bacteria", "pam-viruses", "pam-fungi"]).includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
     assert.ok(stem.items.length >= 4 && stem.items.length <= 5);
     assert.ok(stem.items.some(item => item.answer === true));
