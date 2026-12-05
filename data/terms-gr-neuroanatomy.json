@@ -1,242 +1,378 @@
 {
- "terms": [
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Meninges and Dural Venous Sinuses",
-   "term": "Cavernous sinus",
-   "clues": [
-    "A paired trabeculated venous channel situated on either side of the sella turcica and body of the sphenoid bone.",
-    "Its lateral dural wall transmits cranial nerves III, IV, V1, and V2.",
-    "The internal carotid artery and abducens nerve (CN VI) pass directly through its lumen."
-   ],
-   "forbidden": [
-    "sinus",
-    "abducens",
-    "internal carotid",
-    "sella turcica",
-    "thrombosis"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Ventricular System and CSF Circulation",
-   "term": "Foramen of Monro",
-   "clues": [
-    "A short paired channel situated immediately posterior to the columns of the fornix.",
-    "It contains a portion of the choroid plexus extending from the roof of the midline ventricle.",
-    "It allows cerebrospinal fluid to drain from each lateral ventricle into the third ventricle."
-   ],
-   "forbidden": [
-    "interventricular",
-    "lateral ventricle",
-    "third ventricle",
-    "CSF",
-    "fornix"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Spinal Cord and Ascending/Descending Tracts",
-   "term": "Conus medullaris",
-   "clues": [
-    "The tapered inferior extremity of the spinal cord.",
-    "In a normal adult, it terminates at the level of the first or second lumbar vertebra.",
-    "The filum terminale extends downward from its apex while the cauda equina surrounds it."
-   ],
-   "forbidden": [
-    "spinal cord",
-    "L1",
-    "filum terminale",
-    "cauda equina",
-    "tapered"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Spinal Cord and Ascending/Descending Tracts",
-   "term": "Anterior white commissure",
-   "clues": [
-    "A band of myelinated axons crossing the midline just ventral to the central canal of the spinal cord.",
-    "Second-order neurons carrying pain and temperature decussate through this structure.",
-    "It is selectively damaged early in cervical syringomyelia, causing cape-like sensory loss."
-   ],
-   "forbidden": [
-    "spinothalamic",
-    "syringomyelia",
-    "decussate",
-    "commissure",
-    "central canal"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Brainstem and Cranial Nerve Nuclei",
-   "term": "Facial colliculus",
-   "clues": [
-    "A rounded prominence on the dorsal floor of the fourth ventricle in the caudal pons.",
-    "It lies medial to the sulcus limitans.",
-    "It is formed by motor fibers of CN VII looping around the underlying abducens nucleus."
-   ],
-   "forbidden": [
-    "pons",
-    "abducens",
-    "facial nerve",
-    "fourth ventricle",
-    "genu"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Brainstem and Cranial Nerve Nuclei",
-   "term": "Nucleus ambiguus",
-   "clues": [
-    "An elongated column of special visceral efferent motor neurons in the reticular formation of the medulla.",
-    "It innervates striated muscles of the soft palate, pharynx, and larynx via CN IX, X, and cranial XI.",
-    "Lesions here in lateral medullary syndrome produce dysphagia, hoarseness, and loss of the gag reflex."
-   ],
-   "forbidden": [
-    "medulla",
-    "vagus",
-    "glossopharyngeal",
-    "dysphagia",
-    "pharynx"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Cerebellum",
-   "term": "Purkinje cell",
-   "clues": [
-    "A large, flask-shaped neuron arranged in a single middle layer of the cerebellar cortex.",
-    "It possesses an elaborate flat dendritic arborization that receives climbing and parallel fibers.",
-    "Its inhibitory GABAergic axon forms the sole output of the cerebellar cortex."
-   ],
-   "forbidden": [
-    "cerebellar",
-    "cortex",
-    "GABA",
-    "output",
-    "dendritic"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Diencephalon (Thalamus and Hypothalamus)",
-   "term": "Lateral geniculate nucleus",
-   "clues": [
-    "A six-layered thalamic relay structure located on the posterior underside of the pulvinar.",
-    "It receives retinotopic axons traveling in the optic tract.",
-    "It projects via the optic radiation to the primary visual cortex in the occipital lobe."
-   ],
-   "forbidden": [
-    "thalamus",
-    "visual",
-    "optic tract",
-    "radiation",
-    "occipital"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Basal Ganglia and Internal Capsule",
-   "term": "Subthalamic nucleus",
-   "clues": [
-    "A biconvex lens-shaped diencephalic nucleus situated ventral to the thalamus and dorsal to the substantia nigra.",
-    "It provides excitatory glutamatergic drive to the internal segment of the globus pallidus.",
-    "A vascular lesion here produces contralateral violent flinging movements known as hemiballismus."
-   ],
-   "forbidden": [
-    "hemiballismus",
-    "thalamus",
-    "basal ganglia",
-    "globus pallidus",
-    "flinging"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Basal Ganglia and Internal Capsule",
-   "term": "Lenticulostriate arteries",
-   "clues": [
-    "Small deep penetrating vessels arising primarily from the horizontal M1 segment of the middle cerebral artery.",
-    "They enter the brain through the anterior perforated substance.",
-    "They supply the internal capsule and basal ganglia and are the most common site of hypertensive intracerebral hemorrhage."
-   ],
-   "forbidden": [
-    "middle cerebral",
-    "internal capsule",
-    "hemorrhage",
-    "hypertension",
-    "striatum"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Cerebral Cortex and Functional Areas",
-   "term": "Arcuate fasciculus",
-   "clues": [
-    "A curved bidirectional bundle of white matter association fibers arching around the posterior Sylvian fissure.",
-    "It links the posterior superior temporal gyrus with the inferior frontal gyrus.",
-    "Damage to this tract disrupts repetition of spoken words, causing conduction aphasia."
-   ],
-   "forbidden": [
-    "Broca",
-    "Wernicke",
-    "aphasia",
-    "repetition",
-    "fasciculus"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Limbic System",
-   "term": "Fornix",
-   "clues": [
-    "A C-shaped bundle of projection and commissural fibers curving beneath the corpus callosum.",
-    "It arises from the fimbria of the hippocampus and arches forward over the thalamus.",
-    "Its anterior columns descend behind the anterior commissure to end in the mammillary bodies."
-   ],
-   "forbidden": [
-    "hippocampus",
-    "mammillary",
-    "corpus callosum",
-    "limbic",
-    "columns"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Cerebral Blood Supply and Circle of Willis",
-   "term": "Artery of Adamkiewicz",
-   "clues": [
-    "The largest segmental medullary feeder reinforcing the anterior spinal artery in the lower thoracic or upper lumbar region.",
-    "It most commonly arises on the left side between T8 and L2.",
-    "Iatrogenic injury during abdominal aortic aneurysm repair causes anterior spinal cord infarction and paraplegia."
-   ],
-   "forbidden": [
-    "anterior spinal",
-    "radicular",
-    "aorta",
-    "paraplegia",
-    "left"
-   ]
-  },
-  {
-   "topic": "gr-neuroanatomy",
-   "sub": "Clinical Neuroanatomy and Herniation",
-   "term": "Uncal herniation",
-   "clues": [
-    "A downward displacement of the medial temporal lobe across the free margin of the tentorium cerebelli.",
-    "It compresses the ipsilateral oculomotor nerve, producing a fixed dilated pupil.",
-    "Further progression compresses the cerebral peduncle, leading to contralateral hemiparesis and coma."
-   ],
-   "forbidden": [
-    "tentorium",
-    "oculomotor",
-    "temporal",
-    "pupil",
-    "herniation"
-   ]
-  }
- ]
+  "terms": [
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Meninges and Dural Venous Sinuses",
+      "term": "Cavernous sinus",
+      "clues": [
+        "A paired trabeculated venous channel situated on either side of the sella turcica and body of the sphenoid bone.",
+        "Its lateral dural wall transmits cranial nerves III, IV, V1, and V2.",
+        "The internal carotid artery and abducens nerve (CN VI) pass directly through its lumen."
+      ],
+      "forbidden": [
+        "sinus",
+        "abducens",
+        "internal carotid",
+        "sella turcica",
+        "thrombosis"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Ventricular System and CSF Circulation",
+      "term": "Foramen of Monro",
+      "clues": [
+        "A short paired channel situated immediately posterior to the columns of the fornix.",
+        "It contains a portion of the choroid plexus extending from the roof of the midline ventricle.",
+        "It allows cerebrospinal fluid to drain from each lateral ventricle into the third ventricle."
+      ],
+      "forbidden": [
+        "interventricular",
+        "lateral ventricle",
+        "third ventricle",
+        "CSF",
+        "fornix"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Spinal Cord and Ascending/Descending Tracts",
+      "term": "Conus medullaris",
+      "clues": [
+        "The tapered inferior extremity of the spinal cord.",
+        "In a normal adult, it terminates at the level of the first or second lumbar vertebra.",
+        "The filum terminale extends downward from its apex while the cauda equina surrounds it."
+      ],
+      "forbidden": [
+        "spinal cord",
+        "L1",
+        "filum terminale",
+        "cauda equina",
+        "tapered"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Spinal Cord and Ascending/Descending Tracts",
+      "term": "Anterior white commissure",
+      "clues": [
+        "A band of myelinated axons crossing the midline just ventral to the central canal of the spinal cord.",
+        "Second-order neurons carrying pain and temperature decussate through this structure.",
+        "It is selectively damaged early in cervical syringomyelia, causing cape-like sensory loss."
+      ],
+      "forbidden": [
+        "spinothalamic",
+        "syringomyelia",
+        "decussate",
+        "commissure",
+        "central canal"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Brainstem and Cranial Nerve Nuclei",
+      "term": "Facial colliculus",
+      "clues": [
+        "A rounded prominence on the dorsal floor of the fourth ventricle in the caudal pons.",
+        "It lies medial to the sulcus limitans.",
+        "It is formed by motor fibers of CN VII looping around the underlying abducens nucleus."
+      ],
+      "forbidden": [
+        "pons",
+        "abducens",
+        "facial nerve",
+        "fourth ventricle",
+        "genu"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Brainstem and Cranial Nerve Nuclei",
+      "term": "Nucleus ambiguus",
+      "clues": [
+        "An elongated column of special visceral efferent motor neurons in the reticular formation of the medulla.",
+        "It innervates striated muscles of the soft palate, pharynx, and larynx via CN IX, X, and cranial XI.",
+        "Lesions here in lateral medullary syndrome produce dysphagia, hoarseness, and loss of the gag reflex."
+      ],
+      "forbidden": [
+        "medulla",
+        "vagus",
+        "glossopharyngeal",
+        "dysphagia",
+        "pharynx"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Cerebellum",
+      "term": "Purkinje cell",
+      "clues": [
+        "A large, flask-shaped neuron arranged in a single middle layer of the cerebellar cortex.",
+        "It possesses an elaborate flat dendritic arborization that receives climbing and parallel fibers.",
+        "Its inhibitory GABAergic axon forms the sole output of the cerebellar cortex."
+      ],
+      "forbidden": [
+        "cerebellar",
+        "cortex",
+        "GABA",
+        "output",
+        "dendritic"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Diencephalon (Thalamus and Hypothalamus)",
+      "term": "Lateral geniculate nucleus",
+      "clues": [
+        "A six-layered thalamic relay structure located on the posterior underside of the pulvinar.",
+        "It receives retinotopic axons traveling in the optic tract.",
+        "It projects via the optic radiation to the primary visual cortex in the occipital lobe."
+      ],
+      "forbidden": [
+        "thalamus",
+        "visual",
+        "optic tract",
+        "radiation",
+        "occipital"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Basal Ganglia and Internal Capsule",
+      "term": "Subthalamic nucleus",
+      "clues": [
+        "A biconvex lens-shaped diencephalic nucleus situated ventral to the thalamus and dorsal to the substantia nigra.",
+        "It provides excitatory glutamatergic drive to the internal segment of the globus pallidus.",
+        "A vascular lesion here produces contralateral violent flinging movements known as hemiballismus."
+      ],
+      "forbidden": [
+        "hemiballismus",
+        "thalamus",
+        "basal ganglia",
+        "globus pallidus",
+        "flinging"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Basal Ganglia and Internal Capsule",
+      "term": "Lenticulostriate arteries",
+      "clues": [
+        "Small deep penetrating vessels arising primarily from the horizontal M1 segment of the middle cerebral artery.",
+        "They enter the brain through the anterior perforated substance.",
+        "They supply the internal capsule and basal ganglia and are the most common site of hypertensive intracerebral hemorrhage."
+      ],
+      "forbidden": [
+        "middle cerebral",
+        "internal capsule",
+        "hemorrhage",
+        "hypertension",
+        "striatum"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Cerebral Cortex and Functional Areas",
+      "term": "Arcuate fasciculus",
+      "clues": [
+        "A curved bidirectional bundle of white matter association fibers arching around the posterior Sylvian fissure.",
+        "It links the posterior superior temporal gyrus with the inferior frontal gyrus.",
+        "Damage to this tract disrupts repetition of spoken words, causing conduction aphasia."
+      ],
+      "forbidden": [
+        "Broca",
+        "Wernicke",
+        "aphasia",
+        "repetition",
+        "fasciculus"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Limbic System",
+      "term": "Fornix",
+      "clues": [
+        "A C-shaped bundle of projection and commissural fibers curving beneath the corpus callosum.",
+        "It arises from the fimbria of the hippocampus and arches forward over the thalamus.",
+        "Its anterior columns descend behind the anterior commissure to end in the mammillary bodies."
+      ],
+      "forbidden": [
+        "hippocampus",
+        "mammillary",
+        "corpus callosum",
+        "limbic",
+        "columns"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Cerebral Blood Supply and Circle of Willis",
+      "term": "Artery of Adamkiewicz",
+      "clues": [
+        "The largest segmental medullary feeder reinforcing the anterior spinal artery in the lower thoracic or upper lumbar region.",
+        "It most commonly arises on the left side between T8 and L2.",
+        "Iatrogenic injury during abdominal aortic aneurysm repair causes anterior spinal cord infarction and paraplegia."
+      ],
+      "forbidden": [
+        "anterior spinal",
+        "radicular",
+        "aorta",
+        "paraplegia",
+        "left"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Clinical Neuroanatomy and Herniation",
+      "term": "Uncal herniation",
+      "clues": [
+        "A downward displacement of the medial temporal lobe across the free margin of the tentorium cerebelli.",
+        "It compresses the ipsilateral oculomotor nerve, producing a fixed dilated pupil.",
+        "Further progression compresses the cerebral peduncle, leading to contralateral hemiparesis and coma."
+      ],
+      "forbidden": [
+        "tentorium",
+        "oculomotor",
+        "temporal",
+        "pupil",
+        "herniation"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "Intermediolateral cell column",
+      "clues": [
+        "A longitudinal group of preganglionic sympathetic neuron cell bodies in the lateral horn of the spinal cord.",
+        "It extends through thoracolumbar segments, approximately T1 to L2 or L3.",
+        "Its neurons provide the sympathetic outflow."
+      ],
+      "forbidden": [
+        "intermediolateral",
+        "cell",
+        "column",
+        "lateral",
+        "horn"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "General visceral afferent fibres",
+      "clues": [
+        "Sensory fibres carrying information from hollow organs and blood vessels to the CNS.",
+        "They convey visceral pain, distension and other internal sensory signals.",
+        "Their cell bodies lie in cranial sensory ganglia or posterior root ganglia."
+      ],
+      "forbidden": [
+        "general",
+        "visceral",
+        "afferent",
+        "GVA",
+        "sensory"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "General visceral efferent fibres",
+      "clues": [
+        "Motor fibres conveying autonomic output from the CNS to visceral effectors.",
+        "They supply smooth muscle, cardiac muscle and glands.",
+        "Their pathways usually involve a preganglionic neuron, an autonomic ganglion and a postganglionic neuron."
+      ],
+      "forbidden": [
+        "general",
+        "visceral",
+        "efferent",
+        "GVE",
+        "autonomic"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "White ramus communicans",
+      "clues": [
+        "A communicating branch linking a spinal nerve to the sympathetic trunk.",
+        "It carries myelinated preganglionic sympathetic fibres and visceral afferent fibres.",
+        "It is associated with thoracolumbar spinal levels."
+      ],
+      "forbidden": [
+        "white",
+        "ramus",
+        "communicans",
+        "myelinated",
+        "sympathetic"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "Gray ramus communicans",
+      "clues": [
+        "A communicating branch carrying postganglionic sympathetic fibres from the sympathetic trunk to a spinal nerve.",
+        "It distributes sympathetic fibres to body wall structures including sweat glands and arrector pili muscles.",
+        "It is present at all spinal nerve levels."
+      ],
+      "forbidden": [
+        "gray",
+        "ramus",
+        "communicans",
+        "postganglionic",
+        "sympathetic"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "Paravertebral ganglia",
+      "clues": [
+        "Ganglia arranged in paired chains alongside the vertebral column.",
+        "They form the sympathetic trunks and contain postsynaptic sympathetic neuron cell bodies.",
+        "They contribute to sympathetic supply of body wall, limbs and thoracic viscera."
+      ],
+      "forbidden": [
+        "paravertebral",
+        "ganglia",
+        "sympathetic",
+        "trunk",
+        "chain"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "Intrinsic autonomic ganglia",
+      "clues": [
+        "Small ganglia located in or on the wall of a target organ.",
+        "They contain postganglionic neuron cell bodies, particularly in parasympathetic pathways.",
+        "Examples occur in cardiac and enteric plexuses."
+      ],
+      "forbidden": [
+        "intrinsic",
+        "ganglia",
+        "parasympathetic",
+        "enteric",
+        "organ"
+      ]
+    },
+    {
+      "topic": "gr-neuroanatomy",
+      "sub": "Autonomic pathways and ganglia",
+      "term": "Craniosacral outflow",
+      "clues": [
+        "The anatomical origin of the parasympathetic division.",
+        "Its preganglionic neurons arise from selected brainstem nuclei and S2–S4 spinal cord segments.",
+        "Its cranial fibres travel in cranial nerves III, VII, IX and X."
+      ],
+      "forbidden": [
+        "craniosacral",
+        "parasympathetic",
+        "brainstem",
+        "S2",
+        "S4"
+      ]
+    }
+  ]
 }
