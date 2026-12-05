@@ -703,7 +703,7 @@
      makes route redraws idempotent without preventing a later deliberate relaunch. */
   var lastTrackerLaunch = "";
   DX.practiceTopics = function (topicIds, mode, token) {
-    if (!Array.isArray(topicIds) || !topicIds.length) return false;
+    if (!Array.isArray(topicIds) || !topicIds.length || (P.run && !P.run.done)) return false;
     token = String(token || "");
     if (token && token === lastTrackerLaunch) return true;
     var ids = unique(topicIds.filter(function (id) { return !!(id && DX.topicById[id]); }));
