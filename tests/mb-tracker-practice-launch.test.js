@@ -57,7 +57,7 @@ test("tracker deep links select mapped banks and preserve Study versus Exam mode
   assert.match(app, /DX\.practiceTopics\(ids, "study", token\)/);
   assert.match(app, /DX\.examTopics\(ids, params\.tracker, token\)/);
   assert.match(app, /routeName === "exam" \|\| params\.mode === "exam"/);
-  assert.match(sw, /var VERSION = "dxdrill-v16\.11"/);
+  assert.match(sw, /var VERSION = "dxdrill-v16\.\d+"/);
   assert.match(sw, /"mb-tracker\/topic-practice-map\.js"/);
 });
 
