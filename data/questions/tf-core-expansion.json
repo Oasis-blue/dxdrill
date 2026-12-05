@@ -27230,9 +27230,9 @@
           "explain": "Glutamate transfers its amino group to α-keto acids and becomes α-ketoglutarate."
         },
         {
-          "text": "Transamination involves the irreversible release of free ammonia in every reaction.",
-          "answer": false,
-          "explain": "Transamination transfers an amino group between carbon skeletons; it does not directly release free ammonia."
+          "text": "Transamination can transfer an amino group between an amino acid and an α-keto acid without releasing free ammonia.",
+          "answer": true,
+          "explain": "Transamination transfers an amino group between carbon skeletons. It does not directly release free ammonia."
         },
         {
           "text": "Alanine aminotransferase catalyses the reversible conversion of pyruvate and glutamate to alanine and α-ketoglutarate.",
@@ -27257,9 +27257,9 @@
           "explain": "Glutamine synthetase incorporates ammonia into glutamate in an ATP-dependent reaction."
         },
         {
-          "text": "Asparagine synthetase uses glutamine as an amide-nitrogen donor.",
-          "answer": true,
-          "explain": "Human asparagine synthetase transfers the amide nitrogen of glutamine to aspartate."
+          "text": "Human asparagine synthetase uses free ammonia rather than glutamine as its nitrogen donor.",
+          "answer": false,
+          "explain": "The human enzyme generally uses glutamine as its amide-nitrogen donor, with ATP hydrolysis driving asparagine formation."
         },
         {
           "text": "Serine is derived from 3-phosphoglycerate.",
@@ -27299,9 +27299,9 @@
           "explain": "Impaired conversion of phenylalanine to tyrosine increases the dietary requirement for tyrosine."
         },
         {
-          "text": "Chorismate is a branch-point intermediate in aromatic amino acid synthesis in many microorganisms.",
-          "answer": true,
-          "explain": "Chorismate gives rise to phenylalanine, tyrosine and tryptophan in organisms possessing the shikimate pathway."
+          "text": "Humans synthesise chorismate through the shikimate pathway.",
+          "answer": false,
+          "explain": "Humans lack the shikimate pathway and cannot synthesise chorismate or use it to make aromatic amino acids."
         }
       ],
       "verified": false,
@@ -27331,9 +27331,9 @@
           "explain": "Homocysteine condenses with serine to form cystathionine in the transsulfuration pathway."
         },
         {
-          "text": "Cysteine is always an essential amino acid in healthy adults with adequate methionine intake.",
-          "answer": false,
-          "explain": "Cysteine is normally synthesised from methionine-derived homocysteine and is conditionally essential."
+          "text": "Cysteine can become conditionally essential when methionine availability is inadequate.",
+          "answer": true,
+          "explain": "Methionine-derived homocysteine supplies sulfur for cysteine synthesis, so inadequate methionine can limit endogenous cysteine production."
         }
       ],
       "verified": false,
