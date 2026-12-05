@@ -134,7 +134,7 @@ window.DX = window.DX || {};
       });
       return manP;
     }).then(function (man) {
-      var jobs = [];
+      var questionJobs = [], termJobs = [];
       DX.questionsReady = false;
       DX.questionsLoading = true;
       DX.questionFilesLoaded = 0;
@@ -146,7 +146,7 @@ window.DX = window.DX || {};
         return (String(b).indexOf("tf-") === 0 ? 1 : 0) - (String(a).indexOf("tf-") === 0 ? 1 : 0);
       });
       questionFiles.forEach(function (f) {
-        jobs.push(function () { return getJSON("data/questions/" + f + ".json").then(function (d) {
+        questionJobs.push(function () { return getJSON("data/questions/" + f + ".json").then(function (d) {
           /* One topic for the whole file ("topic"), or a "topic" on each question to mix topics in one file. A question's own topic wins. */
           var beforeTf = DX.tfStems.length;
           var fileT = DX.topicById[d.topic], bad = 0;
@@ -189,7 +189,7 @@ window.DX = window.DX || {};
         }); });
       });
       (man.terms || []).forEach(function (f) {
-        jobs.push(function () { return getJSON("data/" + f + ".json").then(function (d) {
+        termJobs.push(function () { return getJSON("data/" + f + ".json").then(function (d) {
           d.terms.forEach(function (x) {
             var t = DX.topicById[x.topic];
             if (!t) return;
@@ -210,19 +210,23 @@ window.DX = window.DX || {};
       DX.loadingQuestions = true;
       DX.questionsReady = false;
       DX.partial = true;
-      /* Avoid saturating slow mobile connections. */
+      /* Question-bank readiness is independent of the optional terminology bank. */
       var connection = typeof navigator !== "undefined" ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null;
-      var concurrentLoads = 4;
+      var concurrentLoads = 8;
       if (connection && (connection.saveData || connection.effectiveType === "2g" || (Number(connection.downlink) > 0 && Number(connection.downlink) <= 0.5))) concurrentLoads = 1;
       else if (connection && (connection.effectiveType === "3g" || (Number(connection.downlink) > 0 && Number(connection.downlink) < 1))) concurrentLoads = 2;
-      DX.loadComplete = pool(jobs, concurrentLoads).then(function () {
-        DX.dataLoad.complete = true;
-        DX.dataLoad.incomplete = DX.dataLoad.questionFilesFailed.length > 0 || DX.dataLoad.termFilesFailed.length > 0;
+      var questionLoad = pool(questionJobs, concurrentLoads).then(function () {
         DX.loadingQuestions = false;
         DX.questionsLoading = false;
         DX.questionsReady = true;
-        DX.partial = false;
         if (DX.onTfProgress) DX.onTfProgress();
+        if (DX.onMore) DX.onMore();
+      });
+      var termLoad = pool(termJobs, Math.min(4, concurrentLoads));
+      DX.loadComplete = Promise.all([questionLoad, termLoad]).then(function () {
+        DX.dataLoad.complete = true;
+        DX.dataLoad.incomplete = DX.dataLoad.questionFilesFailed.length > 0 || DX.dataLoad.termFilesFailed.length > 0;
+        DX.partial = false;
         if (DX.onMore) DX.onMore();
       });
       return;
