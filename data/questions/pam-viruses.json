@@ -712,6 +712,122 @@
       "answer": 0,
       "explain": "A pandemic is an epidemic that spreads across countries or continents and affects a large population. An epidemic is an increase in cases within a defined community or region.",
       "verified": false
+    },
+    {
+      "id": "pathmi-2026-011",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Viral structure and replication",
+      "q": "A respiratory pathogen contains RNA enclosed in a protein capsid and replicates only inside living host cells. Which property is characteristic of viruses?",
+      "options": [
+        "Obligate dependence on host-cell machinery",
+        "Independent binary fission",
+        "A 70S cytoplasmic ribosome",
+        "A peptidoglycan cell wall"
+      ],
+      "answer": 0,
+      "explain": "Viruses are acellular infectious particles that depend on host-cell machinery for replication. They contain either DNA or RNA, a protein capsid and, in some cases, a lipid envelope.",
+      "verified": false,
+      "open": {
+        "q": "Why do viruses require living host cells to replicate?",
+        "accept": [
+          "They depend on host-cell machinery",
+          "Obligate intracellular replication"
+        ]
+      }
+    },
+    {
+      "id": "pathmi-2026-012",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Viral structure and replication",
+      "q": "Which statement about the genome of a virus is correct?",
+      "options": [
+        "It contains either DNA or RNA as its genome",
+        "It always contains both DNA and RNA as its genome",
+        "It contains a bacterial chromosome",
+        "It is composed of peptidoglycan"
+      ],
+      "answer": 0,
+      "explain": "A viral genome is composed of either DNA or RNA, not both as the genomic nucleic acid. The genome may be single- or double-stranded depending on the virus.",
+      "verified": false,
+      "open": {
+        "q": "Does a virus contain DNA or RNA as its genome?",
+        "accept": [
+          "Either DNA or RNA",
+          "DNA or RNA"
+        ]
+      }
+    },
+    {
+      "id": "pathmi-2026-013",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Viral diagnosis",
+      "q": "A patient has an acute viral infection and a nucleic-acid amplification test is requested to detect viral genetic material. Which method is most appropriate?",
+      "options": [
+        "PCR or another NAAT",
+        "Gram staining",
+        "Routine bacterial culture on blood agar",
+        "Ziehl–Neelsen staining"
+      ],
+      "answer": 0,
+      "explain": "PCR and other nucleic-acid amplification tests detect specific viral genetic sequences and are widely used for rapid diagnosis. The assay must be selected and interpreted according to the suspected virus and specimen.",
+      "verified": false,
+      "open": {
+        "q": "Which test detects specific viral nucleic-acid sequences?",
+        "accept": [
+          "PCR",
+          "Nucleic-acid amplification test",
+          "NAAT"
+        ]
+      }
+    },
+    {
+      "id": "pathmi-2026-014",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Viral treatment and prevention",
+      "q": "A patient with influenza asks for an antibacterial antibiotic to shorten the illness. Which response is most appropriate?",
+      "options": [
+        "Antibacterial antibiotics do not treat viral infection",
+        "Antibiotics destroy the viral capsid",
+        "Antibiotics prevent viral attachment to host cells",
+        "All viral infections require broad-spectrum antibiotics"
+      ],
+      "answer": 0,
+      "explain": "Antibacterial drugs target bacterial structures or processes and do not treat uncomplicated viral infections. Antiviral therapy may be indicated for selected infections, while vaccination and infection prevention reduce transmission.",
+      "verified": false,
+      "open": {
+        "q": "Do antibacterial antibiotics treat viral infections?",
+        "accept": [
+          "No",
+          "They do not treat viral infections"
+        ]
+      }
+    },
+    {
+      "id": "pathmi-2026-015",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Viral prevention",
+      "q": "Which intervention provides specific active protection against many viral infections before exposure?",
+      "options": [
+        "Vaccination",
+        "Routine antibacterial prophylaxis",
+        "Antifungal therapy",
+        "Passive drainage of secretions"
+      ],
+      "answer": 0,
+      "explain": "Vaccines stimulate immune responses that can prevent infection or reduce disease severity. Vaccination is a major population-level strategy for preventing many viral diseases.",
+      "verified": false,
+      "open": {
+        "q": "Which intervention provides active specific protection against many viral diseases?",
+        "accept": [
+          "Vaccination",
+          "Immunisation"
+        ]
+      }
     }
   ]
 }
