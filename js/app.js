@@ -455,13 +455,17 @@
         else DX.toast("All questions and terms have loaded successfully.", "success");
       }
       if (DX.refreshStreakPanel) DX.refreshStreakPanel();
-      var h = (location.hash || "#home").slice(1);
+      /* Strip tracker query parameters before deciding which route is active.
+         If the first route pass showed the loading placeholder, re-enter that route
+         now that the question bank is ready; otherwise refresh the live page in place. */
+      var h = (location.hash || "#home").slice(1).split(/[?\\/]/)[0];
       if (h === "home" || h === "") {
         refreshHomeQuestionData();
       } else if (h === "account" && DX.account && DX.account.refreshProgress) {
         DX.account.refreshProgress();
-      } else if (h === "practice" && DX.practice && DX.practice.refreshProgress) {
-        DX.practice.refreshProgress();
+      } else if (h === "practice" && DX.practice) {
+        if (current === DX.practice && DX.practice.refreshProgress) DX.practice.refreshProgress();
+        else route();
       } else if (h === "exam" && DX.exam) {
         if (current === DX.exam && DX.exam.refreshProgress) DX.exam.refreshProgress();
         else route();
