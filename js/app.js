@@ -251,7 +251,9 @@
       try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\+/g, " ")); } catch (e) { }
     });
     if (!params.tracker || !params.topics) return false;
-    return DX.practiceTopics(params.topics.split(",").filter(Boolean), params.mode, params.tracker + ":" + (params.t || ""));
+    var launched = DX.practiceTopics(params.topics.split(",").filter(Boolean), params.mode, params.tracker + ":" + (params.t || ""));
+    if (launched && window.history && window.history.replaceState) window.history.replaceState(null, "", "#practice");
+    return launched;
   }
 
   function route() {
