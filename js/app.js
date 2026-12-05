@@ -258,6 +258,7 @@
     return DX.practiceTopics(ids, "study", token);
   }
   /* Preserve the current attempt attribution if a second tracker launch arrives during an active session. */
+  /* Tracker return records are read by the standalone tracker from same-origin storage. */
   function route() {
     closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
