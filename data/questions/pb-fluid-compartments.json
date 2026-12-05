@@ -829,6 +829,534 @@
           "Intracellular fluid"
         ]
       }
+    },
+    {
+      "id": "pb-fluid-compartments-037",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Body fluid compartments",
+      "q": "A healthy adult man weighs 70 kg. Using the approximate total body water value of 60% of body weight, what is his expected total body water?",
+      "options": [
+        "28 L",
+        "14 L",
+        "42 L",
+        "35 L"
+      ],
+      "answer": 2,
+      "explain": "Total body water is approximately 60% of body weight in a typical adult man. For a 70 kg man, 0.60 × 70 gives 42 L.",
+      "verified": false,
+      "open": {
+        "q": "A healthy adult man weighs 70 kg. Using the approximate total body water value of 60% of body weight, what is his expected total body water?",
+        "accept": [
+          "42 L"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-038",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Body fluid compartments",
+      "q": "In a 70 kg adult man with total body water of 42 L, approximately how much water is present within the intracellular compartment?",
+      "options": [
+        "28 L",
+        "14 L",
+        "21 L",
+        "35 L"
+      ],
+      "answer": 0,
+      "explain": "Intracellular fluid accounts for approximately two-thirds of total body water. Two-thirds of 42 L is 28 L.",
+      "verified": false,
+      "open": {
+        "q": "In a 70 kg adult man with total body water of 42 L, approximately how much water is present within the intracellular compartment?",
+        "accept": [
+          "28 L"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-039",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Body fluid compartments",
+      "q": "Which membrane separates intracellular fluid from extracellular fluid?",
+      "options": [
+        "Capillary membrane",
+        "Basement membrane",
+        "Glomerular filtration membrane",
+        "Cell membrane"
+      ],
+      "answer": 3,
+      "explain": "The cell membrane separates intracellular fluid from extracellular fluid. Water and selected solutes move across it according to osmotic and electrochemical gradients.",
+      "verified": false,
+      "open": {
+        "q": "Which membrane separates intracellular fluid from extracellular fluid?",
+        "accept": [
+          "Cell membrane"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-040",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Body fluid compartments",
+      "q": "Which extracellular fluid compartment directly surrounds most tissue cells?",
+      "options": [
+        "Plasma",
+        "Interstitial fluid",
+        "Intracellular fluid",
+        "Transcellular fluid only"
+      ],
+      "answer": 1,
+      "explain": "Interstitial fluid is the extracellular fluid in direct contact with tissue cells. It exchanges substances with plasma across capillary walls and with cells across cell membranes.",
+      "verified": false,
+      "open": {
+        "q": "Which extracellular fluid compartment directly surrounds most tissue cells?",
+        "accept": [
+          "Interstitial fluid"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-041",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "A known amount of an indicator is injected into a fluid compartment. After complete mixing, its concentration is measured. Which expression is used to calculate the volume of distribution?",
+      "options": [
+        "Volume = concentration ÷ amount injected",
+        "Volume = amount injected × concentration",
+        "Volume = amount injected ÷ concentration",
+        "Volume = concentration − amount injected"
+      ],
+      "answer": 2,
+      "explain": "The indicator-dilution principle is V = A/C, where A is the amount of indicator introduced and C is its final concentration after distribution. The indicator must distribute through the compartment being measured.",
+      "verified": false,
+      "open": {
+        "q": "A known amount of an indicator is injected into a fluid compartment. After complete mixing, its concentration is measured. Which expression is used to calculate the volume of distribution?",
+        "accept": [
+          "Volume = amount injected ÷ concentration"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-042",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "A 600 mg quantity of an indicator is distributed uniformly in a fluid compartment. The measured concentration is 3 mg/mL. What is the volume of the compartment?",
+      "options": [
+        "200 mL",
+        "100 mL",
+        "150 mL",
+        "180 mL"
+      ],
+      "answer": 0,
+      "explain": "Using V = A/C, the volume is 600 mg ÷ 3 mg/mL = 200 mL. Units cancel to give millilitres.",
+      "verified": false,
+      "open": {
+        "q": "A 600 mg quantity of an indicator is distributed uniformly in a fluid compartment. The measured concentration is 3 mg/mL. What is the volume of the compartment?",
+        "accept": [
+          "200 mL"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-043",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "Which substance can be used to estimate total body water by indicator dilution?",
+      "options": [
+        "Evans blue",
+        "Inulin",
+        "Radioiodinated serum albumin",
+        "Deuterium oxide"
+      ],
+      "answer": 3,
+      "explain": "Deuterium oxide (heavy water) distributes throughout total body water and can therefore be used to estimate total body water. Tritium-labelled water is another marker described for this purpose.",
+      "verified": false,
+      "open": {
+        "q": "Which substance can be used to estimate total body water by indicator dilution?",
+        "accept": [
+          "Deuterium oxide"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-044",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "Which indicator is suitable for measuring extracellular fluid volume because it does not readily cross cell membranes?",
+      "options": [
+        "Radioiodinated serum albumin",
+        "Inulin",
+        "Evans blue bound to albumin",
+        "Deuterium oxide"
+      ],
+      "answer": 1,
+      "explain": "Inulin remains in the extracellular compartment and does not freely enter cells, making it suitable for estimating extracellular fluid volume. The presentation also lists radioactive sodium and chloride and thiosulphate.",
+      "verified": false,
+      "open": {
+        "q": "Which indicator is suitable for measuring extracellular fluid volume because it does not readily cross cell membranes?",
+        "accept": [
+          "Inulin"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-045",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "A researcher needs to measure plasma volume using an indicator that remains within the vascular compartment. Which substance is suitable?",
+      "options": [
+        "Tritiated water",
+        "Inulin",
+        "Evans blue dye",
+        "Urea"
+      ],
+      "answer": 2,
+      "explain": "Evans blue binds to plasma albumin and remains largely within the vascular compartment over the measurement period. Radioiodinated serum albumin is another marker used for plasma-volume measurement.",
+      "verified": false,
+      "open": {
+        "q": "A researcher needs to measure plasma volume using an indicator that remains within the vascular compartment. Which substance is suitable?",
+        "accept": [
+          "Evans blue dye"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-046",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Measurement of body fluid compartments",
+      "q": "A subject has an extracellular fluid volume of 8 L and a plasma volume of 3 L. What is the estimated interstitial fluid volume?",
+      "options": [
+        "5 L",
+        "3 L",
+        "8 L",
+        "11 L"
+      ],
+      "answer": 0,
+      "explain": "Interstitial fluid volume is estimated by subtracting plasma volume from extracellular fluid volume: 8 − 3 = 5 L.",
+      "verified": false,
+      "open": {
+        "q": "A subject has an extracellular fluid volume of 8 L and a plasma volume of 3 L. What is the estimated interstitial fluid volume?",
+        "accept": [
+          "5 L"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-047",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Osmolality and tonicity",
+      "q": "Which statement correctly defines osmolality?",
+      "options": [
+        "Number of solute particles per litre of solution",
+        "Mass of solute per litre of water",
+        "Amount of solvent per kilogram of solute",
+        "Number of solute particles per kilogram of water"
+      ],
+      "answer": 3,
+      "explain": "Osmolality is the number of osmotically active solute particles per kilogram of water. Osmolarity refers to the number of solute particles per litre of solution.",
+      "verified": false,
+      "open": {
+        "q": "Which statement correctly defines osmolality?",
+        "accept": [
+          "Number of solute particles per kilogram of water"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-048",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Osmolality and tonicity",
+      "q": "A red blood cell is placed in a strongly hypertonic solution. Which change is expected?",
+      "options": [
+        "Cell swelling due to water entry",
+        "Cell shrinkage due to water loss",
+        "No change in cell volume",
+        "Cell lysis due to sodium entry"
+      ],
+      "answer": 1,
+      "explain": "A hypertonic extracellular solution has a higher effective solute concentration than the cell interior. Water moves out of the red blood cell, causing it to shrink.",
+      "verified": false,
+      "open": {
+        "q": "A red blood cell is placed in a strongly hypertonic solution. Which change is expected?",
+        "accept": [
+          "Cell shrinkage due to water loss"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-049",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Osmolality and tonicity",
+      "q": "A patient receives a large volume of hypotonic fluid. Which change is expected in most body cells?",
+      "options": [
+        "Water leaves cells and they shrink",
+        "Cell volume remains fixed",
+        "Water enters cells and they swell",
+        "Intracellular water moves into plasma proteins"
+      ],
+      "answer": 2,
+      "explain": "A hypotonic extracellular fluid has a lower effective solute concentration than the intracellular fluid. Water therefore enters cells, increasing their volume and potentially causing lysis in severe cases.",
+      "verified": false,
+      "open": {
+        "q": "A patient receives a large volume of hypotonic fluid. Which change is expected in most body cells?",
+        "accept": [
+          "Water enters cells and they swell"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-050",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Water balance",
+      "q": "A patient loses approximately isotonic fluid through acute diarrhoea. Which change is expected initially?",
+      "options": [
+        "Reduced ECF volume without a major change in ECF osmolality",
+        "Increased ECF osmolality with cellular shrinkage",
+        "Reduced ECF osmolality with cellular swelling",
+        "Increased ICF volume without ECF change"
+      ],
+      "answer": 0,
+      "explain": "Loss of isotonic fluid contracts the extracellular compartment while leaving its osmolality approximately unchanged. Consequently, there is little net water shift between ECF and ICF.",
+      "verified": false,
+      "open": {
+        "q": "A patient loses approximately isotonic fluid through acute diarrhoea. Which change is expected initially?",
+        "accept": [
+          "Reduced ECF volume without a major change in ECF osmolality"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-051",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Water balance",
+      "q": "A person loses more water than salt during prolonged sweating and does not replace the water. Which fluid disturbance is most likely?",
+      "options": [
+        "Hypo-osmotic volume expansion",
+        "Isosmotic volume expansion",
+        "Hypo-osmotic volume contraction",
+        "Hyperosmotic volume contraction"
+      ],
+      "answer": 3,
+      "explain": "Water loss in excess of salt loss raises ECF osmolality and reduces ECF volume. Water then shifts from ICF to ECF, reducing intracellular volume as well.",
+      "verified": false,
+      "open": {
+        "q": "A person loses more water than salt during prolonged sweating and does not replace the water. Which fluid disturbance is most likely?",
+        "accept": [
+          "Hyperosmotic volume contraction"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-052",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Water balance",
+      "q": "A patient with adrenal insufficiency loses more sodium chloride than water. Which direction does water move across cell membranes as ECF osmolality falls?",
+      "options": [
+        "From ICF into ECF",
+        "From ECF into ICF",
+        "No net movement occurs",
+        "From plasma into the gastrointestinal tract"
+      ],
+      "answer": 1,
+      "explain": "When ECF osmolality falls, it becomes hypotonic relative to ICF. Water moves from ECF into cells until osmotic equilibrium is approached, increasing ICF volume.",
+      "verified": false,
+      "open": {
+        "q": "A patient with adrenal insufficiency loses more sodium chloride than water. Which direction does water move across cell membranes as ECF osmolality falls?",
+        "accept": [
+          "From ECF into ICF"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-053",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Water balance",
+      "q": "A patient with inappropriate ADH secretion retains excess water. Which pattern of fluid change is expected?",
+      "options": [
+        "Increased ECF osmolality and reduced ICF volume",
+        "Unchanged osmolality with isolated ECF expansion",
+        "Reduced ECF osmolality with expansion of ECF and ICF",
+        "Increased ECF osmolality with expansion of ICF"
+      ],
+      "answer": 2,
+      "explain": "Excess water retention produces hypo-osmotic volume expansion. ECF osmolality falls, water moves into cells, and both ECF and ICF volumes increase.",
+      "verified": false,
+      "open": {
+        "q": "A patient with inappropriate ADH secretion retains excess water. Which pattern of fluid change is expected?",
+        "accept": [
+          "Reduced ECF osmolality with expansion of ECF and ICF"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-054",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Water balance",
+      "q": "A person receives a substantial infusion of isotonic 0.9% sodium chloride. Which immediate effect is expected?",
+      "options": [
+        "Expansion of ECF without a major change in ECF osmolality",
+        "Contraction of ECF with cellular swelling",
+        "Expansion of ICF due to reduced ECF osmolality",
+        "Shrinkage of cells due to increased ECF osmolality"
+      ],
+      "answer": 0,
+      "explain": "Isotonic saline expands the extracellular compartment because sodium and its accompanying anions remain predominantly extracellular. Since its effective osmolality is close to that of plasma, there is little sustained water shift into or out of cells.",
+      "verified": false,
+      "open": {
+        "q": "A person receives a substantial infusion of isotonic 0.9% sodium chloride. Which immediate effect is expected?",
+        "accept": [
+          "Expansion of ECF without a major change in ECF osmolality"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-055",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "A patient with congestive heart failure develops dependent pitting oedema. Which capillary change contributes most directly?",
+      "options": [
+        "Reduced capillary hydrostatic pressure",
+        "Increased plasma oncotic pressure",
+        "Increased lymphatic drainage",
+        "Increased capillary hydrostatic pressure"
+      ],
+      "answer": 3,
+      "explain": "Raised venous and capillary hydrostatic pressure increases filtration of fluid from capillaries into the interstitium. When filtration exceeds reabsorption and lymphatic removal, interstitial fluid accumulates as oedema.",
+      "verified": false,
+      "open": {
+        "q": "A patient with congestive heart failure develops dependent pitting oedema. Which capillary change contributes most directly?",
+        "accept": [
+          "Increased capillary hydrostatic pressure"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-056",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "A child with severe protein-energy malnutrition develops bilateral pitting oedema. Which mechanism best explains the fluid accumulation?",
+      "options": [
+        "Increased plasma oncotic pressure",
+        "Reduced plasma oncotic pressure",
+        "Reduced capillary hydrostatic pressure",
+        "Increased lymphatic drainage"
+      ],
+      "answer": 1,
+      "explain": "Low plasma protein concentration, particularly reduced albumin, lowers plasma colloid oncotic pressure. This reduces the force favouring fluid return to capillaries and promotes interstitial accumulation.",
+      "verified": false,
+      "open": {
+        "q": "A child with severe protein-energy malnutrition develops bilateral pitting oedema. Which mechanism best explains the fluid accumulation?",
+        "accept": [
+          "Reduced plasma oncotic pressure"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-057",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "A patient develops limb swelling after obstruction of regional lymphatic vessels. Which process is impaired?",
+      "options": [
+        "Filtration of plasma into capillaries",
+        "Reabsorption of water by renal tubules",
+        "Return of interstitial fluid to the circulation through lymphatics",
+        "Diffusion of oxygen across capillary walls"
+      ],
+      "answer": 2,
+      "explain": "Lymphatic vessels return excess interstitial fluid and proteins to the circulation. Obstruction impairs this drainage and causes lymphoedema.",
+      "verified": false,
+      "open": {
+        "q": "A patient develops limb swelling after obstruction of regional lymphatic vessels. Which process is impaired?",
+        "accept": [
+          "Return of interstitial fluid to the circulation through lymphatics"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-058",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "At the arterial end of a capillary, hydrostatic pressure is 35 mmHg and plasma oncotic pressure is 25 mmHg. What is the net pressure described by these two forces?",
+      "options": [
+        "10 mmHg favouring filtration",
+        "10 mmHg favouring reabsorption",
+        "25 mmHg favouring filtration",
+        "60 mmHg favouring reabsorption"
+      ],
+      "answer": 0,
+      "explain": "Considering the two pressures presented, hydrostatic pressure exceeds oncotic pressure by 10 mmHg, favouring movement of fluid out of the capillary into the interstitium.",
+      "verified": false,
+      "open": {
+        "q": "At the arterial end of a capillary, hydrostatic pressure is 35 mmHg and plasma oncotic pressure is 25 mmHg. What is the net pressure described by these two forces?",
+        "accept": [
+          "10 mmHg favouring filtration"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-059",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "Which change would favour reabsorption of fluid from the interstitial space into capillaries?",
+      "options": [
+        "An increase in capillary hydrostatic pressure",
+        "A decrease in plasma oncotic pressure",
+        "Obstruction of lymphatic vessels",
+        "An increase in plasma oncotic pressure"
+      ],
+      "answer": 3,
+      "explain": "Plasma oncotic pressure, generated mainly by plasma proteins, favours movement of water into capillaries. An increase in this pressure therefore favours reabsorption, whereas raised hydrostatic pressure favours filtration.",
+      "verified": false,
+      "open": {
+        "q": "Which change would favour reabsorption of fluid from the interstitial space into capillaries?",
+        "accept": [
+          "An increase in plasma oncotic pressure"
+        ]
+      }
+    },
+    {
+      "id": "pb-fluid-compartments-060",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Oedema formation",
+      "q": "A patient with nephrotic syndrome develops generalised oedema. Which mechanism is most directly involved?",
+      "options": [
+        "Increased synthesis of albumin",
+        "Urinary loss of plasma proteins with reduced oncotic pressure",
+        "Increased lymphatic drainage",
+        "Reduced capillary permeability to water"
+      ],
+      "answer": 1,
+      "explain": "Damage to the glomerular filtration barrier can cause substantial urinary protein loss. Reduced plasma albumin lowers oncotic pressure and favours movement of fluid into the interstitial compartment.",
+      "verified": false,
+      "open": {
+        "q": "A patient with nephrotic syndrome develops generalised oedema. Which mechanism is most directly involved?",
+        "accept": [
+          "Urinary loss of plasma proteins with reduced oncotic pressure"
+        ]
+      }
     }
   ]
 }
