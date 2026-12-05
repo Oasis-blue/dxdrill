@@ -913,3 +913,16 @@ Processed **33. FUHSO EMBRYOLOGY OF THE URINARY SYSTEM.pptx** (68 slides). Conte
 - MCQs have four distinct options, explanations and open-answer companions. Correct answer positions were distributed across A–D. T/F sets use varied truth-value distributions and explain each statement. All new items remain unverified pending academic review.
 
 **Source boundary:** Questions were restricted to content presented in the 68-slide deck. The deck's stated gene pathways and clinical descriptions were retained at the level presented; no additional disease mechanisms or external embryology details were silently introduced.
+
+
+## Histology of GIT I and II — Anatomy — 5 December 2026
+
+Processed the 77-page **HISTOLOGY OF GIT I AND II** presentation. Content was mapped to the existing Anatomy > Histology > Digestive System bank (`histo-sh-digestive-system`) and existing digestive-system terminology topic (`sh-digestive-system`). No new topic ID was created. Both parsed slide text and labelled histological illustrations were considered, including the lip section (page 5), tongue papillae and taste buds (pages 10–16), dental section (page 22), gut-wall organisation (page 24), oesophagus (pages 30–32), fundic and pyloric stomach (pages 34–46), small-intestinal villi and glands (pages 48–61), colon and appendix (pages 63–71), and anorectal junction (pages 75–76).
+
+- Added **52 MCQs** (IDs `histo-sh-digestive-system-23a`–`histo-sh-digestive-system-24z`); digestive histology bank total: **105 MCQs**.
+- Added **19 terminology prompts** to `data/terms-sh-digestive-system.json`; terminology topic total: **31 terms**.
+- Added **5 T/F sets** to `data/questions/tf-histology-batch-01.json`, each containing five independently explained statements (**25 statements**).
+- Coverage includes oral mucosa, lip, tongue papillae and taste buds, teeth, gut-wall layers and nerve plexuses, oesophagus, gastric regions and cell types, small-intestinal specialisations, colon, appendix and anorectal junction.
+- All new MCQs have four distinct options and explanations. T/F statements have independent explanations and varied truth-value distributions. All new records remain unverified pending academic review.
+
+**Source boundary:** Content was limited to the material in the 77-page presentation. Existing pancreas, liver and gallbladder questions were retained; this expansion concentrated on the additional oral and alimentary-tract histology described in this source. No additional histological facts were silently imported.
