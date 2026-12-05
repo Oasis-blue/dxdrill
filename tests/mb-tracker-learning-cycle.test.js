@@ -39,7 +39,7 @@ test("study and timed exam return aggregate-only performance to the tracker", ()
 test("tracker displays returned evidence without changing manual mastery", () => {
   const html = read("mb-tracker/mb-tracker.html");
   assert.match(html, /id="sh-evidence"/);
-  assert.match(html, /localStorage\.getItem\("mb-tracker-results-v1"\s*\|\|/);
+  assert.match(html, /localStorage\.getItem\("mb-tracker-results-v1"\)\s*\|\|/);
   assert.match(html, /never change your manually selected mastery level/);
   assert.match(html, /window\.addEventListener\("storage"/);
   assert.match(html, /st\[i\]=k;save\(\)/);
