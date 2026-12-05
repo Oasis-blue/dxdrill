@@ -337,7 +337,7 @@
     var items = ordered.map(function (q) {
       return { q: q, order: DX.optOrder(q.options), pick: null };
     });
-    P.run = { items: items, i: 0, done: false };
+    P.run = { items: items, i: 0, done: false, startedAt: Date.now() };
     P.showAll = false; P.view = "run"; P.report = null;
   }
   function questionView() {
@@ -722,5 +722,5 @@
     return true;
   };
 
-  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
+  DX.practice = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: function () {}, isRunning: function () { return P.view === "run" && P.run && !P.run.done; }, needsDataRefresh: function () { return (P.view === "pick" || P.view === "setup") && !(P.run && !P.run.done); }, refreshProgress: refreshProgress, clearTrackerContext: function () { P.trackerContext = null; }, reset: function () { if (P.view === "run" && P.run && !P.run.done) return; P.view = "pick"; P.run = null; } };
 })();
