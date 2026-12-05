@@ -939,3 +939,16 @@ Processed **15. PROF. AKINLOLU - ANTERIOR ABDOMINAL WALL AND PERITONEUM(1).pdf**
 - MCQs have four distinct options, open-answer companions and explanations. Correct-answer positions are balanced across A–D (8, 8, 8 and 7). T/F items have statement-specific explanations. New material remains unverified pending academic review.
 
 **Source boundary:** Questions focus on material covered in the 37-page document and its anatomical illustrations. Standard anatomical relationships were used where needed to phrase clinically accurate examination items; the source's simplified or imprecise descriptions were not copied as authoritative facts. No claim of academic verification is made.
+
+
+## SVC, aorta, pulmonary trunk, internal thoracic artery and azygos veins — Anatomy — 5 December 2026
+
+Processed **9. PROF. AKINLOLU - SVC, AORTA, PULM. TRUNK, ITA & AZYGOS VEINS.pdf** (20 pages). Mapped to the existing Anatomy > Regional / gross anatomy topic `gr-thorax`; no new topic ID or duplicate bank was created. Parsed text was reviewed alongside the labelled diagrams and tables, including the azygos/hemiazygos schematic and posterior mediastinal dissection (pages 1–4), SVC and brachiocephalic vein diagrams and collateral pathways (pages 5–6), ascending aorta and arch relations (pages 7–8), descending thoracic aorta and branches (page 9), pulmonary trunk and clinical anatomy (pages 10–12), arterial summary tables (page 13), internal thoracic artery course, relations and branches (page 14), and thoracic dissection plates (pages 15–19).
+
+- Added **36 MCQs** (IDs `GRTH-176`–`GRTH-211`) to `data/questions/gr-thorax.json`; thorax bank total: **211 MCQs**.
+- Added **13 new terminology prompts** to `data/terms-gr-thorax.json`; terminology topic total: **49 terms**. Existing entries for overlapping terms were retained rather than duplicated.
+- Added **5 T/F sets** to `data/questions/tf-core-expansion.json`, each with five statements and statement-specific explanations (**25 statements**). Truth distributions are **5, 1, 2, 3 and 2 true statements**, avoiding a repeated fixed pattern.
+- MCQ coverage includes formation, course, relations and tributaries of the azygos, hemiazygos and accessory hemiazygos veins; SVC formation, relations and collateral routes above or below the azygos entry; brachiocephalic veins; aortic root, sinuses, arch branches, descending thoracic aorta and branches; coarctation and rib notching; pulmonary trunk, pulmonary arteries, ductus arteriosus and catheter route; and internal thoracic artery origin, branches, accompanying veins and coronary bypass use.
+- MCQs have four distinct options, open-answer companions and explanations. Correct-option positions are evenly distributed across A–D (**9 each**). T/F items have individual explanations. New material remains unverified pending academic review.
+
+**Source boundary:** The expansion follows the scope and terminology of the 20-page handout and its illustrations. Where the handout gives approximate levels or variable vascular origins, questions use appropriately qualified wording. New questions are not marked academically verified.
