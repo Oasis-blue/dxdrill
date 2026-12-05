@@ -870,3 +870,19 @@ Processed **12. INTRODUCTION TO PHYSIOLOGY AND THE AUTONOMIC NERVOUS SYSTEM.pptx
 - Correct-option positions were balanced across A–D within each MCQ batch. All new items remain `verified: false` / `draft-unverified`. Structural validation passed; full app regression tests and independent academic verification were not run.
 
 **Source handling:** The autonomic pathway diagram on slide 22 was used to ground the distribution of sympathetic and parasympathetic pathways to organs. Slide 23 requests an organ-specific action table, but the presentation does not provide the corresponding actions; no unsupported table was invented. The sweat-gland cholinergic exception was retained. The slide's additional claim about cholinergic sympathetic fibres to skeletal-muscle blood vessels was not used as a general rule because it is context-dependent and requires clarification before assessment use.
+
+
+## BCHM 204 — Amino Acid Chemistry and Metabolism — 5 December 2026
+
+Processed **1. BCHM 204.pptx** (73 slides), using extracted slide text and rendered diagrams/tables. Content was mapped to existing topics: `bc-amino-acids-and-proteins`, `bc-metabolism-of-biomolecules`, and `bc-inborn-errors-of-metabolism`. No new topic IDs were created.
+
+- Added **20 MCQs** to Amino acids and proteins (classification, chirality, pI, glucogenic/ketogenic fates, peptide bonds, protein structure, conjugated proteins, gastric and intestinal digestion, and amino acid absorption). Topic total: **97**.
+- Added **22 MCQs** to Metabolism of biomolecules (transamination, PLP, oxidative and non-oxidative deamination, glutamine and alanine nitrogen transport, nitrogen balance, urea-cycle reactions, regulation and ammonia toxicity). Topic total: **370**.
+- Added **5 MCQs** to Inborn errors of metabolism (proximal urea-cycle defects, OTC deficiency, orotic aciduria and argininosuccinic aciduria). Topic total: **55**.
+- Added **18 terminology prompts** across the three corresponding term banks (6, 9 and 3 respectively; existing overlapping entries were reused rather than duplicated).
+- Added **5 T/F stems** containing **20 individually explained statements**, with varied true/false distributions.
+- Correct-option positions were balanced across A–D in the 20- and 22-question batches. New MCQs include open-answer companions and remain `verified: false`; T/F entries remain `draft-unverified`.
+
+**Visual source details used:** the α-helix and β-sheet diagrams on slide 29 informed secondary-structure questions; the pancreatic zymogen activation diagram and protease-specificity table on slide 43 informed enzyme activation and cleavage-specificity coverage; and the urea-cycle pathway diagram on slide 66 informed the compartmental sequence, intermediates and enzyme steps. The N-acetylglutamate regulation diagram on slide 67 informed CPS-I regulation questions.
+
+**Academic caveats:** The slide's blanket statement that all amino acids are exclusively L-configured is not used as an absolute because glycine is achiral. The slide's list of ten essential amino acids is retained only as legacy course context; current classification distinguishes nine generally essential amino acids in healthy adults from conditionally essential amino acids such as arginine during growth or illness. The simplified claim that D-amino acids are transported by passive diffusion was not turned into an assessment item. All new content requires academic review; structural checks passed, but full application regression tests were not run.
