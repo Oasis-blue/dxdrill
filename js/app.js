@@ -261,6 +261,7 @@
   /* Tracker return records are read by the standalone tracker from same-origin storage. */
   /* Resumed tracker-launched sessions retain their origin topic for the completion handoff. */
   /* Tracker attempt metadata is persisted until a completed or explicitly discarded session. */
+  /* An unfinished saved Study run also blocks a new tracker launch until resumed or discarded. */
   function route() {
     closeMobileMore();
     var h = (location.hash || "#home").slice(1).split(/[?\/]/)[0];
