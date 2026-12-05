@@ -2,7 +2,7 @@
 
 ## Current state
 
-The original standalone tracker is preserved at `mb-tracker/mb-tracker.html`. It remains a self-contained HTML/CSS/JavaScript application and is linked from the DxDrill desktop navigation, mobile More menu and footer. The service worker includes it in the offline app shell.
+The original standalone tracker is preserved at `mb-tracker/mb-tracker.html`. It remains a self-contained HTML/CSS/JavaScript application and is linked from the DxDrill desktop navigation, mobile More menu and footer. The service worker includes it and its topic map in the offline app shell. The tracker has a return-to-DxDrill link at the top; its floating Back to top control stays hidden until the learner has scrolled down the page.
 
 The tracker is not yet merged into DxDrill's SPA. It uses its own local-storage keys (`mb-tracker-v1` for topic mastery and `mb-exam` for the exam date); those keys must not be repurposed or overwritten during integration.
 
@@ -62,7 +62,7 @@ The tracker passes all mapped curriculum topic IDs, including multi-bank and cro
 
 This is a launch connection, not a mastery sync. DxDrill records attempts in its existing learning history; the MB Tracker keeps its own local `mb-tracker-v1` mastery levels and `mb-exam` date. A score never changes a tracker level automatically.
 
-The regression tests validate all 117 tracker entries, mapping targets against the curriculum and question manifest, Study/Exam mode routing, the cached mapping file, and continued separation of tracker mastery from practice attempts.
+The regression tests validate all 117 tracker entries, mapping targets against the curriculum and question manifest, Study/Exam mode routing, the cached mapping file, continued separation of tracker mastery from practice attempts, and contextual visibility of the floating Back to top control.
 
 ## Current release
 
