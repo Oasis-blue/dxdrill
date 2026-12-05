@@ -182,6 +182,14 @@
         });
       });
     }
+    if (E.trackerContext && DX.trackerBridge) {
+      var trackerTopics = {};
+      r.items.forEach(function (x) { var id = x.q.topic || "unknown", g = trackerTopics[id] || (trackerTopics[id] = { total: 0, answered: 0, correct: 0 });
+        if (isTF(x.q)) x.q.items.forEach(function (st, i) { g.total++; var pick = x.pick && x.pick[i]; if (pick === "t" || pick === "f") { g.answered++; if ((pick === "t") === st.answer) g.correct++; } });
+        else { g.total++; if (x.pick !== null) { g.answered++; if (x.pick === x.q.answer) g.correct++; } }
+      });
+      DX.trackerBridge.record(E.trackerContext, { source: "dxdrill", mode: "timed_exam", title: E.trackerContext.title || r.config.label, startedAt: r.startedAt, finishedAt: r.finishedAt, total: s.total, answered: s.answered, correct: s.right, accuracy: s.percent, netMarks: s.net, autoSubmitted: !!auto, byTopic: trackerTopics, questionFormats: { mcq: s.mcq, trueFalseStems: r.items.filter(function (x) { return isTF(x.q); }).length, trueFalseStatements: s.tfStatements } });
+    }
     var rows = history(); rows.unshift({ id: "exam-" + r.finishedAt, date: r.finishedAt, total: s.total, answered: s.answered,
       correct: s.right, percent: s.percent, net: s.net, seconds: Math.round(duration / 1000), auto: !!auto, scope: r.config.label,
       distribution: r.config.distribution, items: r.items.map(function (x) {
@@ -440,5 +448,15 @@
     window.scrollTo(0, y);
   }
 
+  DX.examTopics = function (topicIds, trackerId, token) {
+    if (!Array.isArray(topicIds) || !topicIds.length) return false;
+    var ids = topicIds.filter(function (id, i) { return id && DX.topicById[id] && topicIds.indexOf(id) === i; });
+    if (!ids.length || ids.length !== topicIds.length) return false;
+    var subjects = Array.from(new Set(ids.map(function (id) { return DX.topicById[id].subject; })));
+    E.config = { subjects: subjects, topics: ids, count: 20, customCount: false, seconds: 90, distribution: "balanced", preset: "custom", questionType: "mixed" };
+    var available = selectedPool(E.config); if (!available.length) return false; E.config.count = Math.min(20, available.length); E.config.label = scopeLabel(E.config);
+    E.trackerContext = trackerId ? { trackerId: String(trackerId), launchToken: String(token || ""), title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
+    E.run = null; E.historyMode = false; saveConfig(); return true;
+  };
   DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress };
 })();
