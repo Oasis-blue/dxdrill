@@ -48,6 +48,7 @@ test("tracker displays returned evidence without changing manual mastery", () =>
 test("tracker handoffs preserve active sessions instead of discarding them", () => {
   const practice = read("js/practice.js"), exam = read("js/exam.js");
   assert.match(practice, /P\.run && !P\.run\.done/);
+  assert.match(practice, /DX\.store\.get\(KEY, null\)/);
   assert.match(exam, /E\.run && !E\.run\.done/);
   assert.match(exam, /DX\.store\.get\(KEY, null\)/);
   assert.match(practice, /trackerContext: P\.trackerContext/);
