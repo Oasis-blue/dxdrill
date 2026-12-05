@@ -38,8 +38,8 @@ test("Anatomy MB tracker crosswalk covers every Anatomy tracker topic with valid
     });
   });
 
-  assert.equal(crosswalk.summary.topics_with_all_target_question_banks, 53);
-  assert.equal(crosswalk.summary.topics_with_partial_target_bank_coverage, 1);
+  assert.equal(crosswalk.summary.topics_with_all_target_question_banks, 54);
+  assert.equal(crosswalk.summary.topics_with_partial_target_bank_coverage, 0);
   assert.equal(crosswalk.summary.topics_without_target_question_banks, 0);
   assert.ok(crosswalk.rules.some(rule => rule.includes("No mastery progress is synchronized")));
 });
