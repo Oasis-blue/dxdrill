@@ -1122,11 +1122,11 @@
       "q": "A biochemical reaction has a positive standard Gibbs free-energy change but proceeds forward in a cell. Which condition can make its actual free-energy change negative?",
       "options": [
         "A high product-to-substrate ratio",
-        "A sufficiently low product-to-substrate ratio",
+        "A decrease in enzyme concentration",
         "An increase in activation energy",
-        "A decrease in enzyme concentration"
+        "A sufficiently low product-to-substrate ratio"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "ΔG = ΔG°′ + RT ln Q. A sufficiently low reaction quotient, such as when products are continuously removed, can make actual ΔG negative even when ΔG°′ is positive. Enzymes alter reaction rates, not thermodynamic free-energy change.",
       "verified": false,
       "open": {
@@ -1145,11 +1145,11 @@
       "q": "Which compound has the highest phosphoryl-group transfer potential among the following metabolites?",
       "options": [
         "ATP",
-        "Glucose 6-phosphate",
         "Phosphoenolpyruvate",
+        "Glucose 6-phosphate",
         "Glycerol 3-phosphate"
       ],
-      "answer": 2,
+      "answer": 1,
       "explain": "Phosphoenolpyruvate has a more negative standard free energy of hydrolysis than ATP. Its phosphate can be transferred to ADP by pyruvate kinase, generating ATP by substrate-level phosphorylation.",
       "verified": false,
       "open": {
@@ -1167,12 +1167,12 @@
       "sub": "Biological Oxidation and Electron Transport",
       "q": "An isolated mitochondrial preparation is supplied with succinate. Which respiratory-chain complex receives electrons directly from the resulting FADH2?",
       "options": [
-        "Complex I",
         "Complex II",
+        "Complex I",
         "Complex III",
         "Complex IV"
       ],
-      "answer": 1,
+      "answer": 0,
       "explain": "Succinate dehydrogenase is Complex II. During oxidation of succinate to fumarate, its bound FAD is reduced and electrons pass through iron-sulfur centres to coenzyme Q. Complex II does not pump protons.",
       "verified": false,
       "open": {
@@ -1190,12 +1190,12 @@
       "sub": "Biological Oxidation and Electron Transport",
       "q": "Which respiratory-chain complexes contribute directly to proton translocation from the mitochondrial matrix to the intermembrane space?",
       "options": [
-        "Complexes I, III and IV",
-        "Complexes I and II only",
         "Complexes II, III and IV",
+        "Complexes I and II only",
+        "Complexes I, III and IV",
         "Complexes I, II, III and IV"
       ],
-      "answer": 0,
+      "answer": 2,
       "explain": "Complexes I, III and IV pump protons across the inner mitochondrial membrane. Complex II transfers electrons from succinate to coenzyme Q but does not pump protons, helping explain the lower ATP yield from FADH2-linked oxidation.",
       "verified": false,
       "open": {
@@ -1236,11 +1236,11 @@
       "q": "A defect prevents protons from flowing through the F0 component of ATP synthase. Which immediate consequence is expected in actively respiring mitochondria?",
       "options": [
         "Increased ATP synthesis with a lower proton gradient",
-        "Reduced ATP synthesis and progressive slowing of electron transport",
+        "Direct activation of the citric acid cycle independent of ADP",
         "Increased oxygen reduction at Complex II only",
-        "Direct activation of the citric acid cycle independent of ADP"
+        "Reduced ATP synthesis and progressive slowing of electron transport"
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Blocking proton re-entry through F0 prevents ATP synthase from using the proton-motive force. The gradient builds up and opposes further proton pumping, slowing electron transport and oxygen consumption. Oligomycin produces this effect.",
       "verified": false,
       "open": {
