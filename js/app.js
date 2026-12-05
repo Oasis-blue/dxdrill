@@ -288,8 +288,9 @@
     navVisibility();
     current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
     if (h === "practice" || h === "exam") {
+      var hasTrackerLink = (location.hash || "").indexOf("tracker=") > -1;
       var linked = applyTrackerPracticeLink();
-      if (!linked) { if (h === "practice" && DX.practice.clearTrackerContext) DX.practice.clearTrackerContext(); if (h === "exam" && DX.exam.clearTrackerContext) DX.exam.clearTrackerContext(); }
+      if (!linked && !hasTrackerLink) { if (h === "practice" && DX.practice.clearTrackerContext) DX.practice.clearTrackerContext(); if (h === "exam" && DX.exam.clearTrackerContext) DX.exam.clearTrackerContext(); }
     }
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
