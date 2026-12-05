@@ -84,6 +84,118 @@
         "urine",
         "failure"
       ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Acute kidney injury",
+      "clues": [
+        "An abrupt reduction in renal function, often associated with a fall in GFR",
+        "It may follow reduced renal perfusion, intrinsic tissue injury or urinary obstruction"
+      ],
+      "forbidden": [
+        "AKI",
+        "acute",
+        "kidney"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Chronic kidney disease",
+      "clues": [
+        "Progressive and persistent impairment of renal function",
+        "It may lead to anaemia, metabolic acidosis, fluid retention and mineral-bone disorder"
+      ],
+      "forbidden": [
+        "CKD",
+        "chronic",
+        "kidney"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Uraemia",
+      "clues": [
+        "A clinical syndrome caused by retention of nitrogenous waste products and other toxins in severe renal dysfunction",
+        "It may be associated with acidosis and neurological manifestations"
+      ],
+      "forbidden": [
+        "uraemia",
+        "urea",
+        "toxin"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal failure",
+      "term": "Secondary hyperparathyroidism",
+      "clues": [
+        "Increased parathyroid hormone secretion in response to disturbances of calcium and vitamin D metabolism",
+        "It can develop when renal calcitriol production falls"
+      ],
+      "forbidden": [
+        "PTH",
+        "parathyroid",
+        "calcitriol"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal function testing",
+      "term": "Urinalysis",
+      "clues": [
+        "Assessment of urine by physical, chemical and microscopic methods",
+        "It can identify abnormal constituents and sediment findings"
+      ],
+      "forbidden": [
+        "urinalysis",
+        "urine",
+        "microscopy"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal function testing",
+      "term": "Specific gravity",
+      "clues": [
+        "A measure of urine density relative to water",
+        "It is influenced by the concentration and mass of dissolved urinary solutes"
+      ],
+      "forbidden": [
+        "specific",
+        "gravity",
+        "urine"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal function testing",
+      "term": "Glycosuria",
+      "clues": [
+        "Presence of glucose in urine when filtered glucose exceeds tubular reabsorptive capacity",
+        "It may occur when blood glucose exceeds the renal threshold"
+      ],
+      "forbidden": [
+        "glucose",
+        "urine",
+        "glycosuria"
+      ]
+    },
+    {
+      "topic": "phys-renal-tests-failure",
+      "sub": "Renal function testing",
+      "term": "Casts",
+      "clues": [
+        "Cylindrical structures formed within renal tubules and moulded to their shape",
+        "Their cellular or granular composition can help localise renal pathology"
+      ],
+      "forbidden": [
+        "cast",
+        "urine",
+        "tubule"
+      ]
     }
   ]
 }
