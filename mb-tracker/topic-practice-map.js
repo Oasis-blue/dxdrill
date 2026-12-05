@@ -533,16 +533,16 @@ window.MB_TRACKER_TOPIC_MAP = {
       "targets": [
         "pl-synapses-and-neurotransmitters"
       ],
-      "note": "Synaptic transmission is related to autonomic physiology, but the curriculum has no dedicated autonomic nervous system topic."
+      "note": "The synapses bank contains explicit ANS organisation, divisions, parasympathetic and sympathetic divisions, and autonomic neurotransmission labels; it remains a shared synapses bank rather than a dedicated ANS bank."
     },
     "physiology-004": {
       "subject": "physiology",
       "title": "Smooth muscle & EMG basics",
-      "mapping_status": "partial_coverage",
+      "mapping_status": "direct_or_broad_match",
       "targets": [
         "phys-muscle"
       ],
-      "note": "Muscle physiology is represented; EMG basics are not explicit in the curriculum topic."
+      "note": "The muscle physiology bank has explicit smooth-muscle subtopics and dedicated Electromyography: Principles and Technique and Clinical Applications sections."
     },
     "physiology-005": {
       "subject": "physiology",
@@ -551,9 +551,11 @@ window.MB_TRACKER_TOPIC_MAP = {
       "targets": [
         "gen-nucleus-dna-and-chromosomes",
         "gen-cell-division",
-        "gen-inheritance-and-mendel-s-laws"
+        "gen-inheritance-and-mendel-s-laws",
+        "ba-molecular-biology",
+        "ba-recombinant-dna-and-genetic-diagnosis"
       ],
-      "note": "The tracker places genetics/biotechnology in Physiology, while DxDrill houses these foundational genetics IDs under Anatomy."
+      "note": "Foundational genetics and human-genome topics are catalogued under Anatomy in DxDrill; biotechnology, molecular techniques and recombinant DNA are represented in Biochemistry."
     },
     "physiology-006": {
       "subject": "physiology",
