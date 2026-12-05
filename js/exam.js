@@ -46,7 +46,7 @@
   function saveConfig() { DX.store.set(CONFIG, E.config); }
   function save() {
     if (!E.run || E.run.done) { DX.store.set(KEY, null); return; }
-    DX.store.set(KEY, { startedAt: E.run.startedAt, deadline: E.run.deadline, index: E.run.index, config: E.run.config,
+    DX.store.set(KEY, { startedAt: E.run.startedAt, deadline: E.run.deadline, index: E.run.index, config: E.run.config, trackerContext: E.trackerContext,
       items: E.run.items.map(function (x) { return { id: x.q.id, key: itemKey(x.q), order: x.order, pick: x.pick, flagged: x.flagged }; }) });
   }
   function restore() {
@@ -75,6 +75,7 @@
     if (!cfg.distribution) cfg.distribution = "balanced";
     E.run = { items: items, index: Math.max(0, Math.min(items.length - 1, Number(saved.index) || 0)),
       startedAt: Number(saved.startedAt) || Date.now(), deadline: Number(saved.deadline) || Date.now(), config: cfg, done: false, resumed: true };
+    E.trackerContext = saved.trackerContext || null;
     return true;
   }
   function selectedPool(cfg) {
@@ -458,5 +459,5 @@
     E.trackerContext = trackerId ? { trackerId: String(trackerId), launchToken: String(token || ""), title: ids.map(function (id) { return DX.topicById[id].name; }).join(", ") } : null;
     E.run = null; E.historyMode = false; saveConfig(); return true;
   };
-  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress, clearTrackerContext: function () { E.trackerContext = null; } };
+  DX.exam = { render: render, onClick: onClick, onInput: onInput, onKey: onKey, leave: leave, reset: reset, refreshProgress: refreshProgress, clearTrackerContext: function () { if (!(E.run && !E.run.done) && !DX.store.get(KEY, null)) E.trackerContext = null; } };
 })();
