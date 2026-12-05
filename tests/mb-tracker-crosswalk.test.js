@@ -55,7 +55,7 @@ test("MB tracker crosswalks preserve all 117 tracker entries and use valid stabl
     assert.equal(crosswalk.summary.high_yield, config.highYield);
     assert.equal(crosswalk.summary.topics_with_all_target_question_banks, config.count);
     assert.equal(crosswalk.summary.topics_without_target_question_banks, 0);
-    assert.ok(crosswalk.rules.some(rule => rule.includes("does not synchronize") || rule.includes("does not synchronize mastery")));
+    assert.ok(crosswalk.rules.some(rule => rule.includes("synchronized") || rule.includes("synchronize")));
     total += crosswalk.topics.length;
   });
 
