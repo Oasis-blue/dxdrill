@@ -803,6 +803,432 @@
         ]
       },
       "topic": "pah-blood-counts-films-and-routine-tests"
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-035",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Automated haematology principles",
+      "q": "A red-cell population is counted by an analyzer using an aperture through which cells pass in an electrolyte solution. Which signal is most directly used to estimate the number of cells?",
+      "options": [
+        "The number of electrical pulses generated",
+        "The total haemoglobin absorbance",
+        "The intensity of fluorescence from plasma proteins",
+        "The duration of the photometric signal"
+      ],
+      "answer": 0,
+      "explain": "In electrical impedance counting, each cell passing through the aperture produces a pulse. The number of pulses estimates cell count, while pulse amplitude is related to cell volume.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What feature of an impedance signal estimates the number of cells?",
+        "accept": [
+          "Pulse number",
+          "Number of electrical pulses"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-036",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Automated haematology principles",
+      "q": "Which automated analyzer method is primarily used to quantify haemoglobin after red cells have been lysed?",
+      "options": [
+        "Electrical impedance",
+        "Photometry",
+        "Optical scatter",
+        "Manual chamber counting"
+      ],
+      "answer": 1,
+      "explain": "After red-cell lysis, haemoglobin is converted into a measurable form and its light absorbance is assessed photometrically. Impedance is used for cell counting and sizing, not direct haemoglobin quantification.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which measurement principle is used for automated haemoglobin quantification?",
+        "accept": [
+          "Photometry",
+          "Spectrophotometry"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-037",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Automated haematology principles",
+      "q": "An analyzer uses forward and side light-scatter signals to separate leukocyte populations. These signals provide information mainly about cell:",
+      "options": [
+        "ABO antigen expression and antibody titre",
+        "Oxygen affinity and haemoglobin concentration",
+        "Size and internal complexity",
+        "Membrane deformability and lifespan"
+      ],
+      "answer": 2,
+      "explain": "Optical scatter and flow-cytometric methods use the way cells scatter light to infer properties such as size and internal complexity. Some platforms add fluorescence to improve classification.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What cell properties are commonly assessed using optical scatter?",
+        "accept": [
+          "Size and internal complexity",
+          "Cell size and internal complexity"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-038",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Analyzer flags and result verification",
+      "q": "A patient’s automated full blood count shows a platelet count of 38 × 10⁹/L, but the analyzer also reports a platelet-clump flag. What is the most appropriate next step?",
+      "options": [
+        "Report the count without comment",
+        "Assume immune thrombocytopenia",
+        "Repeat the count using the same unexamined specimen only",
+        "Inspect the blood film and follow the laboratory’s confirmation procedure"
+      ],
+      "answer": 3,
+      "explain": "Platelet clumping can cause a falsely low automated platelet count. Film review can identify aggregates, and the laboratory may repeat testing or use an alternative anticoagulant according to its protocol.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What should be done when a low platelet count is accompanied by a platelet-clump flag?",
+        "accept": [
+          "Review the blood film and investigate the result",
+          "Inspect the film for platelet clumps"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-039",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Quality control and analyzer workflow",
+      "q": "Internal quality-control material produces a result outside the laboratory’s accepted range before patient samples are analyzed. What should the laboratory do?",
+      "options": [
+        "Investigate the QC failure before releasing patient results",
+        "Release results if the analyzer has completed calibration",
+        "Replace the patient reference interval",
+        "Correct all patient results by the QC deviation"
+      ],
+      "answer": 0,
+      "explain": "Internal QC monitors whether the analytical method is performing acceptably. An out-of-control result requires investigation and corrective action before patient results are reported.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What action is required when internal QC is outside acceptance limits?",
+        "accept": [
+          "Investigate and correct the QC failure before reporting",
+          "Withhold patient reporting and investigate QC"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-040",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Quality control and analyzer workflow",
+      "q": "A laboratory introduces a new hematology analyzer. Which activity is most important before routine patient reporting begins?",
+      "options": [
+        "Using the manufacturer’s reference intervals without review",
+        "Local method validation and verification of relevant reference intervals",
+        "Disabling analyzer flags to reduce workload",
+        "Comparing only the first patient result with the old analyzer"
+      ],
+      "answer": 1,
+      "explain": "A new method should be evaluated locally for performance and comparability, and reference intervals should be verified for the method and relevant patient population. Manufacturer specifications alone do not replace local validation.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What should be completed before a newly installed analyzer is used for routine reporting?",
+        "accept": [
+          "Local method validation and reference interval verification",
+          "Validate the method and verify local reference intervals"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-041",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Quality control and analyzer workflow",
+      "q": "A repeat full blood count differs markedly from a patient’s recent result, despite no corresponding clinical change. Which laboratory check is particularly useful for identifying this unexpected change?",
+      "options": [
+        "A differential count",
+        "A reticulocyte percentage",
+        "A delta check",
+        "A blood group screen"
+      ],
+      "answer": 2,
+      "explain": "A delta check compares a current result with a previous result from the same patient. A large unexplained difference can indicate specimen misidentification, analytical error or a genuine clinical change and should prompt review.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which laboratory process compares a current result with a previous result from the same patient?",
+        "accept": [
+          "Delta check",
+          "Delta checks"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-042",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Pre-analytical and analytical workflow",
+      "q": "A blood sample is received with an incorrect patient identifier on the tube. Which phase of laboratory testing contains this error?",
+      "options": [
+        "Analytical",
+        "Post-analytical",
+        "Quality-control",
+        "Pre-analytical"
+      ],
+      "answer": 3,
+      "explain": "Patient identification and specimen collection occur in the pre-analytical phase. Errors at this stage can compromise even technically accurate analyzer measurements.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "In which laboratory phase does a specimen-identification error occur?",
+        "accept": [
+          "Pre-analytical",
+          "Preanalytical phase"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-043",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Reference intervals",
+      "q": "A laboratory reports that its adult haemoglobin reference interval represents the central 95% of results in a defined healthy reference population. Which interpretation is correct?",
+      "options": [
+        "Approximately 5% of healthy reference individuals may fall outside the interval",
+        "Every person outside the interval has disease",
+        "The interval identifies the value at which treatment must begin",
+        "The interval is expected to include every healthy individual"
+      ],
+      "answer": 0,
+      "explain": "A central 95% reference interval leaves approximately 2.5% of the reference population below and 2.5% above its limits. An out-of-range result is not, by itself, a diagnosis.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What proportion of a defined reference population is generally expected to fall within a central 95% reference interval?",
+        "accept": [
+          "About 95%",
+          "Ninety-five percent"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-044",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Reference intervals",
+      "q": "Which factor is least appropriate to ignore when selecting a reference interval for a full blood count?",
+      "options": [
+        "The color of the collection tube label",
+        "The analyzer’s manufacturer logo",
+        "Age and pregnancy status",
+        "The time of day the report is printed"
+      ],
+      "answer": 2,
+      "explain": "Reference intervals may vary with age, sex, pregnancy, altitude, specimen and analytical method. The laboratory should use intervals verified for the relevant method and patient group.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Name two patient factors that may influence a haematological reference interval.",
+        "accept": [
+          "Age and pregnancy",
+          "Age, sex, pregnancy or altitude"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-045",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Red-cell indices and reference values",
+      "q": "A full blood count shows an MCV of 72 fL. Which description best fits this result?",
+      "options": [
+        "Macrocytosis",
+        "Microcytosis",
+        "Normocytosis",
+        "Polychromasia"
+      ],
+      "answer": 1,
+      "explain": "An MCV below the usual adult interval of approximately 80–100 fL indicates microcytosis. Iron deficiency and thalassaemia are important causes, but the index alone does not establish the diagnosis.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What is the morphological description of a reduced MCV?",
+        "accept": [
+          "Microcytosis",
+          "Microcytic red cells"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-046",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Red-cell indices and reference values",
+      "q": "A patient has a haemoglobin concentration of 10 g/dL and a low MCV. Which conclusion is most justified from these results alone?",
+      "options": [
+        "The patient has iron deficiency anaemia",
+        "The patient has thalassaemia trait",
+        "The patient has a haemoglobinopathy",
+        "The patient has anaemia with microcytosis; further evaluation is required"
+      ],
+      "answer": 3,
+      "explain": "A low haemoglobin supports anaemia and a low MCV describes microcytosis. Iron studies, blood-film findings, clinical history and sometimes haemoglobin analysis are needed to determine the cause.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What do low haemoglobin and low MCV establish without further investigations?",
+        "accept": [
+          "Anaemia with microcytosis",
+          "Microcytic anaemia"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-047",
+      "type": "mcq",
+      "level": 2,
+      "sub": "White-cell differential and interpretation",
+      "q": "A patient with fever has an increased absolute neutrophil count. Which interpretation is most appropriate?",
+      "options": [
+        "It may occur with infection, inflammation or physiological stress",
+        "It confirms a bacterial infection in every case",
+        "It indicates bone-marrow failure",
+        "It is diagnostic of a myeloproliferative neoplasm"
+      ],
+      "answer": 0,
+      "explain": "Neutrophilia is common in bacterial infection but is not specific to it. Inflammation, stress, medication effects and other disorders can also increase neutrophils, so the finding must be interpreted clinically.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "State two possible causes of neutrophilia.",
+        "accept": [
+          "Infection and inflammation",
+          "Infection, inflammation, stress"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-048",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelets and reticulocytes",
+      "q": "An automated platelet count is unexpectedly low in a patient without bleeding symptoms. The blood film shows platelet aggregates. What best explains the discrepancy?",
+      "options": [
+        "True marrow suppression",
+        "A spurious thrombocytopenia caused by platelet clumping",
+        "Increased platelet destruction in vivo",
+        "A reduced mean platelet volume"
+      ],
+      "answer": 1,
+      "explain": "Platelet aggregates may not be counted as individual platelets by the analyzer, producing a falsely low count. The result should be investigated rather than interpreted immediately as true thrombocytopenia.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What artifact can produce a falsely low automated platelet count?",
+        "accept": [
+          "Platelet clumping",
+          "Platelet aggregation in the specimen"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-049",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Platelets and reticulocytes",
+      "q": "A patient recovering from acute blood loss has an increased reticulocyte count. This finding most directly indicates:",
+      "options": [
+        "Reduced erythropoietin activity",
+        "Failure of erythroid maturation",
+        "An appropriate increase in marrow red-cell output",
+        "Reduced red-cell destruction"
+      ],
+      "answer": 2,
+      "explain": "Reticulocytes are newly released immature erythrocytes. Their increase after blood loss or haemolysis indicates a marrow response, provided that iron, folate and other requirements for erythropoiesis are adequate.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What does an increased reticulocyte count after blood loss generally indicate?",
+        "accept": [
+          "Increased marrow red-cell production",
+          "A marrow erythropoietic response"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-050",
+      "type": "mcq",
+      "level": 3,
+      "sub": "Analyzer limitations and microscopy",
+      "q": "A patient’s automated differential is flagged for an abnormal leukocyte population. Which investigation is particularly useful for assessing cell morphology?",
+      "options": [
+        "Serum electrolyte measurement",
+        "Repeat haemoglobin photometry",
+        "Urine microscopy",
+        "Peripheral blood-film examination"
+      ],
+      "answer": 3,
+      "explain": "Automated analyzers classify cells using measured signals and can be affected by abnormal cells or interfering particles. A peripheral blood film permits direct morphological assessment and helps resolve flagged or discordant results.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "Which examination allows direct assessment of blood-cell morphology?",
+        "accept": [
+          "Peripheral blood film",
+          "Blood smear microscopy"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-051",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Analyzer limitations and microscopy",
+      "q": "Which statement best describes the role of an analyzer flag?",
+      "options": [
+        "It identifies a pattern that requires review, not a definitive diagnosis",
+        "It confirms the disease responsible for the abnormal count",
+        "It replaces examination of the patient",
+        "It guarantees that the specimen is unsuitable"
+      ],
+      "answer": 0,
+      "explain": "Flags alert laboratory staff to possible abnormal populations, interference or implausible results. Their significance depends on the analyzer, specimen and clinical context, and may require repeat testing or film review.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {
+        "q": "What does an analyzer flag indicate?",
+        "accept": [
+          "A result requiring review",
+          "A prompt for result review"
+        ]
+      }
+    },
+    {
+      "id": "pah-blood-counts-films-and-routine-tests-052",
+      "type": "mcq",
+      "level": 2,
+      "sub": "Reference values and clinical interpretation",
+      "q": "A woman who is pregnant has a haemoglobin result slightly below the laboratory’s general adult female interval. What is the best approach?",
+      "options": [
+        "Diagnose severe iron deficiency immediately",
+        "Interpret it using an appropriate pregnancy-specific interval and clinical context",
+        "Ignore the result because haemoglobin always falls in pregnancy",
+        "Apply the adult male interval"
+      ],
+      "answer": 1,
+      "explain": "Pregnancy changes plasma volume and haematological values. Interpretation should use an appropriate interval or decision threshold for pregnancy and consider gestational age, symptoms and relevant investigations.",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "open": {}
     }
   ]
 }
