@@ -272,6 +272,18 @@
     }
     navVisibility();
     current = routes[h]; activeRoute = h; backBar(h); pagePing(h);
+    if (h === "practice" && DX.practiceTopics) {
+      var queryText = (location.hash || "").split("?")[1] || "", params = {};
+      queryText.split("&").forEach(function (part) {
+        if (!part) return;
+        var pair = part.split("=");
+        try { params[decodeURIComponent(pair[0])] = decodeURIComponent((pair[1] || "").replace(/\+/g, " ")); } catch (e) { }
+      });
+      if (params.tracker && params.topics) {
+        var mappedIds = params.topics.split(",").filter(Boolean);
+        DX.practiceTopics(mappedIds, params.mode, params.tracker + ":" + (params.t || ""));
+      }
+    }
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       if (a.getAttribute("data-nav") === (PLAY[h] || h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
