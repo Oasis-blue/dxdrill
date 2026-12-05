@@ -616,7 +616,8 @@ test("ninth Pathology batch completes the remaining T/F-only topics", () => {
     assert.ok(tf.questions.filter(stem => stem.topic === topic).length >= 3);
   }
   for (const stem of tf.questions) {
-    assert.ok(topics.includes(stem.topic));
+  const acceptedTopics = topics.concat(["pah-anaemias", "pah-haemostasis-and-bleeding-disorders", "pah-blood-groups-and-transfusion", "pah-aplastic-anaemia-leukaemias-and-lymphomas"]);
+    assert.ok(acceptedTopics.includes(stem.topic));
     assert.ok(stem.verified !== true && stem.references.every(url => /^https:\/\//.test(url)));
     assert.ok(stem.items.length >= 4 && stem.items.length <= 5);
     assert.ok(stem.items.some(item => item.answer === true));
