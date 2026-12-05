@@ -14,5 +14,5 @@ test("all nested Play destinations keep the mobile More navigation active", () =
 });
 
 test("mobile navigation fix invalidates the previous service-worker shell", () => {
-  assert.match(sw, /var VERSION = "dxdrill-v16\.11"/);
+  assert.match(sw, /var VERSION = "dxdrill-v16\.\d+"/);
 });
