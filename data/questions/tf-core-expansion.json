@@ -31625,6 +31625,201 @@
           "explain": "Renal bicarbonate loss lowers plasma bicarbonate and partially compensates for the primary respiratory alkalosis."
         }
       ]
+    },
+    {
+      "id": "tf-pb-fluid-008",
+      "topic": "pb-fluid-compartments",
+      "level": 2,
+      "sub": "Types of dehydration",
+      "q": "Concerning the effects of different forms of dehydration:",
+      "items": [
+        {
+          "text": "Isosmotic dehydration reduces ECF volume without a major change in ECF osmolality.",
+          "answer": true,
+          "explain": "Water and solute are lost in approximately proportional amounts, so ECF volume falls but osmolality changes little."
+        },
+        {
+          "text": "Hyperosmotic dehydration causes water to move from ICF to ECF.",
+          "answer": true,
+          "explain": "A rise in ECF osmolality draws water out of cells until osmotic equilibrium is approached."
+        },
+        {
+          "text": "Hyposmotic dehydration causes red blood cells to shrink.",
+          "answer": false,
+          "explain": "Lower ECF osmolality drives water into red cells, causing them to swell."
+        },
+        {
+          "text": "In isosmotic dehydration, red-cell volume is expected to remain approximately unchanged.",
+          "answer": true,
+          "explain": "There is no major osmotic water shift when ECF osmolality is preserved."
+        },
+        {
+          "text": "Hyperosmotic dehydration can occur when water intake is inadequate or water loss is excessive.",
+          "answer": true,
+          "explain": "Reduced intake and hypotonic sweat loss can produce a net water deficit and increased ECF osmolality."
+        }
+      ],
+      "type": "tf",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Dr Samuel AA. Introduction to Renal Physiology. FUHSO lecture presentation, pages 18–20."
+      ],
+      "referenceScope": "Source-derived from the uploaded introductory renal physiology presentation; pending academic review."
+    },
+    {
+      "id": "tf-pb-fluid-009",
+      "topic": "pb-fluid-compartments",
+      "level": 2,
+      "sub": "Types of overhydration",
+      "q": "Regarding the effects of different forms of overhydration:",
+      "items": [
+        {
+          "text": "Isosmotic overhydration expands ECF volume without a major change in ECF osmolality.",
+          "answer": true,
+          "explain": "Isotonic fluid remains predominantly in ECF and does not create a sustained osmotic gradient."
+        },
+        {
+          "text": "Hyperosmotic overhydration draws water from ICF into ECF.",
+          "answer": true,
+          "explain": "Increased ECF solute concentration attracts water from cells."
+        },
+        {
+          "text": "Hyposmotic overhydration causes ICF volume to decrease.",
+          "answer": false,
+          "explain": "Excess water lowers ECF osmolality and water shifts into cells, increasing ICF volume."
+        },
+        {
+          "text": "SIADH can produce hyposmotic volume expansion through excess water retention.",
+          "answer": true,
+          "explain": "Inappropriately high ADH activity promotes water retention and lowers plasma osmolality."
+        }
+      ],
+      "type": "tf",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Dr Samuel AA. Introduction to Renal Physiology. FUHSO lecture presentation, pages 21–23."
+      ],
+      "referenceScope": "Source-derived from the uploaded introductory renal physiology presentation; pending academic review."
+    },
+    {
+      "id": "tf-pb-fluid-010",
+      "topic": "pb-fluid-compartments",
+      "level": 2,
+      "sub": "Indicator-dilution measurement",
+      "q": "Concerning the measurement of body-fluid compartments:",
+      "items": [
+        {
+          "text": "The indicator-dilution method uses the amount of indicator and its final concentration to calculate volume.",
+          "answer": true,
+          "explain": "The basic relationship is V = A/C, where A is the amount administered and C is the equilibrated concentration."
+        },
+        {
+          "text": "Inulin can be used to estimate ECF volume because it does not readily cross cell membranes.",
+          "answer": true,
+          "explain": "Inulin distributes through extracellular fluid but is excluded from the intracellular compartment."
+        },
+        {
+          "text": "Radioiodinated serum albumin is suitable for measuring total body water.",
+          "answer": false,
+          "explain": "Albumin remains mainly in plasma; water tracers measure total body water."
+        },
+        {
+          "text": "ICF volume can be estimated by subtracting ECF volume from TBW.",
+          "answer": true,
+          "explain": "TBW and ECF can be measured with suitable indicators; their difference estimates ICF."
+        },
+        {
+          "text": "A suitable indicator should be rapidly metabolised to ensure rapid equilibration.",
+          "answer": false,
+          "explain": "Metabolism changes the measurable amount of indicator and compromises the volume calculation."
+        }
+      ],
+      "type": "tf",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Dr Samuel AA. Introduction to Renal Physiology. FUHSO lecture presentation, pages 8–12."
+      ],
+      "referenceScope": "Source-derived from the uploaded introductory renal physiology presentation; pending academic review."
+    },
+    {
+      "id": "tf-pb-fluid-011",
+      "topic": "pb-fluid-compartments",
+      "level": 2,
+      "sub": "Oedema and capillary exchange",
+      "q": "Regarding the forces and processes involved in oedema formation:",
+      "items": [
+        {
+          "text": "Capillary hydrostatic pressure favours filtration of fluid into the interstitial space.",
+          "answer": true,
+          "explain": "Hydrostatic pressure within capillaries pushes fluid outward."
+        },
+        {
+          "text": "Plasma oncotic pressure is generated mainly by circulating plasma proteins.",
+          "answer": true,
+          "explain": "Plasma proteins, especially albumin, exert colloid osmotic pressure that favours fluid retention within capillaries."
+        },
+        {
+          "text": "Reduced plasma protein concentration can promote oedema.",
+          "answer": true,
+          "explain": "Lower plasma protein concentration reduces oncotic pressure and weakens capillary reabsorption."
+        },
+        {
+          "text": "Lymphatic obstruction reduces the accumulation of interstitial fluid.",
+          "answer": false,
+          "explain": "Obstruction impairs removal of interstitial fluid and proteins, favouring accumulation."
+        },
+        {
+          "text": "Raised venous pressure in heart failure can increase capillary hydrostatic pressure.",
+          "answer": true,
+          "explain": "Venous congestion is transmitted to capillaries and increases outward filtration."
+        }
+      ],
+      "type": "tf",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Dr Samuel AA. Introduction to Renal Physiology. FUHSO lecture presentation, pages 26–29."
+      ],
+      "referenceScope": "Source-derived from the uploaded introductory renal physiology presentation; pending academic review."
+    },
+    {
+      "id": "tf-pn-fluid-004",
+      "topic": "pn-fluid-and-electrolyte-balance",
+      "level": 2,
+      "sub": "Fluid shifts and plasma concentration",
+      "q": "Concerning changes in body-fluid concentration and volume:",
+      "items": [
+        {
+          "text": "Sodium chloride is a major determinant of extracellular-fluid osmotic concentration.",
+          "answer": true,
+          "explain": "Sodium and accompanying anions form the dominant effective solute pool in ECF."
+        },
+        {
+          "text": "A hypertonic extracellular solution causes water to move out of cells.",
+          "answer": true,
+          "explain": "Non-penetrating extracellular solutes create an osmotic gradient that draws water from ICF."
+        },
+        {
+          "text": "Osmolality is expressed as the number of solute particles per litre of solution.",
+          "answer": false,
+          "explain": "Osmolality is expressed per kilogram of solvent; osmolarity is expressed per litre of solution."
+        },
+        {
+          "text": "A hypotonic solution can cause a red blood cell to swell.",
+          "answer": true,
+          "explain": "Water enters the cell when the surrounding solution has lower effective osmotic concentration."
+        }
+      ],
+      "type": "tf",
+      "verified": false,
+      "reviewStatus": "draft-unverified",
+      "references": [
+        "Dr Samuel AA. Introduction to Renal Physiology. FUHSO lecture presentation, pages 15–17."
+      ],
+      "referenceScope": "Source-derived from the uploaded introductory renal physiology presentation; pending academic review."
     }
   ]
 }
