@@ -137,7 +137,7 @@ function openSheet(i){
     practice.appendChild(note);
     [["study","Study / review"],["exam","Test yourself"]].forEach(([mode,label])=>{
       const b=document.createElement("button");b.className=mode==="study"?"go":"mini";b.type="button";b.textContent=label;
-      b.onclick=()=>{const url="../#practice?tracker="+encodeURIComponent(topicId)+"&topics="+encodeURIComponent(mapping.targets.join(","))+"&mode="+mode+"&t="+Date.now();window.location.href=url;};
+      b.onclick=()=>{const url="../#practice?tracker="+encodeURIComponent(topicId)+"&topics="+encodeURIComponent(mapping.targets.join(","))+"&mode="+mode+"&t="+Date.now();const w=window.open(url,"dxdrill");if(w)w.focus();else window.location.href=url;};
       practice.appendChild(b);
     });
   }else{
